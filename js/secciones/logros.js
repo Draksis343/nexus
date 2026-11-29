@@ -72,3 +72,9 @@ Object.assign(act,{
  clra(){if(!confirm('¿Archivar y eliminar todos los logros personalizados? Cada jugador conserva los que ya ganó.'))return;D.achs.forEach(arch);D.achs=[];D.grants=[];touch()},
  grant(e){const i=D.grants.findIndex(g=>g.p===e.p&&g.a===e.g),a=D.achs.find(x=>x.id===e.g);if(i>=0)D.grants.splice(i,1);else{if(a&&a.rar==='Reliquia'&&relicLeft(a)<=0)return toast('Ya no quedan reliquias de este logro.');D.grants.push({p:e.p,a:e.g,at:Date.now()})}touch()}
 });
+
+// ---- Logros en una ventana grande dentro de Desafíos ----
+function logCount(){const me=U&&U.pid,vis=D.achs.filter(a=>A||!a.hid).length;if(!me)return vis+' logros';const n=new Set([...D.grants,...raGrants()].filter(g=>g.p===me).map(g=>g.a)).size;return n+' / '+vis}
+function openLog(){S.logm=1;sheetOpen(`<div id="logm"><div class="logh"><h2>🏅 Logros</h2><span class="subtle">Las hazañas dejan huella.</span><button type="button" class="btn small ghost" data-a="close" style="margin-left:auto">✕ Cerrar</button></div><div class="logbody">${logros()}</div></div>`);$('#mform').classList.add('logwide')}
+function logRefresh(){if(!S.logm)return;const b=$('#logm .logbody');if(b){const y=$('#mform').scrollTop;b.innerHTML=logros();$('#mform').scrollTop=y}}
+Object.assign(act,{logm(){openLog()}});

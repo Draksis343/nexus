@@ -11,3 +11,11 @@
 .lg .subtle{font-size:11.5px;line-height:1.35}
 .gone .lg-h strong,.gone .lg-ic{opacity:.5}
 .lg.sec .lg-ic{filter:grayscale(1) brightness(.6)}
+/* ---- Logros dentro de Desafíos: botón y ventana grande ---- */
+.btn.logbtn{background:linear-gradient(135deg,color-mix(in srgb,var(--cyan) 30%,var(--p1)),var(--p1));color:var(--text);border:1px solid color-mix(in srgb,var(--cyan) 60%,var(--line));box-shadow:0 0 14px color-mix(in srgb,var(--cyan) 25%,transparent)}
+.btn.logbtn .logct{margin-left:6px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--cyan) 22%,transparent);font-family:'Space Mono',monospace;font-size:11px}
+#modal.sheetm form.logwide{width:min(1180px,96vw)!important;max-width:none!important;max-height:90vh;padding:20px 24px 28px;overflow:auto}
+#mform.logwide .grab{display:none}
+.logh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;position:sticky;top:-20px;z-index:3;margin:-20px -24px 14px;padding:16px 24px 12px;background:var(--p1);border-bottom:1px solid var(--line)}
+.logh h2{margin:0;font:700 22px 'Space Mono',monospace}
+@media(max-width:700px){#modal.sheetm form.logwide{width:100vw!important;max-height:94vh;padding:16px 14px 24px}.logh{margin:-16px -14px 12px;padding:12px 14px 10px;top:-16px}}
