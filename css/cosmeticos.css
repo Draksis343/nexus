@@ -249,3 +249,7 @@ html.lite .avatar.fr-ano2027::before{background-image:url("data:image/svg+xml,%3
 .bg-fuegos{background:url('../img/cos/fuegos.svg') center/cover no-repeat,#07091a!important}
 html.lite .bg-fuegos,.fbp.bg-fuegos{background:url('../img/cos/fuegos-quieto.svg') center/cover no-repeat,#07091a!important}
 .fbp.bg-fuegos:hover,button:hover>.fbp.bg-fuegos,.rwpv-prof .bg-fuegos{background:url('../img/cos/fuegos.svg') center/cover no-repeat,#07091a!important}
+
+/* Marco: Brújula dorada */
+.avatar.fr-brujula{border-color:transparent!important;border-radius:50%;box-shadow:none}
+.avatar.fr-brujula::before{content:'';z-index:2;inset:-30%;background-image:url('../img/cos/brujula.svg')}
