@@ -1514,7 +1514,16 @@
    "rq": 20,
    "egg": false,
    "secret": false,
-   "hid": false
+   "hid": false,
+   "rw": {
+    "type": "marco",
+    "name": "Brújula Dorada",
+    "desc": "Fue difícil pero lo conseguiste",
+    "v": "brujula",
+    "a": "",
+    "c": "",
+    "img": ""
+   }
   },
   {
    "id": "mwf8u7blofu",
@@ -1885,14 +1894,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795099058155,
-   "t": "Cambio (fbconf)"
-  },
-  {
-   "at": 1795101329745,
-   "t": "Publicó cambios"
-  },
   {
    "at": 1795101654033,
    "t": "Creó una encuesta"
@@ -3483,6 +3484,14 @@
   },
   {
    "at": 1795925729103,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1795925954218,
+   "t": "Cambio (edita)"
+  },
+  {
+   "at": 1795925956489,
    "t": "Publicó cambios"
   }
  ],
