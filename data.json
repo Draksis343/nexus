@@ -7,8 +7,8 @@
    "bonus": 0,
    "paused": false,
    "title": {
-    "name": "Debugger",
-    "rar": "Nexus"
+    "name": "El rey de los piratas",
+    "rar": "Reliquia"
    }
   },
   {
@@ -24,7 +24,11 @@
   {
    "id": "mwhd448ih4p",
    "name": "Itzy0w0",
-   "bonus": 0
+   "bonus": 0,
+   "title": {
+    "name": "El rey de los piratas",
+    "rar": "Reliquia"
+   }
   },
   {
    "id": "mwhd47sq1jb",
@@ -1708,6 +1712,16 @@
    "p": "mwhdqy01n4u",
    "a": "mwo8x10n2od",
    "at": 1795403821139
+  },
+  {
+   "p": "mwen9cex36h",
+   "a": "mwciwzeiee8",
+   "at": 1795926098638
+  },
+  {
+   "p": "mwhd448ih4p",
+   "a": "mwciwzeiee8",
+   "at": 1795926107778
   }
  ],
  "videos": [
@@ -1894,26 +1908,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795101654033,
-   "t": "Creó una encuesta"
-  },
-  {
-   "at": 1795101669787,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795101805945,
-   "t": "Editó una encuesta"
-  },
-  {
-   "at": 1795101808982,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795102682325,
-   "t": "Cambio (setttl)"
-  },
   {
    "at": 1795102684866,
    "t": "Publicó cambios"
@@ -3492,6 +3486,26 @@
   },
   {
    "at": 1795925956489,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1795926098638,
+   "t": "Cambio (grantt)"
+  },
+  {
+   "at": 1795926107778,
+   "t": "Cambio (grantt)"
+  },
+  {
+   "at": 1795926113417,
+   "t": "Cambio (setttl)"
+  },
+  {
+   "at": 1795926117925,
+   "t": "Cambio (setttl)"
+  },
+  {
+   "at": 1795926137457,
    "t": "Publicó cambios"
   }
  ],
