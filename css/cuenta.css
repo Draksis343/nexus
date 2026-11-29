@@ -70,3 +70,5 @@
 .mccode{display:flex;flex-direction:column;gap:6px;width:100%}
 .mccode code{font:700 18px 'Space Mono',monospace;color:var(--amber);background:#0006;border:1px dashed color-mix(in srgb,var(--amber) 50%,transparent);border-radius:8px;padding:8px 12px;user-select:all;align-self:flex-start}
 .rar img[src=""],.rat img[src=""]{display:none}
+/* el título ya se muestra junto al nombre: no repetirlo bajo el avatar de la cabecera */
+.pf-head .ac-av .ttl2,.ac-top .ac-av .ttl2{display:none}
