@@ -1506,12 +1506,15 @@
    "name": "El rey de los piratas",
    "desc": "Encuentra el Token de Fornite >:V",
    "rar": "Reliquia",
-   "max": 1,
+   "max": 2,
    "_img": null,
    "title": "El rey de los piratas",
    "trar": "Reliquia",
    "icon": "img/ach-1794533617203.png",
-   "rq": 20
+   "rq": 20,
+   "egg": false,
+   "secret": false,
+   "hid": false
   },
   {
    "id": "mwf8u7blofu",
@@ -1882,14 +1885,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795098821391,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795099050412,
-   "t": "Cambio (fbconf)"
-  },
   {
    "at": 1795099058155,
    "t": "Cambio (fbconf)"
@@ -3480,6 +3475,14 @@
   },
   {
    "at": 1795843634200,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1795925526424,
+   "t": "Cambio (edita)"
+  },
+  {
+   "at": 1795925729103,
    "t": "Publicó cambios"
   }
  ],
