@@ -253,3 +253,5 @@ html.lite .bg-fuegos,.fbp.bg-fuegos{background:url('../img/cos/fuegos-quieto.svg
 /* Marco: Brújula dorada */
 .avatar.fr-brujula{border-color:transparent!important;border-radius:50%;box-shadow:none}
 .avatar.fr-brujula::before{content:'';z-index:2;inset:-30%;background-image:url('../img/cos/brujula.svg')}
+/* que la brújula no se corte en la cabecera del perfil */
+.ac-av:has(.avatar.fr-brujula){margin:18px 20px 18px 0}
