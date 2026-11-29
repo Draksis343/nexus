@@ -68,8 +68,8 @@ const PFXS=new WeakMap(),CONF=['#ffc266','#73dbe4','#ff7772','#b57bff','#86e3a6'
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function hexA(c,a){const m=/^#?([0-9a-f]{6})$/i.exec(c||'');if(!m)return`rgba(255,255,255,${a})`;const n=parseInt(m[1],16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`}
 function star4(g,x,y,r){g.beginPath();g.moveTo(x,y-r);g.quadraticCurveTo(x,y,x+r,y);g.quadraticCurveTo(x,y,x,y+r);g.quadraticCurveTo(x,y,x-r,y);g.quadraticCurveTo(x,y,x,y-r);g.fill()}
-function pfxInit(cv,W,H,d){let k=cv.dataset.fx||'oro';if(k==='embers')k='chispas';if(k==='pixels')k='confeti';const cu=!!cv.dataset.c,c=cv.dataset.c||PFXD[k]||'#ffc266',area=W*H/(d*d),n=Math.max(10,Math.min(160,Math.round(area/1300))),s={k,c,cu,W,H,d,n,t:0,ps:[],cx:cv.dataset.o==='r'&&W>320*d?W-73*d:W/2,cy:H/2,bolt:null};
- if(k==='luces')s.n=Math.max(10,Math.round(W/(26*d)))*2;if(k==='invasores')s.n=Math.max(4,Math.min(14,Math.round(W/(70*d))));if(k==='matrix')s.n=Math.max(8,Math.round(W/(16*d)));
+function pfxInit(cv,W,H,d){let k=cv.dataset.fx||'oro';if(k==='embers')k='chispas';if(k==='pixels')k='confeti';const cu=!!cv.dataset.c,c=cv.dataset.c||PFXD[k]||'#ffc266',area=W*H/(d*d),n=Math.max(8,Math.min(70,Math.round(area/2900))),s={k,c,cu,W,H,d,n,t:0,ps:[],cx:cv.dataset.o==='r'&&W>320*d?W-73*d:W/2,cy:H/2,bolt:null};
+ if(k==='luces')s.n=Math.max(8,Math.round(W/(40*d)))*2;if(k==='invasores')s.n=Math.max(3,Math.min(9,Math.round(W/(100*d))));if(k==='matrix')s.n=Math.max(6,Math.round(W/(26*d)));
  for(let i=0;i<s.n;i++)s.ps.push(pfxNew(s,true));return s}
 function pfxNew(s,init){const{W,H,d,k}=s,p={x:rnd(0,W),y:rnd(0,H),vx:0,vy:0,r:rnd(1,2.5)*d,a:1,l:0,m:rnd(80,220),ph:rnd(0,6.28),rot:rnd(0,6.28),vr:rnd(-.05,.05),col:s.c};
  if(k==='oro'){p.y=init?rnd(0,H):H+5*d;p.vy=-rnd(.25,.9)*d;p.vx=rnd(-.2,.2)*d;p.r=rnd(1,3)*d;p.sp=Math.random()<.4;p.col=['#ffd56b','#ffc266','#fff1b8','#e8a93c'][Math.floor(Math.random()*4)]}
@@ -135,7 +135,7 @@ function pfxStep(s,g){const{W,H,d,k,c}=s;s.t++;g.clearRect(0,0,W,H);const L=s.ps
 const MXC='01ｱｲｳｴｵｶｷｸｹｺナニヌネ$#*+',PINV=['00100000100', '00010001000', '00111111100', '01101110110', '11111111111', '10111111101', '10100000101', '00011011000'],PINV2=['00100000100', '10010001001', '10111111101', '11101110111', '11111111111', '01111111110', '00100000100', '01000000010'];
 function pfxLy(s,x,r){const{W,H,d}=s;return H*(.07+r*.11)+Math.sin(x/W*Math.PI*(3+r)+r)*H*.035+Math.abs(Math.sin(x/W*Math.PI*(4+r*2)))*H*.04}
 function pfxTick(){pfxRaf=0;const L=document.querySelectorAll('canvas.pfxc');if(!L.length)return;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches||LITEON();if(!rm&&performance.now()-(pfxTick.l||0)<31){pfxRaf=requestAnimationFrame(pfxTick);return}pfxTick.l=performance.now();
- if(!document.hidden)L.forEach(cv=>{const r=cv.getBoundingClientRect();if(r.width<4||r.bottom<0||r.top>innerHeight)return;const dp=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*dp),H=Math.round(r.height*dp);
+ if(!document.hidden)L.forEach(cv=>{const r=cv.getBoundingClientRect();if(r.width<4||r.bottom<0||r.top>innerHeight)return;const dp=Math.min(1.25,devicePixelRatio||1),W=Math.round(r.width*dp),H=Math.round(r.height*dp);
   if(cv.width!==W||cv.height!==H||(PFXS.get(cv)||{}).key!==cv.dataset.fx+cv.dataset.c){cv.width=W;cv.height=H;const s=pfxInit(cv,W,H,dp);s.key=cv.dataset.fx+cv.dataset.c;PFXS.set(cv,s);if(rm){for(let i=0;i<40;i++)pfxStep(s,cv.getContext('2d'))}}
   if(!rm)pfxStep(PFXS.get(cv),cv.getContext('2d'))});
  pfxRaf=requestAnimationFrame(pfxTick)}
