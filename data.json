@@ -1913,7 +1913,7 @@
    "icon": "img/tl-ic-1794467849475.png",
    "n": 0,
    "name": "Protocolo Zero",
-   "state": "En vivo",
+   "state": "Pasada",
    "text": "<p>Todo comienzo necesita una primera prueba.</p><p>La <font color=\"#fdc168\"><b>Temporada 0</b></font> marca el nacimiento de NEXUS ARENA. Una etapa experimental en la que pondremos a prueba nuestros desafíos, sistemas de puntuación, medallas, logros y rankings, mientras descubrimos hasta dónde puede llegar esta iniciativa.</p><p>No hay grandes campeonatos ni una historia escrita de antemano. Solo jugadores dispuestos a participar, competir, experimentar y ayudar a construir algo que pueda perdurar.</p><p>Esta temporada determinará <b><font color=\"#fbc16a\">el futuro de la arena</font></b>. Quienes participen no serán simplemente los primeros competidores: serán parte de quienes hicieron posible su existencia.</p><p><strong><i>Aquí no comienza una leyenda. Aquí se decide si merece existir.</i></strong></p>"
   },
   {
@@ -1930,14 +1930,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795141453751,
-   "t": "Editó el desafío «La aventura del Reino Champiñón»"
-  },
-  {
-   "at": 1795142463566,
-   "t": "Editó el desafío «Guerra sin cuartel»"
-  },
   {
    "at": 1795142526211,
    "t": "Publicó cambios"
@@ -3528,6 +3520,14 @@
   },
   {
    "at": 1795945757144,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1795947340650,
+   "t": "Editó un pin de la línea de tiempo"
+  },
+  {
+   "at": 1795947352181,
    "t": "Publicó cambios"
   }
  ],
@@ -7754,5 +7754,9 @@
    "src": "music/1795622349593-Shop_-_The_Legend_of_Zelda_Ocarina_of_Time.mp3",
    "name": "Shop - The Legend of Zelda Ocarina of Time.mp3"
   }
+ },
+ "trn": {
+  "on": false,
+  "L": []
  }
 }
