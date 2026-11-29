@@ -1909,14 +1909,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795102684866,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795122135585,
-   "t": "Cambió el fondo del sitio"
-  },
-  {
    "at": 1795122155937,
    "t": "Publicó cambios"
   },
@@ -3507,6 +3499,14 @@
   {
    "at": 1795926137457,
    "t": "Publicó cambios"
+  },
+  {
+   "at": 1795943319313,
+   "t": "Marcó a mano un logro de RetroAchievements"
+  },
+  {
+   "at": 1795943333929,
+   "t": "Publicó cambios"
   }
  ],
  "events": [
@@ -4040,7 +4040,13 @@
  "rax": [
   "mwen9cex36h|mwo8g0oqm3q"
  ],
- "ram": [],
+ "ram": [
+  {
+   "p": "mwen9cex36h",
+   "a": 2342,
+   "at": 1795931940000
+  }
+ ],
  "theme": {
   "bg": "#0b0d10",
   "p1": "#1c2228",
