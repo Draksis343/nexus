@@ -610,7 +610,7 @@
    "slots": 5,
    "rtitle": "",
    "rtrar": "Atemporal",
-   "status": "Finalizado",
+   "status": "Disponible",
    "round": "",
    "end": 1795957200000,
    "rules": "",
@@ -1930,14 +1930,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795141255792,
-   "t": "Editó el desafío «La aventura del Reino Champiñón»"
-  },
-  {
-   "at": 1795141271750,
-   "t": "Publicó cambios"
-  },
   {
    "at": 1795141453751,
    "t": "Editó el desafío «La aventura del Reino Champiñón»"
@@ -3528,6 +3520,14 @@
   },
   {
    "at": 1795945641188,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1795945748509,
+   "t": "Editó el desafío «La aventura del Reino Champiñón»"
+  },
+  {
+   "at": 1795945757144,
    "t": "Publicó cambios"
   }
  ],
