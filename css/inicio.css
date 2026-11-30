@@ -47,3 +47,4 @@
 .ssbar-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ssbar-chip{font:700 11px 'Space Mono',monospace;letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--red) 55%,transparent);color:var(--red);white-space:nowrap}
 @media (max-width:560px){.ssbar{padding:16px!important}}
+.ssbar-chip.tchip{color:var(--cyan);border-color:color-mix(in srgb,var(--cyan) 55%,transparent);background:color-mix(in srgb,var(--cyan) 8%,transparent)}
