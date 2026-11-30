@@ -654,20 +654,7 @@
    "d": "mwsbf3k9r72"
   }
  ],
- "duels": [
-  {
-   "id": "mwsbf3k97my",
-   "at": 1796021986796,
-   "a": "mwicujdshcq",
-   "b": "mwhd448ih4p",
-   "game": "",
-   "rules": "",
-   "status": "Cumplido",
-   "m": "participacion",
-   "s": "Temporada 0 - PROTOCOLO ZERO",
-   "late": 2
-  }
- ],
+ "duels": [],
  "event": null,
  "achs": [
   {
@@ -1336,14 +1323,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795249957991,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795318989746,
-   "t": "Publicó videos de reto en el perfil"
-  },
   {
    "at": 1795318992410,
    "t": "Dio medalla Bronce en un reto (Elramasan)"
@@ -2934,6 +2913,14 @@
   },
   {
    "at": 1796022008033,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796023007505,
+   "t": "Cambio (deld)"
+  },
+  {
+   "at": 1796023011516,
    "t": "Publicó cambios"
   }
  ],
