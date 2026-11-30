@@ -1375,18 +1375,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795338890215,
-   "t": "Cambio (newa)"
-  },
-  {
-   "at": 1795339020587,
-   "t": "Cambio (newa)"
-  },
-  {
-   "at": 1795339020889,
-   "t": "Guardó logros automáticos"
-  },
-  {
    "at": 1795339049426,
    "t": "Publicó cambios"
   },
@@ -2973,6 +2961,18 @@
   {
    "at": 1796025510313,
    "t": "Publicó cambios"
+  },
+  {
+   "at": 1796057929970,
+   "t": "Cambio (evedit)"
+  },
+  {
+   "at": 1796057943468,
+   "t": "Cambió el tema"
+  },
+  {
+   "at": 1796057952117,
+   "t": "Publicó cambios"
   }
  ],
  "events": [
@@ -3494,7 +3494,7 @@
     "src": "music/1795464168858-Twinklies__Journey.mp3",
     "name": "Twinklies' Journey.mp3"
    },
-   "mcip": "",
+   "mcip": "108.181.149.239:25569",
    "links": [
     {
      "t": "Modpack",
@@ -3514,19 +3514,19 @@
   }
  ],
  "theme": {
-  "bg": "#0b0d10",
-  "p1": "#1c2228",
-  "side": "#101419",
-  "amber": "#ffc266",
-  "cyan": "#73dbe4",
-  "red": "#ff7772",
-  "text": "#eef0ec",
-  "fx": "",
-  "frost": "0",
+  "bg": "#08120d",
+  "p1": "#17291f",
+  "side": "#0c1a13",
+  "amber": "#f5c451",
+  "cyan": "#86e3a6",
+  "red": "#ff5a5f",
+  "text": "#f4f7f2",
+  "fx": "snow",
+  "frost": "1",
   "retro": "0",
-  "g1": "#1b2328",
-  "g2": "#0f2226",
-  "xmas": "0"
+  "g1": "#0f3d2a",
+  "g2": "#4a0f17",
+  "xmas": "1"
  },
  "pass": {
   "status": "Próximamente",
