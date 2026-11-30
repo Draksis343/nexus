@@ -350,182 +350,6 @@
    "syncrq": 50
   },
   {
-   "id": "mwblp0imk05",
-   "start": 1794370211806,
-   "title": "Leyenda del Rock",
-   "game": "Guitar Hero 3",
-   "mode": "Solo",
-   "category": "Habilidad",
-   "rarity": "Épica",
-   "difficulty": "Difícil",
-   "bonus": "20",
-   "slots": 5,
-   "status": "Finalizado",
-   "round": "1",
-   "end": 1795931940000,
-   "rules": "<font color=\"#d8d2ca\">Sino tienes emulador, puedes encontrarlo en el enlace de arriba para jugarlo en el navegador</font>",
-   "_ups": {},
-   "_img": null,
-   "img": "img/ch-1794722719986.jpg",
-   "rtitle": "",
-   "rtrar": "Común",
-   "goals": [
-    {
-     "id": "ra248898",
-     "name": "Hard Avalancha",
-     "desc": "Clear Avalancha on Hard difficulty",
-     "pl": 10,
-     "rq": 0,
-     "ra": 248898
-    },
-    {
-     "id": "ra250495",
-     "name": "Guitar Hoarder I",
-     "desc": "Buy 50% of the regular guitars from the store.",
-     "pl": 10,
-     "rq": 0,
-     "ra": 250495
-    },
-    {
-     "id": "ra250509",
-     "name": "Lou",
-     "desc": "Unlock Lou!",
-     "pl": 10,
-     "rq": 0,
-     "ra": 250509
-    },
-    {
-     "id": "ra250517",
-     "name": "El Jefe",
-     "desc": "Unlock El Jefe!",
-     "pl": 10,
-     "rq": 0,
-     "ra": 250517
-    }
-   ],
-   "rq": 10,
-   "ra": {
-    "g": {
-     "id": 5579,
-     "t": "Guitar Hero III: Legends of Rock",
-     "cn": "PlayStation 2",
-     "ic": "/Images/061921.png",
-     "ti": "/Images/130381.png",
-     "ig": "/Images/130382.png",
-     "bx": "/Images/052853.png",
-     "np": 6517,
-     "nph": 6517
-    },
-    "L": [
-     {
-      "id": 248075,
-      "t": "Morello is Easy",
-      "d": "Defeat Tom Morello in a Guitar battle on Easy!",
-      "p": 5,
-      "b": "274688",
-      "n": 1279,
-      "nh": 685
-     },
-     {
-      "id": 248079,
-      "t": "Slash Broke A String",
-      "d": "Defeat Slash in a guitar battle on Medium!",
-      "p": 5,
-      "b": "274692",
-      "n": 1818,
-      "nh": 812
-     },
-     {
-      "id": 248086,
-      "t": "Send Lou Back to Damnation!",
-      "d": "Defeat Lou in a guitar battle on Expert!",
-      "p": 50,
-      "b": "274700",
-      "n": 326,
-      "nh": 241
-     },
-     {
-      "id": 248303,
-      "t": "Expert Through The Fire and Flames",
-      "d": "Clear Through The Fire and Flames on Expert Difficulty",
-      "p": 5,
-      "b": "274801",
-      "n": 242,
-      "nh": 171
-     },
-     {
-      "id": 248898,
-      "t": "Hard Avalancha",
-      "d": "Clear Avalancha on Hard difficulty",
-      "p": 4,
-      "b": "275429",
-      "n": 501,
-      "nh": 373
-     },
-     {
-      "id": 250495,
-      "t": "Guitar Hoarder I",
-      "d": "Buy 50% of the regular guitars from the store.",
-      "p": 10,
-      "b": "276948",
-      "n": 691,
-      "nh": 441
-     },
-     {
-      "id": 250509,
-      "t": "Lou",
-      "d": "Unlock Lou!",
-      "p": 10,
-      "b": "276962",
-      "n": 609,
-      "nh": 336
-     },
-     {
-      "id": 250517,
-      "t": "El Jefe",
-      "d": "Unlock El Jefe!",
-      "p": 100,
-      "b": "276970",
-      "n": 231,
-      "nh": 124
-     }
-    ],
-    "as": {
-     "248075": "bronce",
-     "248079": "plata",
-     "248086": "oro",
-     "248303": "platino",
-     "248898": "goal",
-     "250495": "goal",
-     "250509": "goal",
-     "250517": "goal"
-    },
-    "need": {
-     "bronce": 1,
-     "plata": 1,
-     "oro": 1,
-     "platino": 1
-    },
-    "gpl": {
-     "248898": 10,
-     "250495": 10,
-     "250509": 10,
-     "250517": 10
-    },
-    "grq": {
-     "248898": 0,
-     "250495": 0,
-     "250509": 0,
-     "250517": 0
-    },
-    "hc": true,
-    "since": 1795184408269,
-    "s": "Temporada 0 - PROTOCOLO ZERO",
-    "im": "https://media.retroachievements.org/Images/052853.png"
-   },
-   "syncrq": 50
-  },
-  {
    "id": "mwea4ayeara",
    "start": 1794532168310,
    "cs": "Temporada 0 - PROTOCOLO ZERO",
@@ -770,272 +594,6 @@
    "syncrq": 50
   },
   {
-   "id": "mwjo9kadrfl",
-   "start": 1794858259189,
-   "cs": "Temporada 0 - PROTOCOLO ZERO",
-   "goals": [],
-   "img": "img/ch-1794858259189.jpg",
-   "title": "El Caballero Valiente",
-   "game": "Castle Crashers",
-   "mode": "Solo",
-   "category": "Habilidad",
-   "rarity": "Rara",
-   "difficulty": "Medio",
-   "bonus": "40",
-   "slots": 5,
-   "rtitle": "Crasheador de Castillos",
-   "rtrar": "Rara",
-   "status": "Finalizado",
-   "round": "",
-   "link": "",
-   "desc": "Comleta estos desafios en el Castle Crashers a ver si muy muy",
-   "ob_bronce": "Derrota a cualquier jefe final sin utilizar la magia.",
-   "ob_plata": "Utilizando una catapulta, lanza un caballero con máxima potencia.",
-   "ob_oro": "Encuentra y desentierra diez objetos enterrados.",
-   "ob_platino": "Navega por la Mina Abandonada sin golpear ningún obstáculo.",
-   "rules": "",
-   "end": 1795892340000,
-   "rq": 10
-  },
-  {
-   "id": "mwka7vzceya",
-   "start": 1794895132584,
-   "cs": "Temporada 0 - PROTOCOLO ZERO",
-   "goals": [],
-   "title": "Luchador Aéreo",
-   "game": "Aero Fighters 2",
-   "mode": "Solo",
-   "category": "Habilidad",
-   "rarity": "Épica",
-   "difficulty": "Difícil",
-   "bonus": "100",
-   "slots": 5,
-   "rtitle": "",
-   "rtrar": "Atemporal",
-   "status": "Finalizado",
-   "round": "",
-   "end": 1795892340000,
-   "rules": "",
-   "img": "img/ch-1794895745731.jpg",
-   "rq": 10,
-   "ra": {
-    "g": {
-     "id": 11774,
-     "t": "Aero Fighters 2 (AES)",
-     "cn": "Arcade",
-     "ic": "/Images/117822.png",
-     "ti": "/Images/021864.png",
-     "ig": "/Images/021863.png",
-     "bx": "/Images/021862.png",
-     "np": 1009,
-     "nph": 1009
-    },
-    "L": [
-     {
-      "id": 65152,
-      "t": "His Imperial Tragedy's Reign",
-      "d": "Beat Japan's stage on Normal difficulty or higher",
-      "p": 5,
-      "b": "74219",
-      "n": 978,
-      "nh": 633
-     },
-     {
-      "id": 65157,
-      "t": "Advance Australia Fighter",
-      "d": "Beat Australia's stage on Normal difficulty or higher",
-      "p": 5,
-      "b": "74225",
-      "n": 338,
-      "nh": 187
-     },
-     {
-      "id": 65161,
-      "t": "Around the World in 10 Stages",
-      "d": "Beat the Fortress stage and finish the game on Normal difficulty or higher",
-      "p": 10,
-      "b": "74229",
-      "n": 152,
-      "nh": 28
-     },
-     {
-      "id": 65192,
-      "t": "Supreme Wings",
-      "d": "Beat the game on Hard difficulty",
-      "p": 50,
-      "b": "74259",
-      "n": 94,
-      "nh": 13
-     }
-    ],
-    "as": {
-     "65152": "bronce",
-     "65157": "plata",
-     "65161": "oro",
-     "65192": "platino"
-    },
-    "need": {
-     "bronce": 1,
-     "plata": 1,
-     "oro": 1,
-     "platino": 1
-    },
-    "gpl": {},
-    "grq": {},
-    "hc": true,
-    "since": 1795409303168,
-    "s": "Temporada 0 - PROTOCOLO ZERO",
-    "im": "https://media.retroachievements.org/Images/021863.png"
-   },
-   "syncrq": 0
-  },
-  {
-   "id": "mwkbdc5kox8",
-   "start": 1794897066440,
-   "cs": "Temporada 0 - PROTOCOLO ZERO",
-   "goals": [],
-   "title": "Sailor Senshi",
-   "game": "Bishoujo Senshi Sailor Moon R",
-   "mode": "Solo",
-   "category": "Habilidad",
-   "rarity": "Épica",
-   "difficulty": "Difícil",
-   "bonus": "50",
-   "slots": 5,
-   "rtitle": "",
-   "rtrar": "Atemporal",
-   "status": "Finalizado",
-   "round": "",
-   "end": 1795892340000,
-   "rules": "Puedes descargar el juego de Wowroms no hay peligro.",
-   "img": "img/ch-1794897240063.jpg",
-   "rq": 10,
-   "ra": {
-    "g": {
-     "id": 2425,
-     "t": "Bishoujo Senshi Sailor Moon R",
-     "cn": "SNES/Super Famicom",
-     "ic": "/Images/167159.png",
-     "ti": "/Images/141247.png",
-     "ig": "/Images/141248.png",
-     "bx": "/Images/004441.png",
-     "np": 2494,
-     "nph": 2494
-    },
-    "L": [
-     {
-      "id": 23812,
-      "t": "How could I betray my own brother?",
-      "d": "Clear Stage 2",
-      "p": 10,
-      "b": "597002",
-      "n": 1060,
-      "nh": 693
-     },
-     {
-      "id": 23814,
-      "t": "Sailor Moon. Sorry I lied. I did love you.",
-      "d": "Clear Stage 4",
-      "p": 10,
-      "b": "597004",
-      "n": 540,
-      "nh": 366
-     },
-     {
-      "id": 23816,
-      "t": "Bombs Away!~",
-      "d": "Used a bomb.",
-      "p": 2,
-      "b": "597012",
-      "n": 2300,
-      "nh": 1152
-     },
-     {
-      "id": 44328,
-      "t": "Sailor Senshi",
-      "d": "Beat the Game on Normal or Hard with Default 3 Continues on Options [No Chibi]",
-      "p": 50,
-      "b": "597016",
-      "n": 333,
-      "nh": 201
-     }
-    ],
-    "as": {
-     "23812": "plata",
-     "23814": "oro",
-     "23816": "bronce",
-     "44328": "platino"
-    },
-    "need": {
-     "bronce": 1,
-     "plata": 1,
-     "oro": 1,
-     "platino": 1
-    },
-    "gpl": {},
-    "grq": {},
-    "hc": true,
-    "since": 1795409448019,
-    "s": "Temporada 0 - PROTOCOLO ZERO",
-    "im": "https://media.retroachievements.org/Images/004441.png"
-   },
-   "syncrq": 0
-  },
-  {
-   "id": "mwljq2oqpqx",
-   "start": 1794971563802,
-   "cs": "Temporada 0 - PROTOCOLO ZERO",
-   "goals": [
-    {
-     "id": "mwljs7ng63p",
-     "name": "Recolector compulsivo",
-     "desc": "Entrega al menos un recurso en cinco expediciones diferentes.",
-     "pl": 5,
-     "rq": 2
-    },
-    {
-     "id": "mwljsuj1aw7",
-     "name": "No pierdas el camino",
-     "desc": "Utiliza cinco barras luminosas (Glowsticks) en una misma expedición para marcar el recorrido del equipo.",
-     "pl": 5,
-     "rq": 2
-    },
-    {
-     "id": "mwljtapibgw",
-     "name": "Ni un paso atrás",
-     "desc": "Completa una expedición después de que una criatura hostil persiga al equipo, sin que ningún integrante sea eliminado.",
-     "pl": 5,
-     "rq": 2
-    },
-    {
-     "id": "mwljtpow57x",
-     "name": "Una familia unida",
-     "desc": "Consigue que todos los integrantes del equipo sobrevivan y escapen juntos en tres expediciones consecutivas.",
-     "pl": 5,
-     "rq": 2
-    }
-   ],
-   "title": "Playtime...",
-   "game": "Escape from playtime",
-   "mode": "Multijugador",
-   "category": "Supervivencia",
-   "difficulty": "Medio",
-   "status": "Finalizado",
-   "round": "",
-   "end": 1795931940000,
-   "rq": 5,
-   "link": "",
-   "desc": "Su objetivo es cumplir el proyecto, sobrevivir a la fábrica y demostrar que ningún Critter se queda atrás.",
-   "ob_bronce": "Completen una expedición multijugador cumpliendo la cuota de recursos y logrando escapar.",
-   "ob_plata": "Cumplan la cuota y asegúrense de que todos los integrantes del equipo hayan recolectado y entregado al menos un recurso durante la misma expedición.",
-   "ob_oro": "Completen tres expediciones exitosas consecutivas, cumpliendo la cuota y escapando con todo el equipo.",
-   "ob_platino": "Completen cinco expediciones exitosas consecutivas sin que ningún integrante del equipo sea eliminado o abandonado durante la misión.",
-   "rules": "<ul><li>Todos los objetivos deben realizarse en una misma partida multijugador o equipo habitual.</li><li>Se recomienda jugar con un mínimo de 2 participantes.</li><li>Los objetivos de equipo deben cumplirse con los mismos integrantes durante cada expedición.</li><li>Se permite utilizar cualquier personaje, herramienta o estrategia disponible.</li><li>Las expediciones deben quedar registradas mediante capturas o grabaciones para validar los logros.</li></ul>",
-   "rarity": "Rara",
-   "slots": 5,
-   "img": "img/ch-1794971605672.jpg"
-  },
-  {
    "id": "mwlscq0d1dl",
    "start": 1794986057389,
    "cs": "Temporada 0 - PROTOCOLO ZERO",
@@ -1231,95 +789,6 @@
    "rarity": "Rara",
    "end": 1797141540000,
    "slots": 5
-  },
-  {
-   "id": "mwygijccz6j",
-   "start": 1795752233580,
-   "cs": "Temporada 0 - PROTOCOLO ZERO",
-   "goals": [],
-   "title": "Hoy soy una Barbie Explorer",
-   "game": "Barbie: Explorer",
-   "mode": "Solo",
-   "category": "Habilidad",
-   "difficulty": "Medio",
-   "status": "Finalizado",
-   "round": "",
-   "end": 1795931940000,
-   "rq": 0,
-   "syncrq": 0,
-   "rules": "Jugar en modo hardcore de los logros y no usar save states.<br><br>Pueden descargar el juego de aquí: <a href=\"https://romsfun.com/roms/playstation/barbie-explorer.html\" target=\"_blank\" rel=\"noopener noreferrer\">https://romsfun.com/roms/playstation/barbie-explorer.html</a>",
-   "rarity": "Rara",
-   "slots": 5,
-   "ra": {
-    "g": {
-     "id": 14433,
-     "t": "Barbie: Explorer",
-     "cn": "PlayStation",
-     "ic": "/Images/075922.png",
-     "ti": "/Images/026648.png",
-     "ig": "/Images/026649.png",
-     "bx": "/Images/026646.png",
-     "np": 467,
-     "nph": 467
-    },
-    "L": [
-     {
-      "id": 81865,
-      "t": "Deepest Rain Forest",
-      "d": "Complete Africa Level 01 on Hard Difficulty.",
-      "p": 4,
-      "b": "88145",
-      "n": 240,
-      "nh": 183
-     },
-     {
-      "id": 81882,
-      "t": "Jacob Diamond",
-      "d": "Get all 72 Jewels in Africa Level 01 on any difficulty.",
-      "p": 5,
-      "b": "88150",
-      "n": 232,
-      "nh": 176
-     },
-     {
-      "id": 81906,
-      "t": "Stop Eating My Sesame Cake",
-      "d": "Complete Africa Level 01 without dying on any difficulty.",
-      "p": 5,
-      "b": "88158",
-      "n": 113,
-      "nh": 79
-     },
-     {
-      "id": 81923,
-      "t": "Benin Bronze Relief",
-      "d": "Complete Africa Level 01 by 3m 20s.",
-      "p": 5,
-      "b": "88163",
-      "n": 99,
-      "nh": 87
-     }
-    ],
-    "as": {
-     "81865": "bronce",
-     "81882": "plata",
-     "81906": "oro",
-     "81923": "platino"
-    },
-    "need": {
-     "bronce": 1,
-     "plata": 1,
-     "oro": 1,
-     "platino": 1
-    },
-    "gpl": {},
-    "grq": {},
-    "hc": true,
-    "old": true,
-    "since": 1795752414514,
-    "s": "Temporada 0 - PROTOCOLO ZERO",
-    "im": "https://media.retroachievements.org/Images/026646.png"
-   }
   }
  ],
  "results": [
@@ -2062,38 +1531,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795160422144,
-   "t": "Cambio (evnew)"
-  },
-  {
-   "at": 1795160672582,
-   "t": "Cambio (evedit)"
-  },
-  {
-   "at": 1795160719650,
-   "t": "Cambio (evpz)"
-  },
-  {
-   "at": 1795160748014,
-   "t": "Cambio (evpz)"
-  },
-  {
-   "at": 1795160760439,
-   "t": "Cambio (evcc)"
-  },
-  {
-   "at": 1795161536830,
-   "t": "Cambió el tema"
-  },
-  {
-   "at": 1795161563611,
-   "t": "Cambió el tema"
-  },
-  {
-   "at": 1795162053161,
-   "t": "Cambio (evcc)"
-  },
   {
    "at": 1795162141869,
    "t": "Publicó cambios"
@@ -3661,6 +3098,38 @@
   {
    "at": 1796014221503,
    "t": "Publicó cambios"
+  },
+  {
+   "at": 1796014338087,
+   "t": "Reinició el pase de temporada"
+  },
+  {
+   "at": 1796014366587,
+   "t": "Eliminó el desafío «Leyenda del Rock»"
+  },
+  {
+   "at": 1796014369495,
+   "t": "Eliminó el desafío «Luchador Aéreo»"
+  },
+  {
+   "at": 1796014372379,
+   "t": "Eliminó el desafío «El Caballero Valiente»"
+  },
+  {
+   "at": 1796014375115,
+   "t": "Eliminó el desafío «Playtime...»"
+  },
+  {
+   "at": 1796014377692,
+   "t": "Eliminó el desafío «Sailor Senshi»"
+  },
+  {
+   "at": 1796014383226,
+   "t": "Eliminó el desafío «Hoy soy una Barbie Explorer»"
+  },
+  {
+   "at": 1796014402594,
+   "t": "Publicó cambios"
   }
  ],
  "events": [
@@ -4217,7 +3686,7 @@
   "xmas": "0"
  },
  "pass": {
-  "status": "Activo",
+  "status": "Próximamente",
   "name": "Zero",
   "sub": "Sube de nivel. Reclama. Presume.",
   "levels": 10,
@@ -4231,175 +3700,11 @@
    "reto": 100,
    "logro": 120
   },
-  "missions": [
-   {
-    "id": "pmmwl5r53sden",
-    "t": "Obtén 2 logros",
-    "desc": "",
-    "xp": 150,
-    "kind": "logros",
-    "n": 2,
-    "from": 1794948060000,
-    "to": 1796018340000
-   },
-   {
-    "id": "pmmwl5tabnjnv",
-    "t": "Completa 1 desafio",
-    "desc": "Completa cualquier desafío con al menos una medalla",
-    "xp": 150,
-    "kind": "desafios",
-    "n": 1,
-    "from": 1794948120000,
-    "to": 1796018340000
-   },
-   {
-    "id": "pmmwl5uvaum41",
-    "t": "Cumple un reto",
-    "desc": "Participa en un reto obteniendo al menos 1 medalla",
-    "xp": 150,
-    "kind": "retos",
-    "n": 1,
-    "from": 1794948240000,
-    "to": 1796018340000
-   },
-   {
-    "id": "pmmwl5vmfyto9",
-    "t": "Gana 5 medallas",
-    "desc": "Obtén cualquier medalla",
-    "xp": 150,
-    "kind": "medallas",
-    "n": 5,
-    "from": 1794948240000,
-    "to": 1796018340000
-   }
-  ],
+  "missions": [],
   "done": {},
   "used": {},
   "adj": {},
-  "rewards": [
-   {
-    "id": "prmwkvtz3hk4x",
-    "season": "Temporada 0 - PROTOCOLO ZERO",
-    "type": "marco",
-    "lv": 1,
-    "name": "Oro Solido",
-    "desc": "Se ve bonito ¿no?",
-    "v": "oro",
-    "c": "",
-    "img": ""
-   },
-   {
-    "id": "prmwkvv5h0pr8",
-    "season": "Temporada 0 - PROTOCOLO ZERO",
-    "type": "color",
-    "lv": 2,
-    "name": "Nexus",
-    "desc": "Sincronízate con el Nexus",
-    "v": "#ffc266"
-   },
-   {
-    "id": "prmwkvyp6fijb",
-    "season": "Temporada 0 - PROTOCOLO ZERO",
-    "type": "fondo",
-    "lv": 3,
-    "name": "Sincronia",
-    "desc": "Un poco más para hacerlo",
-    "v": "",
-    "img": "img/pase-1794931653695.jpg"
-   },
-   {
-    "id": "prmwl2l4rwcdg",
-    "season": "Temporada 0 - PROTOCOLO ZERO",
-    "type": "emblema",
-    "lv": 4,
-    "name": "Forjador",
-    "desc": "Demuestra que estuviste presente en la Temporada 0",
-    "v": "⛏️",
-    "img": ""
-   },
-   {
-    "id": "prmwl2ohipxj1",
-    "season": "Temporada 0 - PROTOCOLO ZERO",
-    "type": "descarga",
-    "lv": 5,
-    "name": "Nexus Arena",
-    "desc": "Un bonito fondo de pantalla para tu PC",
-    "v": "",
-    "link": "",
-    "img": "img/pase-1794942933827.jpg"
-   },
-   {
-    "id": "prmwl5fcfgn94",
-    "season": "Temporada 0 - PROTOCOLO ZERO",
-    "type": "trofeo",
-    "lv": 10,
-    "name": "Zero",
-    "desc": "Exhíbelo ante todos",
-    "v": "",
-    "c": "",
-    "img": "img/pase-1795944439012.jpg",
-    "hid": false,
-    "a": "",
-    "rar": "Nexus"
-   },
-   {
-    "id": "prmwl5gfw6z6a",
-    "season": "Temporada 0 - PROTOCOLO ZERO",
-    "type": "efecto",
-    "lv": 10,
-    "name": "Brillo del Nexus",
-    "desc": "Alcanzaste la sima del Nexus",
-    "v": "oro",
-    "c": ""
-   },
-   {
-    "id": "prmwl5ms54727",
-    "season": "Temporada 0 - PROTOCOLO ZERO",
-    "type": "objeto",
-    "lv": 6,
-    "name": "Escudo",
-    "desc": "Sino aviaste evidencia de algún reto o desafío en el tiempo que se programo se te perdona y no perderás PL. Usos: 1",
-    "v": "",
-    "c": "",
-    "img": "img/pase-1794947893499.jpg"
-   },
-   {
-    "id": "prmwl5niqkp5p",
-    "season": "Temporada 0 - PROTOCOLO ZERO",
-    "type": "fondo",
-    "lv": 7,
-    "name": "Opulento",
-    "desc": "Destaca aún más",
-    "v": "",
-    "c": "",
-    "img": "img/pase-1794947928215.jpg"
-   },
-   {
-    "id": "prmwl5oba25kn",
-    "season": "Temporada 0 - PROTOCOLO ZERO",
-    "type": "borde",
-    "lv": 8,
-    "name": "Brillante",
-    "desc": "Que pudiente...",
-    "v": "oro",
-    "c": ""
-   },
-   {
-    "id": "prmwl5p3vzy69",
-    "season": "Temporada 0 - PROTOCOLO ZERO",
-    "type": "descarga",
-    "lv": 9,
-    "name": "Nexus Arena",
-    "desc": "Un bonito wallpaper para tu smartphone",
-    "v": "",
-    "c": "",
-    "img": "img/pase-1794948001823.jpg",
-    "hid": false,
-    "a": "",
-    "rar": "Nexus",
-    "link": ""
-   }
-  ]
+  "rewards": []
  },
  "passArc": [
   {
@@ -4545,6 +3850,128 @@
    "name": "Trofeo Leyenda",
    "desc": "Completaste el pase de la temporada.",
    "season": "Temporada 0 - PROTOCOLO ZERO"
+  },
+  {
+   "id": "prmwkvtz3hk4x",
+   "season": "Temporada 0 - PROTOCOLO ZERO",
+   "type": "marco",
+   "lv": 1,
+   "name": "Oro Solido",
+   "desc": "Se ve bonito ¿no?",
+   "v": "oro",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "prmwkvv5h0pr8",
+   "season": "Temporada 0 - PROTOCOLO ZERO",
+   "type": "color",
+   "lv": 2,
+   "name": "Nexus",
+   "desc": "Sincronízate con el Nexus",
+   "v": "#ffc266"
+  },
+  {
+   "id": "prmwkvyp6fijb",
+   "season": "Temporada 0 - PROTOCOLO ZERO",
+   "type": "fondo",
+   "lv": 3,
+   "name": "Sincronia",
+   "desc": "Un poco más para hacerlo",
+   "v": "",
+   "img": "img/pase-1794931653695.jpg"
+  },
+  {
+   "id": "prmwl2l4rwcdg",
+   "season": "Temporada 0 - PROTOCOLO ZERO",
+   "type": "emblema",
+   "lv": 4,
+   "name": "Forjador",
+   "desc": "Demuestra que estuviste presente en la Temporada 0",
+   "v": "⛏️",
+   "img": ""
+  },
+  {
+   "id": "prmwl2ohipxj1",
+   "season": "Temporada 0 - PROTOCOLO ZERO",
+   "type": "descarga",
+   "lv": 5,
+   "name": "Nexus Arena",
+   "desc": "Un bonito fondo de pantalla para tu PC",
+   "v": "",
+   "link": "",
+   "img": "img/pase-1794942933827.jpg"
+  },
+  {
+   "id": "prmwl5fcfgn94",
+   "season": "Temporada 0 - PROTOCOLO ZERO",
+   "type": "trofeo",
+   "lv": 10,
+   "name": "Zero",
+   "desc": "Exhíbelo ante todos",
+   "v": "",
+   "c": "",
+   "img": "img/pase-1795944439012.jpg",
+   "hid": false,
+   "a": "",
+   "rar": "Nexus"
+  },
+  {
+   "id": "prmwl5gfw6z6a",
+   "season": "Temporada 0 - PROTOCOLO ZERO",
+   "type": "efecto",
+   "lv": 10,
+   "name": "Brillo del Nexus",
+   "desc": "Alcanzaste la sima del Nexus",
+   "v": "oro",
+   "c": ""
+  },
+  {
+   "id": "prmwl5ms54727",
+   "season": "Temporada 0 - PROTOCOLO ZERO",
+   "type": "objeto",
+   "lv": 6,
+   "name": "Escudo",
+   "desc": "Sino aviaste evidencia de algún reto o desafío en el tiempo que se programo se te perdona y no perderás PL. Usos: 1",
+   "v": "",
+   "c": "",
+   "img": "img/pase-1794947893499.jpg"
+  },
+  {
+   "id": "prmwl5niqkp5p",
+   "season": "Temporada 0 - PROTOCOLO ZERO",
+   "type": "fondo",
+   "lv": 7,
+   "name": "Opulento",
+   "desc": "Destaca aún más",
+   "v": "",
+   "c": "",
+   "img": "img/pase-1794947928215.jpg"
+  },
+  {
+   "id": "prmwl5oba25kn",
+   "season": "Temporada 0 - PROTOCOLO ZERO",
+   "type": "borde",
+   "lv": 8,
+   "name": "Brillante",
+   "desc": "Que pudiente...",
+   "v": "oro",
+   "c": ""
+  },
+  {
+   "id": "prmwl5p3vzy69",
+   "season": "Temporada 0 - PROTOCOLO ZERO",
+   "type": "descarga",
+   "lv": 9,
+   "name": "Nexus Arena",
+   "desc": "Un bonito wallpaper para tu smartphone",
+   "v": "",
+   "c": "",
+   "img": "img/pase-1794948001823.jpg",
+   "hid": false,
+   "a": "",
+   "rar": "Nexus",
+   "link": ""
   }
  ],
  "bgx": {
