@@ -11,7 +11,7 @@
 // =====================================================================
 const STW = { participacion: .5, bronce: 1, plata: 2, oro: 3, platino: 4 };
 const stPts = r => mset(r).reduce((n, k) => n + (STW[k] || 0), 0);
-const stCat = r => { if (r.c) { const c = (D.challenges || []).find(x => x.id === r.c); return c && c.category || '' } return r.cat || '' };
+const stCat = r => { if (r.c) { const c = [...(D.challenges || []), ...(D.chArch || [])].find(x => x.id === r.c); if (c && c.category) return c.category } return r.cat || '' };
 const stCats = () => [...new Set([...CATS, ...(D.challenges || []).map(c => c.category).filter(Boolean)])];
 const stAll = () => [...(D.results || []), ...raRes(), ...duelRes()];
 
