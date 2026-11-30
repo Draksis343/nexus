@@ -1314,7 +1314,7 @@
    "img": "img/tl-1794468601924.jpg",
    "icon": "img/tl-ic-1794811411473.png",
    "n": 1,
-   "name": "Oculto...",
+   "name": "¿Invierno o infierno?",
    "state": "Próxima",
    "text": "???"
   }
@@ -1323,54 +1323,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795318992410,
-   "t": "Dio medalla Bronce en un reto (Elramasan)"
-  },
-  {
-   "at": 1795318994050,
-   "t": "Dio medalla Plata en un reto (Elramasan)"
-  },
-  {
-   "at": 1795319004362,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795320485764,
-   "t": "Cambio (edita)"
-  },
-  {
-   "at": 1795320492273,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795320953864,
-   "t": "Cambió la fecha límite de la ronda"
-  },
-  {
-   "at": 1795320962400,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795330033379,
-   "t": "Dio medalla Bronce en un reto (Itzy0w0)"
-  },
-  {
-   "at": 1795330052996,
-   "t": "Cambio (grantt)"
-  },
-  {
-   "at": 1795330064564,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795331740378,
-   "t": "Publicó videos de reto en el perfil"
-  },
-  {
-   "at": 1795332323867,
-   "t": "Agregó una nota de actualización"
-  },
   {
    "at": 1795335499453,
    "t": "Publicó cambios"
@@ -2922,6 +2874,54 @@
   {
    "at": 1796023011516,
    "t": "Publicó cambios"
+  },
+  {
+   "at": 1796023090405,
+   "t": "Editó un pin de la línea de tiempo"
+  },
+  {
+   "at": 1796023155151,
+   "t": "Cambio (advdel)"
+  },
+  {
+   "at": 1796023217971,
+   "t": "Cambio (advdel)"
+  },
+  {
+   "at": 1796023222740,
+   "t": "Cambio (advdel)"
+  },
+  {
+   "at": 1796023234939,
+   "t": "Cambio (advday)"
+  },
+  {
+   "at": 1796023264341,
+   "t": "Cambio (advday)"
+  },
+  {
+   "at": 1796023280919,
+   "t": "Cambio (advday)"
+  },
+  {
+   "at": 1796023291774,
+   "t": "Quitó un artículo de la tienda"
+  },
+  {
+   "at": 1796023296780,
+   "t": "Quitó un artículo de la tienda"
+  },
+  {
+   "at": 1796023329847,
+   "t": "Cambio (advday)"
+  },
+  {
+   "at": 1796023345416,
+   "t": "Quitó un artículo de la tienda"
+  },
+  {
+   "at": 1796023356794,
+   "t": "Publicó cambios"
   }
  ],
  "events": [
@@ -3307,12 +3307,12 @@
       "c": ""
      },
      "19": {
-      "id": "zmwtm6ya7z5n",
-      "type": "fondo",
-      "name": "Chimenea",
-      "desc": "Es muy cálido aquí",
+      "id": "zmx2xvo0ls3n",
+      "type": "marco",
+      "name": "Gorro de santa",
+      "desc": "",
       "rar": "Épica",
-      "v": "chimenea",
+      "v": "gorro",
       "a": "",
       "c": ""
      },
@@ -3327,12 +3327,12 @@
       "c": ""
      },
      "21": {
-      "id": "zmwtg3zzcs5r",
-      "type": "avatar",
-      "name": "Lucesitas",
-      "desc": "Suena música navideña*",
+      "id": "zmx2xw0t3jzb",
+      "type": "fondo",
+      "name": "Papel de regalo",
+      "desc": "",
       "rar": "Épica",
-      "v": "bg:14",
+      "v": "regalos",
       "a": "",
       "c": ""
      },
@@ -3387,12 +3387,12 @@
       "c": ""
      },
      "27": {
-      "id": "zmwtg5te4t06",
-      "type": "efecto",
-      "name": "Lluvia de regalos",
-      "desc": "¿Qué vendrá dentro de ellos?",
+      "id": "zmx2xx2k77i1",
+      "type": "borde",
+      "name": "Fuego",
+      "desc": "",
       "rar": "Épica",
-      "v": "regalos",
+      "v": "fuego",
       "a": "",
       "c": ""
      },
@@ -4630,26 +4630,6 @@
     "old": 0
    },
    {
-    "id": "smwti2dergzt43",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2der0ef43",
-     "type": "marco",
-     "v": "gorro",
-     "name": "Marco Gorro de Santa",
-     "desc": "",
-     "rar": "Épica",
-     "a": "",
-     "c": ""
-    },
-    "price": 60,
-    "sync": 0,
-    "stock": 0,
-    "until": 1798740000000,
-    "feat": false,
-    "old": 0
-   },
-   {
     "id": "smwti2der99u44",
     "at": 1794761307747,
     "rw": {
@@ -4966,25 +4946,6 @@
      "type": "borde",
      "v": "marquesina",
      "name": "Margen Marquesina arcade",
-     "desc": "",
-     "rar": "Épica",
-     "a": "",
-     "c": ""
-    },
-    "price": 100,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2derrpb64",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2derutm64",
-     "type": "borde",
-     "v": "fuego",
-     "name": "Margen Fuego",
      "desc": "",
      "rar": "Épica",
      "a": "",
@@ -6626,26 +6587,6 @@
     "stock": 0,
     "until": 0,
     "feat": false
-   },
-   {
-    "id": "smwti2desxxt172",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2desdkt172",
-     "type": "fondo",
-     "v": "regalos",
-     "name": "Fondo papel de regalo",
-     "desc": "",
-     "rar": "Rara",
-     "a": "",
-     "c": ""
-    },
-    "price": 60,
-    "sync": 0,
-    "stock": 0,
-    "until": 1798783140000,
-    "feat": false,
-    "old": 0
    },
    {
     "id": "smwti2deszd0176",
