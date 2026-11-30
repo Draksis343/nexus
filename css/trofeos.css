@@ -1,10 +1,10 @@
 /* ===== Trofeos de temporada ===== */
 .stp .stl{display:flex;justify-content:center;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:12px}
-.stt{text-align:center;width:150px;padding:12px 10px;border-radius:16px;border:1px solid color-mix(in srgb,var(--tc) 45%,var(--line));background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--tc) 18%,transparent),transparent 70%),var(--p2)}
-.stt.p1{width:180px;padding-bottom:18px;box-shadow:0 0 26px color-mix(in srgb,var(--tc) 30%,transparent)}
-.stt b{display:block;font-size:13.5px;margin-top:6px}.stt small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.trpt{text-align:center;width:150px;padding:12px 10px;border-radius:16px;border:1px solid color-mix(in srgb,var(--tc) 45%,var(--line));background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--tc) 18%,transparent),transparent 70%),var(--p2)}
+.trpt.p1{width:180px;padding-bottom:18px;box-shadow:0 0 26px color-mix(in srgb,var(--tc) 30%,transparent)}
+.trpt b{display:block;font-size:13.5px;margin-top:6px}.trpt small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .sti{display:block;width:84px;height:84px;object-fit:contain;margin:0 auto;filter:drop-shadow(0 6px 14px #000a)}
-.stt.p1 .sti{width:116px;height:116px;animation:stfloat 3.2s ease-in-out infinite}
+.trpt.p1 .sti{width:116px;height:116px;animation:stfloat 3.2s ease-in-out infinite}
 .stemo{display:block;font-size:56px;line-height:1.2}
 @keyframes stfloat{50%{transform:translateY(-6px)}}
 .famtr{width:64px;height:64px;flex:none;display:grid;place-items:center}.famtr img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 4px 10px #000a)}.famtr .stemo{font-size:40px}

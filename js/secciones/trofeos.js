@@ -22,7 +22,7 @@ function stPanel(sn) {
     const cur = !sn, tr = cur ? D.sTr : sn.tr; if (![1, 2, 3].some(k => stHas(tr, k))) return A && cur ? `<section class="panel pad mt stp"><span class="eyebrow">TROFEOS DE TEMPORADA</span><p class="muted">Aún no hay trofeos para esta temporada. <a href="#" data-a="trcfg">Configurarlos</a></p></section>` : '';
     const R = sn ? stRows(sn) : null;
     return `<section class="panel pad mt stp"><div class="row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="eyebrow">${cur ? '🏆 TROFEOS EN JUEGO' : '🏆 TROFEOS ENTREGADOS'}</span>${A ? '<button class="btn small ghost" data-a="trcfg" style="margin-left:auto">Editar trofeos</button>' : ''}</div>
- <div class="stl">${[2, 1, 3].filter(k => stHas(tr, k)).map(k => `<div class="stt p${k}" style="--tc:${TRP[k].c}">${stImg(tr[k], 'sti')}<b>${esc(cur ? (tr[k].name || TRP[k].n) : stTrName(sn, k))}</b><small>${TRP[k].ic} ${TRP[k].n}${R && R[k - 1] ? ' · ' + esc(R[k - 1].name) : ''}</small></div>`).join('')}</div>
+ <div class="stl">${[2, 1, 3].filter(k => stHas(tr, k)).map(k => `<div class="trpt p${k}" style="--tc:${TRP[k].c}">${stImg(tr[k], 'sti')}<b>${esc(cur ? (tr[k].name || TRP[k].n) : stTrName(sn, k))}</b><small>${TRP[k].ic} ${TRP[k].n}${R && R[k - 1] ? ' · ' + esc(R[k - 1].name) : ''}</small></div>`).join('')}</div>
  ${cur ? '<p class="subtle" style="text-align:center;margin:8px 0 0">Al cerrar la temporada, el podio recibe su trofeo en la vitrina.</p>' : ''}</section>`;
 }
 // --- celebración (una vez por jugador y temporada) ---------------------
