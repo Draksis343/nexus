@@ -1316,14 +1316,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795185636620,
-   "t": "Editó el desafío «Guerra sin cuartel»"
-  },
-  {
-   "at": 1795185687605,
-   "t": "Editó el desafío «Guerra sin cuartel»"
-  },
-  {
    "at": 1795185701779,
    "t": "Editó el desafío «Leyenda del Rock»"
   },
@@ -2913,6 +2905,14 @@
   },
   {
    "at": 1796017462725,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796017483601,
+   "t": "Ocultó la sección Retos"
+  },
+  {
+   "at": 1796017555776,
    "t": "Publicó cambios"
   }
  ],
@@ -7105,5 +7105,6 @@
  "sPaused": {
   "at": 1796014202367,
   "last": "Temporada 0 - PROTOCOLO ZERO"
- }
+ },
+ "retosOff": true
 }
