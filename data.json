@@ -1,5 +1,5 @@
 {
- "season": "Receso · después de Temporada 0 - PROTOCOLO ZERO",
+ "season": "¿Invierno o infierno?",
  "players": [
   {
    "id": "mwen9cex36h",
@@ -1032,7 +1032,7 @@
   {
    "id": "mx2wmpq0upj",
    "p": "mwhd448ih4p",
-   "s": "Receso · después de Temporada 0 - PROTOCOLO ZERO",
+   "s": "¿Invierno o infierno?",
    "url": "https://youtu.be/b0VzKVcq5xk",
    "title": "Reto: Geometry Dash · Shadoms reta a Itzy0w0",
    "src": "d:mwsbf3k97my"
@@ -1164,19 +1164,22 @@
   }
  ],
  "rounds": {
-  "total": 2,
+  "total": 0,
   "cur": 0
  },
- "music": null,
+ "music": {
+  "src": "music/1796059722104-Freezeezy_Peak_-_Banjo_Kazooie.mp3",
+  "name": "Freezeezy Peak - Banjo Kazooie.mp3"
+ },
  "slogan": "JUEGA. SUPERA. TRASCIENDE.",
  "news": [
   {
    "id": "mwzflpfj0ol",
    "at": 1795811167999,
-   "img": "img/news-1795814637008.jpg",
-   "title": "🏁 Se despide la Temporada 0… ¡y llega la Temporada 1!",
+   "img": "img/news-1796060657624.gif",
+   "title": "❄️🔥 NEXUS ARENA · NOTAS DE ACTUALIZACIÓN",
    "kind": "Noticia",
-   "body": "<p>La <strong><font color=\"#f7be69\">Temporada 0</font></strong>, nuestra temporada de prueba, está por llegar a su fin. Con ella se cierran todos los desafíos de temporada, los logros y el pase actual.</p>\n<p>Queremos darte las <strong><font color=\"#fdc168\">gracias</font></strong> por ser parte de los primeros pasos de Nexus Arena. Tu participación hizo posible este arranque, y ahora queremos escucharte: <strong><font color=\"#f4bc66\">cuéntanos qué te pareció en la breve encuesta que dejamos abajo</font><font color=\"#fcc169\">.</font></strong><font color=\"#fec46c\"> </font>Tus comentarios nos ayudarán a mejorar lo que viene.</p>\n<p>Y hablando de lo que viene…</p>\n<p><strong>❄️<font color=\"#ffc46b\"> La Temporada 1 arranca este domingo 29 de noviembre</font></strong>, con:</p>\n<ul>\n<li>Nuevos desafíos</li>\n<li>Nuevos logros</li>\n<li>Un <strong><font color=\"#fdc36d\">evento temático decembrino</font></strong> para cerrar el año en grande 🎄</li>\n</ul>\n<p>¡Prepárate, porque la competencia apenas comienza! <strong><font color=\"#fcc573\">Te esperamos en la Arena.</font></strong></p>",
+   "body": "Temporada 1: ¿INVIERNO O INFIERNO?<p>¡La <strong>Temporada 1</strong> arranca ya! El frío llegó a la Arena. ¿Sobrevivirás al invierno… o te quemará el infierno de la competencia?</p>🎄 Evento de temporada: WINTERFEST<ul>\n<li>Desafíos nuevos con <strong>temática navideña</strong> durante todo el evento.</li>\n<li><strong>Calendario de adviento:</strong> entra cada día y reclama tu regalo. Son <strong>31 recompensas gratis</strong>. ¡No te saltes ningún día!</li>\n</ul>🎟️ Nuevo Pase de Temporada<p>Hay un pase nuevo con recompensas y misiones para subir de nivel durante la Temporada 1.</p>🛒 Nueva sección: Tienda<p>Ya está abierta la <strong>Tienda</strong>. Usa lo que ganes para conseguir objetos y cosméticos.</p>🏅 Cambio: Logros<p>Los <strong>Logros</strong> se movieron a la sección de <strong>Desafíos</strong>. Ahí tienen su propio botón y se abren en una ventana grande para verlos mejor.</p>📊 Reinicio del ranking<p>El ranking <strong>se reinició</strong> para la nueva temporada y todos empiezan desde cero. Los resultados de la temporada pasada <strong>siguen guardados en el histórico</strong>, así que nadie pierde su registro.</p>🏆 Felicidades al campeón de la Temporada 0<p>Un aplauso para <strong>DarkPlayer</strong>, campeón de <strong>Temporada 0 · PROTOCOLO ZERO</strong>. Terminó primero con <strong>210 PL y 10 medallas</strong>. ¡Bien jugado! 👑</p><p>Ahora todos parten de cero. <strong>¿Quién se quedará con la corona de invierno?</strong></p><p>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n</p><p>¡Nos vemos en la Arena! ⚔️<br><br>Ayúdanos a responder la encuesta para saber en que mejorar Nexus Arena dando clic en el botón de abajo</p>",
    "link": "https://forms.gle/FRCbsQnmuWqmdRSZ6",
    "linkText": "Encuesta"
   }
@@ -1237,8 +1240,8 @@
   }
  ],
  "slogo": "img/season-logo-1796058859681.png",
- "sStart": 1796014202367,
- "sEnd": 0,
+ "sStart": 1796060190036,
+ "sEnd": 1798912800000,
  "sfx": {},
  "rdl": 0,
  "pens": [
@@ -1374,30 +1377,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795380815000,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795380878025,
-   "t": "Cambio (randd)"
-  },
-  {
-   "at": 1795380926781,
-   "t": "Cambió el plazo para retar"
-  },
-  {
-   "at": 1795380935324,
-   "t": "Cambió el plazo para retar"
-  },
-  {
-   "at": 1795380963470,
-   "t": "Cambió el plazo para retar"
-  },
-  {
-   "at": 1795380977248,
-   "t": "Publicó cambios"
-  },
   {
    "at": 1795400693107,
    "t": "Cambió el plazo para retar"
@@ -2973,6 +2952,30 @@
   {
    "at": 1796058866962,
    "t": "Publicó cambios"
+  },
+  {
+   "at": 1796059726720,
+   "t": "Cambió la música: general"
+  },
+  {
+   "at": 1796059958116,
+   "t": "Cambió la música: Tienda"
+  },
+  {
+   "at": 1796059967596,
+   "t": "Abrió la tienda"
+  },
+  {
+   "at": 1796060190036,
+   "t": "Inició la temporada «¿Invierno o infierno?»"
+  },
+  {
+   "at": 1796060662915,
+   "t": "Cambio (editn)"
+  },
+  {
+   "at": 1796060668040,
+   "t": "Publicó cambios"
   }
  ],
  "events": [
@@ -4022,7 +4025,7 @@
  },
  "rdf": 0,
  "shop": {
-  "on": false,
+  "on": true,
   "t": "Tienda de Reliquias",
   "d": "",
   "items": [
@@ -7212,17 +7215,13 @@
  },
  "secMusic": {
   "tienda": {
-   "src": "music/1795622349593-Shop_-_The_Legend_of_Zelda_Ocarina_of_Time.mp3",
-   "name": "Shop - The Legend of Zelda Ocarina of Time.mp3"
+   "src": "music/1796059953713-Inside_the_Christmas_Tree_-_Banjo_Kazooie.mp3",
+   "name": "Inside the Christmas Tree - Banjo Kazooie.mp3"
   }
  },
  "trn": {
   "on": false,
   "L": []
- },
- "sPaused": {
-  "at": 1796014202367,
-  "last": "Temporada 0 - PROTOCOLO ZERO"
  },
  "retosOff": true
 }
