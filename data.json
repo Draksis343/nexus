@@ -399,7 +399,7 @@
   {
    "id": "mwicujdshcq",
    "name": "Shadoms",
-   "bonus": -10,
+   "bonus": 0,
    "bonusOld": -10,
    "hall": [
     {
@@ -1980,14 +1980,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795448284034,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795448288085,
-   "t": "Cambio (advday)"
-  },
   {
    "at": 1795448291468,
    "t": "Cambio (advday)"
@@ -3578,6 +3570,14 @@
   },
   {
    "at": 1796063627938,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796064393875,
+   "t": "Cambio (plp)"
+  },
+  {
+   "at": 1796064400946,
    "t": "Publicó cambios"
   }
  ],
