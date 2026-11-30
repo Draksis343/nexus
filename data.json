@@ -1316,14 +1316,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795184628362,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795185547411,
-   "t": "Editó el desafío «Guerra sin cuartel»"
-  },
-  {
    "at": 1795185636620,
    "t": "Editó el desafío «Guerra sin cuartel»"
   },
@@ -2914,6 +2906,14 @@
   {
    "at": 1796017212376,
    "t": "Publicó cambios"
+  },
+  {
+   "at": 1796017456081,
+   "t": "Configuró el pase de temporada"
+  },
+  {
+   "at": 1796017462725,
+   "t": "Publicó cambios"
   }
  ],
  "events": [
@@ -3471,7 +3471,7 @@
  },
  "pass": {
   "status": "Próximamente",
-  "name": "Zero",
+  "name": "¿Invierno o infierno?",
   "sub": "Sube de nivel. Reclama. Presume.",
   "levels": 10,
   "per": 150,
