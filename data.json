@@ -1375,34 +1375,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795373368698,
-   "t": "Dio medalla Bronce en un reto (Akiaseru)"
-  },
-  {
-   "at": 1795373404412,
-   "t": "Editó un reto"
-  },
-  {
-   "at": 1795373412443,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795373476284,
-   "t": "Cambio (nextround)"
-  },
-  {
-   "at": 1795373501980,
-   "t": "Editó un reto"
-  },
-  {
-   "at": 1795373520208,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795374705271,
-   "t": "Cerró la ronda de retos"
-  },
-  {
    "at": 1795374709367,
    "t": "Publicó cambios"
   },
@@ -2973,6 +2945,34 @@
   {
    "at": 1796058250355,
    "t": "Publicó cambios"
+  },
+  {
+   "at": 1796058481217,
+   "t": "Editó misiones del pase"
+  },
+  {
+   "at": 1796058489017,
+   "t": "Borró una misión del pase"
+  },
+  {
+   "at": 1796058549797,
+   "t": "Editó misiones del pase"
+  },
+  {
+   "at": 1796058593964,
+   "t": "Editó misiones del pase"
+  },
+  {
+   "at": 1796058649110,
+   "t": "Editó misiones del pase"
+  },
+  {
+   "at": 1796058670244,
+   "t": "Configuró el pase de temporada"
+  },
+  {
+   "at": 1796058674741,
+   "t": "Publicó cambios"
   }
  ],
  "events": [
@@ -3555,16 +3555,6 @@
     "to": 1798740000000
    },
    {
-    "id": "pmmx3indmslsu",
-    "t": "Participa en 3 desafíos",
-    "desc": "Participa y obtén al menos una medalla de cualquier desafio",
-    "xp": 250,
-    "kind": "participar",
-    "n": 3,
-    "from": 1796058000000,
-    "to": 1798740000000
-   },
-   {
     "id": "pmmx3iou1xu2m",
     "t": "Obten logros",
     "desc": "Obtén 3 logros en esta temporada",
@@ -3572,6 +3562,36 @@
     "kind": "logros",
     "n": 3,
     "from": 1796058000000,
+    "to": 1798740000000
+   },
+   {
+    "id": "pmmx3iuhj5txa",
+    "t": "Participa en el evento de temporada",
+    "desc": "",
+    "xp": 150,
+    "kind": "evpart",
+    "n": 1,
+    "from": 1796058000000,
+    "to": 1798740000000
+   },
+   {
+    "id": "pmmx3ivyg5j4f",
+    "t": "Completa desafíos de evento",
+    "desc": "Completa al menos 1 desafío de temporada",
+    "xp": 150,
+    "kind": "evdes",
+    "n": 1,
+    "from": 1796144400000,
+    "to": 1798740000000
+   },
+   {
+    "id": "pmmx3iy32uiih",
+    "t": "Reclama recompensas del calendario de adviento",
+    "desc": "Reclama al menos 10 regalos",
+    "xp": 150,
+    "kind": "evadv",
+    "n": 10,
+    "from": 1796144400000,
     "to": 1798740000000
    }
   ],
