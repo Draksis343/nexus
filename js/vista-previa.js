@@ -66,6 +66,10 @@ const RWGAL = {
   vea: (k, f) => rwThumb('emblema', '', { a: k, e: ((f.querySelector('[name=vemb]') || {}).value || '✦') })
 };
 
+// ¿Ya se vende en la tienda? (para no darlo también como recompensa)
+const RWGT = { vfr: 'marco', vbd: 'borde', vef: 'efecto', vfb: 'fondo', vav: 'avatar', vcm: 'color' };
+function rwInShop(t, v) { if (!t || v == null || v === '' || typeof SHOP !== 'function') return null; return (SHOP().items || []).find(i => { const r = i.rw || i; return r.type === t && String(r.v) === String(v) }) || null }
+const rwShopTag = it => it ? `<span class="rwshop" title="Ya está en la tienda${it.price ? ' por ' + it.price + ' Reliquias' : ''}">🛒</span>` : '';
 function rwPicker(f) {
   f = f || $('#mform'); if (!f || f.querySelector('.rwpv')) return;
   const typeOf = () => { const s = f.querySelector('[name=rwt]'); if (s) return s.value; const r = f.querySelector('[name=type]:checked'); return r ? r.value : '' };
@@ -79,7 +83,7 @@ function rwPicker(f) {
   Object.keys(RWGAL).forEach(n => {
     const s = f.querySelector('select[name="' + n + '"]'); if (!s) return;
     const g = document.createElement('div'); g.className = 'rwgal'; g.dataset.for = n;
-    g.innerHTML = [...s.options].map(o => `<button type="button" class="rwgo" data-v="${esc(o.value)}" title="${esc(o.text)}"><span class="rwgp">${RWGAL[n](o.value, f)}</span><small>${esc(o.text)}</small></button>`).join('');
+    g.innerHTML = [...s.options].map(o => { const it = rwInShop(RWGT[n], o.value); return `<button type="button" class="rwgo${it ? ' inshop' : ''}" data-v="${esc(o.value)}" title="${esc(o.text)}${it ? ' · ya está en la tienda' : ''}"><span class="rwgp">${RWGAL[n](o.value, f)}</span>${rwShopTag(it)}<small>${esc(o.text)}</small></button>` }).join('');
     g.addEventListener('click', ev => { const b = ev.target.closest('.rwgo'); if (!b) return; ev.preventDefault(); s.value = b.dataset.v; s.dispatchEvent(new Event('change', { bubbles: true })); mark() });
     (s.closest('label') || s.parentElement).appendChild(g);
   });
@@ -90,7 +94,7 @@ function rwPicker(f) {
     tm = setTimeout(() => {
       const t = typeOf();
       box.style.display = t ? '' : 'none';
-      box.innerHTML = rwBig(rwRead(f, t));
+      const rr = rwRead(f, t), it = rwInShop(t, rr.v); box.innerHTML = rwBig(rr) + (it ? `<div class="rwshopn">🛒 Este objeto ya está en la tienda${it.price ? ' (' + it.price + ' Reliquias)' : ''}. Mejor elige otro como recompensa, o quítalo de la tienda.</div>` : '');
       // las animaciones del emblema siguen el emoji escrito
       const ge = f.querySelector('.rwgal[data-for=vea]');
       if (ge) ge.querySelectorAll('.rwgo').forEach(b => b.querySelector('.rwgp').innerHTML = RWGAL.vea(b.dataset.v, f));
