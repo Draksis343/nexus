@@ -1,15 +1,16 @@
 {
- "season": "Temporada 0 - PROTOCOLO ZERO",
+ "season": "Receso · después de Temporada 0 - PROTOCOLO ZERO",
  "players": [
   {
    "id": "mwen9cex36h",
    "name": "Draksis",
-   "bonus": -10,
+   "bonus": 0,
    "paused": false,
    "title": {
     "name": "El rey de los piratas",
     "rar": "Reliquia"
-   }
+   },
+   "bonusOld": -10
   },
   {
    "id": "mwf4xxf13rm",
@@ -19,7 +20,8 @@
     "name": "El rey de los piratas",
     "rar": "Reliquia"
    },
-   "paused": true
+   "paused": true,
+   "bonusOld": 0
   },
   {
    "id": "mwhd448ih4p",
@@ -28,44 +30,50 @@
    "title": {
     "name": "El rey de los piratas",
     "rar": "Reliquia"
-   }
+   },
+   "bonusOld": 0
   },
   {
    "id": "mwhd47sq1jb",
    "name": "DarkPlayer",
-   "bonus": -40,
+   "bonus": 0,
    "title": {
     "name": "Debugger",
     "rar": "Nexus"
-   }
+   },
+   "bonusOld": -40
   },
   {
    "id": "mwhdqy01n4u",
    "name": "Elramasan",
-   "bonus": -10,
+   "bonus": 0,
    "title": {
     "name": "Debugger",
     "rar": "Nexus"
-   }
+   },
+   "bonusOld": -10
   },
   {
    "id": "mwhg9w6crs5",
    "name": "Akiaseru",
-   "bonus": -20,
+   "bonus": 0,
    "title": {
     "name": "Debugger",
     "rar": "Nexus"
-   }
+   },
+   "bonusOld": -20
   },
   {
    "id": "mwhg9zxxvpv",
    "name": "TheroggerxD",
-   "bonus": -20
+   "bonus": 0,
+   "bonusOld": -20
   },
   {
    "id": "mwicujdshcq",
    "name": "Shadoms",
-   "bonus": -10
+   "bonus": 0,
+   "bonusOld": -10
   }
  ],
  "challenges": [
@@ -1724,10 +1732,128 @@
    "src": "d:mwsbf3k9r72"
   }
  ],
- "seasons": [],
+ "seasons": [
+  {
+   "name": "Temporada 0 - PROTOCOLO ZERO",
+   "at": 1796014202367,
+   "rows": [
+    {
+     "name": "DarkPlayer",
+     "pl": 210,
+     "medals": 10,
+     "g": 8,
+     "rp": 0,
+     "ttl": {
+      "name": "Debugger",
+      "rar": "Nexus"
+     },
+     "streak": 2,
+     "rank": "Rival",
+     "lvl": 2,
+     "prest": 0
+    },
+    {
+     "name": "Draksis",
+     "pl": 210,
+     "medals": 7,
+     "g": 7,
+     "rp": 10,
+     "ttl": {
+      "name": "El rey de los piratas",
+      "rar": "Reliquia"
+     },
+     "streak": 2,
+     "rank": "Rival",
+     "lvl": 2,
+     "prest": 0
+    },
+    {
+     "name": "TheroggerxD",
+     "pl": 90,
+     "medals": 5,
+     "g": 2,
+     "rp": 0,
+     "ttl": null,
+     "streak": 2,
+     "rank": "Recluta",
+     "lvl": 1,
+     "prest": 0
+    },
+    {
+     "name": "Elramasan",
+     "pl": 20,
+     "medals": 2,
+     "g": 4,
+     "rp": 0,
+     "ttl": {
+      "name": "Debugger",
+      "rar": "Nexus"
+     },
+     "streak": 1,
+     "rank": "Recluta",
+     "lvl": 1,
+     "prest": 0
+    },
+    {
+     "name": "Itzy0w0",
+     "pl": 10,
+     "medals": 1,
+     "g": 3,
+     "rp": 10,
+     "ttl": {
+      "name": "El rey de los piratas",
+      "rar": "Reliquia"
+     },
+     "streak": 1,
+     "rank": "Recluta",
+     "lvl": 1,
+     "prest": 0
+    },
+    {
+     "name": "PAROXTINE",
+     "pl": 0,
+     "medals": 0,
+     "g": 0,
+     "rp": 0,
+     "ttl": null,
+     "streak": 0,
+     "rank": "Recluta",
+     "lvl": 1,
+     "prest": 0
+    },
+    {
+     "name": "Akiaseru",
+     "pl": -10,
+     "medals": 1,
+     "g": 2,
+     "rp": 0,
+     "ttl": {
+      "name": "Debugger",
+      "rar": "Nexus"
+     },
+     "streak": 1,
+     "rank": "Recluta",
+     "lvl": 1,
+     "prest": 0
+    },
+    {
+     "name": "Shadoms",
+     "pl": -10,
+     "medals": 0,
+     "g": 0,
+     "rp": 0,
+     "ttl": null,
+     "streak": 0,
+     "rank": "Recluta",
+     "lvl": 1,
+     "prest": 0
+    }
+   ]
+  }
+ ],
  "rounds": {
   "total": 2,
-  "cur": 2
+  "cur": 0
  },
  "music": null,
  "slogan": "JUEGA. SUPERA. TRASCIENDE.",
@@ -1799,7 +1925,7 @@
   }
  ],
  "slogo": "img/season-logo-1794811905064.png",
- "sStart": 0,
+ "sStart": 1796014202367,
  "sEnd": 0,
  "sfx": {},
  "rdl": 0,
@@ -1936,14 +2062,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795160218960,
-   "t": "Cambio (evdel)"
-  },
-  {
-   "at": 1795160220576,
-   "t": "Publicó cambios"
-  },
   {
    "at": 1795160422144,
    "t": "Cambio (evnew)"
@@ -3534,6 +3652,14 @@
   },
   {
    "at": 1796013436012,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796014202367,
+   "t": "Cerró la temporada «Temporada 0 - PROTOCOLO ZERO» y dejó la liga en pausa"
+  },
+  {
+   "at": 1796014221503,
    "t": "Publicó cambios"
   }
  ],
@@ -7764,5 +7890,9 @@
  "trn": {
   "on": false,
   "L": []
+ },
+ "sPaused": {
+  "at": 1796014202367,
+  "last": "Temporada 0 - PROTOCOLO ZERO"
  }
 }
