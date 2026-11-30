@@ -1236,7 +1236,7 @@
    "end": 1795276800000
   }
  ],
- "slogo": "img/season-logo-1794811905064.png",
+ "slogo": "img/season-logo-1796058859681.png",
  "sStart": 1796014202367,
  "sEnd": 0,
  "sfx": {},
@@ -1374,14 +1374,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795374709367,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795380808940,
-   "t": "Suspendió los retos de PAROXTINE"
-  },
   {
    "at": 1795380815000,
    "t": "Publicó cambios"
@@ -2972,6 +2964,14 @@
   },
   {
    "at": 1796058674741,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796058861534,
+   "t": "Cambió el logo de la temporada"
+  },
+  {
+   "at": 1796058866962,
    "t": "Publicó cambios"
   }
  ],
