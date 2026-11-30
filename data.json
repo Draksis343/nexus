@@ -72,7 +72,7 @@
   {
    "id": "mwicujdshcq",
    "name": "Shadoms",
-   "bonus": 0,
+   "bonus": -10,
    "bonusOld": -10
   }
  ],
@@ -378,31 +378,6 @@
    "rq": 100
   },
   {
-   "id": "mwlscq0d1dl",
-   "start": 1794986057389,
-   "cs": "Temporada 0 - PROTOCOLO ZERO",
-   "goals": [],
-   "img": "img/ch-1794986057389.jpg",
-   "title": "One Gun Challenge",
-   "game": "Fornite",
-   "mode": "Solo",
-   "category": "Habilidad",
-   "difficulty": "Difícil",
-   "status": "Finalizado",
-   "round": "",
-   "end": 1796018340000,
-   "link": "",
-   "desc": "Eres muy hábil con cualquier tipo de armas? Demuéstralo en la isla!",
-   "ob_bronce": "Gana una partida solo usando una escopeta de cualquier tipo o rareza - <i>Solo puedes agarrar un tipo de escopeta al inicio pero cambiar su rareza. No puedes cambiar de tipo de escopeta en la partida.</i>",
-   "ob_plata": "Gana una partida una partida usando un rifle de asalto de cualquier tipo - <i>No puedes cambiar de rareza ni tipo de rifle de asalto en la partida.</i>",
-   "ob_oro": "Gana una partida usando solo un arma cuerpo a cuerpo - <i>El leekcapper de Miku o las espadas de Zoro, no puedes intercambiarlas.</i>",
-   "ob_platino": "Gana una partida usando solo una pistola de rareza común",
-   "rules": "Puedes jugar el construcción o zero construcción.",
-   "rarity": "Épica",
-   "slots": 5,
-   "rq": 10
-  },
-  {
    "id": "mwx97wqloy7",
    "start": 1795679514237,
    "cs": "Temporada 0 - PROTOCOLO ZERO",
@@ -572,6 +547,396 @@
    "rules": "",
    "rarity": "Rara",
    "end": 1797141540000,
+   "slots": 5
+  },
+  {
+   "id": "mx3kcgvowrb",
+   "start": 1796060999796,
+   "cs": "¿Invierno o infierno?",
+   "goals": [],
+   "title": "Me las frizo me las frizo",
+   "game": "Snow Bros",
+   "mode": "Solo",
+   "category": "Habilidad",
+   "difficulty": "Medio",
+   "status": "Disponible",
+   "round": "",
+   "end": 1798740060000,
+   "ra": {
+    "g": {
+     "id": 583,
+     "t": "Snow Bros.: Nick & Tom",
+     "cn": "Genesis/Mega Drive",
+     "ic": "/Images/064810.png",
+     "ti": "/Images/135431.png",
+     "ig": "/Images/135429.png",
+     "bx": "/Images/164567.png",
+     "np": 1235,
+     "nph": 1235
+    },
+    "L": [
+     {
+      "id": 1478,
+      "t": "Lizard Hazard",
+      "d": "Clear floors 1 through 10 in a single session.",
+      "p": 10,
+      "b": "744294",
+      "n": 1228,
+      "nh": 1066
+     },
+     {
+      "id": 1479,
+      "t": "Blown Out of Proportion",
+      "d": "Clear floors 11 through 20 in a single session.",
+      "p": 10,
+      "b": "744295",
+      "n": 1012,
+      "nh": 882
+     },
+     {
+      "id": 1480,
+      "t": "Fowl Intentions",
+      "d": "Clear floors 21 through 30 in a single session.",
+      "p": 10,
+      "b": "744296",
+      "n": 838,
+      "nh": 723
+     },
+     {
+      "id": 1481,
+      "t": "Nose for Trouble",
+      "d": "Clear floors 31 through 40 in a single session.",
+      "p": 10,
+      "b": "744297",
+      "n": 770,
+      "nh": 668
+     }
+    ],
+    "as": {
+     "1478": "bronce",
+     "1479": "plata",
+     "1480": "oro",
+     "1481": "platino"
+    },
+    "need": {
+     "bronce": 1,
+     "plata": 1,
+     "oro": 1,
+     "platino": 1
+    },
+    "gpl": {},
+    "grq": {},
+    "hc": true,
+    "since": 1796060999797,
+    "s": "¿Invierno o infierno?",
+    "im": "https://media.retroachievements.org/Images/135429.png"
+   },
+   "rq": 50,
+   "syncrq": 30,
+   "rules": "",
+   "rarity": "Rara",
+   "slots": 5
+  },
+  {
+   "id": "mx3kmx5e6kn",
+   "start": 1796061487442,
+   "cs": "¿Invierno o infierno?",
+   "goals": [
+    {
+     "id": "ra188251",
+     "name": "The Meaning of Christmas",
+     "desc": "Defeat Santa",
+     "pl": 10,
+     "rq": 0,
+     "ra": 188251
+    },
+    {
+     "id": "ra188252",
+     "name": "Green Olympic Gymnast",
+     "desc": "Complete Spin to Win on real tough difficulty",
+     "pl": 10,
+     "rq": 0,
+     "ra": 188252
+    },
+    {
+     "id": "ra188253",
+     "name": "Pumpkin King? Wrong Franchise!",
+     "desc": "Smash 12 pumpkins in Pankamania on real tough difficulty",
+     "pl": 10,
+     "rq": 0,
+     "ra": 188253
+    }
+   ],
+   "title": "Gruñeme",
+   "game": "The Grinch",
+   "mode": "Solo",
+   "category": "Exploración",
+   "difficulty": "Medio",
+   "status": "Disponible",
+   "round": "",
+   "end": 1798740000000,
+   "ra": {
+    "g": {
+     "id": 13964,
+     "t": "The Grinch",
+     "cn": "PlayStation",
+     "ic": "/Images/087334.png",
+     "ti": "/Images/131401.png",
+     "ig": "/Images/131407.png",
+     "bx": "/Images/050644.png",
+     "np": 764,
+     "nph": 764
+    },
+    "L": [
+     {
+      "id": 188247,
+      "t": "No Time Like the Christmas Present",
+      "d": "Break all the gifts in Whoville",
+      "p": 25,
+      "b": "224591",
+      "n": 461,
+      "nh": 374
+     },
+     {
+      "id": 188248,
+      "t": "Now Just Ski What You've Done!",
+      "d": "Break all the gifts in Who Forest",
+      "p": 25,
+      "b": "224592",
+      "n": 413,
+      "nh": 344
+     },
+     {
+      "id": 188249,
+      "t": "Who Dumped All These Gifts?",
+      "d": "Break all the gifts in Who Dump",
+      "p": 25,
+      "b": "224593",
+      "n": 425,
+      "nh": 355
+     },
+     {
+      "id": 188250,
+      "t": "They Were Washed Away by the Yuletide, I Swear",
+      "d": "Break all the gifts in Who Lake",
+      "p": 25,
+      "b": "224594",
+      "n": 406,
+      "nh": 344
+     },
+     {
+      "id": 188251,
+      "t": "The Meaning of Christmas",
+      "d": "Defeat Santa",
+      "p": 25,
+      "b": "209076",
+      "n": 498,
+      "nh": 404
+     },
+     {
+      "id": 188252,
+      "t": "Green Olympic Gymnast",
+      "d": "Complete Spin to Win on real tough difficulty",
+      "p": 25,
+      "b": "209077",
+      "n": 430,
+      "nh": 371
+     },
+     {
+      "id": 188253,
+      "t": "Pumpkin King? Wrong Franchise!",
+      "d": "Smash 12 pumpkins in Pankamania on real tough difficulty",
+      "p": 25,
+      "b": "209078",
+      "n": 434,
+      "nh": 376
+     }
+    ],
+    "as": {
+     "188247": "bronce",
+     "188248": "plata",
+     "188249": "oro",
+     "188250": "platino",
+     "188251": "goal",
+     "188252": "goal",
+     "188253": "goal"
+    },
+    "need": {
+     "bronce": 1,
+     "plata": 1,
+     "oro": 1,
+     "platino": 1
+    },
+    "gpl": {
+     "188251": 10,
+     "188252": 10,
+     "188253": 10
+    },
+    "grq": {
+     "188251": 0,
+     "188252": 0,
+     "188253": 0
+    },
+    "hc": true,
+    "since": 1796061487442,
+    "s": "¿Invierno o infierno?",
+    "im": "https://media.retroachievements.org/Images/131401.png"
+   },
+   "rq": 50,
+   "syncrq": 30,
+   "rules": "",
+   "rarity": "Rara",
+   "slots": 5
+  },
+  {
+   "id": "mx3kp24bl6l",
+   "start": 1796061587195,
+   "cs": "¿Invierno o infierno?",
+   "goals": [
+    {
+     "id": "ra31568",
+     "name": "Twinkle In My Eye",
+     "desc": "Collect all candy canes in Episode 2-2.",
+     "pl": 10,
+     "rq": 0,
+     "ra": 31568
+    },
+    {
+     "id": "ra31569",
+     "name": "Train Skiing",
+     "desc": "Collect all candy canes in Episode 3-1.",
+     "pl": 10,
+     "rq": 0,
+     "ra": 31569
+    },
+    {
+     "id": "ra31570",
+     "name": "Brake The Train",
+     "desc": "Collect all candy canes in Episode 4-1.",
+     "pl": 10,
+     "rq": 0,
+     "ra": 31570
+    }
+   ],
+   "title": "Un largo viaje al polo norte",
+   "game": "The Polar Express",
+   "mode": "Solo",
+   "category": "Habilidad",
+   "difficulty": "Medio",
+   "status": "Próximamente",
+   "round": "",
+   "ra": {
+    "g": {
+     "id": 7159,
+     "t": "The Polar Express",
+     "cn": "Game Boy Advance",
+     "ic": "/Images/105604.png",
+     "ti": "/Images/006878.png",
+     "ig": "/Images/006879.png",
+     "bx": "/Images/137846.png",
+     "np": 1385,
+     "nph": 1385
+    },
+    "L": [
+     {
+      "id": 31564,
+      "t": "All Offboard!",
+      "d": "Get off of the Polar Express and step into the North Pole.",
+      "p": 10,
+      "b": "32346",
+      "n": 1062,
+      "nh": 1027
+     },
+     {
+      "id": 31565,
+      "t": "Renewed Faith",
+      "d": "Reach the end of the line and the big man himself.",
+      "p": 25,
+      "b": "32345",
+      "n": 1015,
+      "nh": 982
+     },
+     {
+      "id": 31566,
+      "t": "All Aboard!",
+      "d": "Collect all candy canes in Episode 1-1.",
+      "p": 3,
+      "b": "32343",
+      "n": 1348,
+      "nh": 1208
+     },
+     {
+      "id": 31567,
+      "t": "I've Lost A Golden Ticket",
+      "d": "Collect all candy canes in Episode 2-1.",
+      "p": 3,
+      "b": "32323",
+      "n": 1288,
+      "nh": 1181
+     },
+     {
+      "id": 31568,
+      "t": "Twinkle In My Eye",
+      "d": "Collect all candy canes in Episode 2-2.",
+      "p": 3,
+      "b": "32324",
+      "n": 1210,
+      "nh": 1134
+     },
+     {
+      "id": 31569,
+      "t": "Train Skiing",
+      "d": "Collect all candy canes in Episode 3-1.",
+      "p": 4,
+      "b": "32325",
+      "n": 1161,
+      "nh": 1103
+     },
+     {
+      "id": 31570,
+      "t": "Brake The Train",
+      "d": "Collect all candy canes in Episode 4-1.",
+      "p": 4,
+      "b": "32326",
+      "n": 1131,
+      "nh": 1076
+     }
+    ],
+    "as": {
+     "31564": "bronce",
+     "31565": "plata",
+     "31566": "oro",
+     "31567": "platino",
+     "31568": "goal",
+     "31569": "goal",
+     "31570": "goal"
+    },
+    "need": {
+     "bronce": 1,
+     "plata": 1,
+     "oro": 1,
+     "platino": 1
+    },
+    "gpl": {
+     "31568": 10,
+     "31569": 10,
+     "31570": 10
+    },
+    "grq": {
+     "31568": 0,
+     "31569": 0,
+     "31570": 0
+    },
+    "hc": true,
+    "since": 0,
+    "s": "¿Invierno o infierno?",
+    "im": "https://media.retroachievements.org/Images/006878.png"
+   },
+   "rq": 50,
+   "syncrq": 30,
+   "rules": "",
+   "rarity": "Rara",
+   "end": 0,
    "slots": 5
   }
  ],
@@ -1328,6 +1693,13 @@
    "v": 10,
    "why": "Aceptó el reto contra Draksis y no envió evidencia a tiempo",
    "at": 1796013425694
+  },
+  {
+   "k": "c|mwlscq0d1dl|mwicujdshcq",
+   "p": "mwicujdshcq",
+   "v": 10,
+   "why": "No entregó evidencia en el desafío «One Gun Challenge»",
+   "at": 1796060817267
   }
  ],
  "penv": {
@@ -1335,7 +1707,9 @@
   "rej": 5,
   "noev": 10
  },
- "pst": {},
+ "pst": {
+  "mwlscq0d1dl|mwicujdshcq": "no"
+ },
  "emu": {
   "name": "Emuladores",
   "body": "<p>Para jugar los juegos con <b>RetroAchievements</b> debes crearte una cuenta y descargar de misma manera RetroArch en el siguiente enlace <a href=\"https://www.retroarch.com\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.retroarch.com</a> En la guía podrás encontrar una sección que te explica a detalle que debes hacer. La sección con esta info se llama <span><b>Desafíos automáticos (RetroAchievements)</b></span></p>",
@@ -1377,34 +1751,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795400693107,
-   "t": "Cambió el plazo para retar"
-  },
-  {
-   "at": 1795400696489,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795403815070,
-   "t": "Cambio (grantt)"
-  },
-  {
-   "at": 1795403816147,
-   "t": "Cambio (grantt)"
-  },
-  {
-   "at": 1795403816991,
-   "t": "Cambio (grantt)"
-  },
-  {
-   "at": 1795403821139,
-   "t": "Cambio (grantt)"
-  },
-  {
-   "at": 1795403832586,
-   "t": "Cambio (grantt)"
-  },
   {
    "at": 1795403839807,
    "t": "Cambio (grantt)"
@@ -2975,6 +3321,34 @@
   },
   {
    "at": 1796060668040,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796060809428,
+   "t": "Cambió el estatus de Shadoms en «One Gun Challenge»"
+  },
+  {
+   "at": 1796060817267,
+   "t": "Aplicó 1 penalización(es)"
+  },
+  {
+   "at": 1796060819553,
+   "t": "Eliminó el desafío «One Gun Challenge»"
+  },
+  {
+   "at": 1796060999797,
+   "t": "Creó un desafío"
+  },
+  {
+   "at": 1796061487442,
+   "t": "Creó un desafío"
+  },
+  {
+   "at": 1796061587195,
+   "t": "Creó un desafío"
+  },
+  {
+   "at": 1796061592413,
    "t": "Publicó cambios"
   }
  ],
