@@ -1968,7 +1968,7 @@
   },
   {
    "id": "mx3le8893gz",
-   "img": "img/tl-1796062832811.jpg",
+   "img": "img/tl-1796063235714.jpg",
    "icon": "img/tl-ic-1796062834839.png",
    "n": 2,
    "name": "???",
@@ -1980,14 +1980,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795448179308,
-   "t": "Cambio (advdel)"
-  },
-  {
-   "at": 1795448209178,
-   "t": "Cambio (advday)"
-  },
   {
    "at": 1795448269415,
    "t": "Cambio (advday)"
@@ -3578,6 +3570,14 @@
   },
   {
    "at": 1796062963448,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796063237328,
+   "t": "Editó un pin de la línea de tiempo"
+  },
+  {
+   "at": 1796063372339,
    "t": "Publicó cambios"
   }
  ],
