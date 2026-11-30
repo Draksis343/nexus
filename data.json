@@ -1316,38 +1316,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795185701779,
-   "t": "Editó el desafío «Leyenda del Rock»"
-  },
-  {
-   "at": 1795185767249,
-   "t": "Editó el desafío «La aventura del Reino Champiñón»"
-  },
-  {
-   "at": 1795187517235,
-   "t": "Editó la ventana de emuladores"
-  },
-  {
-   "at": 1795187565271,
-   "t": "Editó la ventana de emuladores"
-  },
-  {
-   "at": 1795187662328,
-   "t": "Cambio (emuopen)"
-  },
-  {
-   "at": 1795187663938,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795190101259,
-   "t": "Cambió la fecha límite de la ronda"
-  },
-  {
-   "at": 1795190105186,
-   "t": "Publicó cambios"
-  },
-  {
    "at": 1795241417917,
    "t": "Editó el desafío «La aventura del Reino Champiñón»"
   },
@@ -2914,6 +2882,38 @@
   {
    "at": 1796017555776,
    "t": "Publicó cambios"
+  },
+  {
+   "at": 1796017664843,
+   "t": "Agregó una recompensa al pase"
+  },
+  {
+   "at": 1796017696815,
+   "t": "Agregó una recompensa al pase"
+  },
+  {
+   "at": 1796017741593,
+   "t": "Agregó una recompensa al pase"
+  },
+  {
+   "at": 1796017759295,
+   "t": "Agregó una recompensa al pase"
+  },
+  {
+   "at": 1796017808985,
+   "t": "Agregó una recompensa al pase"
+  },
+  {
+   "at": 1796017827830,
+   "t": "Agregó una recompensa al pase"
+  },
+  {
+   "at": 1796017897643,
+   "t": "Agregó una recompensa al pase"
+  },
+  {
+   "at": 1796018022218,
+   "t": "Publicó cambios"
   }
  ],
  "events": [
@@ -3488,7 +3488,100 @@
   "done": {},
   "used": {},
   "adj": {},
-  "rewards": []
+  "rewards": [
+   {
+    "id": "prmx2ujnezh4z",
+    "season": "Receso · después de Temporada 0 - PROTOCOLO ZERO",
+    "hid": false,
+    "type": "avatar",
+    "lv": 1,
+    "name": "Luces Parpadeantes",
+    "desc": "",
+    "v": "bg:14",
+    "a": "",
+    "rar": "Épica",
+    "c": ""
+   },
+   {
+    "id": "prmx2ukc3362p",
+    "season": "Receso · después de Temporada 0 - PROTOCOLO ZERO",
+    "hid": false,
+    "type": "marco",
+    "lv": 2,
+    "name": "Rubí",
+    "desc": "",
+    "v": "rubi",
+    "a": "",
+    "rar": "Rara",
+    "c": ""
+   },
+   {
+    "id": "prmx2ulamxfjj",
+    "season": "Receso · después de Temporada 0 - PROTOCOLO ZERO",
+    "hid": false,
+    "type": "borde",
+    "lv": 3,
+    "name": "Neón Cian",
+    "desc": "",
+    "v": "neon",
+    "a": "",
+    "rar": "Rara",
+    "c": ""
+   },
+   {
+    "id": "prmx2uloankri",
+    "season": "Receso · después de Temporada 0 - PROTOCOLO ZERO",
+    "hid": false,
+    "type": "reliquias",
+    "lv": 4,
+    "name": "Reliquias",
+    "desc": "",
+    "v": 50,
+    "a": "",
+    "rar": "Reliquia",
+    "c": ""
+   },
+   {
+    "id": "prmx2umqmxo4u",
+    "season": "Receso · después de Temporada 0 - PROTOCOLO ZERO",
+    "hid": false,
+    "type": "efecto",
+    "lv": 5,
+    "name": "Llamas",
+    "desc": "",
+    "v": "fuego",
+    "a": "",
+    "rar": "Rara",
+    "c": ""
+   },
+   {
+    "id": "prmx2un56ezso",
+    "season": "Receso · después de Temporada 0 - PROTOCOLO ZERO",
+    "hid": false,
+    "type": "color",
+    "lv": 6,
+    "name": "Fuego",
+    "desc": "",
+    "v": "fx:fuego",
+    "a": "",
+    "rar": "Rara",
+    "c": ""
+   },
+   {
+    "id": "prmx2uon1njaf",
+    "season": "Receso · después de Temporada 0 - PROTOCOLO ZERO",
+    "hid": false,
+    "type": "trofeo",
+    "lv": 10,
+    "name": "¿Invierno o infierno?",
+    "desc": "",
+    "v": "",
+    "a": "",
+    "rar": "Nexus",
+    "c": "",
+    "img": "img/pase-1796017896087.png"
+   }
+  ]
  },
  "passArc": [
   {
