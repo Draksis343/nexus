@@ -20,7 +20,7 @@
     "name": "El rey de los piratas",
     "rar": "Reliquia"
    },
-   "paused": true,
+   "paused": false,
    "bonusOld": 0
   },
   {
@@ -1531,14 +1531,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795162141869,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795184408269,
-   "t": "Editó el desafío «Leyenda del Rock»"
-  },
   {
    "at": 1795184530379,
    "t": "Editó el desafío «Leyenda del Rock»"
@@ -3129,6 +3121,14 @@
   },
   {
    "at": 1796014402594,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796016944139,
+   "t": "Reanudó los retos de PAROXTINE"
+  },
+  {
+   "at": 1796016959384,
    "t": "Publicó cambios"
   }
  ],
