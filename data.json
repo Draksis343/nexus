@@ -1375,30 +1375,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795339049426,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795339386536,
-   "t": "Cambio (edita)"
-  },
-  {
-   "at": 1795339454750,
-   "t": "Cambio (edita)"
-  },
-  {
-   "at": 1795339467572,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795373365574,
-   "t": "Dio medalla Bronce en un reto (Akiaseru)"
-  },
-  {
-   "at": 1795373367274,
-   "t": "Quitó medalla Bronce en un reto (Akiaseru)"
-  },
-  {
    "at": 1795373368698,
    "t": "Dio medalla Bronce en un reto (Akiaseru)"
   },
@@ -2973,6 +2949,30 @@
   {
    "at": 1796057952117,
    "t": "Publicó cambios"
+  },
+  {
+   "at": 1796057998065,
+   "t": "Configuró el pase de temporada"
+  },
+  {
+   "at": 1796058073404,
+   "t": "Editó misiones del pase"
+  },
+  {
+   "at": 1796058149572,
+   "t": "Editó misiones del pase"
+  },
+  {
+   "at": 1796058217509,
+   "t": "Editó misiones del pase"
+  },
+  {
+   "at": 1796058235229,
+   "t": "Editó misiones del pase"
+  },
+  {
+   "at": 1796058250355,
+   "t": "Publicó cambios"
   }
  ],
  "events": [
@@ -3529,7 +3529,7 @@
   "xmas": "1"
  },
  "pass": {
-  "status": "Próximamente",
+  "status": "Activo",
   "name": "¿Invierno o infierno?",
   "sub": "Sube de nivel. Reclama. Presume.",
   "levels": 10,
@@ -3543,7 +3543,38 @@
    "reto": 100,
    "logro": 120
   },
-  "missions": [],
+  "missions": [
+   {
+    "id": "pmmx3ilqv0ldl",
+    "t": "Obtén 2 medallas",
+    "desc": "Gana al menos 2 medallas de desafíos o retos",
+    "xp": 150,
+    "kind": "medallas",
+    "n": 2,
+    "from": 1796144400000,
+    "to": 1798740000000
+   },
+   {
+    "id": "pmmx3indmslsu",
+    "t": "Participa en 3 desafíos",
+    "desc": "Participa y obtén al menos una medalla de cualquier desafio",
+    "xp": 250,
+    "kind": "participar",
+    "n": 3,
+    "from": 1796058000000,
+    "to": 1798740000000
+   },
+   {
+    "id": "pmmx3iou1xu2m",
+    "t": "Obten logros",
+    "desc": "Obtén 3 logros en esta temporada",
+    "xp": 250,
+    "kind": "logros",
+    "n": 3,
+    "from": 1796058000000,
+    "to": 1798740000000
+   }
+  ],
   "done": {},
   "used": {},
   "adj": {},
