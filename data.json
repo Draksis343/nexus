@@ -654,7 +654,20 @@
    "d": "mwsbf3k9r72"
   }
  ],
- "duels": [],
+ "duels": [
+  {
+   "id": "mwsbf3k97my",
+   "at": 1795380878025,
+   "a": "mwicujdshcq",
+   "b": "mwhd448ih4p",
+   "game": "",
+   "rules": "",
+   "status": "Pendiente",
+   "m": "",
+   "s": "Temporada 0 - PROTOCOLO ZERO",
+   "late": 1
+  }
+ ],
  "event": null,
  "achs": [
   {
