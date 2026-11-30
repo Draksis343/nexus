@@ -1959,26 +1959,18 @@
   },
   {
    "id": "mwd89utgmix",
-   "img": "img/tl-1794468601924.jpg",
+   "img": "img/tl-1796062678975.jpg",
    "icon": "img/tl-ic-1794811411473.png",
    "n": 1,
    "name": "¿Invierno o infierno?",
-   "state": "Próxima",
-   "text": "???"
+   "state": "En vivo",
+   "text": "El invierno llegó a la Arena, y con él la primera temporada oficial de NEXUS ARENA. Tras lo aprendido en Protocolo Zero, la liga evoluciona con una temporada de temática navideña. Habrá regalos, eventos especiales como WinterFest y desafíos que pondrán a prueba a cada jugador. Entre luces y nieve, solo los más fuertes sabrán si esta temporada fue un invierno tranquilo… o un verdadero infierno. ❄️🔥"
   }
  ],
  "cg": [],
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795447773910,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795447791036,
-   "t": "Cambio (advday)"
-  },
   {
    "at": 1795447829926,
    "t": "Cambio (advday)"
@@ -3569,6 +3561,14 @@
   },
   {
    "at": 1796062176181,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796062682508,
+   "t": "Editó un pin de la línea de tiempo"
+  },
+  {
+   "at": 1796062685904,
    "t": "Publicó cambios"
   }
  ],
