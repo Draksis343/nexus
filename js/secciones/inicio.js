@@ -32,7 +32,7 @@ function mvpCard(id,pl,W){const p=D.players.find(x=>x.id===id);if(!p)return`<p s
  return`<button type="button" class="mvp" data-a="mvpopen" data-id="${esc(id)}"><div class="mvp-av">${av(p,'rb-live')}<span class="mvp-st">⭐ MVP</span></div><div class="mvp-i"><small>MVP de la semana</small><b>${pnm(p)}</b><span class="subtle">${esc(s.rank||'')}</span>
  <div class="mvp-s"><div><b class="amber">+${pl}</b><span>PL</span></div><div><b>${ch}</b><span>Desafíos</span></div><div><b>${med}</b><span>Medallas</span></div><div><b>+${xp}</b><span>XP</span></div></div></div></button>`}
 function home(){const top=ranking().slice(0,3),last=feed().sort((a,b)=>b.at-a.at).slice(0,5);
- return updBtn()+seasonPanel()+`<div class="grid-main"><div class="stack">${evPanels()}${hero()}${others()}${weekPanel()}${relicPanel()}</div>
+ return updBtn()+evBanner()+seasonPanel()+`<div class="grid-main"><div class="stack">${evPanels()}${hero()}${others()}${weekPanel()}${relicPanel()}</div>
  <div class="stack"><section class="panel pad"><h2 class="section-title">Top 3 jugadores</h2>${top.length?top.map((x,i)=>`<div class="line"><span class="mono amber">0${i+1}</span>${av(x.p)}<div><strong>${pnm(x.p)}</strong>${pr(x.s.prest)}${ttag(eqt(x.p))}<div class="subtle">${x.s.rank}</div></div><strong class="mono amber">${x.s.pl} PL</strong></div>`).join(''):'<p class="muted">Aún no hay jugadores.</p>'}</section>${newsPanel()}</div></div>`}
 
 // ---- acciones de esta sección ----

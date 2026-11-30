@@ -23,3 +23,10 @@ html{scroll-padding-top:70px}
 /* la etiqueta de temporada del menú nunca ensancha la barra lateral */
 #side .sseas{display:block;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
 #side{min-width:0}
+/* evidencias por revisar (admin) */
+.evpend{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;padding:14px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--red) 60%,var(--line))!important;background:linear-gradient(90deg,color-mix(in srgb,var(--red) 14%,var(--p1)),var(--p1))!important;color:var(--text);animation:evp 2.4s ease-in-out infinite}
+.evpend b{display:block;font-size:15px}.evpend small{color:var(--muted);font-size:12.5px}
+.evpend-i{font-size:26px}.evpend-go{margin-left:auto;font-size:20px;color:var(--red)}
+@keyframes evp{50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 25%,transparent)}}
+html.lite .evpend{animation:none}
+.nav .evn{display:inline-block;vertical-align:middle;margin-left:8px;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--red);color:#111;font:800 11px/20px 'Space Mono',monospace;text-align:center}
