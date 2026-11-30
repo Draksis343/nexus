@@ -4,7 +4,7 @@
   {
    "id": "mwen9cex36h",
    "name": "Draksis",
-   "bonus": 0,
+   "bonus": -10,
    "paused": false,
    "title": {
     "name": "El rey de los piratas",
@@ -33,7 +33,7 @@
   {
    "id": "mwhd47sq1jb",
    "name": "DarkPlayer",
-   "bonus": 0,
+   "bonus": -40,
    "title": {
     "name": "Debugger",
     "rar": "Nexus"
@@ -42,7 +42,7 @@
   {
    "id": "mwhdqy01n4u",
    "name": "Elramasan",
-   "bonus": 0,
+   "bonus": -10,
    "title": {
     "name": "Debugger",
     "rar": "Nexus"
@@ -51,7 +51,7 @@
   {
    "id": "mwhg9w6crs5",
    "name": "Akiaseru",
-   "bonus": -10,
+   "bonus": -20,
    "title": {
     "name": "Debugger",
     "rar": "Nexus"
@@ -60,12 +60,12 @@
   {
    "id": "mwhg9zxxvpv",
    "name": "TheroggerxD",
-   "bonus": 0
+   "bonus": -20
   },
   {
    "id": "mwicujdshcq",
    "name": "Shadoms",
-   "bonus": 0
+   "bonus": -10
   }
  ],
  "challenges": [
@@ -610,7 +610,7 @@
    "slots": 5,
    "rtitle": "",
    "rtrar": "Atemporal",
-   "status": "Disponible",
+   "status": "Finalizado",
    "round": "",
    "end": 1795957200000,
    "rules": "",
@@ -1381,83 +1381,19 @@
    "t": "Reto: Pepsiman",
    "s": "Temporada 0 - PROTOCOLO ZERO",
    "cat": "Habilidad"
-  }
- ],
- "duels": [
-  {
-   "id": "mwsbf3k97my",
-   "at": 1795380878025,
-   "a": "mwicujdshcq",
-   "b": "mwhd448ih4p",
-   "game": "",
-   "rules": "",
-   "status": "Pendiente",
-   "m": ""
   },
   {
-   "id": "mwsbf3k95hi",
-   "at": 1795380878025,
-   "a": "mwhd448ih4p",
-   "b": "mwhg9zxxvpv",
-   "game": "",
-   "rules": "",
-   "status": "Pendiente",
-   "m": ""
-  },
-  {
-   "id": "mwsbf3k90em",
-   "at": 1795380878025,
-   "a": "mwhg9zxxvpv",
-   "b": "mwhd47sq1jb",
-   "game": "",
-   "rules": "",
-   "status": "Pendiente",
-   "m": ""
-  },
-  {
-   "id": "mwsbf3k9ugl",
-   "at": 1795380878025,
-   "a": "mwhd47sq1jb",
-   "b": "mwhdqy01n4u",
-   "game": "",
-   "rules": "",
-   "status": "Pendiente",
-   "m": ""
-  },
-  {
-   "id": "mwsbf3k9koj",
-   "at": 1795380878025,
-   "a": "mwhdqy01n4u",
-   "b": "mwhg9w6crs5",
-   "game": "",
-   "rules": "",
-   "status": "Pendiente",
-   "m": ""
-  },
-  {
-   "id": "mwsbf3k9r72",
-   "at": 1795944008644,
-   "a": "mwhg9w6crs5",
-   "b": "mwen9cex36h",
-   "game": "",
-   "rules": "",
-   "status": "Cumplido",
+   "p": "mwen9cex36h",
+   "c": null,
    "m": "bronce",
-   "ms": [
-    "bronce"
-   ]
-  },
-  {
-   "id": "mwsbf3k9es4",
-   "at": 1795380878025,
-   "a": "mwen9cex36h",
-   "b": "mwicujdshcq",
-   "game": "",
-   "rules": "",
-   "status": "Pendiente",
-   "m": ""
+   "at": 1795944008644,
+   "t": "Reto: Barbie Explorer PS1",
+   "s": "Temporada 0 - PROTOCOLO ZERO",
+   "cat": "",
+   "d": "mwsbf3k9r72"
   }
  ],
+ "duels": [],
  "event": null,
  "achs": [
   {
@@ -1866,7 +1802,7 @@
  "sStart": 0,
  "sEnd": 0,
  "sfx": {},
- "rdl": 1796018340000,
+ "rdl": 0,
  "pens": [
   {
    "k": "d|mwicvz83hvc|mwicujdshcq",
@@ -1881,6 +1817,76 @@
    "v": 10,
    "why": "No definió a tiempo su reto contra Draksis",
    "at": 1795458069300
+  },
+  {
+   "k": "c|mwic1l98xo9|mwhd47sq1jb",
+   "p": "mwhd47sq1jb",
+   "v": 10,
+   "why": "No entregó evidencia en el desafío «La aventura del Reino Champiñón»",
+   "at": 1796013425693
+  },
+  {
+   "k": "c|mwic1l98xo9|mwen9cex36h",
+   "p": "mwen9cex36h",
+   "v": 10,
+   "why": "No entregó evidencia en el desafío «La aventura del Reino Champiñón»",
+   "at": 1796013425694
+  },
+  {
+   "k": "c|mwka7vzceya|mwhd47sq1jb",
+   "p": "mwhd47sq1jb",
+   "v": 10,
+   "why": "No entregó evidencia en el desafío «Luchador Aéreo»",
+   "at": 1796013425694
+  },
+  {
+   "k": "c|mwygijccz6j|mwhd47sq1jb",
+   "p": "mwhd47sq1jb",
+   "v": 10,
+   "why": "No entregó evidencia en el desafío «Hoy soy una Barbie Explorer»",
+   "at": 1796013425694
+  },
+  {
+   "k": "c|mwygijccz6j|mwhg9zxxvpv",
+   "p": "mwhg9zxxvpv",
+   "v": 10,
+   "why": "No entregó evidencia en el desafío «Hoy soy una Barbie Explorer»",
+   "at": 1796013425694
+  },
+  {
+   "k": "d|mwsbf3k95hi|mwhg9zxxvpv",
+   "p": "mwhg9zxxvpv",
+   "v": 10,
+   "why": "Aceptó el reto contra Itzy0w0 y no envió evidencia a tiempo",
+   "at": 1796013425694
+  },
+  {
+   "k": "d|mwsbf3k90em|mwhd47sq1jb",
+   "p": "mwhd47sq1jb",
+   "v": 10,
+   "why": "Aceptó el reto contra TheroggerxD y no envió evidencia a tiempo",
+   "at": 1796013425694
+  },
+  {
+   "k": "d|mwsbf3k9ugl|mwhdqy01n4u",
+   "p": "mwhdqy01n4u",
+   "v": 10,
+   "why": "Aceptó el reto contra DarkPlayer y no envió evidencia a tiempo",
+   "at": 1796013425694
+  },
+  {
+   "k": "d|mwsbf3k9koj|mwhg9w6crs5",
+   "p": "mwhg9w6crs5",
+   "v": 10,
+   "why": "Aceptó el reto contra Elramasan y no envió evidencia a tiempo",
+   "at": 1796013425694
+  },
+  {
+   "k": "d|mwsbf3k9es4|mwicujdshcq",
+   "p": "mwicujdshcq",
+   "v": 10,
+   "why": "Aceptó el reto contra Draksis y no envió evidencia a tiempo",
+   "at": 1796013425694
   }
  ],
  "penv": {
@@ -1930,22 +1936,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795159740968,
-   "t": "Cambio (edita)"
-  },
-  {
-   "at": 1795159753984,
-   "t": "Cambio (setttl)"
-  },
-  {
-   "at": 1795159757171,
-   "t": "Cambio (setttl)"
-  },
-  {
-   "at": 1795159760972,
-   "t": "Publicó cambios"
-  },
   {
    "at": 1795160218960,
    "t": "Cambio (evdel)"
@@ -3528,6 +3518,22 @@
   },
   {
    "at": 1795947785395,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796013405358,
+   "t": "Cambió la fecha límite de la ronda"
+  },
+  {
+   "at": 1796013425694,
+   "t": "Aplicó 10 penalización(es)"
+  },
+  {
+   "at": 1796013433139,
+   "t": "Cerró la ronda de retos"
+  },
+  {
+   "at": 1796013436012,
    "t": "Publicó cambios"
   }
  ],
