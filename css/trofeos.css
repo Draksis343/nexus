@@ -1,0 +1,29 @@
+/* ===== Trofeos de temporada ===== */
+.stp .stl{display:flex;justify-content:center;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:12px}
+.stt{text-align:center;width:150px;padding:12px 10px;border-radius:16px;border:1px solid color-mix(in srgb,var(--tc) 45%,var(--line));background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--tc) 18%,transparent),transparent 70%),var(--p2)}
+.stt.p1{width:180px;padding-bottom:18px;box-shadow:0 0 26px color-mix(in srgb,var(--tc) 30%,transparent)}
+.stt b{display:block;font-size:13.5px;margin-top:6px}.stt small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.sti{display:block;width:84px;height:84px;object-fit:contain;margin:0 auto;filter:drop-shadow(0 6px 14px #000a)}
+.stt.p1 .sti{width:116px;height:116px;animation:stfloat 3.2s ease-in-out infinite}
+.stemo{display:block;font-size:56px;line-height:1.2}
+@keyframes stfloat{50%{transform:translateY(-6px)}}
+.famtr{width:64px;height:64px;flex:none;display:grid;place-items:center}.famtr img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 4px 10px #000a)}.famtr .stemo{font-size:40px}
+/* celebración */
+.stcel{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--tc) 22%,#05070acc),#05070af2 70%);opacity:0;transition:opacity .35s;overflow:hidden}
+.stcel.on{opacity:1}
+.stc-rays{position:absolute;left:50%;top:42%;width:1400px;height:1400px;margin:-700px 0 0 -700px;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--tc) 22%,transparent) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);animation:stspin 26s linear infinite}
+@keyframes stspin{to{transform:rotate(360deg)}}
+.stc-conf i{position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;animation:stfall linear infinite}
+@keyframes stfall{to{transform:translateY(110vh) rotate(720deg)}}
+.stc-box{position:relative;text-align:center;padding:24px;max-width:520px;transform:scale(.85);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.stcel.on .stc-box{transform:none}
+.stc-k{font:700 clamp(14px,3vw,18px) 'Space Mono',monospace;letter-spacing:.18em;color:var(--tc);text-shadow:0 0 18px var(--tc)}
+.stc-tro{margin:18px auto 8px;width:clamp(170px,42vw,260px);height:clamp(170px,42vw,260px);display:grid;place-items:center;animation:stpop .9s cubic-bezier(.2,1.5,.4,1) both .15s}
+.stc-img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 0 30px color-mix(in srgb,var(--tc) 70%,transparent)) drop-shadow(0 12px 20px #000c);animation:stfloat 3s ease-in-out infinite 1s}
+.stc-tro .stemo{font-size:150px}
+@keyframes stpop{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.stc-box h2{margin:6px 0;font:700 clamp(22px,5vw,32px) 'Space Mono',monospace;color:#fff}
+.stc-box p{margin:4px 0;color:#d8dde2;font-size:16px}.stc-sub{color:var(--muted)!important;font-size:14px!important}
+.stc-b{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+html.lite .stc-rays,html.lite .stc-conf{display:none}
+@media(prefers-reduced-motion:reduce){.stc-rays,.stc-conf i,.stc-img,.sti{animation:none!important}}
