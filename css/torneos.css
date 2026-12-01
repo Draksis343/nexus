@@ -86,3 +86,12 @@ html.obsmode body>*:not(#obsroot){display:none!important}
 .obs .tsc{font-size:110px;margin-top:10px}
 .obs-champ{text-align:center;margin-top:30px}.obs-champ h1{font-size:54px;margin:16px 0 4px}.obs-champ p{font-size:26px;color:#ffc266}
 .obs-empty{color:#a3adb5;padding:40px;font-size:24px}
+
+/* ===== Torneos por equipos ===== */
+.avatar.tteam{display:grid;place-items:center;border-radius:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px #0008;background:linear-gradient(145deg,var(--tmc),color-mix(in srgb,var(--tmc) 55%,#000));border:2px solid color-mix(in srgb,var(--tmc) 70%,#fff);box-shadow:0 0 12px color-mix(in srgb,var(--tmc) 45%,transparent);overflow:hidden}
+.avatar.tteam:not(.tav):not(.tbig){width:30px;height:30px;font-size:13px;flex:none}
+.avatar.tteam.tbig{border-radius:22px}
+.ttn{color:color-mix(in srgb,var(--tmc) 75%,#fff);font-weight:800}
+.tteams{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tteamc{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--tmc) 45%,var(--line));border-top:4px solid var(--tmc);background:linear-gradient(180deg,color-mix(in srgb,var(--tmc) 12%,transparent),transparent 70%),var(--p2)}
+.tteamc.mine{box-shadow:0 0 0 2px color-mix(in srgb,var(--tmc) 60%,transparent)}
