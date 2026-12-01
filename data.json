@@ -1563,6 +1563,31 @@
    "p": "mwen9cex36h",
    "a": "mx3l1k544pd",
    "at": 1796062170492
+  },
+  {
+   "p": "mwhd47sq1jb",
+   "a": "mx3kwcjwb03",
+   "at": 1796152879971
+  },
+  {
+   "p": "mwhg9zxxvpv",
+   "a": "mx3kwcjwb03",
+   "at": 1796152879971
+  },
+  {
+   "p": "mwen9cex36h",
+   "a": "mx3ky33gkdj",
+   "at": 1796152879971
+  },
+  {
+   "p": "mwhd47sq1jb",
+   "a": "mx3ky33gkdj",
+   "at": 1796152879971
+  },
+  {
+   "p": "mwhg9zxxvpv",
+   "a": "mx3ky33gkdj",
+   "at": 1796152879971
   }
  ],
  "videos": [
@@ -1980,18 +2005,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795448291468,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795448366810,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795448377475,
-   "t": "Cambio (advdel)"
-  },
   {
    "at": 1795448378805,
    "t": "Cambio (advdel)"
@@ -3579,6 +3592,18 @@
   {
    "at": 1796064400946,
    "t": "Publicó cambios"
+  },
+  {
+   "at": 1796152880273,
+   "t": "Guardó logros automáticos"
+  },
+  {
+   "at": 1796154447622,
+   "t": "Editó el calendario del evento «WinterFest»"
+  },
+  {
+   "at": 1796154455615,
+   "t": "Publicó cambios"
   }
  ],
  "events": [
@@ -3776,7 +3801,7 @@
    ],
    "cc": true,
    "adv": {
-    "on": false,
+    "on": true,
     "t": "Calendario de adviento",
     "s": "2026-12-01",
     "n": 31,
