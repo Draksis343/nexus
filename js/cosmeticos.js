@@ -145,7 +145,7 @@ const pfxCv=(v,c,cls,st)=>`<canvas class="pfxc ${cls||''}" data-fx="${esc(v||'or
 // ---- acciones de esta sección ----
 Object.assign(act,{
  stysheet(e){stySheet(e.k)},
- async equip(e){const p=myP();if(!p)return;const prev={...(EQ[p.id]||{})};EQ[p.id]={...prev,[e.t]:e.id||'none'};PEND++;render();if(S.sty)stySheet(S.sty);sfx('accept');
+ async equip(e){const p=myP();if(!p)return;const prev={...(EQ[p.id]||{})};EQ[p.id]={...prev,[e.t]:e.id||'none'};PEND++;render();if(S.sty)stySheet(S.sty);sfx('equip');
   const j=await api({action:'equip',token:TOK(),eq:EQ[p.id]});PEND--;if(j.ok)softSync();else{EQ[p.id]=prev;render();if(S.sty)stySheet(S.sty);apiErr(j,9)}},
  coscat(){if(!A)return;ccState();sheetOpen(`<h2 class="section-title" style="margin:0">🎨 Catálogo de cosméticos</h2><button type="button" class="btn small" data-a="rbedit" data-pv="1" style="margin:8px 0 2px">🤖 Ver avatares y piezas navideñas</button><p class="muted" style="margin:4px 0 6px">Solo lo ven los admins. Aquí revisas todos los marcos, márgenes, colores, fondos, emblemas y efectos que puedes dar como recompensa en el pase o en logros.</p><div id="ccbody"></div><div class="mg" style="margin-top:14px"><button type="button" class="btn secondary" style="flex:1" data-a="closeM">Cerrar</button></div>`);ccDraw()},
  cct(e){const st=ccState();if(e.k)st.t=e.k;if(e.h!=null)st.th=e.h;ccDraw()},

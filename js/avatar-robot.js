@@ -345,7 +345,7 @@ async function rbClick(e){const t=e.target.closest('[data-rt],[data-rk],[data-rd
  if(x==='rnd'){const own=rbOwn(),pick=a=>a[Math.floor(Math.random()*a.length)],idx=(k,pr)=>{const L=RB.CAT[k].map((_,i)=>i).filter(i=>i&&rbVis(k,i,own));return Math.random()<pr&&L.length?pick(L):0};
   RBE.reset=false;rbSet({eyes:pick(RB.CAT.eyes.map((_,i)=>i).filter(i=>rbVis('eyes',i,own))),mouth:idx('mouth',.9),det:Math.random()<.25?{[pick(RB.DETS)[0]]:1}:{},exc:Math.random()<.6?'auto':pick(RB.LIGHTC),scr:pick(RB.SCRC.slice(0,7)),base:pick(RB.BASEC),light:pick(RB.LIGHTC),fin:Math.random()<.7?'brillo':'mate',top:idx('top',.8),topc:'auto',headc:Math.random()<.5?'auto':pick(RB.CLOTH),head:idx('head',.55),shirt:idx('shirt',.9),shirtc:pick(RB.CLOTH),jacket:idx('jacket',.7),jacketc:pick(RB.CLOTH),chest:idx('chest',.35),bg:idx('bg',.8),bgc:pick(RB.BGC)});return}
  if(x==='save'){const p=myP();if(!p)return;const prev={...(EQ[p.id]||{})},nx={...prev};if(RBE.reset&&JSON.stringify(RBE.w)===JSON.stringify(RB.def(p.id)))delete nx.av;else nx.av=JSON.stringify(RB.allow(RB.clean(RBE.w,p.id),rbOwn()));
-  EQ[p.id]=nx;rbClose();PEND++;render();sfx('accept');const j=await api({action:'equip',token:TOK(),eq:EQ[p.id]});PEND--;if(j.ok){softSync();toast('¡Avatar guardado!')}else{EQ[p.id]=prev;render();apiErr(j,9)}}}
+  EQ[p.id]=nx;rbClose();PEND++;render();sfx('equip');const j=await api({action:'equip',token:TOK(),eq:EQ[p.id]});PEND--;if(j.ok){softSync();toast('¡Avatar guardado!')}else{EQ[p.id]=prev;render();apiErr(j,9)}}}
 
 // ---- acciones de esta sección ----
 Object.assign(act,{
