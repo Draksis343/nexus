@@ -22,6 +22,24 @@ const DZS = (() => {
     const live = () => ok() && ctx && ctx.state === 'running';
     return {
         unlock() { try { init(); if (ctx.state === 'suspended') ctx.resume() } catch (e) { } },
+        // sonido personalizado (subido en Panel → Sonidos) o el de por defecto
+        play(kind, i) { if (!ok()) return; const cu = D.sfx && D.sfx[kind]; if (cu && /^snd\//.test(cu)) { playFile(cu); return } this.def(kind, i) },
+        def(kind, i) { if (kind === 'dzhover') this.hover(i); else if (kind === 'dzhoverat') this.hoverAt(i); else if (kind === 'dzopennx') this.openNx(); else if (kind === 'dzopenat') this.openAt(); else this.open() },
+        // Atemporal al pasar el cursor: aire con armónicos largos (más etéreo)
+        hoverAt(i) { if (!ok()) return; this.unlock(); if (!ctx || ctx.state !== 'running') return; const t = now(), o = out(.25), f = [392, 440, 523.25, 587.33][(i || 0) % 4];
+            [1, 1.5, 2, 3].forEach((m, k) => tone(f * m, t + k * .05, 2.4 - k * .3, .05 / (k + 1), 'sine', o)); noise(t, .8, .04, 800, 3000, 6, o) },
+        // Nexus al abrir: campanas doradas + golpe grave profundo + acorde mayor
+        openNx() { if (!ok()) return; this.unlock(); if (!ctx) return; const t = now() + .02, o = out(.5);
+            const b = ctx.createOscillator(), bg = ctx.createGain(); b.type = 'sine'; b.frequency.setValueAtTime(90, t); b.frequency.exponentialRampToValueAtTime(32, t + 1.3); bg.gain.setValueAtTime(.65, t); bg.gain.exponentialRampToValueAtTime(.0001, t + 1.6); b.connect(bg).connect(o); b.start(t); b.stop(t + 1.7);
+            const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(400, t); lp.frequency.exponentialRampToValueAtTime(4000, t + 1.1); lp.connect(o);
+            [146.83, 220, 293.66, 369.99, 440, 587.33].forEach(f => [-7, 7].forEach(dt => { const x = ctx.createOscillator(), g = ctx.createGain(); x.type = 'sawtooth'; x.frequency.value = f; x.detune.value = dt; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.03, t + .5); g.gain.exponentialRampToValueAtTime(.0001, t + 3); x.connect(g).connect(lp); x.start(t); x.stop(t + 3.1) }));
+            [1174.66, 1479.98, 1760, 2349.32].forEach((f, k) => { tone(f, t + .25 + k * .09, 2, .05, 'sine', o); tone(f * 2.76, t + .25 + k * .09, .9, .012, 'sine', o) });
+            noise(t, 1.2, .1, 300, 8000, 1, o) },
+        // Atemporal al abrir: barrido que sube lento, como reloj que se detiene
+        openAt() { if (!ok()) return; this.unlock(); if (!ctx) return; const t = now() + .02, o = out(.35);
+            noise(t, 1.6, .08, 200, 5000, 2, o);
+            [261.63, 392, 523.25, 783.99, 1046.5].forEach((f, k) => tone(f, t + .3 + k * .14, 2.6, .045, 'sine', o));
+            [0, .35, .7].forEach(d => tone(1568, t + d, .09, .03, 'triangle', o)) },
         hover(i) { if (!live()) return; const t = now(), o = out(.35), f = SC[(i || 0) % SC.length] * 2; tone(f, t, 1.6, .10, 'sine', o); tone(f * 2.01, t + .01, 1.1, .035, 'sine', o); tone(f * 3, t + .02, .7, .018, 'triangle', o); noise(t, .35, .05, 2500, 9000, 4, o) },
         open() {
             if (!ok()) return; this.unlock(); if (!ctx) return; const t = now() + .02, o = out(.5);
@@ -42,7 +60,7 @@ addEventListener('keydown', () => DZS.unlock(), { once: true });
 document.addEventListener('mouseover', e => {
     const t = e.target.closest && e.target.closest('.dzs,.dzg,.dzb'); if (!t) return;
     const r = e.relatedTarget; if (r && r.closest && r.closest('.dzs,.dzg,.dzb') === t) return;
-    if (t.classList.contains('dzb')) DZS.tick(); else DZS.hover(+t.dataset.i || 0);
+    if (t.classList.contains('dzb')) DZS.tick(); else if (t.classList.contains('dzs')) DZS.play(t.dataset.r === 'Atemporal' ? 'dzhoverat' : 'dzhover', +t.dataset.i || 0); else DZS.hover(+t.dataset.i || 0);
 });
 
 // ================= DATOS =================
@@ -55,7 +73,7 @@ const dzAt = () => D.challenges.filter(c => c.rarity === 'Atemporal');
 
 function dzStrip(c, i) {
     const im = cimg(c), me = U && U.pid, inn = me && partIds(c).includes(me);
-    return `<button class="dzs${c.rarity === 'Nexus' ? ' nx' : ''}${c.status === 'Finalizado' ? ' fin' : ''}" style="--c:${dzCol(c)}" data-a="openc" data-id="${c.id}" data-i="${i}" aria-label="${esc(c.title)}">
+    return `<button class="dzs${c.rarity === 'Nexus' ? ' nx' : ''}${c.status === 'Finalizado' ? ' fin' : ''}" style="--c:${dzCol(c)}" data-a="openc" data-id="${c.id}" data-i="${i}" data-r="${esc(c.rarity || '')}" aria-label="${esc(c.title)}">
  ${im ? `<div class="bg" style="background-image:url('${esc(im)}')"></div>` : `<div class="ph"><span>${esc(c.game || c.title)}</span></div>`}<div class="tint"></div><div class="edge"></div>
  <div class="lbl"><div class="num">${String(i + 1).padStart(2, '0')}</div><div class="tt">${esc(c.title)}</div><div class="gm">${esc(c.game || '')}</div><div class="st">${esc(c.status || '')}${c.rarity === 'Atemporal' ? ' · ∞' : c.end ? ' · ' + fmt(c.end) : ''}${inn ? ' · ✔ Participas' : ''}</div><span class="rb">${esc(dzRar(c))}${c.rarity === 'Nexus' ? ' · +' + (+c.bonus || 0) + ' PL' : ''}</span></div></button>`;
 }
@@ -134,7 +152,7 @@ function logRefresh() { }
 {
     Object.assign(act, {
         logm() { openLog() },
-        openc(e) { S.page = 'desafios'; S.sel = e.id; dzClear('dzo-det'); render(); DZS.open() },
+        openc(e) { S.page = 'desafios'; S.sel = e.id; dzClear('dzo-det'); render(); const c = C(e.id); DZS.play(c && c.rarity === 'Nexus' ? 'dzopennx' : c && c.rarity === 'Atemporal' ? 'dzopenat' : 'dzopen') },
         gochal(e) { act.openc(e) },
         dzx() { S.sel = null; render(); DZS.close() },
         dzclose() { S.dov = null; S.dach = null; render(); DZS.close() },
