@@ -64,9 +64,9 @@ const dzStrips = L => `<div class="dzst${L.length > 8 ? ' many' : ''}">${L.map(d
 // ================= PÁGINA =================
 function challenges() {
     const L = dzList(), at = dzAt(), e = D.emu;
-    return `<div class="dzbar"><button class="dzb lg" data-a="logm"><span class="n">🏅</span><span class="t"><b>Logros</b><small>${logCount()}</small></span></button>${e || A ? `<button class="dzb em" data-a="dzemu"><span class="n">🎮</span><span class="t"><b>${esc((e && e.name) || 'Emuladores')}</b><small>Cómo jugar</small></span></button>` : ''}
+    return `<div class="dz dzfs"><div class="dzhead"><span class="eyebrow">${esc(D.season)}</span><h1 class="mono">Desafíos</h1></div><div class="dzbar"><button class="dzb lg" data-a="logm"><span class="n">🏅</span><span class="t"><b>Logros</b><small>${logCount()}</small></span></button>${e || A ? `<button class="dzb em" data-a="dzemu"><span class="n">🎮</span><span class="t"><b>${esc((e && e.name) || 'Emuladores')}</b><small>Cómo jugar</small></span></button>` : ''}
  ${adm(`<span class="dzadm mg"><button class="btn small" data-a="newc">+ Nuevo desafío</button>${penBtns().replace(/class="btn secondary"/g, 'class="btn small secondary"')}<button class="btn small ghost" data-a="emuedit">⚙ Ventana de emuladores</button></span>`)}</div>
- <div class="dz">${L.length ? dzStrips(L) : `<div class="dzempty">${empty('Aún no hay desafíos.')}</div>`}
+ ${L.length ? dzStrips(L) : `<div class="dzempty">${empty('Aún no hay desafíos.')}</div>`}
  ${at.length || A ? `<button class="dzb at" data-a="dzat"><span class="n">∞</span><span class="t"><b>Atemporales</b><small>${at.length} desafío${at.length === 1 ? '' : 's'}</small></span></button>` : ''}</div>${dzOv()}`;
 }
 
@@ -121,6 +121,7 @@ const DZY = {};
 function dzAfter() {
     const open = S.page === 'desafios' && document.querySelector('.dzov');
     document.body.classList.toggle('dzlock', !!open);
+    document.body.classList.toggle('dzfull', S.page === 'desafios');
     if (open && innerWidth <= 900) { const mb = document.querySelector('.mobile-bar'); if (!dzAfter.was) scrollTo(0, 0); document.documentElement.style.setProperty('--dzmb', (mb ? mb.offsetHeight : 64) + 'px') }
     dzAfter.was = !!open;
     document.querySelectorAll('.dzov').forEach(o => { if (DZY[o.id]) o.scrollTop = DZY[o.id]; o.onscroll = () => { DZY[o.id] = o.scrollTop } });

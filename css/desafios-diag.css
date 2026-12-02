@@ -163,3 +163,19 @@ body.dzlock{overflow:hidden}
  .dzg::before,.dztabs button::before{transform:skewX(-8deg)}
  .dzgrid{padding:0 6px}
 }
+
+/* ---- pantalla completa como el prototipo (escritorio) ---- */
+.dzhead{display:none}
+@media(min-width:901px){
+ body.dzfull{overflow:hidden}
+ body.dzfull .topline,body.dzfull #foot{display:none}
+ .dz.dzfs{position:fixed;top:0;right:0;bottom:0;left:248px;height:auto;min-height:0;border:0;z-index:5}
+ .dz.dzfs .dzst{padding:0 110px 0 60px;margin:0 -60px}
+ .dz.dzfs .dzbar{position:absolute;top:22px;left:26px;right:90px;z-index:6;margin:0;pointer-events:none}
+ .dz.dzfs .dzbar>*{pointer-events:auto}
+ .dz.dzfs .dzhead{display:block;position:absolute;top:24px;left:450px;z-index:6;pointer-events:none}
+ .dz.dzfs .dzhead h1{font-size:30px;letter-spacing:-.06em;margin:2px 0 0;text-shadow:0 2px 12px #000}
+ .dz.dzfs .dzhead .eyebrow{text-shadow:0 1px 6px #000}
+ .dz.dzfs .dzadm{position:absolute;right:0;top:8px;justify-content:flex-end;max-width:46%}
+ .dz.dzfs .dzb.at{right:90px;bottom:22px}
+}
