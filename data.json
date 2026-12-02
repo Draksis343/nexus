@@ -1588,6 +1588,16 @@
    "p": "mwhg9zxxvpv",
    "a": "mx3ky33gkdj",
    "at": 1796152879971
+  },
+  {
+   "p": "mwhd448ih4p",
+   "a": "mx3l1k544pd",
+   "at": 1796196347326
+  },
+  {
+   "p": "mwicujdshcq",
+   "a": "mx3l1k544pd",
+   "at": 1796196347326
   }
  ],
  "videos": [
@@ -1852,7 +1862,14 @@
  "slogo": "img/season-logo-1796058859681.png",
  "sStart": 1796060190036,
  "sEnd": 1798912800000,
- "sfx": {},
+ "sfx": {
+  "nexus": "snd/nexus-1796197405767.mp3",
+  "dzopenat": "snd/dzopenat-1796197431718.mp3",
+  "dzopennx": "snd/dzopennx-1796197476880.mp3",
+  "dzopen": "snd/dzopen-1796197764422.mp3",
+  "accept": "snd/accept-1796198040329.mp3",
+  "reject": "snd/reject-1796198094410.mp3"
+ },
  "rdl": 0,
  "pens": [
   {
@@ -2005,50 +2022,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795448378805,
-   "t": "Cambio (advdel)"
-  },
-  {
-   "at": 1795448380377,
-   "t": "Cambio (advdel)"
-  },
-  {
-   "at": 1795448381805,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795448384141,
-   "t": "Cambio (advdel)"
-  },
-  {
-   "at": 1795448413209,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795448420437,
-   "t": "Cambio (advdel)"
-  },
-  {
-   "at": 1795448421866,
-   "t": "Cambio (advdel)"
-  },
-  {
-   "at": 1795448479885,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795448551824,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795448652004,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795449032732,
-   "t": "Cambio (advday)"
-  },
   {
    "at": 1795449050849,
    "t": "Cambio (advday)"
@@ -3603,6 +3576,50 @@
   },
   {
    "at": 1796154455615,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796196347327,
+   "t": "Guardó logros automáticos"
+  },
+  {
+   "at": 1796197305173,
+   "t": "Cambió el sonido «dzhoverat»"
+  },
+  {
+   "at": 1796197407708,
+   "t": "Cambió el sonido «nexus»"
+  },
+  {
+   "at": 1796197422919,
+   "t": "Restauró el sonido por defecto «dzhoverat»"
+  },
+  {
+   "at": 1796197433384,
+   "t": "Cambió el sonido «dzopenat»"
+  },
+  {
+   "at": 1796197478508,
+   "t": "Cambió el sonido «dzopennx»"
+  },
+  {
+   "at": 1796197766238,
+   "t": "Cambió el sonido «dzopen»"
+  },
+  {
+   "at": 1796197929171,
+   "t": "Cambió el sonido «accept»"
+  },
+  {
+   "at": 1796198042099,
+   "t": "Cambió el sonido «accept»"
+  },
+  {
+   "at": 1796198096128,
+   "t": "Cambió el sonido «reject»"
+  },
+  {
+   "at": 1796198114341,
    "t": "Publicó cambios"
   }
  ],
