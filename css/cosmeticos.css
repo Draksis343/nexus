@@ -254,4 +254,6 @@ html.lite .bg-fuegos,.fbp.bg-fuegos{background:url('../img/cos/fuegos-quieto.svg
 .avatar.fr-brujula{border-color:transparent!important;border-radius:50%;box-shadow:none}
 .avatar.fr-brujula::before{content:'';z-index:2;inset:-30%;background-image:url('../img/cos/brujula.svg')}
 /* que la brújula no se corte en la cabecera del perfil */
-.ac-av:has(.avatar.fr-brujula){margin:18px 20px 18px 0}
+/* marcos que sobresalen del avatar: dejarles espacio para que no se corten */
+.ac-av:has(.avatar.fr-ano2027),.ac-av:has(.avatar.fr-brujula),.ac-av:has(.avatar.fr-coronanav),.ac-av:has(.avatar.fr-estrellanav),.ac-av:has(.avatar.fr-fuego8),.ac-av:has(.avatar.fr-galaxia),.ac-av:has(.avatar.fr-galleta),.ac-av:has(.avatar.fr-gloria),.ac-av:has(.avatar.fr-laurel),.ac-av:has(.avatar.fr-luces),.ac-av:has(.avatar.fr-marquesina),.ac-av:has(.avatar.fr-portal),.ac-av:has(.avatar.fr-prisma),.ac-av:has(.avatar.fr-tormenta),.ac-av:has(.avatar.fr-tplasma){margin:44px 46px 44px 10px}
+@media(max-width:600px){.ac-av:has(.avatar.fr-ano2027),.ac-av:has(.avatar.fr-brujula),.ac-av:has(.avatar.fr-coronanav),.ac-av:has(.avatar.fr-estrellanav),.ac-av:has(.avatar.fr-fuego8),.ac-av:has(.avatar.fr-galaxia),.ac-av:has(.avatar.fr-galleta),.ac-av:has(.avatar.fr-gloria),.ac-av:has(.avatar.fr-laurel),.ac-av:has(.avatar.fr-luces),.ac-av:has(.avatar.fr-marquesina),.ac-av:has(.avatar.fr-portal),.ac-av:has(.avatar.fr-prisma),.ac-av:has(.avatar.fr-tormenta),.ac-av:has(.avatar.fr-tplasma){margin:34px 36px 34px 6px}}
