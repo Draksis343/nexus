@@ -52,27 +52,6 @@
      "season": "¿Invierno o infierno?"
     },
     {
-     "name": "El rey de los piratas",
-     "desc": "Encuentra el Token de Fornite >:V",
-     "rar": "Reliquia",
-     "title": "El rey de los piratas",
-     "trar": "Reliquia",
-     "icon": "img/ach-1794533617203.png",
-     "rw": {
-      "type": "marco",
-      "name": "Brújula Dorada",
-      "desc": "Fue difícil pero lo conseguiste",
-      "v": "brujula",
-      "a": "",
-      "c": "",
-      "img": ""
-     },
-     "rq": 20,
-     "aid": "mwciwzeiee8",
-     "at": 1795926098638,
-     "season": "¿Invierno o infierno?"
-    },
-    {
      "name": "Yo estuve ahí cuando fueron escritas",
      "desc": "Participa en la Temporada 0: Protocolo Cero",
      "rar": "Nexus",
@@ -134,27 +113,6 @@
      "rq": 5,
      "aid": "mwf8u7blofu",
      "at": 1795330052996,
-     "season": "¿Invierno o infierno?"
-    },
-    {
-     "name": "El rey de los piratas",
-     "desc": "Encuentra el Token de Fornite >:V",
-     "rar": "Reliquia",
-     "title": "El rey de los piratas",
-     "trar": "Reliquia",
-     "icon": "img/ach-1794533617203.png",
-     "rw": {
-      "type": "marco",
-      "name": "Brújula Dorada",
-      "desc": "Fue difícil pero lo conseguiste",
-      "v": "brujula",
-      "a": "",
-      "c": "",
-      "img": ""
-     },
-     "rq": 20,
-     "aid": "mwciwzeiee8",
-     "at": 1795926107778,
      "season": "¿Invierno o infierno?"
     },
     {
@@ -1526,6 +1484,29 @@
    "max": 5,
    "title": "",
    "trar": "Común"
+  },
+  {
+   "id": "mwciwzeiee8",
+   "name": "El rey de los piratas",
+   "desc": "Encuentra el Token de Fornite >:V",
+   "rar": "Reliquia",
+   "max": 2,
+   "title": "El rey de los piratas",
+   "trar": "Reliquia",
+   "icon": "img/ach-1794533617203.png",
+   "rq": 20,
+   "egg": false,
+   "secret": false,
+   "hid": false,
+   "rw": {
+    "type": "marco",
+    "name": "Brújula Dorada",
+    "desc": "Fue difícil pero lo conseguiste",
+    "v": "brujula",
+    "a": "",
+    "c": "",
+    "img": ""
+   }
   }
  ],
  "grants": [
@@ -1598,6 +1579,16 @@
    "p": "mwicujdshcq",
    "a": "mx3l1k544pd",
    "at": 1796196347326
+  },
+  {
+   "p": "mwen9cex36h",
+   "a": "mwciwzeiee8",
+   "at": 1795926098638
+  },
+  {
+   "p": "mwhd448ih4p",
+   "a": "mwciwzeiee8",
+   "at": 1795926107778
   }
  ],
  "videos": [
