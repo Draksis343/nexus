@@ -1490,7 +1490,7 @@
    "name": "El rey de los piratas",
    "desc": "Encuentra el Token de Fornite >:V",
    "rar": "Reliquia",
-   "max": 2,
+   "max": 5,
    "title": "El rey de los piratas",
    "trar": "Reliquia",
    "icon": "img/ach-1794533617203.png",
@@ -1857,9 +1857,11 @@
   "nexus": "snd/nexus-1796197405767.mp3",
   "dzopenat": "snd/dzopenat-1796197431718.mp3",
   "dzopennx": "snd/dzopennx-1796197476880.mp3",
-  "dzopen": "snd/dzopen-1796197764422.mp3",
   "accept": "snd/accept-1796198040329.mp3",
-  "reject": "snd/reject-1796198094410.mp3"
+  "reject": "snd/reject-1796198094410.mp3",
+  "dzhover": "snd/dzhover-1796199182292.mp3",
+  "atem": "snd/atem-1796199290161.mp3",
+  "dzopen": "snd/dzopen-1796199391097.mp3"
  },
  "rdl": 0,
  "pens": [
@@ -2013,30 +2015,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795449050849,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795449072782,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795449152794,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795449186273,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795449224424,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795449265354,
-   "t": "Cambio (advday)"
-  },
   {
    "at": 1795449309196,
    "t": "Cambio (advday)"
@@ -3611,6 +3589,30 @@
   },
   {
    "at": 1796198114341,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796198881870,
+   "t": "Cambio (edita)"
+  },
+  {
+   "at": 1796199183820,
+   "t": "Cambió el sonido «dzhover»"
+  },
+  {
+   "at": 1796199292016,
+   "t": "Cambió el sonido «atem»"
+  },
+  {
+   "at": 1796199382495,
+   "t": "Restauró el sonido por defecto «dzopen»"
+  },
+  {
+   "at": 1796199392616,
+   "t": "Cambió el sonido «dzopen»"
+  },
+  {
+   "at": 1796199394901,
    "t": "Publicó cambios"
   }
  ],
