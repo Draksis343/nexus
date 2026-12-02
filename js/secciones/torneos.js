@@ -80,7 +80,7 @@ function tFeed() {
 }
 // --- vista ------------------------------------------------------------
 const tIni = n => [...String(n || '?').trim()].filter(ch => /\S/.test(ch)).slice(0, 2).join('').toUpperCase();
-const tAv = (id, c = '') => { const x = id && tTM(id); if (x) return `<div class="avatar tteam ${c}" style="--tmc:${esc(x.color || '#888')}">${esc(x.emo || tIni(x.name))}</div>`; const p = tP(id); return p ? av(p, c) : '<div class="avatar tbdav">?</div>' };
+const tAv = (id, c = '') => { const x = id && tTM(id); if (x) return `<div class="avatar tteam ${c}${x.logo && /^img\//.test(x.logo) ? ' hasl' : ''}" style="--tmc:${esc(x.color || '#888')}">${x.logo && /^img\//.test(x.logo) ? `<img src="${esc(x.logo)}" alt="">` : esc(x.emo || tIni(x.name))}</div>`; const p = tP(id); return p ? av(p, c) : '<div class="avatar tbdav">?</div>' };
 const tNm = id => { const x = id && tTM(id); if (x) return `<span class="ttn" style="--tmc:${esc(x.color || '#888')}">${esc(x.name)}</span>`; const p = tP(id); return p ? pnm(p) : '<span class="muted">Por definir</span>' };
 const tNmT = id => { const x = id && tTM(id); if (x) return x.name; const p = tP(id); return p ? p.name : '?' };
 const tDate = ms => ms ? new Date(+ms).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
@@ -97,7 +97,32 @@ function tCard(t) {
     const n = tPl(t).length, ne = tIsT(t) ? (t.TM || []).length : 0, img = t.img && /^img\//.test(t.img) ? `style="--timg:url('${esc(t.img)}')"` : '';
     return `<button class="panel tcard${t.img ? ' hasimg' : ''}" ${img} data-a="topen" data-id="${t.id}"><div class="tcov">${t.img ? '' : esc(t.emo || '🏆')}</div><div class="tci"><div class="mg">${tModeB(t)}${tStB(t)}</div><h3>${esc(t.title)}</h3><div class="subtle">${esc(t.game || '')}${t.start ? ' · ' + tDate(t.start) : ''}</div><div class="subtle">${ne ? `🛡️ ${ne} equipos · ` : ''}👥 ${n}${t.cap ? ' / ' + t.cap : ''} inscritos</div></div></button>`;
 }
+// --- marcador por equipos (estilo «mezcla») -----------------------------
+function tVS(t, r, i) {
+    const m = t.R[r] && t.R[r][i]; if (!m || !m.a || !m.b) return '';
+    const need = tNeed(t, r), hp = +t.nhp || 0, wk = m.w ? (m.w === m.a ? 'a' : 'b') : '', K = m.k || {};
+    const T = k => tTM(k === 'a' ? m.a : m.b) || { name: '?', color: '#888' };
+    const side = k => { const x = T(k), s = (k === 'a' ? m.sa : m.sb) || 0, left = Math.max(0, hp - ((k === 'a' ? m.ha : m.hb) || 0));
+        return `<div class="tv-side ${k}${wk && wk !== k ? ' lost' : ''}" style="--c:${esc(x.color || '#888')}"><div class="tv-logo"><div class="em">${x.logo && /^img\//.test(x.logo) ? `<img src="${esc(x.logo)}" alt="">` : `<div class="ph"><span>${esc(x.emo || tIni(x.name))}</span></div>`}</div><div class="nm">${esc(x.name)}</div></div>
+ <div class="tv-info"><div class="tv-row"><div class="tv-pips">${Array.from({ length: need }, (_, j) => `<u class="${need - 1 - j < s ? 'on' : ''}"></u>`).join('')}</div><div class="tv-score">${s}</div></div>
+ ${hp ? `<div class="tv-hp${left ? '' : ' dead'}"><small>${left ? 'NEXUS ' + left + '/' + hp : 'NEXUS DESTRUIDO'}</small><div class="tv-bar${left === 1 ? ' low' : ''}" style="--n:${hp}">${Array.from({ length: hp }, (_, j) => `<i class="${j < left ? '' : 'off'}"></i>`).join('')}</div></div>` : ''}</div></div>` };
+    const ros = k => { const x = T(k); return `<div class="tv-rl ${k}" style="--c:${esc(x.color || '#888')}">${tMem(x).map(id => `<span>${esc(tP(id).name)}${K[id] ? ` <em>⚔ ${K[id]}</em>` : ''}</span>`).join('')}</div>` };
+    const w = wk ? T(wk) : null, sw = wk === 'a' ? [m.sa || 0, m.sb || 0] : [m.sb || 0, m.sa || 0];
+    return `<div class="tv2${w ? ' won' : ''}" style="--a:${esc(T('a').color || '#888')};--b:${esc(T('b').color || '#888')};--win:${esc(w ? w.color || '#888' : '#fff')}">
+ <div class="tv-ttl"><div class="eb">${esc(t.title)}</div><h2>${w ? 'VICTORIA' : 'EN JUEGO'}</h2><div class="sub">${w ? esc(w.name) + ' gana ' + sw[0] + '–' + sw[1] : tRN(t, r) + ' · Bo' + tBo(t, r)}</div></div>
+ <div class="tv-band">${side('a')}<div class="tv-mid"><b>VS</b></div>${side('b')}</div>
+ <div class="tv-roster">${ros('a')}<div></div>${ros('b')}</div></div>`;
+}
+const tVSpos = t => { if (t.live) return t.live; if (t.fin && t.R && t.R[t.fin[0]] && t.R[t.fin[0]][t.fin[1]]) return t.fin; return null };
+function tStageT(t) {
+    const p = tVSpos(t); if (!p) return ''; const [r, i] = p, m = t.R[r][i], live = !!t.live, hp = +t.nhp || 0, nx = tQueue(t)[0];
+    const b = (a, l, k) => `<button class="btn small" data-a="${a}" data-id="${t.id}" data-s="${k}">${l}</button>`;
+    return `<section class="panel pad tstage"><div class="row"><span class="tonair">${live ? 'EN VIVO' : 'RESULTADO'}</span><span class="badge">${tRN(t, r)} · Bo${tBo(t, r)}</span>${t.stream ? `<a class="btn small secondary" href="${esc(t.stream)}" target="_blank" rel="noopener">📺 Ver transmisión</a>` : ''}</div>${tVS(t, r, i)}
+ ${A ? (live ? `<div class="row tv-adm">${b('tvpt', '🏆 +1 ronda ' + esc(tNmT(m.a)), 'a')}${hp ? b('tvhit', '💥 Golpe al Nexus de ' + esc(tNmT(m.a)), 'a') : ''}<button class="btn small ghost" data-a="tvundo" data-id="${t.id}">↶ Deshacer</button>${hp ? b('tvhit', '💥 Golpe al Nexus de ' + esc(tNmT(m.b)), 'b') : ''}${b('tvpt', '🏆 +1 ronda ' + esc(tNmT(m.b)), 'b')}</div><p class="subtle" style="text-align:center">${hp ? 'Al destruir un Nexus, el otro equipo gana la ronda y los dos Nexus se reparan. ' : ''}Publica para que los demás vean el marcador (tarda ~1 min). En OBS se actualiza al instante.</p>`
+        : `<div class="row" style="justify-content:center">${nx && t.status !== 'Finalizado' ? `<button class="btn" data-a="tvnext" data-id="${t.id}">▶ Siguiente partida</button>` : ''}<button class="btn small ghost" data-a="tvclr" data-id="${t.id}">Quitar del escenario</button></div>`) : '<p class="subtle" style="text-align:center">El marcador se actualiza cada vez que el admin publica.</p>'}</section>`;
+}
 function tStage(t) { // escenario del modo en vivo
+    if (tIsT(t)) return tStageT(t);
     if (!t.live) return ''; const [r, i] = t.live, m = t.R[r] && t.R[r][i]; if (!m || !m.a || !m.b) return '';
     const need = tNeed(t, r), pip = s => `<div class="tpips">${Array.from({ length: need }, (_, k) => `<u class="${k < (s || 0) ? 'on' : ''}"></u>`).join('')}</div>`;
     const btn = (s, l) => A ? `<button class="btn small" data-a="tpt" data-id="${t.id}" data-s="${s}">+1 ${l}</button>` : '';
@@ -146,6 +171,11 @@ const OBSV = (() => { try { return new URLSearchParams(location.search).get('v')
 function obsHTML() {
     const t = tById(OBSQ); if (!t) return '<div class="obs-empty">Torneo no encontrado</div>';
     const head = `<div class="obs-h"><span class="obs-t">${esc(t.title)}</span><span class="obs-g">${esc(t.game || '')}</span>${t.live ? '<span class="tonair">EN VIVO</span>' : ''}</div>`;
+    if (OBSV === 'vs' && tIsT(t)) {
+        let p = tVSpos(t); if (!p) { const q = tQueue(t)[0]; if (q) p = [q[0], q[1]] }
+        if (p) return `<div class="obs-tv">${tVS(t, p[0], p[1])}</div>`;
+        const pl = tPlace(t); return head + (pl.c ? `<div class="obs-champ">${tAv(pl.c[0], 'tbig')}<h1>${tNm(pl.c[0])}</h1><p>🏆 Equipo campeón</p></div>` : '');
+    }
     if (OBSV === 'vs') {
         let r, i; if (t.live) [r, i] = t.live; else { const q = tQueue(t)[0]; if (q) [r, i] = q }
         const m = r != null && t.R[r][i]; if (!m) { const pl = tPlace(t); return head + (pl.c ? `<div class="obs-champ">${tAv(pl.c[0], 'tbig')}<h1>${tNm(pl.c[0])}</h1><p>🏆 Campeón</p></div>` : '') }
@@ -160,24 +190,26 @@ function obsBoot() {
     try { const bc = new BroadcastChannel('nx-obs'); bc.onmessage = e => { if (e.data && e.data.t && e.data.t.id === OBSQ) { const L = TRN().L, k = L.findIndex(x => x.id === OBSQ); if (k >= 0) L[k] = e.data.t; else L.push(e.data.t); draw() } } } catch (e) { }
     setInterval(async () => { try { const r = await fetch('data.json?_=' + Date.now()); const j = await r.json(); if (j && j.trn) { D.trn = j.trn; draw() } } catch (e) { } }, 15000);
 }
+const tvSnap = (t, m) => { (t._hs = t._hs || []).push({ sa: m.sa || 0, sb: m.sb || 0, ha: m.ha || 0, hb: m.hb || 0 }); if (t._hs.length > 40) t._hs.shift() };
+function tvCheck(t, r, i) { const m = t.R[r][i], need = tNeed(t, r); if ((m.sa || 0) >= need || (m.sb || 0) >= need) { const w = m.sa > m.sb ? m.a : m.b; tWin(t, r, i, w); t.live = null; t.fin = [r, i]; delete t._hs; toast('🏁 Gana ' + tNmT(w) + ' ' + Math.max(m.sa, m.sb) + '–' + Math.min(m.sa, m.sb)); if (t.status === 'Finalizado') toast('🏆 ¡' + tNmT(w) + ' es el equipo campeón!') } }
 let tBC = null; function tCast(t) { try { tBC = tBC || new BroadcastChannel('nx-obs'); tBC.postMessage({ t: JSON.parse(JSON.stringify(t)) }) } catch (e) { } }
 // --- acciones -----------------------------------------------------------
 function tForm(t) {
     const z = k => tPz(t || {}, k);
     return [['', '1 · Torneo', 'sec'], ['title', 'Nombre*'], ['game', 'Juego'], ['emo', 'Emoji de portada (si no subes imagen)'], ['img', 'Portada (opcional)', 'file', { max: 1200 }], ...(t && t.img ? [['rmimg', 'Portada actual', 'select', [['0', 'Conservar'], ['1', 'Quitar']]]] : []),
-    ['fmt', 'Formato', 'seg', [['solo', '👤 Individual', 'Cada jugador compite por su cuenta'], ['equipos', '🛡️ Por equipos', 'Los inscritos se reparten en equipos con nombre y color']]], ['tmax', 'Jugadores por equipo (máximo, solo por equipos)', 'number', { min: 1 }],
+    ['fmt', 'Formato', 'seg', [['solo', '👤 Individual', 'Cada jugador compite por su cuenta'], ['equipos', '🛡️ Por equipos', 'Los inscritos se reparten en equipos con nombre y color']]], ['tmax', 'Jugadores por equipo (máximo, solo por equipos)', 'number', { min: 1 }], ['nhp', 'Vida del Nexus en golpes (solo por equipos; 0 = sin barra de vida)', 'number', { min: 0 }],
     ['mode', 'Modalidad', 'seg', [['rondas', '🗓️ Por rondas', 'Cada ronda tiene fecha límite; juegan cuando se pongan de acuerdo'], ['vivo', '🔴 En vivo', 'Todo en una sesión; el admin anota el marcador en el escenario']]],
     ['status', 'Estado', 'select', [['Borrador', 'Borrador (solo admin)'], ['Inscripción', 'Inscripción abierta'], ['En curso', 'En curso'], ['Finalizado', 'Finalizado']]],
     ['', '2 · Fechas y formato', 'sec'], ['start', 'Empieza', 'dt'], ['regEnd', 'Cierre de inscripción', 'dt'], ['days', 'Días por ronda (modo por rondas)', 'number'], ['cap', 'Cupo máximo de jugadores (2–32; por equipos hasta 200)', 'number'], ['seed', 'Llaves', 'select', [['rank', 'Sembrado por ranking (1.º vs último)'], ['azar', 'Sorteo al azar']]], ['bo', 'Partidas por enfrentamiento (Bo)', 'select', [['1', 'Bo1'], ['3', 'Bo3'], ['5', 'Bo5']]], ['boF', 'Gran final (Bo)', 'select', [['1', 'Bo1'], ['3', 'Bo3'], ['5', 'Bo5'], ['7', 'Bo7']]], ['stream', 'Enlace de transmisión (opcional)'],
     ['', '3 · Reglas', 'sec'], ['desc', 'Reglas y detalles', 'rich'],
     ['', '4 · Premios (PL · XP de pase · Reliquias)', 'sec'], ...['c', 's', 't', 'win', 'part'].flatMap(k => [['pz_' + k + '_pl', z(k).ic + ' ' + z(k).n + ' · PL', 'number'], ['pz_' + k + '_xp', 'XP de pase', 'number'], ['pz_' + k + '_rq', 'Reliquias', 'number']])];
 }
-function tVals(t) { const o = { title: '', game: '', emo: '🏆', fmt: 'solo', tmax: 5, mode: 'rondas', status: 'Borrador', start: '', regEnd: '', days: 3, cap: 16, seed: 'rank', bo: '3', boF: '5', stream: '', desc: '', rmimg: '0', ...(t || {}) }; o.start = t && t.start ? toLocal(t.start) : ''; o.regEnd = t && t.regEnd ? toLocal(t.regEnd) : '';['c', 's', 't', 'win', 'part'].forEach(k => { const z = tPz(t || {}, k);['pl', 'xp', 'rq'].forEach(f => o['pz_' + k + '_' + f] = +z[f] || 0) }); o.bo = String(o.bo); o.boF = String(o.boF); return o }
+function tVals(t) { const o = { title: '', game: '', emo: '🏆', fmt: 'solo', tmax: 5, nhp: 0, mode: 'rondas', status: 'Borrador', start: '', regEnd: '', days: 3, cap: 16, seed: 'rank', bo: '3', boF: '5', stream: '', desc: '', rmimg: '0', ...(t || {}) }; o.start = t && t.start ? toLocal(t.start) : ''; o.regEnd = t && t.regEnd ? toLocal(t.regEnd) : '';['c', 's', 't', 'win', 'part'].forEach(k => { const z = tPz(t || {}, k);['pl', 'xp', 'rq'].forEach(f => o['pz_' + k + '_' + f] = +z[f] || 0) }); o.bo = String(o.bo); o.boF = String(o.boF); return o }
 async function tSave(t, o, isNew) {
     if (!(o.title || '').trim()) return toast('Ponle nombre al torneo.');
     try { const u = (o._ups || {}).img; if (u) { const path = 'img/trn-' + Date.now() + (u.gif ? '.gif' : u.png ? '.png' : '.jpg'); await repoPut(path, u.b64, 'Portada de torneo'); if (t.img) repoDel(t.img); t.img = path } else if (o.rmimg === '1' && t.img) { repoDel(t.img); t.img = '' } } catch (e) { toast('No se pudo subir la portada (' + e.message + ').') }
     const pz = {};['c', 's', 't', 'win', 'part'].forEach(k => pz[k] = { pl: Math.max(0, +o['pz_' + k + '_pl'] || 0), xp: Math.max(0, +o['pz_' + k + '_xp'] || 0), rq: Math.max(0, +o['pz_' + k + '_rq'] || 0) });
-    Object.assign(t, { title: o.title.trim(), game: (o.game || '').trim(), emo: [...(o.emo || '🏆').trim()].slice(0, 2).join('') || '🏆', mode: o.mode === 'vivo' ? 'vivo' : 'rondas', status: o.status || 'Borrador', start: o.start ? new Date(o.start).getTime() : 0, regEnd: o.regEnd ? new Date(o.regEnd).getTime() : 0, days: Math.max(1, Math.min(30, +o.days || 3)), fmt: o.fmt === 'equipos' ? 'equipos' : 'solo', tmax: Math.max(1, Math.min(100, +o.tmax || 1)), cap: Math.max(2, Math.min(o.fmt === 'equipos' ? 200 : 32, +o.cap || 16)), seed: o.seed === 'azar' ? 'azar' : 'rank', bo: +o.bo || 3, boF: +o.boF || 5, stream: nurl(o.stream || ''), desc: o.desc || '', pz });
+    Object.assign(t, { title: o.title.trim(), game: (o.game || '').trim(), emo: [...(o.emo || '🏆').trim()].slice(0, 2).join('') || '🏆', mode: o.mode === 'vivo' ? 'vivo' : 'rondas', status: o.status || 'Borrador', start: o.start ? new Date(o.start).getTime() : 0, regEnd: o.regEnd ? new Date(o.regEnd).getTime() : 0, days: Math.max(1, Math.min(30, +o.days || 3)), fmt: o.fmt === 'equipos' ? 'equipos' : 'solo', tmax: Math.max(1, Math.min(100, +o.tmax || 1)), nhp: Math.max(0, Math.min(20, Math.round(+o.nhp || 0))), cap: Math.max(2, Math.min(o.fmt === 'equipos' ? 200 : 32, +o.cap || 16)), seed: o.seed === 'azar' ? 'azar' : 'rank', bo: +o.bo || 3, boF: +o.boF || 5, stream: nurl(o.stream || ''), desc: o.desc || '', pz });
     if (t.R && t.R.length && (t.P || []).some(id => tIsT(t) ? !tTM(id) : !tP(id))) toast('Cambiaste el formato con las llaves ya armadas: usa ↺ Rehacer llaves.');
     if (isNew) TRN().L.push(t); pend = (isNew ? 'Creó' : 'Editó') + ' el torneo «' + t.title + '»'; touch(); closeM(); S.tid = t.id; render(); tCast(t);
 }
@@ -202,7 +234,7 @@ Object.assign(act, {
             pend = 'Anotó resultado en el torneo «' + t.title + '»'; touch(); closeM(); render(); tCast(t)
         }); const f = $('#mform'); if (f && t.mode === 'vivo' && !m.w) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small secondary'; b.textContent = '🔴 Mandar al escenario'; b.onclick = () => { closeM(); act.tlive({ id: t.id, r, i }) }; f.querySelector('.row.mt') && f.querySelector('.row.mt').prepend(b) }
     },
-    tlive(e) { const t = tById(e.id); if (!t) return; const r = +e.r, i = +e.i, m = t.R[r][i]; t.live = [r, i]; m.sa = m.sa || 0; m.sb = m.sb || 0; pend = 'Puso en el escenario una partida del torneo «' + t.title + '»'; touch(); render(); tCast(t); window.scrollTo({ top: 0, behavior: 'smooth' }) },
+    tlive(e) { const t = tById(e.id); if (!t) return; const r = +e.r, i = +e.i, m = t.R[r][i]; t.live = [r, i]; t.fin = null; delete t._hs; m.sa = m.sa || 0; m.sb = m.sb || 0; pend = 'Puso en el escenario una partida del torneo «' + t.title + '»'; touch(); render(); tCast(t); window.scrollTo({ top: 0, behavior: 'smooth' }) },
     tpt(e) { const t = tById(e.id); if (!t || !t.live) return; const [r, i] = t.live, m = t.R[r][i], need = tNeed(t, r); if (e.s === 'a') m.sa = (m.sa || 0) + 1; else m.sb = (m.sb || 0) + 1; (t._hist = t._hist || []).push(e.s); if (m.sa >= need || m.sb >= need) { const w = m.sa > m.sb ? m.a : m.b; tWin(t, r, i, w); t.live = null; delete t._hist; toast('🏁 Gana ' + tNmT(w) + ' ' + Math.max(m.sa, m.sb) + '–' + Math.min(m.sa, m.sb)); const nx = tQueue(t)[0]; if (nx && t.status !== 'Finalizado') { t.live = [nx[0], nx[1]]; nx[2].sa = nx[2].sb = 0 } if (t.status === 'Finalizado') toast('🏆 ¡' + tNmT(w) + (tIsT(t) ? ' es el equipo campeón!' : ' es campeón!')) } pend = 'Marcador del torneo «' + t.title + '»'; touch(); render(); tCast(t) },
     tundo(e) { const t = tById(e.id); if (!t || !t.live) return; const [r, i] = t.live, m = t.R[r][i], h = t._hist || [], s = h.pop(); if (!s) return; if (s === 'a') m.sa = Math.max(0, m.sa - 1); else m.sb = Math.max(0, m.sb - 1); touch(); render(); tCast(t) },
     tteam(e) {
@@ -210,10 +242,11 @@ Object.assign(act, {
         const pool = (t.R && t.R.length) ? D.players.filter(p => !p.paused).map(p => p.id) : tPl(t), taken = new Set((t.TM || []).filter(m => m !== x).flatMap(m => m.P || []));
         const opts = pool.filter(id => !taken.has(id) && tP(id)).map(id => [id, tP(id).name]);
         const used = (t.TM || []).map(m => m.color), col = x ? x.color : (TCOL.find(c => !used.includes(c)) || TCOL[(t.TM || []).length % TCOL.length]);
-        openForm(x ? 'Editar equipo' : 'Nuevo equipo', [['name', 'Nombre del equipo*'], ['color', 'Color del equipo', 'color'], ['emo', 'Emoji o iniciales para su escudo (opcional)'], ['who', `Integrantes (máximo ${mx})${opts.length ? '' : ' · no hay inscritos libres'}`, 'checks', opts]], { name: x ? x.name : 'Equipo ' + ((t.TM || []).length + 1), color: col, emo: x ? x.emo || '' : '', who: x ? x.P || [] : [] }, o => {
+        openForm(x ? 'Editar equipo' : 'Nuevo equipo', [['name', 'Nombre del equipo*'], ['color', 'Color del equipo', 'color'], ['logo', 'Logo del equipo (PNG sin fondo de preferencia)', 'file', { max: 600 }], ...(x && x.logo ? [['rmlogo', 'Logo actual', 'select', [['0', 'Conservar'], ['1', 'Quitar']]]] : []), ['emo', 'Emoji o iniciales para su escudo (opcional)'], ['who', `Integrantes (máximo ${mx})${opts.length ? '' : ' · no hay inscritos libres'}`, 'checks', opts]], { name: x ? x.name : 'Equipo ' + ((t.TM || []).length + 1), color: col, emo: x ? x.emo || '' : '', who: x ? x.P || [] : [], rmlogo: '0' }, async o => {
             const nm = (o.name || '').trim(); if (!nm) return toast('Ponle nombre al equipo.'); const who = [].concat(o.who || []); if (who.length > mx) return toast(`Máximo ${mx} por equipo (marcaste ${who.length}).`);
             const c = /^#[0-9a-f]{6}$/i.test(o.color || '') ? o.color : col, em = [...(o.emo || '').trim()].slice(0, 3).join('');
-            if (x) Object.assign(x, { name: nm, color: c, emo: em, P: who }); else (t.TM = t.TM || []).push({ id: 'tm' + uid(), name: nm, color: c, emo: em, P: who });
+            let lg = x ? x.logo || '' : ''; try { const u = (o._ups || {}).logo; if (u) { const path = 'img/team-' + Date.now() + (u.gif ? '.gif' : u.png ? '.png' : '.jpg'); await repoPut(path, u.b64, 'Logo de equipo'); if (lg) repoDel(lg); lg = path } else if (o.rmlogo === '1' && lg) { repoDel(lg); lg = '' } } catch (er) { toast('No se pudo subir el logo (' + er.message + ').') }
+            if (x) Object.assign(x, { name: nm, color: c, emo: em, P: who, logo: lg }); else (t.TM = t.TM || []).push({ id: 'tm' + uid(), name: nm, color: c, emo: em, P: who, logo: lg });
             pend = (x ? 'Editó' : 'Creó') + ' el equipo «' + nm + '» del torneo «' + t.title + '»'; touch(); closeM(); render(); tCast(t)
         })
     },
@@ -224,6 +257,11 @@ Object.assign(act, {
         let left = 0; fr.forEach(id => { const L = t.TM.filter(x => (x.P || []).length < mx).sort((a, b) => (a.P || []).length - (b.P || []).length); if (!L.length) { left++; return } (L[0].P = L[0].P || []).push(id) });
         pend = 'Repartió equipos del torneo «' + t.title + '»'; touch(); render(); tCast(t); toast(left ? `Quedaron ${left} sin lugar: crea otro equipo o sube el máximo por equipo.` : '¡Equipos repartidos!')
     },
+    tvpt(e) { const t = tById(e.id); if (!t || !t.live) return; const [r, i] = t.live, m = t.R[r][i]; tvSnap(t, m); if (e.s === 'a') m.sa = (m.sa || 0) + 1; else m.sb = (m.sb || 0) + 1; tvCheck(t, r, i); pend = 'Marcador del torneo «' + t.title + '»'; touch(); render(); tCast(t) },
+    tvhit(e) { const t = tById(e.id); if (!t || !t.live) return; const [r, i] = t.live, m = t.R[r][i], hp = +t.nhp || 0; if (!hp) return; tvSnap(t, m); const k = e.s === 'a' ? 'ha' : 'hb'; m[k] = (m[k] || 0) + 1; if (m[k] >= hp) { if (e.s === 'a') m.sb = (m.sb || 0) + 1; else m.sa = (m.sa || 0) + 1; toast('💥 ¡Nexus de ' + tNmT(e.s === 'a' ? m.a : m.b) + ' destruido!'); m.ha = 0; m.hb = 0; tvCheck(t, r, i) } pend = 'Marcador del torneo «' + t.title + '»'; touch(); render(); tCast(t) },
+    tvundo(e) { const t = tById(e.id); if (!t || !t.live) return; const [r, i] = t.live, m = t.R[r][i], h = (t._hs || []).pop(); if (!h) return; Object.assign(m, h); touch(); render(); tCast(t) },
+    tvnext(e) { const t = tById(e.id); if (!t) return; const nx = tQueue(t)[0]; t.fin = null; if (nx) { t.live = [nx[0], nx[1]]; nx[2].sa = nx[2].sa || 0; nx[2].sb = nx[2].sb || 0 } pend = 'Siguiente partida del torneo «' + t.title + '»'; touch(); render(); tCast(t) },
+    tvclr(e) { const t = tById(e.id); if (!t) return; t.fin = null; touch(); render(); tCast(t) },
     tobs(e) { const t = tById(e.id); if (!t) return; sheetOpen(`<h3>📺 Vista para OBS</h3><p>Dos pantallas listas para transmitir. Ábrelas y en OBS agrega <b>Captura de ventana</b> de esa ventana: se actualizan al instante con lo que anotes aquí (déjala abierta).</p><div class="mg"><button class="btn small" data-a="tobsw" data-id="${t.id}" data-v="llave">🧩 Llaves completas</button><button class="btn small" data-a="tobsw" data-id="${t.id}" data-v="vs">⚔️ Quién contra quién</button></div><p class="subtle mt">También puedes usar <b>Fuente de navegador</b> con estos enlaces (muestra lo publicado y se refresca cada 15 s). Agrega <code>&bg=0</code> para fondo transparente:</p><input class="field" readonly value="${location.origin + location.pathname}?obs=${t.id}&v=llave"><input class="field mt" readonly value="${location.origin + location.pathname}?obs=${t.id}&v=vs">`) },
     tobsw(e) { const w = window.open(location.pathname + '?obs=' + e.id + '&v=' + e.v, 'nxobs-' + e.v, 'width=1280,height=720'); setTimeout(() => tCast(tById(e.id)), 1500); if (!w) toast('Tu navegador bloqueó la ventana. Permite ventanas emergentes para este sitio.') }
 });
