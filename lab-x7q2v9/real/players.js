@@ -18,7 +18,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D;
   const hist=feed.filter(f=>f.p===p.id).sort((a,b)=>b.at-a.at).map(f=>({t:f.t,bt:f.bt||'Desafío',pl:f.pl||0,at:f.at}));
   const stats=Object.fromEntries(CATS.map(c=>{const n=((ST.n||{})[p.id]||{})[c]||{d:0,r:0};return[c,{v:Math.round((((ST.T||{})[p.id]||{})[c]||0)*10)/10,d:n.d||0,r:n.r||0}]}));
   const tro=T(()=>W.rwOwned(p).filter(r=>r.type==='trofeo'&&!W.isSealed(p,r)).map(r=>({n:r.name,season:r.season||'',ic:r.img&&/^img\//.test(r.img)?`<img src="${X.url(r.img)}" alt="" style="height:38px">`:'🏆'})),[]);
-  const vids=(D.videos||[]).filter(v=>v.p===p.id).map(v=>({t:v.title,url:v.url,yt:T(()=>W.ytId(v.url),'')||'',s:v.s||D.season}));
+  const vids=(D.videos||[]).filter(v=>v.p===p.id).map(v=>({at:parseInt(String(v.id||'').slice(0,8),36)||0,t:v.title,url:v.url,yt:T(()=>W.ytId(v.url),'')||'',s:v.s||D.season}));
   const c=k=>T(()=>W.cos(p,k),null);
   const mar=c('marco'),bor=c('borde'),col=c('color'),emb=c('emblema'),fon=c('fondo'),efe=c('efecto');
   let pass={lv:0,pct:0,claim:0};if(own)T(()=>{const q=W.passXP(p);pass={lv:q.lv,pct:q.pct,claim:W.passCanClaim(p,q).length}});
@@ -28,6 +28,12 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D;
    sync:syncs.filter(y=>y.p===p.id).length,atm:+s.atm||0,bal:x.bal,ra:T(()=>W.raU(p),''),achs,titles,chal,hist,stats,tro,vids,
    pens:(D.pens||[]).filter(y=>y.p===p.id).map(y=>({v:y.v,why:y.why,at:y.at})),paused:!!p.paused,
    cos:{marco:mar?[mar.name,'neon']:null,borde:bor?[bor.name,'oro']:null,color:col?[col.name,/^#[0-9a-f]{6}$/i.test(col.v||'')?col.v:'#ff8ad8']:null,emblema:emb?[emb.name,String(emb.v||'✦').slice(0,2)]:null,fondo:fon?fon.name:null,efecto:efe?efe.name:null},
+   posts:(()=>{const L=[],mk=b=>{const m=String(b||'').toLowerCase();return['platino','oro','plata','bronce'].find(k=>m.includes(k))||'participacion'};
+    hist.forEach(f=>{const t=String(f.t||'').replace(/^Auto · /,'');L.push(/^Reto/i.test(t)?{k:'reto',at:f.at,t:t.replace(/^Reto:\s*/,''),pl:f.pl}:{k:/sincron/i.test(t+f.bt)?'sync':'desafio',at:f.at,t,m:mk(f.bt),pl:f.pl,season:''})});
+    T(()=>[...(D.grants||[]),...W.raGrants()],[]).filter(g=>g.p===p.id&&g.at).forEach(g=>{const a=(D.achs||[]).find(x=>x.id===g.a);if(a)L.push({k:'logro',at:g.at,t:a.name,d:X.strip(a.desc||''),rar:ren(a.rar),ic:icon(a),title:a.title||''})});
+    titles.filter(t=>t.at).forEach(t=>L.push({k:'titulo',at:t.at,t:t.n,rar:t.rar,from:t.from}));
+    vids.forEach((v,i)=>L.push({k:'video',at:+v.at||0,t:v.t,yt:v.yt,url:v.url}));
+    return L.sort((a,b)=>b.at-a.at)})(),
    fondoImg:T(()=>{const u=W.pfondo(p);return u?X.url(u):''},''),pass}});
  T(()=>{const o=W.avOwn(X.me.raw);if(o===true)Object.keys(RB.CAT).forEach(k=>RB.CAT[k].forEach((_,i)=>OWNX.add(k+':'+i)));else o.forEach(v=>OWNX.add(v))});
  PL=L;const qp=new URLSearchParams(location.search).get('p'),qq=qp&&L.find(x=>x.name===qp||x.id===qp);cur=qq?qq.id:(X.me&&X.me.id)||L[0].id;render();
