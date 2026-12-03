@@ -1,20 +1,34 @@
-// Players con datos reales
+// Perfil de jugadores con datos REALES (solo lectura)
 NXD.then(X=>{if(!X)return;const W=X.W,D=X.D;
- Object.assign(RK,{Recluta:['#4fd6b8',1],Rival:['#5aa9ff',2],Veterano:['#b57bff',3],'Élite':['#ff6bc6',4],Maestro:['#ff8a3d',5],Leyenda:['#ffc266',6]});
- const ach=p=>{try{const s=p.s;return W.allAch().filter(a=>W.has(p.raw,a,s)).map(a=>({n:a.name,r:a.rar})).concat((p.raw.hall||[]).map(h=>({n:h.name,r:h.rar})))}catch(e){return[]}};
- const L=X.players.map(p=>{const r=p.s.r||[],nx=Array.isArray(p.next)?p.next:null,fr=Array.isArray(p.from)?+p.from[0]:+p.from||0,span=nx?nx[0]-fr:0;
-  return{n:p.name,c:p.color,lv:p.lvl,xp:span>0?Math.max(0,Math.min(1,(p.xp-fr)/span)):1,xpTxt:`${p.xp} XP${nx?' · '+nx[1]+' en '+nx[0]:''}`,r:p.rank,t:p.title?[p.title,p.titleCol]:null,
-   pl:p.pl,plAll:p.plAll,md:p.medals,lg:p.ach,sy:p.sync,rw:r.filter(x=>/^Reto/.test(x.t||'')).length,tr:0,res:0,me:p.id===X.me.id?1:0,svg:p.svg,n2:p.s.n||{},ach:ach(p),prest:p.prest}});
- P.length=0;L.forEach(x=>P.push(x));cur=Math.max(0,P.findIndex(x=>x.me));
- $('lu').innerHTML='';
- const tot=document.querySelector('.cnt2');if(tot)tot.childNodes.forEach(n=>{if(n.nodeType===3&&/\/\s*8/.test(n.textContent))n.textContent=n.textContent.replace(/\/\s*8/,'/ '+P.length)});
- const os=show;window.show=function(){os();const p=P[cur];
-  $('xpl').textContent=p.xpTxt;
-  const d=[['PL temporada',p.pl,'total '+p.plAll],['Medallas',p.md],['Logros',p.lg],['Sincronías',p.sy],['Retos cumplidos',p.rw],['Prestigio',p.prest?['I','II','III','IV','V'][p.prest-1]||p.prest:'—']];
-  $('st').innerHTML=d.map(x=>`<div class="sr"><span>${x[0]}</span><b>${x[1]}${x[2]?`<em>(${x[2]})</em>`:''}</b></div>`).join('');
-  $('lc').textContent=p.ach.length+' obtenidos';
-  $('ag').innerHTML=p.ach.length?p.ach.map(a=>`<u style="--k:${X.RARC[a.r]||'#a3adb5'}" title="${esc(a.n)} · ${esc(a.r||'')}"><span>★</span></u>`).join(''):'<p style="grid-column:1/-1;color:var(--muted);font-size:12px">Todavía sin logros.</p>';
-  const n=p.n2;document.querySelector('#p-vit .vit').innerHTML=[['🏅',(n.platino||0),'Platino'],['🥇',(n.oro||0),'Oro'],['🥈',(n.plata||0),'Plata'],['🥉',(n.bronce||0),'Bronce'],['◈',p.sy,'Sincronías'],['⭐',p.lg,'Logros']].map(([i,v,t])=>`<div style="${v?'':'opacity:.3'}">${i}<small>${v} ${t}</small></div>`).join('');
-  // roster con avatares reales
-  document.querySelectorAll('#ros .rs').forEach(b=>{const q=P[+b.dataset.i];if(q&&q.svg)NXAV(b,q.svg)})};
- order();show()});
+ const T=(f,d)=>{try{const v=f();return v==null?d:v}catch(e){return d}};
+ const RKC={Recluta:'#4fd6b8',Rival:'#5aa9ff',Veterano:'#b57bff','Élite':'#73dbe4',Maestro:'#ff7772',Leyenda:'#ffc266'};
+ const ren=r=>r==='Reliquia'?'Anomalía':r||'Común';
+ const icon=a=>a&&a.icon?(/^img\//.test(a.icon)?`<img src="${X.url(a.icon)}" alt="" style="width:26px;height:26px;object-fit:contain">`:esc(String(a.icon).slice(0,4))):'🏅';
+ SEASON=D.season||SEASON;SLOGAN=D.slogan||'';
+ const cats=T(()=>W.stCats(),null);if(cats&&cats.length){CATS.length=0;cats.forEach(c=>CATS.push(c))}
+ const ST=T(()=>W.stTable(''),{T:{},n:{}});
+ const feed=T(()=>W.feed(),[]),syncs=T(()=>W.allSyncs(),[]);
+ const L=X.players.map(x=>{const p=x.raw,s=x.s,own=x.id===X.me.id;
+  const fr=Array.isArray(s.from)?+s.from[0]:+s.from||0;
+  const achs=T(()=>W.allAch().filter(a=>W.has(p,a,s)).map(a=>({n:a.name,d:X.strip(a.desc||''),rar:ren(a.rar),ic:icon(a),season:a.season||'',auto:!!a.auto,hall:false,title:a.title||''})),[])
+   .concat((p.hall||[]).map(h=>({n:h.name,d:X.strip(h.desc||''),rar:ren(h.rar),ic:icon(h),season:h.season||'',auto:false,hall:true,title:h.title||''})));
+  const titles=T(()=>W.owned(p).map(t=>({n:t.name,rar:ren(t.rar),from:t.from,season:t.season||'',at:t.at||0})),[]);
+  const eq=T(()=>W.eqt(p),null);
+  const chal=T(()=>W.pchal(p).map(e=>{const m=e.r?T(()=>W.mset(e.r),[e.r.m]):['participacion'];return{t:e.title,m:m.length?m:['participacion'],sy:!!e.sy,at:!!e.at,season:e.season||'',when:e.when||0,goals:e.goals||[],cat:e.c&&e.c.category||'—'}}),[]);
+  const hist=feed.filter(f=>f.p===p.id).sort((a,b)=>b.at-a.at).map(f=>({t:f.t,bt:f.bt||'Desafío',pl:f.pl||0,at:f.at}));
+  const stats=Object.fromEntries(CATS.map(c=>{const n=((ST.n||{})[p.id]||{})[c]||{d:0,r:0};return[c,{v:Math.round((((ST.T||{})[p.id]||{})[c]||0)*10)/10,d:n.d||0,r:n.r||0}]}));
+  const tro=T(()=>W.rwOwned(p).filter(r=>r.type==='trofeo'&&!W.isSealed(p,r)).map(r=>({n:r.name,season:r.season||'',ic:r.img&&/^img\//.test(r.img)?`<img src="${X.url(r.img)}" alt="" style="height:38px">`:'🏆'})),[]);
+  const vids=(D.videos||[]).filter(v=>v.p===p.id).map(v=>({t:v.title,url:v.url,yt:T(()=>W.ytId(v.url),'')||'',s:v.s||D.season}));
+  const c=k=>T(()=>W.cos(p,k),null);
+  const mar=c('marco'),bor=c('borde'),col=c('color'),emb=c('emblema'),fon=c('fondo'),efe=c('efecto');
+  let pass={lv:0,pct:0,claim:0};if(own)T(()=>{const q=W.passXP(p);pass={lv:q.lv,pct:q.pct,claim:W.passCanClaim(p,q).length}});
+  return{id:x.id,name:x.name,me:own,xp:x.xp,prest:x.prest,av:T(()=>W.avSt(p),RB.def(x.id)),col:x.color,
+   rk:{name:x.rank,c:RKC[x.rank]||'#73dbe4',from:fr,next:Array.isArray(s.next)?s.next:null,lvl:x.lvl},
+   title:eq?{n:eq.name,rar:ren(eq.rar)}:null,pl:x.pl,plAll:x.plAll,bonus:+p.bonus||0,n:{platino:0,oro:0,plata:0,bronce:0,participacion:0,...(s.n||{})},medals:x.medals,
+   sync:syncs.filter(y=>y.p===p.id).length,atm:+s.atm||0,bal:x.bal,ra:T(()=>W.raU(p),''),achs,titles,chal,hist,stats,tro,vids,
+   pens:(D.pens||[]).filter(y=>y.p===p.id).map(y=>({v:y.v,why:y.why,at:y.at})),paused:!!p.paused,
+   cos:{marco:mar?[mar.name,'neon']:null,borde:bor?[bor.name,'oro']:null,color:col?[col.name,/^#[0-9a-f]{6}$/i.test(col.v||'')?col.v:'#ff8ad8']:null,emblema:emb?[emb.name,String(emb.v||'✦').slice(0,2)]:null,fondo:fon?fon.name:null,efecto:efe?efe.name:null},
+   fondoImg:T(()=>{const u=W.pfondo(p);return u?X.url(u):''},''),pass}});
+ T(()=>{const o=W.avOwn(X.me.raw);if(o===true)Object.keys(RB.CAT).forEach(k=>RB.CAT[k].forEach((_,i)=>OWNX.add(k+':'+i)));else o.forEach(v=>OWNX.add(v))});
+ PL=L;cur=(X.me&&X.me.id)||L[0].id;render();
+});
