@@ -565,7 +565,7 @@ addEventListener('pointerdown',()=>SND.unlock(),{once:true});
  document.getElementById('nxbtn').onclick=e=>{e.stopPropagation();document.getElementById('nxnav').classList.toggle('on')};
  document.addEventListener('click',e=>{if(!e.target.closest('#nxnav'))document.getElementById('nxnav').classList.remove('on')});
  const N=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
- const MAP=[['pase de temporada','pase.html'],['desafios','desafios.html'],['retos','retos.html'],['torneos','torneos.html'],['rankings','rankings.html'],['videos','videos.html'],['jugadores','players.html'],['players','players.html'],['tienda','tienda.html'],['pase','pase.html'],['inicio','index.html'],['sitio','index.html'],['panel','admin.html'],['ajustes','admin.html']];
+ const MAP=[['pase de temporada','pase.html'],['desafios','desafios.html'],['retos','retos.html'],['torneos','torneos.html'],['rankings','rankings.html'],['videos','videos.html'],['jugadores','players.html'],['players','players.html'],['triunfos','triunfos.html'],['tienda','tienda.html'],['pase','pase.html'],['inicio','index.html'],['sitio','index.html'],['panel','admin.html'],['ajustes','admin.html']];
  const dest=t=>{t=N(t);for(const[k,u]of MAP)if(t===k||t.endsWith(' '+k)||t.startsWith(k+' '))return u;return null};
  const go=u=>{if(!u||u===here)return false;try{SND.open()}catch(_){}setTimeout(()=>location.href=u,140);return true};
  document.addEventListener('click',e=>{let el,u=null;

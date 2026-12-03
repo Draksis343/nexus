@@ -981,7 +981,7 @@ let PL=NAMES.map(([name,xp,me],idx)=>{const r=rng(name),n={platino:Math.floor(r(
   pens:name==='TheroggerxD'?[{v:10,why:'Evidencia incompleta',at:NOW-12*DAY}]:[],paused:name==='Akiaseru',
   cos:{marco:r()<.5?['Neón','neon']:null,borde:r()<.3?['Oro','oro']:null,color:r()<.5?['Ámbar','#ffc266']:null,emblema:r()<.5?['◆ Diamante','◆']:null,fondo:['Aurora','Nieve','Brasas',null][Math.floor(r()*4)],efecto:r()<.4?'Copos':null},
   pass:{lv:3+Math.floor(r()*6),pct:r()*100,claim:Math.floor(r()*3)}}});
-let ADMIN=false,cur=PL.find(p=>p.me).id,TAB='Resumen',SUB={col:'Logros',des:'Completados'},F={q:'',rar:'',typ:'',cq:'',cm:'',cy:'',cse:'',vs:'',n:24,cn:12,tq:'',tr:'',cmp:'',stR:''};
+let ADMIN=false,cur=(()=>{const q=new URLSearchParams(location.search).get('p'),f=q&&PL.find(p=>p.name===q||p.id===q);return(f||PL.find(p=>p.me)).id})(),TAB='Resumen',SUB={col:'Logros',des:'Completados'},F={q:'',rar:'',typ:'',cq:'',cm:'',cy:'',cse:'',vs:'',n:24,cn:12,tq:'',tr:'',cmp:'',stR:''};
 const P=()=>PL.find(p=>p.id===cur),ME=()=>PL.find(p=>p.me);
 const ord=()=>[...PL].sort((a,b)=>b.pl-a.pl);
 const posOf=p=>ord().indexOf(p)+1;
@@ -1257,7 +1257,7 @@ addEventListener('pointerdown',()=>SND.unlock(),{once:true});
  document.getElementById('nxbtn').onclick=e=>{e.stopPropagation();document.getElementById('nxnav').classList.toggle('on')};
  document.addEventListener('click',e=>{if(!e.target.closest('#nxnav'))document.getElementById('nxnav').classList.remove('on')});
  const N=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
- const MAP=[['pase de temporada','pase.html'],['desafios','desafios.html'],['retos','retos.html'],['torneos','torneos.html'],['rankings','rankings.html'],['videos','videos.html'],['jugadores','players.html'],['players','players.html'],['tienda','tienda.html'],['pase','pase.html'],['inicio','index.html'],['sitio','index.html'],['panel','admin.html'],['ajustes','admin.html']];
+ const MAP=[['pase de temporada','pase.html'],['desafios','desafios.html'],['retos','retos.html'],['torneos','torneos.html'],['rankings','rankings.html'],['videos','videos.html'],['jugadores','players.html'],['players','players.html'],['triunfos','triunfos.html'],['tienda','tienda.html'],['pase','pase.html'],['inicio','index.html'],['sitio','index.html'],['panel','admin.html'],['ajustes','admin.html']];
  const dest=t=>{t=N(t);for(const[k,u]of MAP)if(t===k||t.endsWith(' '+k)||t.startsWith(k+' '))return u;return null};
  const go=u=>{if(!u||u===here)return false;try{SND.open()}catch(_){}setTimeout(()=>location.href=u,140);return true};
  document.addEventListener('click',e=>{let el,u=null;
