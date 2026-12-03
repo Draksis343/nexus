@@ -435,6 +435,10 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
  .dbody{grid-template-columns:1fr;padding:0 14px 100px}
  .dx{top:14px;right:14px}
 }
+.tg2{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:4px}
+.pro{font:800 9px 'Fira Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;color:#111;background:var(--p);box-shadow:0 0 14px color-mix(in srgb,var(--p) 55%,transparent)}
+.dif{display:inline-flex;align-items:center;gap:4px;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--d);padding:2px 7px;border:1px solid color-mix(in srgb,var(--d) 55%,transparent);background:#0b0d10aa}
+.dif i{font-style:normal;color:#eef0ec}
 </style>
 </head>
 <body>
@@ -516,7 +520,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
  <nav class="tabs2">
   <button class="tb on" data-v="dest">★ Destacados <span class="c">PL ×2</span></button>
   <button class="tb" data-v="lib">Biblioteca <span class="c" id="nlib"></span></button>
-  <button class="tb" data-v="atem">∞ Atemporales</button>
+  <button class="tb" data-v="atem">∞ Protocolo Atemporal</button>
   <span class="sp"></span>
   <button class="tb alt">🏅 Logros</button>
   <button class="tb alt">🎮 Emuladores</button>
@@ -526,7 +530,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
   <div class="view on" id="v-dest"><div class="fz" id="fz"></div></div>
   <div class="view" id="v-lib">
    <div class="lbar"><label class="srch"><span>⌕</span><input id="q" placeholder="Buscar entre miles de juegos de RetroAchievements…"></label>
-    <select class="sel" id="ord"><option value="pop">Más jugados por la liga</option><option value="az">A → Z</option><option value="hard">Más difíciles</option><option value="mine">Mis juegos</option></select></div>
+    <select class="sel" id="ord"><option value="pop">Más jugados por la liga</option><option value="az">A → Z</option><option value="mine">Mis juegos</option></select></div>
    <div class="chips" id="chips"></div>
    <div class="grid" id="grid"></div>
    <button class="more2" id="more2">Cargar más juegos</button>
@@ -577,7 +581,12 @@ const ANAMES=['Primer paso','Sin rasguños','Coleccionista','Velocista','Jefe de
 const LIB=GAMES.map(([t,c,n],i)=>{const ach=[];const N=Math.min(28,Math.round(n/3)+6);for(let k=0;k<N;k++){const r=rnd(),tier=r<.5?0:r<.8?1:r<.95?2:3;ach.push({n:ANAMES[(k+i)%ANAMES.length]+(k>=ANAMES.length?' II':''),d:['Completa la primera zona','Termina un nivel sin recibir daño','Junta todos los objetos de un mundo','Termina en menos de 30 min','Derrota al jefe final','Encuentra la sala secreta'][k%6],t:tier,win:k===Math.floor(N*.6),got:rnd()<(i%4===0?.45:.08)})}
  const players=PL.filter(()=>rnd()<.25).map(p=>({p,pl:Math.round(rnd()*30)}));const pts=ach.reduce((s,a)=>s+[5,10,25,50][a.t],0);
  return {id:i,t,c,ach,players,pts,hard:ach.filter(a=>a.t>=2).length/ach.length,g:`linear-gradient(135deg,${CON[c][0]}55,#0b0d10 70%),repeating-linear-gradient(45deg,#ffffff06 0 2px,transparent 2px 12px),#11161a`}});
-const FEAT=[{g:0,end:'31 dic',my:2},{g:26,end:'20 dic',my:1},{g:20,end:'31 dic',my:0},{g:13,end:'14 dic',my:3}];
+const FEAT=[{g:0,end:'31 dic',my:2,dif:'Extrema',pro:'nexus'},{g:26,end:'20 dic',my:1,dif:'Difícil',pro:'anom',cup:[3,5]},{g:20,end:'31 dic',my:0,dif:'Normal'},{g:13,end:'14 dic',my:3,dif:'Difícil'}];
+// Protocolos: variedades especiales de desafío (ya no son rarezas)
+const PROTO={nexus:['◆ Protocolo Nexus','#ffc266','Toda la temporada'],anom:['⚠ Anomalía','#ff5c8a','Cupo limitado'],atem:['∞ Protocolo Atemporal','#4fd6b8','Sin fecha límite']};
+const DIFC={Fácil:'#4fd6b8',Normal:'#73dbe4',Medio:'#73dbe4',Difícil:'#ffc266',Extrema:'#ff7772'};
+const proTag=k=>{const p=PROTO[k];return p?`<span class="pro" style="--p:${p[1]}">${p[0]}</span>`:''};
+const difTag=d=>d?`<span class="dif" style="--d:${DIFC[d]||'#a3adb5'}">${'▮'.repeat({Fácil:1,Normal:2,Medio:2,Difícil:3,Extrema:4}[d]||1)}<i>${d}</i></span>`:'';
 const MED=[['Bronce','#cd8f5a','Pasarte el juego','win'],['Plata','#c9d1d8','40% de los puntos del juego',.4],['Oro','#ffc266','75% de los puntos del juego',.75],['Platino','#9fe7ef','Maestría: el 100% (opcional)',1]];
 const MPL=[10,20,35,50];
 
@@ -586,8 +595,8 @@ const cover=(g,cls='')=>`<div class="cv cvg ${cls}" style="--g:${g.g}"><span>${e
 
 // ---------------- DESTACADOS ----------------
 function drawFeat(){$('fz').innerHTML=FEAT.map((f,i)=>{const g=LIB[f.g];return `<button class="fs" data-g="${g.id}" data-f="1" data-i="${i}">${cover(g)}<div class="tint"></div>
- <div class="lbl"><span class="x2">★ PL ×2 · MEDALLAS</span><div class="tt">${esc(g.t)}</div><div class="gm">${CON[g.c][1]} · ${g.ach.length} logros</div>
- <div class="md">${MED.map((m,k)=>`<u style="--mc:${m[1]}" class="${k<f.my?'on':''}"></u>`).join('')}</div><div class="tl">Termina el ${f.end}</div></div></button>`}).join('');
+ <div class="lbl"><div class="tg2">${proTag(f.pro)}${difTag(f.dif)}</div><div class="tt">${esc(g.t)}</div><div class="gm">${CON[g.c][1]} · ${g.ach.length} logros</div>
+ <div class="md">${MED.map((m,k)=>`<u style="--mc:${m[1]}" class="${k<f.my?'on':''}"></u>`).join('')}</div><div class="tl">${f.pro==='anom'?`Quedan ${f.cup[0]} de ${f.cup[1]} cupos · `:f.pro==='nexus'?'Toda la temporada · ':''}Termina el ${f.end}</div></div></button>`}).join('');
  bindOpen($('fz'))}
 
 // ---------------- BIBLIOTECA ----------------
@@ -599,13 +608,13 @@ function drawLib(){const q=$('q').value.trim().toLowerCase(),o=$('ord').value;
  if(o==='az')L.sort((a,b)=>a.t.localeCompare(b.t));else if(o==='hard')L.sort((a,b)=>b.hard-a.hard);else if(o==='mine')L=L.filter(g=>g.ach.some(a=>a.got));else L.sort((a,b)=>b.players.length-a.players.length);
  const isF=g=>FEAT.some(f=>f.g===g.id);
  $('grid').innerHTML=L.slice(0,SHOW).map(g=>{const got=g.ach.filter(a=>a.got).length;return `<button class="gc" data-g="${g.id}">${cover(g)}<span class="cs" style="--k:${CON[g.c][0]}">${CON[g.c][1]}</span>${isF(g)?'<span class="ft">★ ×2</span>':''}
-  <div class="bd"><b>${esc(g.t)}</b><div class="mt2"><span>${g.ach.length} logros</span><em>${'◆'.repeat(1+Math.round(g.hard*6))}</em></div>${got?`<div class="pg"><i style="width:${100*got/g.ach.length}%"></i></div>`:''}${g.players.length?`<div class="lg">${g.players.slice(0,4).map(x=>`<u title="${esc(x.p)}">${esc(x.p.slice(0,2).toUpperCase())}</u>`).join('')}</div>`:''}</div></button>`}).join('')||'<p style="color:var(--muted)">No se encontró ningún juego. En el sitio buscaría en todo el catálogo de RetroAchievements.</p>';
+  <div class="bd"><b>${esc(g.t)}</b><div class="mt2"><span>${g.ach.length} logros</span></div>${got?`<div class="pg"><i style="width:${100*got/g.ach.length}%"></i></div>`:''}${g.players.length?`<div class="lg">${g.players.slice(0,4).map(x=>`<u title="${esc(x.p)}">${esc(x.p.slice(0,2).toUpperCase())}</u>`).join('')}</div>`:''}</div></button>`}).join('')||'<p style="color:var(--muted)">No se encontró ningún juego. En el sitio buscaría en todo el catálogo de RetroAchievements.</p>';
  $('more2').style.display=L.length>SHOW?'block':'none';bindOpen($('grid'))}
 $('q').oninput=()=>{SHOW=18;drawLib()};$('ord').onchange=()=>{drawLib();SND.tick()};$('more2').onclick=()=>{SHOW+=18;drawLib();SND.tick()};
 $('nlib').textContent='10 000+';
 
 // ---------------- ATEMPORALES ----------------
-$('atl').innerHTML=[['EL PODER DEL GARROTE','Golpea con estilo','Sin fecha límite · Medalla Atemporal'],['Maratón retro','Termina 10 juegos de la Biblioteca en toda la temporada','Progreso: 3 / 10']].map(a=>`<button class="atc"><span class="sy">∞</span><div><b>${a[0]}</b><p style="margin:2px 0 0;color:var(--muted);font-size:12px">${a[1]}</p><small style="color:#4fd6b8;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.14em">${a[2]}</small></div></button>`).join('');
+$('atl').innerHTML=`<p style="margin:0 0 4px;color:#cfd6da;font-size:13px">Los <b style="color:#4fd6b8">Protocolos Atemporales</b> no tienen fecha límite y son de dificultad elevada. Dan su propia medalla Atemporal.</p>`+[['EL PODER DEL GARROTE','Golpea con estilo','Sin fecha límite · Medalla Atemporal','Difícil'],['Maratón retro','Termina 10 juegos de la Biblioteca en toda la temporada','Progreso: 3 / 10','Extrema']].map(a=>`<button class="atc"><span class="sy">∞</span><div><div class="tg2">${proTag('atem')}${difTag(a[3])}</div><b>${a[0]}</b><p style="margin:2px 0 0;color:var(--muted);font-size:12px">${a[1]}</p><small style="color:#4fd6b8;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.14em">${a[2]}</small></div></button>`).join('');
 
 // ---------------- DETALLE ----------------
 function openGame(id,feat){const g=LIB[id],f=FEAT.find(x=>x.g===id),F=feat||!!f,mult=F?2:1,got=g.ach.filter(a=>a.got),myPts=got.reduce((s,a)=>s+[5,10,25,50][a.t],0),pc=myPts/g.pts,win=g.ach.find(a=>a.win);
