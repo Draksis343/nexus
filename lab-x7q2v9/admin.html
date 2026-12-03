@@ -231,6 +231,14 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/*NXSB*/
+*{scrollbar-width:thin;scrollbar-color:#ffc26688 #0b0d10}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#0b0d10;border-left:1px solid #1c2228}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffc266aa,#73dbe488);border:2px solid #0b0d10;border-radius:0}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffc266,#73dbe4)}
+::-webkit-scrollbar-corner{background:#0b0d10}
+
 :root{--fs:1;--dsk:-16deg}
 body.big{--fs:1.15}body.huge{--fs:1.3}
 body.hc{--line:#8a96a0;--muted:#d5dce3}
@@ -384,14 +392,18 @@ body.calm .scene{display:none}
  .ad-pub{left:8px;right:8px;bottom:84px;flex-wrap:wrap}.ad-pub span{flex-basis:100%;order:-1}
  .ad-a11y{position:fixed;left:14px;right:14px;top:70px;width:auto}
 }
-</style>
-<style>/*NXSB*/
-*{scrollbar-width:thin;scrollbar-color:#ffc26688 #0b0d10}
-::-webkit-scrollbar{width:8px;height:8px}
-::-webkit-scrollbar-track{background:#0b0d10;border-left:1px solid #1c2228}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffc266aa,#73dbe488);border:2px solid #0b0d10;border-radius:0}
-::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffc266,#73dbe4)}
-::-webkit-scrollbar-corner{background:#0b0d10}
+.vrow .vth{width:72px;height:40px;flex:none;display:grid;place-items:center;background:#0b0d10;border:1px solid var(--line);overflow:hidden;color:var(--muted)}
+.vrow .vth img{width:100%;height:100%;object-fit:cover}
+.vtg{display:inline-block;padding:1px 7px;margin-right:4px;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--k);border:1px solid color-mix(in srgb,var(--k) 55%,transparent)}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vchip{border:1px solid var(--line);background:#0b0d10;color:var(--muted);cursor:pointer;font:700 12px 'Fira Sans',sans-serif;padding:7px 11px}
+.vchip.on{color:var(--k,var(--amber));border-color:var(--k,var(--amber));background:color-mix(in srgb,var(--k,var(--amber)) 14%,transparent)}
+.vprev{display:flex;align-items:center;gap:12px;margin:-4px 0 12px;font-size:12px;color:var(--teal)}
+.vprev img{width:160px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
+.vprev .bad{color:var(--red)}
+.vck{display:flex!important;align-items:center;gap:10px;cursor:pointer}
+.fl.vck input{width:18px;height:18px;flex:none;padding:0;accent-color:var(--amber)}
+.fl.vck span{margin:0!important;font-weight:600}
 </style>
 </head>
 <body>
@@ -560,7 +572,7 @@ const IT=[
  ['noticias','comunicacion','📰','Noticias y avisos del inicio','Lo que aparece en Novedades al entrar.','noticias novedades avisos inicio','list','3 publicadas'],
  ['encuestas','comunicacion','🗳️','Encuestas','Preguntas con votación para la liga.','encuesta votacion','list','1 activa'],
  ['push','comunicacion','📣','Enviar aviso al celular','Notificación para todos los que instalaron el sitio.','push notificacion celular aviso','form',''],
- ['videos','comunicacion','🎬','Videos','Agrega, aprueba o quita videos de la sección.','videos youtube','list','12 videos'],
+ ['videos','comunicacion','🎬','Videos','Comparte videos a mano y ponles etiqueta (desafío, reto, torneo, evento…).','videos youtube etiqueta compartir','list','12 videos'],
  ['hist','comunicacion','📜','Historial de actividad','Lo que pasó en la liga, en orden.','historial actividad','list',''],
  // economía
  ['shopon','economia','👁️','Abrir la tienda','Mientras esté cerrada solo tú la ves.','tienda abrir cerrar','toggle',false],
@@ -610,6 +622,34 @@ const FORMS={
  nuevod:[['Juego','text',''],['Misión','textarea',''],['Objetivo de bronce','text',''],['Objetivo de plata','text',''],['Objetivo de oro','text',''],['Rareza','select','Normal',null,['Normal','Rara','Épica','Nexus','Reliquia']],['Cierra','date','']],
  nuevol:[['Nombre del logro','text',''],['Descripción','textarea',''],['Rareza','select','Común',null,['Común','Rara','Épica','Nexus']],['Emblema','select','Elegir de la Forja…',null,['Elegir de la Forja…','Pirata','Cazador','Leyenda','Sincronía']],['Recompensa','select','5 Reliquias',null,['5 Reliquias','Título','Cosmético','Nada']]],
 };
+
+// ================= videos (compartir a mano con etiqueta) =================
+const VTAG=[['Desafío','💠','#73dbe4'],['Reto','⚔️','#ff7772'],['Torneo','🏆','#ffc266'],['Evento','🎉','#b57bff'],['Otro','🎬','#a3adb5']];
+const VPL=['Draksis','DarkPlayer','Elramasan','TheroggerxD','Itzy0w0','Akiaseru','PAROXTINE','Shadoms'];
+let VID=[{t:'Destruye el Nexus · Semifinal',u:'https://youtu.be/PDzpivIcYQI',tag:'Torneo',p:['Draksis','DarkPlayer'],rel:'Destruye el Nexus',auto:0},
+ {t:'Reto: Pepsiman · Draksis reta a DarkPlayer',u:'https://youtu.be/kVZPLVzn3NI',tag:'Reto',p:['Draksis'],rel:'',auto:1},
+ {t:'Reto: Plantas vz Zombies · Itzy0w0 reta a Draksis',u:'https://youtu.be/FF5uZ8jZbJ4',tag:'Reto',p:['Itzy0w0'],rel:'',auto:1}];
+const ytid=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
+const vtag=t=>{const g=VTAG.find(x=>x[0]===t)||VTAG[4];return`<span class="vtg" style="--k:${g[2]}">${g[1]} ${esc(t)}</span>`};
+function vidBody(){return`<div class="ad-list">${VID.map((v,i)=>{const y=ytid(v.u);return`<div class="ad-row vrow"><span class="vth">${y?`<img src="https://img.youtube.com/vi/${y}/mqdefault.jpg" alt="">`:'▶'}</span><div class="t"><b>${esc(v.t)}</b><p>${vtag(v.tag)} ${esc(v.p.join(', '))}${v.rel?' · '+esc(v.rel):''}${v.auto?' · <i>subido desde un reto</i>':''}</p></div><button class="bt" data-ve="${i}">Editar</button><button class="bt r" data-vd="${i}" title="Quitar">✕</button></div>`}).join('')}</div><button class="bt y" id="vadd" style="margin-top:12px">＋ Compartir video</button>`}
+function vidForm(i){const v=i!=null?VID[i]:{t:'',u:'',tag:'Torneo',p:[],rel:'',hi:0};
+ $('dwb').innerHTML=`<div class="crumb">📰 Noticias y avisos › 🎬 Videos</div><h3>${i!=null?'✏️ Editar video':'🎬 Compartir video'}</h3><div class="help">💡 Pega el enlace de YouTube, elige la etiqueta y listo: aparecerá en la sección Videos, en la pestaña de esa etiqueta y en el canal de los jugadores que marques.</div>
+ <label class="fl"><span>Enlace de YouTube</span><input id="vu" value="${esc(v.u)}" placeholder="https://youtu.be/…"></label>
+ <div class="vprev" id="vpv"></div>
+ <label class="fl"><span>Título</span><input id="vt" value="${esc(v.t)}" placeholder="Vacío = se toma el título de YouTube"></label>
+ <div class="fl"><span>Etiqueta</span><div class="vchips" id="vtg">${VTAG.map(g=>`<button type="button" class="vchip${g[0]===v.tag?' on':''}" data-t="${g[0]}" style="--k:${g[2]}">${g[1]} ${g[0]}</button>`).join('')}</div></div>
+ <label class="fl"><span>Relacionado con (opcional)</span><select id="vr"><option value="">Nada en particular</option><optgroup label="Torneos"><option${v.rel==='Destruye el Nexus'?' selected':''}>Destruye el Nexus</option><option>Copa Geometry</option></optgroup><optgroup label="Desafíos"><option>La caída del Covenant</option><option>Biome Spiral Parkour</option></optgroup><optgroup label="Eventos"><option>WinterFest</option></optgroup></select><small>Si eliges un torneo o desafío, el video también se ve dentro de su ficha.</small></label>
+ <div class="fl"><span>Jugadores que salen</span><div class="vchips" id="vps">${VPL.map(n=>`<button type="button" class="vchip${v.p.includes(n)?' on':''}" data-p="${n}">${n}</button>`).join('')}</div><small>Se agrega a su canal. Puedes marcar varios.</small></div>
+ <label class="fl"><span>Temporada</span><select id="vs"><option>¿Invierno o infierno? (actual)</option><option>Temporada 0 · Protocolo Zero</option></select></label>
+ <label class="fl vck"><input type="checkbox" id="vhi"${v.hi?' checked':''}> <span>Ponerlo de portada en Videos (el más grande arriba)</span></label>
+ <div class="ad-dwf"><button class="bt" id="vback">← Volver</button><button class="bt y" id="vsave">${i!=null?'Guardar':'Compartir'}</button></div>`;
+ const pv=()=>{const y=ytid($('vu').value);$('vpv').innerHTML=y?`<img src="https://img.youtube.com/vi/${y}/mqdefault.jpg" alt=""><span>✓ Video de YouTube reconocido</span>`:$('vu').value?'<span class="bad">No parece un enlace de YouTube</span>':''};$('vu').oninput=pv;pv();
+ $('vtg').querySelectorAll('.vchip').forEach(b=>b.onclick=()=>{$('vtg').querySelectorAll('.vchip').forEach(x=>x.classList.toggle('on',x===b))});
+ $('vps').querySelectorAll('.vchip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+ $('vback').onclick=()=>open('videos');
+ $('vsave').onclick=()=>{const u=$('vu').value.trim();if(!ytid(u)){toast('Pega un enlace de YouTube válido');$('vu').focus();return}
+  const o={u,t:$('vt').value.trim()||'Video de YouTube',tag:($('vtg').querySelector('.on')||{}).dataset?.t||'Otro',p:[...$('vps').querySelectorAll('.on')].map(b=>b.dataset.p),rel:$('vr').value,hi:$('vhi').checked,auto:0};
+  if(i!=null)VID[i]={...VID[i],...o};else VID.unshift(o);change((i!=null?'Editó el video «':'Compartió el video «')+o.t+'»');open('videos')}}
 // ================= estado =================
 let CUR='inicio',PINS=new Set(['nuevod','push','calif']),RECENT=[],CHG=[];
 const TOG={retoson:true,trnon:true,shopon:false,misiones:false,musicaon:true,evento:true};
@@ -655,12 +695,14 @@ function open(id){const x=BY[id];if(!x)return;RECENT=[id,...RECENT.filter(r=>r!=
  let body;
  if(x.t==='danger')body=`<div class="help" style="border-color:var(--red);background:#ff77720f">⚠ ${esc(x.d)}<br><br>Para confirmar escribe <b>${id==='cerrar'?'CERRAR':'BORRAR'}</b> abajo.</div><label class="fl"><span>Confirmación</span><input id="cfm" autocomplete="off"></label>`;
  else if(F)body=F.map(([l,t,v,h,opts],i)=>`<label class="fl"><span>${esc(l)}</span>${t==='textarea'?`<textarea rows="3">${esc(v)}</textarea>`:t==='select'?`<select>${opts.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input type="${t}" value="${esc(v)}">`}${h?`<small>${esc(h)}</small>`:''}</label>`).join('');
+ else if(id==='videos')body=vidBody();
  else if(x.t==='list')body=`<div class="ad-list">${Array.from({length:4},(_,i)=>`<div class="ad-row"><span class="ic">${x.ic}</span><div class="t"><b>Elemento ${i+1}</b><p>Ejemplo de cómo se ve la lista de «${esc(x.n)}».</p></div><button class="bt">Editar</button></div>`).join('')}</div><button class="bt y" style="margin-top:12px">＋ Agregar</button>`;
  else body=`<p class="ad-lead">Aquí va el formulario de «${esc(x.n)}», con los mismos campos que hoy tiene el sitio.</p>`;
  $('dwb').innerHTML=`<div class="crumb">${c[1]} ${c[2]}</div><h3>${x.ic} ${esc(x.n)}</h3><div class="help">💡 ${esc(x.d)}</div>${body}
  <div class="ad-dwf"><button class="bt" data-x>Cancelar</button>${x.t==='danger'?`<button class="bt r" id="dsave">${esc(x.n)}</button>`:`<button class="bt y" id="dsave">Guardar</button>`}</div>`;
  $('dw').classList.add('on');$('dw').setAttribute('aria-hidden','false');setTimeout(()=>{const f=$('dwb').querySelector('input,select,textarea,button');f&&f.focus()},60);
  $('dwb').querySelector('[data-x]').onclick=close;
+ if(id==='videos'){$('vadd').onclick=()=>vidForm();$('dwb').querySelectorAll('[data-ve]').forEach(b=>b.onclick=()=>vidForm(+b.dataset.ve));$('dwb').querySelectorAll('[data-vd]').forEach(b=>b.onclick=()=>{const v=VID.splice(+b.dataset.vd,1)[0];change('Quitó el video «'+v.t+'»');open('videos')})}
  $('dsave').onclick=()=>{if(x.t==='danger'){const v=($('cfm').value||'').trim().toUpperCase();if(v!==(id==='cerrar'?'CERRAR':'BORRAR')){toast('Escribe la palabra para confirmar');$('cfm').focus();return}}close();change(x.t==='danger'?x.n:'Editó «'+x.n+'»');main()}}
 function close(){$('dw').classList.remove('on');$('dw').setAttribute('aria-hidden','true');try{SND.close()}catch(e){}lastFocus&&lastFocus.focus&&lastFocus.focus()}
 $('dw').onclick=e=>{if(e.target===$('dw'))close()};
@@ -743,7 +785,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="real/admin.js?v=1796331585"></script>
+<script src="real/admin.js?v=1796331812"></script>
 <!-- ===== Navegación del paquete de prototipos ===== -->
 <style>
 #nxnav{position:fixed;left:14px;bottom:14px;z-index:99990;font-family:'Fira Sans',sans-serif}
