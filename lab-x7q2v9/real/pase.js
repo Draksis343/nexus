@@ -1,13 +1,13 @@
 // Pase de temporada con datos reales: recompensas, tu XP, lo que ya reclamaste, misiones y XP por actividad.
 NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,P=W.PS?W.PS():D.pass;if(!P||!(P.rewards||[]).length)return;
  const N=Math.max(1,+P.levels||10),per=Math.max(1,+P.per||150),k=PER/per;
- const RT={reliquias:'Reliquia',titulo:'Título'},GT={emblema:'insignia',titulo:'titulo',insignia:'insignia'};
+ const RT={reliquias:'Reliquia',titulo:'Título'},GT={emblema:'insignia',titulo:'titulo',insignia:'insignia',trofeo:'insignia'};
  const byLv={};(P.rewards||[]).forEach(r=>{const lv=W.rlv?W.rlv(r):+r.lv;(byLv[lv]=byLv[lv]||[]).push(r)});
  const tro=(byLv[N]||[]).find(r=>r.type==='trofeo');
  LV.length=0;for(let lv=1;lv<=N;lv++){const L=(byLv[lv]||[]).filter(r=>!(lv===N&&r===tro));const r=lv===N&&tro?tro:L[0];
   if(!r){LV.push({t:'insignia',n:'—',r:'Común',d:'Sin recompensa en este nivel.',ids:[]});continue}
   const extra=lv===N&&tro?L:L.slice(1);
-  LV.push({t:GT[r.type]||(G[r.type]?r.type:'insignia'),n:r.type==='reliquias'?(r.v||'')+' Reliquias':r.name,r:RC[r.rar]?r.rar:'Rara',d:(r.desc||'')+(extra.length?` + ${extra.map(e=>e.name).join(', ')}`:''),fin:lv===N?1:0,ids:[r,...extra].map(x=>x.id)})}
+  LV.push({t:GT[r.type]||(G[r.type]?r.type:'insignia'),n:r.type==='reliquias'?(r.v||'')+' Reliquias':r.name,_tro:r.type==='trofeo',r:RC[r.rar]?r.rar:'Rara',d:(r.desc||'')+(extra.length?` + ${extra.map(e=>e.name).join(', ')}`:''),fin:lv===N?1:0,ids:[r,...extra].map(x=>x.id)})}
  let q={xp:0,lv:0};try{q=W.passXP(X.me.raw)}catch(e){}
  XP=Math.round(q.xp*k);REL=X.me.bal;$('reln').textContent=REL;
  CL=new Set();LV.forEach((x,i)=>{if(x.ids.length&&x.ids.every(id=>{try{return W.passHas(X.me.id,id)}catch(e){return false}}))CL.add(i)});
