@@ -19,7 +19,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,now=Date.now();
  const og=openGame;window.openGame=function(id,feat){const g=LIB[id];og(id,feat||!!g.real);if(!g.real)return;const c=g.real;$('det').querySelectorAll('.ach .win').forEach(e=>e.remove());
   const mi=Math.max(-1,...mine(c).map(medIdx)),ms=$('det').querySelector('.ms');
   if(ms){ms.innerHTML=MK.map((k,i)=>{const t=c['ob_'+k];if(!t)return'';return`<div class="mrow${i<=mi?' on':''}" style="--mc:${MED[i][1]}"><div class="gm2"></div><div><b>${MED[i][0]}</b><p>${esc(X.strip(t))}</p></div><em>+${(W.MED&&W.MED[k]?W.MED[k].pl:MPL[i])+(c.rarity==='Nexus'?' +'+(+c.bonus||0):'')} PL</em></div>`}).join('');
-   const h=ms.parentElement.querySelector('h3');if(h)h.innerHTML=`Medallas del desafío <small>${esc({Nexus:'Protocolo Nexus',Reliquia:'Anomalía',Atemporal:'Protocolo Atemporal'}[c.rarity]||'Desafío')} · ${esc(c.difficulty||'')}</small>`;
+   const h=ms.parentElement.querySelector('h3');if(h)h.innerHTML=`Medallas del desafío <small>${esc({Nexus:'Protocolo Nexus',Reliquia:'Anomalía',Atemporal:'Atemporal'}[c.rarity]||'Desafío')} · ${esc(c.difficulty||'')}</small>`;
    ms.parentElement.querySelectorAll('.ptb,.ptl').forEach(e=>e.remove());
    ms.parentElement.insertAdjacentHTML('afterend',`<section class="pnl"><h3>Misión <small>${esc(c.mode||'')} · ${esc(c.category||'')}</small></h3><div style="color:#cfd6da;font-size:13px;line-height:1.5">${X.strip(c.desc)}</div>${c.rules?`<p style="color:var(--muted);font-size:12px;margin:10px 0 0"><b>Reglas:</b> ${esc(X.strip(c.rules))}</p>`:''}</section>`)}
   const rows=(D.results||[]).filter(r=>r.c===c.id).map(r=>`<span>${esc(X.pname(r.p))} <em>${(W.MED&&W.MED[r.m]?W.MED[r.m].n:r.m)}</em></span>`).join('');

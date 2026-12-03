@@ -231,6 +231,14 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/*NXSB*/
+*{scrollbar-width:thin;scrollbar-color:#ffc26688 #0b0d10}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#0b0d10;border-left:1px solid #1c2228}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffc266aa,#73dbe488);border:2px solid #0b0d10;border-radius:0}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffc266,#73dbe4)}
+::-webkit-scrollbar-corner{background:#0b0d10}
+
 /* ================== DESAFÍOS ================== */
 :root{--dsk:-16deg;--c1:#a3adb5;--c2:#5aa9ff;--c3:#b57bff;--c4:#ff9f43;--gold:#d9b95b}
 .ui2{position:fixed;inset:0;z-index:4;display:grid;grid-template-columns:1fr 340px;grid-template-rows:auto auto 1fr;gap:0 26px;padding:26px 40px 22px}
@@ -583,7 +591,7 @@ const LIB=GAMES.map(([t,c,n],i)=>{const ach=[];const N=Math.min(28,Math.round(n/
  return {id:i,t,c,ach,players,pts,hard:ach.filter(a=>a.t>=2).length/ach.length,g:`linear-gradient(135deg,${CON[c][0]}55,#0b0d10 70%),repeating-linear-gradient(45deg,#ffffff06 0 2px,transparent 2px 12px),#11161a`}});
 const FEAT=[{g:0,end:'31 dic',my:2,dif:'Extrema',pro:'nexus'},{g:26,end:'20 dic',my:1,dif:'Difícil',pro:'anom',cup:[3,5]},{g:20,end:'31 dic',my:0,dif:'Normal'},{g:13,end:'14 dic',my:3,dif:'Difícil'}];
 // Protocolos: variedades especiales de desafío (ya no son rarezas)
-const PROTO={nexus:['◆ Protocolo Nexus','#ffc266','Toda la temporada'],anom:['⚠ Anomalía','#ff5c8a','Cupo limitado'],atem:['∞ Protocolo Atemporal','#4fd6b8','Sin fecha límite']};
+const PROTO={nexus:['◆ Protocolo Nexus','#ffc266','Toda la temporada'],anom:['⚠ Anomalía','#ff5c8a','Cupo limitado'],atem:['∞ Atemporal','#4fd6b8','Sin fecha límite']};
 const DIFC={Fácil:'#4fd6b8',Normal:'#73dbe4',Medio:'#73dbe4',Difícil:'#ffc266',Extrema:'#ff7772'};
 const proTag=k=>{const p=PROTO[k];return p?`<span class="pro" style="--p:${p[1]}">${p[0]}</span>`:''};
 const difTag=d=>d?`<span class="dif" style="--d:${DIFC[d]||'#a3adb5'}">${'▮'.repeat({Fácil:1,Normal:2,Medio:2,Difícil:3,Extrema:4}[d]||1)}<i>${d}</i></span>`:'';
