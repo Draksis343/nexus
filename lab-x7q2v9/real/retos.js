@@ -1,0 +1,27 @@
+// Retos con datos reales: ronda actual e historial salen del sitio.
+// Si no hay retos en curso, «Mis retos» conserva los dos ejemplos y lo avisa.
+NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const MK={participacion:'Participación',bronce:'Bronce',plata:'Plata',oro:'Oro',platino:'Platino'};
+ const ini=n=>esc(String(n||'?').slice(0,2).toUpperCase());
+ const rd=D.rounds||{},cur=+rd.cur||0,tot=+rd.total||0;
+ const rc=document.querySelector('.rchip');if(rc)rc.innerHTML=tot?`<b>RONDA ${cur}</b><small>de ${tot} · esta temporada</small>`:`<b>SIN RONDAS</b><small>${D.retosOff?'Retos ocultos en el sitio':'esta temporada'}</small>`;
+ const ttl=document.querySelector('.ttl small');if(ttl)ttl.textContent=X.season.name;
+ // ronda actual
+ const duels=D.duels||[],game=d=>{try{return W.edf(d).game||'—'}catch(e){return d.game||'—'}},st=d=>{try{return W.dst(d)}catch(e){return d.status||'—'}};
+ const sc=s=>({Cumplido:'#4fd6b8','No cumplido':'#ff7772',Rechazado:'#ff7772',Aceptado:'#4fd6b8',Pendiente:'var(--cyan)'}[s]||'var(--amber)');
+ $('rows').innerHTML=duels.length?duels.map(d=>{const a=X.pname(d.a),b=X.pname(d.b),s=st(d);return`<div class="rw"><div class="p"><span class="mini">${ini(a)}</span>${esc(a)}</div><div class="x">VS</div><div class="p b">${esc(b)}<span class="mini">${ini(b)}</span></div><div class="g"><b>${esc(game(d))}</b>Ronda ${esc(d.r||cur||'—')}</div><div class="r"><span class="stb" style="color:${sc(s)}">${esc(s)}</span></div></div>`}).join(''):'<p style="color:var(--muted);padding:14px">No hay retos en curso en este momento.</p>';
+ const sep=document.querySelector('#v-ronda .sep');if(sep)sep.textContent=`Ronda ${cur||'—'} · ${duels.length} ${duels.length===1?'duelo':'duelos'}`;
+ // historial: retos cumplidos que dieron medalla (agrupados por temporada)
+ const vids=D.videos||[];
+ const H=(D.results||[]).filter(r=>/^Reto/.test(r.t||'')).sort((a,b)=>b.at-a.at).map(r=>{const g=(r.t||'').replace(/^Reto:\s*/,''),b=X.pname(r.p),v=vids.find(v=>(v.title||'').includes(g)&&(v.title||'').includes(' reta a '+b)),a=v?(v.title.split('·').pop().split(' reta a ')[0]||'').trim():'Retador';return{s:r.s||D.season,a,b,g,m:MK[r.m]||r.m}});
+ const G={};H.forEach(x=>(G[x.s]=G[x.s]||[]).push(x));
+ $('hist').innerHTML=Object.keys(G).length?Object.entries(G).map(([t,L])=>`<div class="sep">${esc(t)} · ${L.length} ${L.length===1?'reto':'retos'}</div><div class="rows">${L.map(r=>`<div class="rw"><div class="p"><span class="mini">${ini(r.a)}</span>${esc(r.a)}</div><div class="x">VS</div><div class="p b">${esc(r.b)}<span class="mini">${ini(r.b)}</span></div><div class="g"><b>${esc(r.g)}</b>Medalla para ${esc(r.b)}</div><div class="r"><span class="md2" style="--mc:${MC[r.m]||'#8f9aa3'}"><u></u>${esc(r.m)}</span></div></div>`).join('')}</div>`).join(''):'<p style="color:var(--muted);padding:14px">Todavía no hay retos en el historial.</p>';
+ // mis retos
+ const mine=duels.filter(d=>d.a===X.me.id||d.b===X.me.id),tb=document.querySelector('.tb[data-v="mis"] .c');if(tb)tb.textContent=mine.length;
+ if(!mine.length){document.querySelector('#v-mis').insertAdjacentHTML('afterbegin',`<div style="margin:0 0 14px;padding:12px 14px;border:1px dashed #ffc26688;background:#ffc2660d;color:#cfd6da;font-size:13px">ℹ️ En el sitio real no tienes retos en curso${D.retosOff?' (la sección Retos está oculta)':''}. Estos dos son de <b>ejemplo</b> para que veas cómo se verían.</div>`)}
+ // plazo de la ronda
+ if(!+D.rdl){const c=document.querySelector('.cdn');if(c){c.querySelector('.r span:last-child').textContent=D.retosOff?'EN PAUSA':'SIN PLAZO';window.END_R=0}}
+ else window.END_R=+D.rdl;
+ const box=$('cd1'),mine2=box.cloneNode();mine2.id='cd1r';box.style.display='none';box.after(mine2);
+ const tk2=function(){const ms=Math.max(0,(window.END_R||0)-Date.now()),p=n=>String(n).padStart(2,'0');mine2.innerHTML=`<span>${p(Math.floor(ms/864e5))}<small>DÍAS</small></span><span>${p(Math.floor(ms/36e5)%24)}<small>HRS</small></span><span>${p(Math.floor(ms/6e4)%60)}<small>MIN</small></span><span>${p(Math.floor(ms/1e3)%60)}<small>SEG</small></span>`};tk2();setInterval(tk2,1000);
+});

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script src="datos.js"></script>
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -288,6 +289,7 @@ $('#newtpl').onclick=()=>{edit={k:key(today),j:0};$('#mdate').textContent='Nueva
 document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.switch button').forEach(x=>x.classList.toggle('on',x===b));const ad=b.dataset.v==='admin';$('#app').classList.toggle('admin',ad);$('#ttl').textContent=ad?'Misiones diarias':'Command center';$('#sub').textContent=ad?'Panel del admin: programa las 3 misiones de cada día.':'Así se vería la nueva sección para los jugadores.'});
 drawPlayer();drawCal();
 </script>
+<script>window.NXNOREAL=1</script>
 <!-- ===== Navegación del paquete de prototipos ===== -->
 <style>
 #nxnav{position:fixed;left:14px;bottom:14px;z-index:99990;font-family:'Fira Sans',sans-serif}
