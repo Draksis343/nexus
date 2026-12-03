@@ -1,0 +1,33 @@
+NEXUS ARENA · Rediseño (prototipos unidos)
+===========================================
+
+Cómo probarlo
+1. Descomprime la carpeta.
+2. Abre index.html con tu navegador (Chrome, Edge o Firefox). No necesita internet,
+   salvo las fuentes de Google (sin internet se ve con letra de respaldo).
+3. Navega con el menú del inicio, la barra inferior en celular o el botón
+   «🧭 Prototipo» (abajo a la izquierda), que lleva a cualquier pantalla.
+
+Pantallas
+- index.html ........... Inicio (menú principal)
+- desafios.html ........ Desafíos + biblioteca de RetroAchievements
+- misiones.html ........ Misiones diarias
+- triunfos.html ........ Triunfos y sellos (títulos activos y de legado)
+- retos.html ........... Retos
+- torneos.html ......... Torneos (individual y por equipos, marcador)
+- rankings.html ........ Rankings
+- videos.html .......... Videos
+- players.html ......... Players (carrusel) -> «Editar personaje» abre el creador
+- creador.html ......... Creador de personajes 3D estilo PS1
+- tienda.html .......... Tienda
+- pase.html ............ Pase de temporada
+- holocartas.html ...... Holocartas (recompensas)
+- linea-tiempo.html .... Línea de tiempo de temporadas
+- admin.html ........... Panel de admin  -> «Forja de emblemas» abre la Forja
+- forja.html ........... Forja de emblemas (insignias, medallas, trofeos, sellos, rangos)
+
+Notas
+- Es un prototipo: los datos son de ejemplo y nada se guarda al recargar.
+- Se dejaron las opciones de prueba (elegir rareza, «Ver cómo se obtiene»,
+  «Probar ascenso», «Aleatorio», etc.).
+- Sonidos: haz un clic en la página primero para que el navegador los permita.

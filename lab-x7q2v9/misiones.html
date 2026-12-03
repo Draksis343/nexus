@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipo · Misiones diarias · NEXUS ARENA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d10;--p1:#1c2228;--side:#101419;--text:#eef0ec;--p2:color-mix(in srgb,var(--p1) 55%,var(--bg));--line:#343c43;--muted:#a3adb5;--amber:#ffc266;--cyan:#73dbe4;--red:#ff7772;--green:#7ee0a1}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Fira Sans',sans-serif;color:var(--text);background:var(--bg);background-image:radial-gradient(circle at 80% -10%,#73dbe412,transparent 40%),radial-gradient(circle at 0% 100%,#ffc2660d,transparent 40%)}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:'Space Mono',monospace}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--side);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:18px;font:700 15px 'Space Mono',monospace;line-height:1.1}
+.logo i{width:34px;height:34px;border:2px solid var(--amber);transform:rotate(45deg);display:grid;place-items:center;box-shadow:0 0 12px #ffc26666}
+.logo i:after{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--cyan)}
+.logo small{display:block;color:var(--cyan);font-size:9px;letter-spacing:.1em}
+.nav{padding:11px 14px;border-radius:10px;color:var(--muted);font-size:15px}
+.nav.on{background:#ffc26614;color:var(--text);border:1px solid #ffc26655}
+.proto-tag{margin-top:auto;font:700 10px 'Space Mono',monospace;color:var(--amber);border:1px dashed #ffc26677;border-radius:8px;padding:8px;text-align:center;letter-spacing:.05em}
+main{padding:26px 30px 60px;max-width:1240px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font:700 26px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.03em}
+.top p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.switch{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--line);background:var(--p2)}
+.switch button{border:0;background:none;padding:8px 16px;border-radius:999px;font:700 11.5px 'Space Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.switch button.on{background:linear-gradient(90deg,var(--cyan),#a8e9c4);color:#071416}
+.panel{background:linear-gradient(135deg,var(--p1),var(--p2) 78%);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 35px #0005,inset 0 1px 0 #ffffff22;position:relative}
+.pad{padding:20px}
+.st{font:700 13px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.04em;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+.muted{color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);font:700 10.5px 'Space Mono',monospace;letter-spacing:.05em;text-transform:uppercase}
+.b-ra{color:#f0b35b;border-color:#f0b35b66}
+.b-st{color:#8fc7ff;border-color:#8fc7ff66}
+.b-man{color:var(--muted)}
+/* ---- misiones diarias ---- */
+.daily{padding:20px;overflow:hidden}
+.daily:before{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;background:radial-gradient(circle at 100% 0%,#73dbe41c,transparent 45%)}
+.dhd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px;position:relative}
+.dhd h2{margin:0;font:700 18px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.03em}
+.dhd p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.dmeta{display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:#0b0d10aa;border:1px solid var(--line);font-size:13px}
+.pill b{font:700 15px 'Space Mono',monospace}
+.pill.fire b{color:#ff9a6b}
+.pill.clk b{color:var(--cyan)}
+.dprog{display:flex;align-items:center;gap:12px;margin:-4px 0 16px;position:relative}
+.dbar{flex:1;height:8px;border-radius:6px;background:#0b0d10aa;border:1px solid var(--line);overflow:hidden}
+.dbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--amber));border-radius:6px;transition:width .5s}
+.dprog span{font:700 12px 'Space Mono',monospace;color:var(--muted);white-space:nowrap}
+.mis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
+.mc{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0e1216;transition:transform .15s,border-color .15s,box-shadow .15s}
+.mc:hover{transform:translateY(-2px);border-color:#73dbe466}
+.mimg{height:92px;position:relative;background-size:cover;background-position:center}
+.mimg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#0e1216)}
+.mimg .badge{position:absolute;top:10px;left:10px;z-index:1;background:#0b0d10cc}
+.mnum{position:absolute;top:10px;right:10px;z-index:1;font:700 11px 'Space Mono',monospace;color:var(--muted);background:#0b0d10cc;border-radius:6px;padding:3px 7px}
+.mbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mt{font-weight:800;font-size:15px;line-height:1.25}
+.mg{font-size:12px;color:var(--muted)}
+.mach{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff10}
+.mach .ic{width:38px;height:38px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,#2a3440,#151a20);border:1px solid var(--line)}
+.mach b{font-size:13px;display:block}
+.mach small{font-size:11.5px;color:var(--muted)}
+.mrw{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.rw{font:700 11px 'Space Mono',monospace;padding:4px 8px;border-radius:7px;background:#ffc26614;color:var(--amber);border:1px solid #ffc26640}
+.rw.xp{background:#73dbe414;color:var(--cyan);border-color:#73dbe440}
+.mst{font:700 11.5px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.05em;padding:9px;border-radius:9px;text-align:center;border:1px solid var(--line);color:var(--muted)}
+.mc.done{border-color:#7ee0a199;box-shadow:0 0 0 1px #7ee0a133 inset,0 8px 24px #7ee0a114}
+.mc.done .mst{background:#7ee0a11c;color:var(--green);border-color:#7ee0a166}
+.mc.done .mimg{filter:saturate(.7)}
+.mc.prog .mst{color:var(--amber);border-color:#ffc26655}
+.perfect{margin-top:14px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px dashed #ffc26666;background:#ffc2660a;position:relative}
+.perfect .ic{font-size:26px}
+.perfect b{font-size:14px}
+.perfect small{display:block;color:var(--muted);font-size:12px}
+.perfect.got{border-style:solid;border-color:var(--amber);background:linear-gradient(90deg,#ffc2661c,#73dbe412)}
+.week{display:flex;gap:6px;margin-top:14px;position:relative}
+.wd{flex:1;text-align:center;padding:7px 0;border-radius:9px;border:1px solid var(--line);font:700 10.5px 'Space Mono',monospace;color:var(--muted)}
+.wd i{display:block;font-style:normal;font-size:13px;margin-top:2px}
+.wd.ok{border-color:#7ee0a166;color:var(--green)}
+.wd.miss{opacity:.5}
+.wd.today{border-color:var(--cyan);color:var(--text);box-shadow:0 0 10px #73dbe433}
+/* otros paneles del command center (relleno) */
+.ghost{min-height:120px;display:grid;place-items:center;color:var(--muted);font-size:13px;border-style:dashed}
+.season{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.season h3{margin:0;font:700 20px 'Space Mono',monospace}
+.chip{font:700 11px 'Space Mono',monospace;padding:5px 10px;border-radius:999px;border:1px solid #ff777266;color:var(--red)}
+.col{display:flex;flex-direction:column;gap:18px}
+/* ---- panel admin ---- */
+.adm{display:none}
+.admin .adm{display:block}.admin .ply{display:none}
+.ahd{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.btn{border:1px solid var(--line);background:#ffffff08;padding:9px 14px;border-radius:10px;font:700 11.5px 'Space Mono',monospace;letter-spacing:.04em;text-transform:uppercase}
+.btn.pri{background:var(--amber);color:#2a1a05;border-color:var(--amber)}
+.btn.sm{padding:6px 10px;font-size:10.5px}
+.wknav{display:flex;align-items:center;gap:10px}
+.wknav b{font:700 14px 'Space Mono',monospace}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.day{border:1px solid var(--line);border-radius:14px;padding:10px;background:#0e1216;display:flex;flex-direction:column;gap:8px;min-height:250px}
+.day.today{border-color:var(--cyan);box-shadow:0 0 12px #73dbe422}
+.day.past{opacity:.6}
+.dh{display:flex;justify-content:space-between;align-items:baseline}
+.dh b{font:700 12px 'Space Mono',monospace;text-transform:uppercase}
+.dh span{font-size:11px;color:var(--muted)}
+.slot{border:1px solid var(--line);border-radius:10px;padding:8px;background:#ffffff06;font-size:12px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:border-color .15s}
+.slot:hover{border-color:var(--cyan)}
+.slot b{font-size:12.5px;line-height:1.25}
+.slot small{color:var(--muted);font-size:11px}
+.slot .badge{align-self:flex-start;font-size:9px;padding:2px 6px}
+.slot.empty{border-style:dashed;color:var(--muted);align-items:center;justify-content:center;min-height:56px;font:700 11px 'Space Mono',monospace}
+.abar{display:flex;gap:8px;flex-wrap:wrap}
+.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.tpl{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:#0e1216}
+.tpl .ic{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;background:#ffffff08;font-size:20px}
+.tpl b{font-size:13px;display:block}
+.tpl small{color:var(--muted);font-size:11.5px}
+.tpl em{margin-left:auto;font:700 10px 'Space Mono',monospace;color:var(--muted);font-style:normal}
+.note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+/* modal */
+.ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+.ov.on{display:flex}
+.modal{width:min(620px,100%);max-height:90vh;overflow:auto;padding:22px}
+.modal h3{margin:0 0 4px;font:700 17px 'Space Mono',monospace;text-transform:uppercase}
+.fsec{font:700 11px 'Space Mono',monospace;color:var(--amber);text-transform:uppercase;letter-spacing:.08em;margin:16px 0 8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{border:1px solid var(--line);background:#0e1216;border-radius:10px;padding:10px;text-align:left}
+.seg button b{display:block;font-size:13px}
+.seg button small{color:var(--muted);font-size:11px}
+.seg button.on{border-color:var(--cyan);background:#73dbe414}
+.field{width:100%;background:#0b0d10;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);font:inherit;font-size:14px}
+label.f{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 0}
+label.f .field{margin-top:5px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.achl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.achl label{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;font-size:13px}
+.achl label small{color:var(--muted);display:block;font-size:11px}
+.achl .ic{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:#ffffff08;font-size:18px}
+.mfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--p1);border:1px solid var(--cyan);padding:10px 16px;border-radius:12px;font-size:13px;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:980px){.cal{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media (max-width:760px){.app{grid-template-columns:1fr}.side{display:none}main{padding:16px 12px 50px}
+ .mis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.mc{scroll-snap-align:start}
+ .daily{padding:16px}.week .wd{font-size:9px}.seg{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.cal{grid-template-columns:1fr}.day{min-height:0}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <aside class="side">
+  <div class="logo"><i></i><div>NEXUS<br>ARENA<small>JUEGA. SUPERA. TRASCIENDE.</small></div></div>
+  <div class="nav on">Command center</div><div class="nav">Desafíos</div><div class="nav">Retos</div><div class="nav">Rankings</div><div class="nav">Logros</div><div class="nav">Pase de temporada</div><div class="nav">Jugadores</div>
+  <div class="proto-tag">PROTOTIPO LOCAL<br>no está en el sitio</div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="ttl">Command center</h1><p id="sub">Así se vería la nueva sección para los jugadores.</p></div>
+   <div class="switch"><button class="on" data-v="ply">Vista del jugador</button><button data-v="admin">Panel del admin</button></div>
+  </div>
+
+  <!-- ===================== VISTA DEL JUGADOR ===================== -->
+  <div class="ply">
+   <section class="panel pad season" style="margin-bottom:18px"><div><span class="muted mono" style="font-size:11px">TEMPORADA EN CURSO</span><h3>Temporada 0 · Protocolo Zero</h3></div><span class="chip">RONDA 3 DE 8</span></section>
+
+   <section class="panel daily" id="daily">
+    <div class="dhd">
+     <div><h2>⚡ Misiones diarias</h2><p>Tres misiones nuevas cada día. Se cumplen solas con RetroAchievements o Steam.</p></div>
+     <div class="dmeta"><span class="pill fire">🔥 Racha <b id="streak">4</b> días</span><span class="pill clk">⏳ Nuevas en <b id="clock">--:--:--</b></span></div>
+    </div>
+    <div class="dprog"><div class="dbar"><i id="pbar" style="width:33%"></i></div><span id="ptxt">1 / 3 COMPLETADAS</span></div>
+    <div class="mis" id="mis"></div>
+    <div class="perfect" id="perfect"><span class="ic">🏆</span><div><b>Día perfecto</b><small>Completa las 3 misiones de hoy: +50 XP de pase y +15 💎 extra. Suma a tu racha.</small></div></div>
+    <div class="week" id="week"></div>
+   </section>
+
+   <div class="grid" style="margin-top:18px">
+    <section class="panel pad ghost">Desafío Nexus de la semana (igual que ahora)</section>
+    <div class="col"><section class="panel pad ghost">Evento de temporada (igual que ahora)</section><section class="panel pad ghost">🎬 Videos recientes (igual que ahora)</section></div>
+   </div>
+   <p class="note">Ubicación propuesta: debajo del estado de la temporada y antes del Desafío Nexus, a lo ancho. El resto del Command Center no cambia. Prueba a tocar una misión para simular que se cumple.</p>
+  </div>
+
+  <!-- ===================== PANEL DEL ADMIN ===================== -->
+  <div class="adm">
+   <section class="panel pad">
+    <div class="ahd">
+     <div class="wknav"><button class="btn sm" id="prev">‹</button><b id="wklbl">30 nov – 6 dic</b><button class="btn sm" id="next">›</button></div>
+     <div class="abar"><button class="btn" id="copy">⧉ Copiar semana anterior</button><button class="btn" id="rep">🔁 Repetir esta semana: <span id="repv">No</span></button><button class="btn pri" id="pub">Publicar cambios</button></div>
+    </div>
+    <div class="cal" id="cal"></div>
+    <p class="note">Toca un espacio para elegir la misión de ese día. «Repetir» hace que esta semana se use otra vez automáticamente las siguientes semanas que no tengas programadas. Los días sin misiones no muestran la sección a los jugadores.</p>
+   </section>
+
+   <section class="panel pad" style="margin-top:18px">
+    <div class="ahd" style="margin-bottom:10px"><h2 class="st" style="margin:0">📚 Banco de misiones</h2><button class="btn" id="newtpl">＋ Nueva misión</button></div>
+    <div class="bank" id="bank"></div>
+    <p class="note">Las misiones del banco se reutilizan: las creas una vez y las acomodas en cualquier día. El número de la derecha es cuántas veces está programada.</p>
+   </section>
+  </div>
+ </main>
+</div>
+
+<!-- editor de misión -->
+<div class="ov" id="ov"><div class="panel modal">
+ <h3 id="mttl">Misión del día</h3><p class="muted" style="margin:0;font-size:13px" id="mdate">Lunes 1 dic · espacio 2</p>
+ <div class="fsec">Elegir del banco</div>
+ <select class="field" id="pick"></select>
+ <div class="fsec">…o crear una nueva</div>
+ <div class="seg" id="kind">
+  <button class="on" data-k="ach"><b>🏅 Logro específico</b><small>Desbloquea un logro concreto de RA o Steam</small></button>
+  <button data-k="any"><b>🎮 Cualquier logro</b><small>Desbloquea N logros de un juego (o de cualquiera)</small></button>
+  <button data-k="man"><b>✍️ Manual</b><small>Con evidencia; tú la marcas como cumplida</small></button>
+ </div>
+ <label class="f">Enlace del juego (retroachievements.org o store.steampowered.com)<input class="field" value="https://store.steampowered.com/app/620/Portal_2/"></label>
+ <div class="achl"><label><input type="radio" name="a" checked><span class="ic">🧪</span><span><b>Despierta</b><small>Completa el capítulo 1 · 70% de jugadores</small></span></label><label><input type="radio" name="a"><span class="ic">🔴</span><span><b>Láser</b><small>Redirige un láser · 45% de jugadores</small></span></label></div>
+ <div class="row2"><label class="f">XP de pase<input class="field" type="number" value="30"></label><label class="f">💎 Reliquias<input class="field" type="number" value="5"></label></div>
+ <label class="f"><input type="checkbox" checked> Contar solo si se desbloquea ese mismo día (hora de CDMX)</label>
+ <div class="mfoot"><button class="btn" id="mclr">Dejar vacío</button><button class="btn" id="mcancel">Cancelar</button><button class="btn pri" id="mok">Guardar</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const IMG={
+ portal:'linear-gradient(135deg,#1d3a4f,#0b1a24),radial-gradient(circle at 70% 40%,#3db5ff55,transparent 50%)',
+ mario:'linear-gradient(135deg,#7a1f1f,#2a0c0c)',
+ sonic:'linear-gradient(135deg,#1b3f8f,#0c1a3d)',
+ hollow:'linear-gradient(135deg,#2b2f3a,#0d0f14)',
+ zelda:'linear-gradient(135deg,#2f5a2a,#0f1d0d)'
+};
+const BANK=[
+ {id:'t1',src:'st',k:'ach',t:'Despierta en Aperture',g:'Portal 2',a:'Despierta',d:'Completa el capítulo 1',ic:'🧪',img:'portal',xp:30,rq:5},
+ {id:'t2',src:'ra',k:'any',t:'Caza 2 logros',g:'Super Mario World (SNES)',a:'2 logros cualesquiera',d:'Hoy, en modo hardcore',ic:'🍄',img:'mario',xp:40,rq:5},
+ {id:'t3',src:'ra',k:'ach',t:'Velocidad sónica',g:'Sonic the Hedgehog (Genesis)',a:'Green Hill Speedrun',d:'Termina la zona en menos de 1 min',ic:'💨',img:'sonic',xp:50,rq:10},
+ {id:'t4',src:'st',k:'any',t:'Explora Hallownest',g:'Hollow Knight',a:'1 logro cualquiera',d:'Cualquier logro del juego cuenta',ic:'🦋',img:'hollow',xp:30,rq:5},
+ {id:'t5',src:'man',k:'man',t:'Partida en grupo',g:'Cualquier juego cooperativo',a:'Sube un clip de 1 min',d:'El admin lo marca como cumplido',ic:'🎥',img:'zelda',xp:25,rq:0},
+ {id:'t6',src:'ra',k:'ach',t:'Trifuerza del valor',g:'Zelda: A Link to the Past',a:'Pendant of Courage',d:'Consigue el primer pendiente',ic:'🗡️',img:'zelda',xp:50,rq:10}
+];
+const SRC={ra:['🕹️ RA','b-ra'],st:['🎮 Steam','b-st'],man:['✍️ Manual','b-man']};
+const today=new Date(2026,10,25);
+const DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+let wk0=(()=>{const d=new Date(today);d.setDate(d.getDate()-((d.getDay()+6)%7));return d})();
+const sched={};const key=d=>d.toISOString().slice(0,10);
+(function seed(){for(let w=-1;w<=0;w++)for(let i=0;i<7;i++){const d=new Date(wk0);d.setDate(d.getDate()+w*7+i);sched[key(d)]=[BANK[(i)%6].id,BANK[(i+2)%6].id,BANK[(i+4)%6].id]}})();
+let rep=false;
+const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+// ---- vista jugador
+const done=new Set(['t1']),prog={t2:1};
+function drawPlayer(){const L=(sched[key(today)]||[]).map(id=>BANK.find(b=>b.id===id));
+ $('#mis').innerHTML=L.map((m,i)=>{const ok=done.has(m.id),pr=prog[m.id];return`<article class="mc ${ok?'done':pr?'prog':''}" data-id="${m.id}">
+  <div class="mimg" style="background:${IMG[m.img]}"><span class="badge ${SRC[m.src][1]}">${SRC[m.src][0]}</span><span class="mnum">${i+1}/3</span></div>
+  <div class="mbody"><div class="mt">${m.t}</div><div class="mg">${m.g}</div>
+  <div class="mach"><span class="ic">${m.ic}</span><span><b>${m.a}</b><small>${m.d}</small></span></div>
+  <div class="mrw"><span class="rw xp">+${m.xp} XP pase</span>${m.rq?`<span class="rw">+${m.rq} 💎</span>`:''}</div>
+  <div class="mst">${ok?'✔ Completada':pr?`En progreso · ${pr}/2`:m.src==='man'?'Enviar evidencia':'Pendiente'}</div></div></article>`}).join('');
+ const n=L.filter(m=>done.has(m.id)).length;$('#pbar').style.width=(n/3*100)+'%';$('#ptxt').textContent=n+' / 3 COMPLETADAS';
+ $('#perfect').classList.toggle('got',n===3);$('#perfect b').textContent=n===3?'🎉 ¡Día perfecto conseguido!':'Día perfecto';
+ $('#streak').textContent=n===3?5:4;
+ const W=['ok','ok','miss','ok','ok','today','',''];$('#week').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=new Date(today);d.setDate(d.getDate()-5+i);const st=i<5?(i===2?'miss':'ok'):i===5?'today':'';return`<div class="wd ${st}">${DN[d.getDay()].toUpperCase()}<i>${st==='ok'?'✔':st==='miss'?'✕':st==='today'?n+'/3':'·'}</i></div>`}).join('')}
+$('#mis').addEventListener('click',e=>{const c=e.target.closest('.mc');if(!c)return;const id=c.dataset.id;if(done.has(id)){done.delete(id)}else{done.add(id);toast('✔ Misión completada: +'+BANK.find(b=>b.id===id).xp+' XP de pase')}drawPlayer()});
+function tick(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.floor((m-n)/1000);$('#clock').textContent=[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':')}
+setInterval(tick,1000);tick();
+// ---- panel admin
+function drawCal(){const end=new Date(wk0);end.setDate(end.getDate()+6);$('#wklbl').textContent=wk0.getDate()+' '+wk0.toLocaleDateString('es-MX',{month:'short'})+' – '+end.getDate()+' '+end.toLocaleDateString('es-MX',{month:'short'});
+ $('#cal').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=new Date(wk0);d.setDate(d.getDate()+i);const k=key(d),L=sched[k]||[],isT=k===key(today),past=d<today&&!isT;
+  return`<div class="day ${isT?'today':''} ${past?'past':''}"><div class="dh"><b>${DN[d.getDay()]} ${d.getDate()}</b><span>${isT?'HOY':''}</span></div>${[0,1,2].map(j=>{const m=BANK.find(b=>b.id===L[j]);return m?`<div class="slot" data-k="${k}" data-j="${j}"><span class="badge ${SRC[m.src][1]}">${SRC[m.src][0]}</span><b>${m.t}</b><small>${m.g}</small><small style="color:var(--amber)">+${m.xp} XP${m.rq?' · +'+m.rq+' 💎':''}</small></div>`:`<div class="slot empty" data-k="${k}" data-j="${j}">＋ Misión ${j+1}</div>`}).join('')}</div>`}).join('');
+ const cnt={};Object.values(sched).flat().forEach(id=>cnt[id]=(cnt[id]||0)+1);
+ $('#bank').innerHTML=BANK.map(m=>`<div class="tpl"><span class="ic">${m.ic}</span><div><b>${m.t}</b><small><span class="badge ${SRC[m.src][1]}" style="font-size:9px;padding:2px 6px">${SRC[m.src][0]}</span> ${m.g}</small></div><em>×${cnt[m.id]||0}</em></div>`).join('');
+ $('#repv').textContent=rep?'Sí':'No'}
+let edit=null;
+$('#cal').addEventListener('click',e=>{const s=e.target.closest('.slot');if(!s)return;edit={k:s.dataset.k,j:+s.dataset.j};const d=new Date(edit.k+'T12:00');$('#mdate').textContent=d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'short'})+' · misión '+(edit.j+1);
+ const cur=(sched[edit.k]||[])[edit.j];$('#pick').innerHTML='<option value="">— Elegir del banco —</option>'+BANK.map(m=>`<option value="${m.id}" ${m.id===cur?'selected':''}>${SRC[m.src][0]} · ${m.t}</option>`).join('');$('#ov').classList.add('on')});
+$('#kind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#kind button').forEach(x=>x.classList.toggle('on',x===b))});
+const close=()=>$('#ov').classList.remove('on');
+$('#mcancel').onclick=close;$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+$('#mok').onclick=()=>{const v=$('#pick').value||'t1';(sched[edit.k]=sched[edit.k]||[])[edit.j]=v;close();drawCal();drawPlayer();toast('Misión guardada')};
+$('#mclr').onclick=()=>{if(sched[edit.k])sched[edit.k][edit.j]=undefined;close();drawCal()};
+$('#prev').onclick=()=>{wk0.setDate(wk0.getDate()-7);drawCal()};$('#next').onclick=()=>{wk0.setDate(wk0.getDate()+7);drawCal()};
+$('#copy').onclick=()=>{for(let i=0;i<7;i++){const d=new Date(wk0);d.setDate(d.getDate()+i);const p=new Date(d);p.setDate(p.getDate()-7);if(sched[key(p)])sched[key(d)]=[...sched[key(p)]]}drawCal();toast('Semana anterior copiada')};
+$('#rep').onclick=()=>{rep=!rep;drawCal();toast(rep?'Esta semana se repetirá en las semanas sin programar':'Ya no se repite')};
+$('#pub').onclick=()=>toast('(Prototipo) Aquí se publicarían los cambios');
+$('#newtpl').onclick=()=>{edit={k:key(today),j:0};$('#mdate').textContent='Nueva misión para el banco';$('#pick').innerHTML='<option value="">— Nueva —</option>';$('#ov').classList.add('on')};
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.switch button').forEach(x=>x.classList.toggle('on',x===b));const ad=b.dataset.v==='admin';$('#app').classList.toggle('admin',ad);$('#ttl').textContent=ad?'Misiones diarias':'Command center';$('#sub').textContent=ad?'Panel del admin: programa las 3 misiones de cada día.':'Así se vería la nueva sección para los jugadores.'});
+drawPlayer();drawCal();
+</script>
+<!-- ===== Navegación del paquete de prototipos ===== -->
+<style>
+#nxnav{position:fixed;left:14px;bottom:14px;z-index:99990;font-family:'Fira Sans',sans-serif}
+#nxnav>button{display:flex;align-items:center;gap:8px;border:1px solid #ffc266;background:#0b0d10ee;color:#ffc266;cursor:pointer;padding:8px 12px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 6px 20px #000a}
+#nxnav>button:hover{background:#ffc266;color:#111}
+#nxnav .pn{position:absolute;left:0;bottom:44px;width:300px;max-height:70vh;overflow:auto;background:#0b0d10f7;border:1px solid #343c43;box-shadow:0 20px 50px #000;padding:10px;display:none}
+#nxnav.on .pn{display:block}
+#nxnav h5{margin:10px 4px 4px;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.22em;color:#a3adb5;text-transform:uppercase}
+#nxnav a{display:flex;align-items:center;gap:10px;padding:7px 8px;color:#eef0ec;text-decoration:none;font:600 13px 'Fira Sans',sans-serif;border-left:2px solid transparent}
+#nxnav a:hover{background:#ffffff0d;border-color:#ffc266;color:#ffc266}
+#nxnav a.cur{border-color:#ffc266;color:#ffc266;background:#ffc26612}
+#nxnav p{margin:8px 4px 2px;font-size:11px;color:#a3adb5;line-height:1.4}
+@media(max-width:900px){#nxnav{bottom:92px;left:10px}}
+</style>
+<div id="nxnav"><div class="pn" id="nxpn"></div><button id="nxbtn" title="Mapa del prototipo">🧭 Prototipo</button></div>
+<script>
+(()=>{const P=[['Sitio',[['🏠','Inicio','index.html'],['💠','Desafíos + biblioteca RA','desafios.html'],['🎯','Misiones diarias','misiones.html'],['🛡️','Triunfos y sellos','triunfos.html'],['⚔️','Retos','retos.html'],['🏆','Torneos','torneos.html'],['📊','Rankings','rankings.html'],['🎬','Videos','videos.html'],['👥','Players','players.html'],['🧍','Creador de personajes (3D PS1)','creador.html'],['🛒','Tienda','tienda.html'],['🎟️','Pase de temporada','pase.html'],['🎴','Holocartas','holocartas.html'],['🧭','Línea de tiempo','linea-tiempo.html']]],['Admin',[['⚙️','Panel de admin','admin.html'],['⚒️','Forja de emblemas','forja.html']]]];
+ const here=location.pathname.split('/').pop()||'index.html';
+ document.getElementById('nxpn').innerHTML=P.map(([g,L])=>`<h5>${g}</h5>`+L.map(([i,n,u])=>`<a href="${u}" class="${u===here?'cur':''}">${i} ${n}</a>`).join('')).join('')+'<p>Prototipo navegable. Los datos son de ejemplo y las opciones de prueba siguen activas.</p>';
+ document.getElementById('nxbtn').onclick=e=>{e.stopPropagation();document.getElementById('nxnav').classList.toggle('on')};
+ document.addEventListener('click',e=>{if(!e.target.closest('#nxnav'))document.getElementById('nxnav').classList.remove('on')});
+ const N=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+ const MAP=[['pase de temporada','pase.html'],['desafios','desafios.html'],['retos','retos.html'],['torneos','torneos.html'],['rankings','rankings.html'],['videos','videos.html'],['jugadores','players.html'],['players','players.html'],['tienda','tienda.html'],['pase','pase.html'],['inicio','index.html'],['sitio','index.html'],['panel','admin.html'],['ajustes','admin.html']];
+ const dest=t=>{t=N(t);for(const[k,u]of MAP)if(t===k||t.endsWith(' '+k)||t.startsWith(k+' '))return u;return null};
+ const go=u=>{if(!u||u===here)return false;try{SND.open()}catch(_){}setTimeout(()=>location.href=u,140);return true};
+ document.addEventListener('click',e=>{let el,u=null;
+  if(el=e.target.closest('.mi,.mt,.db')){if(el.classList.contains('db')&&N(el.textContent)==='mas'&&here==='index.html')return;u=N(el.textContent)==='mas'?'index.html':dest(el.textContent)}
+  else if(el=e.target.closest('.back')){u=dest(el.textContent)||'index.html'}
+  else if(el=e.target.closest('[data-o="forja"]')){u='forja.html'}
+  else if(el=e.target.closest('[data-rn]')){u=el.dataset.rn==='Panel'?'admin.html':null}
+  else if(el=e.target.closest('#edit')){if(here==='players.html')u='creador.html'}
+  if(u&&go(u)){e.preventDefault();e.stopPropagation()}},true);
+})();
+</script>
+</body>
+</html>
