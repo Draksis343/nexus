@@ -5,7 +5,7 @@ NXD.then(X=>{if(!X)return;const D=X.D;
  CH.length=0;ps.forEach(p=>CH.push([p.name,p.color]));const ci=Object.fromEntries(ps.map((p,i)=>[p.id,i]));
  const kind=t=>/^Reto/i.test(t)?'Reto':/desaf/i.test(t)?'Desafío':/torneo/i.test(t)?'Torneo':/evento|winterfest/i.test(t)?'Evento':'Reto';
  const emo={Reto:'⚔️',Desafío:'💠',Torneo:'🏆',Evento:'🎉'};
- V=(D.videos||[]).slice().reverse().map((v,i)=>{const id=yt(v.url),k=kind(v.title||''),t=(v.title||'Video').replace(/^Reto:\s*/,'');
+ V=(D.videos||[]).slice().reverse().map((v,i)=>{const id=yt(v.url),k=/^d:/.test(v.src||'')?'Reto':/^c:/.test(v.src||'')?'Desafío':/^t:/.test(v.src||'')?'Torneo':/^(a|e):/.test(v.src||'')?'Evento':kind(v.title||''),t=(v.title||'Video').replace(/^Reto:\s*/,'');
   return{id:i,t,g:t.split('·')[0].trim(),c:ci[v.p]??0,k,s:v.s||D.season,e:emo[k],avg:0,n:3,nr:1,at:v.at?new Date(+v.at).toLocaleDateString('es-MX',{day:'numeric',month:'short'}):'',du:'',my:0,yt:id,url:v.url,
    gr:id?`linear-gradient(180deg,transparent 50%,#0b0d10cc),url('https://i.ytimg.com/vi/${id}/hqdefault.jpg') center/cover,#11161a`:G(CH[ci[v.p]??0][1],'#5aa9ff')}});
  // temporadas reales en el filtro
