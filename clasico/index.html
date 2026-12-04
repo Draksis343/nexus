@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es"><head><base href="../"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS ARENA</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="description" content="NEXUS ARENA — la liga de videojuegos entre amigos: desafíos, rankings, logros, pase de temporada y más.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXUS ARENA">
+<meta property="og:title" content="NEXUS ARENA">
+<meta property="og:description" content="La liga de videojuegos entre amigos: desafíos, rankings, logros y pase de temporada.">
+<meta property="og:image" content="https://draksis343.github.io/nexus/icon-512.png">
+<meta property="og:url" content="https://draksis343.github.io/nexus/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b0d10"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/inicio.css">
+<link rel="stylesheet" href="css/desafios.css">
+<link rel="stylesheet" href="css/retos.css">
+<link rel="stylesheet" href="css/rankings.css">
+<link rel="stylesheet" href="css/logros.css">
+<link rel="stylesheet" href="css/desafios-diag.css">
+<link rel="stylesheet" href="css/jugadores.css">
+<link rel="stylesheet" href="css/estadisticas.css">
+<link rel="stylesheet" href="css/cuenta.css">
+<link rel="stylesheet" href="css/pase.css">
+<link rel="stylesheet" href="css/tienda.css">
+<link rel="stylesheet" href="css/torneos.css">
+<link rel="stylesheet" href="css/videos.css">
+<link rel="stylesheet" href="css/trofeos.css">
+<link rel="stylesheet" href="css/cosmeticos.css">
+<link rel="stylesheet" href="css/eventos.css">
+<link rel="stylesheet" href="css/retroachievements.css">
+<link rel="stylesheet" href="css/nucleo-recompensas.css">
+<link rel="stylesheet" href="css/avatar-robot.css">
+<link rel="stylesheet" href="css/tema-navidad.css">
+<link rel="stylesheet" href="css/guia-y-varios.css">
+<link rel="stylesheet" href="css/calendario.css">
+<link rel="stylesheet" href="css/vista-previa.css">
+<link rel="stylesheet" href="css/mejoras.css">
+<link rel="stylesheet" href="css/ajustes-finales.css">
+<link rel="stylesheet" href="css/cristal.css">
+<script>try{const q=new URLSearchParams(location.search).get("cristal");if(q==="1")localStorage.setItem("nx_cristal","1");if(q==="0")localStorage.removeItem("nx_cristal");if(localStorage.getItem("nx_cristal")==="1")document.documentElement.classList.add("cristal");const l=new URLSearchParams(location.search).get("luces");if(l==="1")localStorage.setItem("nx_luces","1");if(l==="0")localStorage.removeItem("nx_luces");if(localStorage.getItem("nx_luces")==="1"){document.documentElement.classList.add("luces");addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.className="nxl";d.innerHTML="<u></u><b></b><i></i>";document.body.prepend(d)})}}catch(e){}</script></head>
+<body>
+<header class="mobile-bar"><strong class="mono" style="color:#ffc266">NEXUS ARENA</strong><button id="menu" aria-label="Menú">☰</button></header>
+<canvas id="fx"></canvas>
+<button id="snd" class="snd hidden" data-a="snd" title="Música de fondo: silenciar / activar"></button>
+<div id="splash" class="splash"><div class="sp-in"><div class="mark"></div><div class="sp-t mono">NEXUS ARENA</div><div id="sslogan" class="sp-s"></div><button class="btn" id="go" data-a="start">Iniciar</button></div></div>
+<div id="sndp" class="sndp hidden"><button class="mbtn" id="mutebtn" data-a="mute" style="--c:var(--amber)">Silenciar</button><input id="vol" type="range" min="0" max="100" aria-label="Volumen"></div>
+<div id="scrim" class="scrim"></div>
+<aside id="sidebar" class="sidebar" aria-label="Menú principal">
+ <div class="brand"><div class="mark"></div><strong class="mono bt" style="color:#ffc266">NEXUS<br>ARENA</strong><div id="slogan" class="slogan"></div></div>
+ <nav id="nav" style="margin-top:20px"></nav>
+ <div class="side-b" id="side"></div>
+</aside>
+<main class="main">
+ <div class="topline"><div><p class="eyebrow" id="crumb"></p><h1 id="title"></h1><p class="muted" id="sub" style="margin:0"></p></div><div class="topr"><button id="slwrap" class="slw" data-a="nav" data-k="tiempo" hidden aria-label="Ver la línea de tiempo"><img id="slogo" alt="Logo de la temporada"></button><span class="badge cyan" id="mode">● SISTEMA ACTIVO</span></div></div>
+ <div id="screen"></div>
+ <footer id="foot" style="margin-top:48px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center"></footer>
+</main>
+<div id="modal" class="modal hidden"><form id="mform" class="panel"></form></div>
+<div id="toast" class="toast hidden"></div>
+<script src="js/nucleo.js"></script>
+<script src="js/avatar-robot.js"></script>
+<script src="js/tema-y-sonido.js"></script>
+<script src="js/formularios.js"></script>
+<script src="js/servidor.js"></script>
+<script src="js/calculos.js"></script>
+<script src="js/cosmeticos.js"></script>
+<script src="js/secciones/inicio.js"></script>
+<script src="js/secciones/novedades.js"></script>
+<script src="js/secciones/encuestas.js"></script>
+<script src="js/secciones/desafios.js"></script>
+<script src="js/secciones/retos.js"></script>
+<script src="js/secciones/retroachievements.js"></script>
+<script src="js/secciones/rankings.js"></script>
+<script src="js/secciones/logros.js"></script>
+<script src="js/secciones/desafios-diag.js"></script>
+<script src="js/secciones/jugadores.js"></script>
+<script src="js/secciones/estadisticas.js"></script>
+<script src="js/secciones/pase.js"></script>
+<script src="js/secciones/tienda.js"></script>
+<script src="js/secciones/torneos.js"></script>
+<script src="js/secciones/videos.js"></script>
+<script src="js/secciones/evidencias.js"></script>
+<script src="js/secciones/trofeos.js"></script>
+<script src="js/secciones/nucleo-recompensas.js"></script>
+<script src="js/secciones/eventos.js"></script>
+<script src="js/secciones/calendario.js"></script>
+<script src="js/vista-previa.js"></script>
+<script src="js/secciones/cuenta.js"></script>
+<script src="js/secciones/historial.js"></script>
+<script src="js/secciones/tiempo.js"></script>
+<script src="js/secciones/guia.js"></script>
+<script src="js/secciones/recomendaciones.js"></script>
+<script src="js/secciones/registro.js"></script>
+<script src="js/secciones/cuentas-admin.js"></script>
+<script src="js/secciones/panel.js"></script>
+<script src="js/secciones/juego-secreto.js"></script>
+<script src="js/arranque.js"></script>
+<script src="js/mejoras.js"></script></body></html>
