@@ -60,3 +60,5 @@ NXD.then(X=>{if(!X)return;
  // al recargar después de un cambio, vuelve al mismo jugador y pestaña
  window.NXKEEP={get:()=>({cur,TAB,MODE}),set:o=>{if(o.cur&&PL.find(p=>p.id===o.cur)){cur=o.cur;TAB=o.TAB||TAB;MODE=o.MODE||MODE;render()}}};
 });
+// admin: acciones sobre el jugador que estás viendo
+NXD.then(X=>{if(!X)return;window.NXADMX=()=>{if(MODE!=='prof')return[];const p=X.W.D.players.find(x=>x.id===cur);if(!p)return[];const n=p.name;return[['🏅 Logros de '+n,'grantsheet',{id:p.id}],['± PL','plp',{id:p.id}],['± Reliquias','rqadj',{id:p.id}],['± XP de pase','passadj',{id:p.id}],['✏️ Renombrar','editp',{id:p.id}],['📷 Foto','foto',{id:p.id}],[p.paused?'▶ Reanudar retos':'⏸ Suspender retos','pausep',{id:p.id}],['⬆ Ascender a prestigio','presti',{id:p.id}],['🗑 Borrar jugador','delp',{id:p.id}]]}});

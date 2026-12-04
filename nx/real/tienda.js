@@ -27,3 +27,5 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,shop=D.shop||{},now=Date.now();if(!(
   if(b.id==='unq')NXACT('equip',{t:x.t,id:''})},true);
  if(!shop.on){const m=document.querySelector('main');if(m)m.innerHTML='<p style="margin:80px auto;max-width:420px;text-align:center;color:var(--muted);font-size:15px">🔒 La tienda todavía no abre. ¡Pronto!</p>'}
 });
+// admin: artículo elegido
+NXD.then(X=>{if(!X)return;window.NXADMX=()=>{const x=SEL!=null?ITEMS.find(y=>y.id===SEL):null;return x?[['✏️ Editar «'+x.n+'»','shopedit',{id:x._id}],['🗑 Quitar de la tienda','shopdel',{id:x._id}]]:[]}});

@@ -85,6 +85,45 @@
   let st=document.getElementById('nxth');if(!st){st=document.createElement('style');st.id='nxth';document.head.appendChild(st)}st.textContent=`.scene{filter:hue-rotate(${P.h}deg) saturate(${P.s})}`};
  try{const c=JSON.parse(localStorage.getItem('nx_th2')||'null');if(c)NXTHEME(c)}catch(e){}
  NXD.then(x=>{if(!x)return;const t=x.D.theme2||null;NXTHEME(t);try{localStorage.setItem('nx_th2',JSON.stringify(t||{}))}catch(e){}});
+ // ---- modo admin dentro de cada sección (como el sitio anterior) ----
+ const ADMQ={
+  'inicio.html':[['📰 Nueva noticia','newn'],['🛠 Notas de versión','notes'],['🗳 Nueva encuesta','polled'],['🎉 Evento en el inicio','evplace'],['📝 Ajustes de la temporada','settings']],
+  'desafios.html':[['💠 Nuevo desafío','newc'],['🏅 Nuevo logro','newa'],['⚙ Logros automáticos','amp'],['🎮 Editar emuladores','emuedit'],['⚖ Penalizaciones','penset']],
+  'retos.html':[['⚔ Nuevo reto','newd'],['🎲 Retos aleatorios','randd'],['⏳ Plazo para retar','rdf'],['📅 Fecha límite','rdl'],['🏁 Terminar ronda','endround'],['👁 Mostrar/ocultar Retos','retoson']],
+  'torneos.html':[['🏆 Nuevo torneo','tnew'],['👁 Mostrar/ocultar Torneos','trnon']],
+  'rankings.html':[['📝 Ajustes de la temporada','settings'],['🏆 Trofeos de temporada','trcfg'],['⏭ Siguiente ronda','nextround'],['🔒 Cerrar temporada','closes']],
+  'videos.html':[['🎬 Agregar video','addv']],
+  'players.html':[['➕ Nuevo jugador','newp']],
+  'tienda.html':[['🛒 Nuevo artículo','shopnew'],['⚙ Ajustes de la tienda','shopcfg'],['👁 Abrir/cerrar tienda','shopon'],['🎨 Catálogo de cosméticos','coscat']],
+  'pase.html':[['⚙ Configurar pase','passcfg'],['🎁 Nueva recompensa','passrw'],['🎯 Nueva misión','passmis']],
+  'eventos.html':[['🎉 Nuevo evento','evnew']],
+  'linea-tiempo.html':[['📍 Nuevo pin','newt']],
+  'holocartas.html':[['🎴 Probar apertura','lootdemo']],
+ };
+ function admBar(){if(!W||LOGIN||ADMP)return;let A=null;try{A=W.A}catch(e){}if(!A)return;
+  const st=document.createElement('style');st.textContent=`#nxadm{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147481000;display:flex;align-items:center;gap:6px;padding:6px;background:#0b0d10f2;border:1px solid #ffc26688;box-shadow:0 12px 40px #000c;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+  #nxadm button,#nxadm a{border:1px solid #343c43;background:#14191d;color:#eef0ec;cursor:pointer;padding:8px 12px;font:inherit;letter-spacing:inherit;text-decoration:none;white-space:nowrap}
+  #nxadm .tg{color:#ffc266;border-color:#ffc26666}#nxadm .pb{background:#ffc266;color:#1a1306;border-color:#ffc266}#nxadm .pb[disabled]{opacity:.35;cursor:default}
+  #nxadm .dt{color:#ff9f8f;padding:0 6px}#nxadm.min .hd{display:none}
+  #nxadmm{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);z-index:2147481001;min-width:280px;max-height:60vh;overflow:auto;background:#0b0d10f7;border:1px solid #343c43;box-shadow:0 20px 50px #000c;padding:6px}
+  #nxadmm button{display:flex;width:100%;gap:10px;border:0;background:none;color:#eef0ec;cursor:pointer;padding:10px 12px;text-align:left;font:600 13px 'Fira Sans',sans-serif}#nxadmm button:hover{background:#ffffff0d;color:#ffc266}#nxadmm h6{margin:8px 10px 4px;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.2em;color:#a3adb5;text-transform:uppercase}
+  @media(max-width:900px){#nxadm{bottom:88px;max-width:96vw;overflow-x:auto}#nxadmm{bottom:138px}}`;document.head.appendChild(st);
+  const b=document.createElement('div');b.id='nxadm';try{if(localStorage.getItem('nx_admmin')==='1')b.classList.add('min')}catch(e){}
+  b.innerHTML=`<button class="tg" data-x="min" title="Mostrar/ocultar herramientas">⚙ Admin</button><span class="hd" style="display:contents"><button data-x="menu">Editar aquí ▾</button><a href="admin.html">Panel</a><span class="dt" id="nxadmd"></span><button data-x="undo" title="Deshacer">↶</button><button class="pb" data-x="pub">Publicar</button></span>`;
+  document.body.appendChild(b);
+  const upd=()=>{let n=0,d=false;try{n=W.UNDO.length;d=!!W.dirty}catch(e){}const e=document.getElementById('nxadmd');if(e)e.textContent=d?(n||1)+(n===1?' cambio':' cambios')+' sin publicar':'';const p=b.querySelector('.pb');if(p)p.disabled=!d};upd();setInterval(upd,1500);
+  const menu=()=>{let m=document.getElementById('nxadmm');if(m){m.remove();return}m=document.createElement('div');m.id='nxadmm';
+   const L=(ADMQ[here]||[]).slice(),X2=(typeof window.NXADMX==='function'?window.NXADMX():[])||[];
+   m.innerHTML=(X2.length?`<h6>Lo que estás viendo</h6>`+X2.map((x,i)=>`<button data-i="x${i}">${x[0]}</button>`).join(''):'')+(L.length?`<h6>Esta sección</h6>`+L.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join(''):'')+`<h6>General</h6><button data-i="g0">⚙ Panel completo</button><button data-i="g1">📥 Evidencias por revisar</button>`;
+   m.onclick=e=>{const k=(e.target.closest('[data-i]')||{}).dataset;if(!k)return;m.remove();const i=k.i;
+    if(i==='g0')return location.href='admin.html';if(i==='g1')return NXACT('evpend');
+    if(i[0]==='x'){const x=X2[+i.slice(1)];return NXACT(x[1],x[2]||{})}const x=L[+i];if(x[1]==='nextround'&&!confirm('¿Pasar a la siguiente ronda de retos?'))return;NXACT(x[1],x[2]||{})};
+   document.body.appendChild(m)};
+  b.onclick=e=>{const x=(e.target.closest('[data-x]')||{}).dataset;if(!x||!x.x)return;
+   if(x.x==='min'){b.classList.toggle('min');try{localStorage.setItem('nx_admmin',b.classList.contains('min')?'1':'0')}catch(e){}}
+   if(x.x==='menu')menu();if(x.x==='undo')NXACT('undo');if(x.x==='pub')NXACT('publish')};
+  document.addEventListener('click',e=>{const m=document.getElementById('nxadmm');if(m&&!e.target.closest('#nxadmm,#nxadm'))m.remove()})}
+ NXD.then(x=>{if(x)admBar()});
  // ---- avisos ----
  window.NXTOAST=t=>{try{parent.NXTOAST(t)}catch(e){}};
  // coloca el avatar real dentro de un rombo/círculo

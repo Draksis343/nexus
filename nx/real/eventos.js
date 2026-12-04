@@ -27,3 +27,5 @@ NXD.then(X=>{if(!X)return;const st=document.createElement('style');st.textConten
  const paint=()=>{const e=(X.D.events||[]).find(x=>x.id===CUR);if(!e)return;let core=[];try{core=X.W.evCore(e)}catch(x){core=e.core||[]}
   document.querySelectorAll('.holo .hc').forEach((c,i)=>{const r=core[i],h=r&&NXRW(r),hi=c.querySelector('.hi');if(h&&hi){hi.classList.add('nxr');hi.innerHTML=h}})};
  const od=window.detail;window.detail=function(e){od(e);paint()};paint()});
+// admin: evento abierto
+NXD.then(X=>{if(!X)return;window.NXADMX=()=>{const e=(X.W.D.events||[]).find(x=>x.id===CUR);if(!e)return[];return[['✏️ Editar «'+e.title+'»','evedit',{id:e.id}],['🎁 Agregar recompensa','evpz',{id:e.id}],['📅 Calendario de adviento','advcfg',{id:e.id}],['💎 Rellenar días vacíos','advfill',{id:e.id}],['🎵 Música del evento','evmus',{id:e.id}],[e.cc?'Quitar del inicio':'Poner en el inicio','evcc',{id:e.id}],['🗑 Borrar evento','evdel',{id:e.id}]]}});

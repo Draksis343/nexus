@@ -77,3 +77,5 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me;
 NXD.then(X=>{if(!X)return;let CG=null;const og=window.openGame;window.openGame=function(id,f){CG=id;return og(id,f)};
  const dx=()=>{const b=$('dx');if(b&&!b._nx){b._nx=1;b.addEventListener('click',()=>{CG=null})}};new MutationObserver(dx).observe($('det'),{childList:true});
  window.NXKEEP={get:()=>{const g=CG!=null&&LIB[CG];return g&&g.real?{c:g.real.id}:null},set:o=>{if(!o||!o.c)return;const i=LIB.findIndex(g=>g.real&&g.real.id===o.c);if(i>=0)openGame(i,FEAT.some(f=>f.g===i))}}});
+// admin: acciones sobre el desafío abierto
+NXD.then(X=>{if(!X)return;window.NXADMX=()=>{const k=window.NXKEEP&&NXKEEP.get();const c=k&&k.c&&(X.W.D.challenges||[]).find(x=>x.id===k.c);if(!c)return[];return[['✏️ Editar «'+c.title+'»','editc',{id:c.id}],['🏅 Resultados / medallas','reg',{c:c.id}],['➕ Logro del desafío','newgoal',{c:c.id}],['🗑 Borrar desafío','delc',{id:c.id}]]}});

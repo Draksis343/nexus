@@ -13,3 +13,4 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,L=(D.trn&&D.trn.L)||[],me=X.me;
  draw();
  if(!L.length)$('posters').innerHTML='<p style="color:var(--muted);padding:20px;border:1px dashed #ffffff1a;text-align:center">Todavía no hay torneos. Cuando el admin abra uno, aquí podrás inscribirte.</p>';
 });
+NXD.then(X=>{if(!X)return;window.NXADMX=()=>(((X.W.D.trn||{}).L)||[]).flatMap(t=>[['✏️ '+t.title,'tedit',{id:t.id}],['👥 Inscritos · '+t.title,'tplayers',{id:t.id}],['🧩 Armar llaves · '+t.title,'tbuild',{id:t.id}]])});

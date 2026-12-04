@@ -35,3 +35,4 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,P=W.PS?W.PS():D.pass;if(!P||!(P.rewa
  draw();
  document.querySelectorAll('.ps-tabs .tb').forEach(b=>{if(b.dataset.t==='mis'||/^\s*Misiones\s*$/i.test(b.textContent))b.style.display='none'});
 });
+NXD.then(X=>{if(!X)return;window.NXADMX=()=>{if(SEL==null||!LV[SEL])return[];return(LV[SEL].ids||[]).map(id=>['✏️ Recompensa del nivel '+(SEL+1),'passrw',{id}])}});

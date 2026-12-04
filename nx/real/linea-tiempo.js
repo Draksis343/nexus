@@ -17,3 +17,4 @@ NXD.then(X=>{if(!X)return;const D=X.D,TL=(D.tl||[]).slice().sort((a,b)=>(+a.n)-(
  const od=draw;window.draw=function(){od();document.querySelectorAll('.hx .ic img').forEach(i=>i.parentElement.style.filter='none')};
  const oh=hover;window.hover=function(el,s,e){oh(el,s,e);const a=document.querySelector('#pop .art');if(a){const id=e?e[3]:s.bg,b=bgs.querySelector(`[data-bg="${id}"]`);if(b&&/url/.test(b.style.background)){a.style.background=b.style.background;a.querySelector('span').innerHTML=''}}};
  const cur=S.findIndex(s=>s.st==='cur');PAGE=Math.max(0,Math.floor(Math.max(0,cur)/3));draw()});
+NXD.then(X=>{if(!X)return;window.NXADMX=()=>(X.W.D.tl||[]).map(t=>['📍 Editar '+(t.name||t.title||'pin'),'editt',{id:t.id}])});

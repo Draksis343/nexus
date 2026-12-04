@@ -39,3 +39,5 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,esc=s=>String(s??'').replace(/[&<>"]
  const box=$('cd1'),mine2=box.cloneNode();mine2.id='cd1r';box.style.display='none';box.after(mine2);
  const tk2=function(){const ms=Math.max(0,(window.END_R||0)-Date.now()),p=n=>String(n).padStart(2,'0');mine2.innerHTML=`<span>${p(Math.floor(ms/864e5))}<small>DÍAS</small></span><span>${p(Math.floor(ms/36e5)%24)}<small>HRS</small></span><span>${p(Math.floor(ms/6e4)%60)}<small>MIN</small></span><span>${p(Math.floor(ms/1e3)%60)}<small>SEG</small></span>`};tk2();setInterval(tk2,1000);
 });
+// admin: calificar los retos de la ronda
+NXD.then(X=>{if(!X)return;window.NXADMX=()=>(X.W.D.duels||[]).map(d=>['⚔ '+X.pname(d.a)+' vs '+X.pname(d.b),'editd',{id:d.id}])});

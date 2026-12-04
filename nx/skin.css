@@ -22,3 +22,9 @@
 #rbx,#rbx *{border-radius:0!important}
 #rbx{font-family:'Fira Sans',sans-serif}
 #rbx h2,#rbx h3{font-family:'Space Mono',monospace;text-transform:uppercase}
+#modal :not(.avatar):not(.avatar *):not(input[type=radio]):not(input[type=checkbox]):not(.fbp):not(.rwpv-prof *){border-radius:0!important}
+#modal .ac-row,#modal .sh-l>*,#modal .cc-it,#modal .ccpv{background:#0b0d10!important;border:1px solid #343c43!important}
+#modal .ac-row:hover{border-color:#ffc266!important}
+#modal small,#modal .subtle,#modal .muted{color:#a3adb5!important}
+#modal hr{border-color:#343c43!important}
+#modal ::-webkit-scrollbar{width:8px}#modal ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffc266aa,#73dbe488);border:2px solid #0b0d10}
