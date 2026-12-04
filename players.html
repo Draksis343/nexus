@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1796369635"><script src="nx/datos.js?v=1796369635"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1796371826"><script src="nx/datos.js?v=1796371826"></script><script src="nx/logros.js?v=1796371826"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Perfil</title>
@@ -677,9 +677,9 @@ body{overflow:hidden}
 }
 .ftro{width:100%;border:1px solid #d9b95b44;background:radial-gradient(ellipse at 50% 30%,#d9b95b26,transparent 70%),#0b0d1099;color:var(--txt);cursor:pointer;padding:18px 10px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;transition:.2s}
 .ftro:hover{border-color:#d9b95b;box-shadow:0 0 20px #d9b95b33}
-.fr{position:relative;width:74px;height:74px;display:grid;place-items:center;font-size:32px;margin-bottom:6px}
-.fr::before{content:"";position:absolute;inset:10px;transform:rotate(45deg);border:2px solid #d9b95b;background:#d9b95b14;box-shadow:0 0 18px #d9b95b55}
-.fr>span{position:relative}
+.vfr{position:relative;width:74px;height:74px;display:grid;place-items:center;font-size:32px;margin-bottom:6px}
+.vfr::before{content:"";position:absolute;inset:10px;transform:rotate(45deg);border:2px solid #d9b95b;background:#d9b95b14;box-shadow:0 0 18px #d9b95b55}
+.vfr>span{position:relative;display:grid;place-items:center;width:100%;height:100%}.vfr img{max-width:44px;max-height:44px;object-fit:contain;display:block}
 .ftro b,.vgc b{font:700 13px 'Space Mono',monospace}
 .ftro small,.vgc small{font-size:11px;color:var(--muted)}
 .ftro em,.vgc em{font-style:normal;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.14em;color:#d9b95b;text-transform:uppercase;margin-top:4px}
@@ -1319,7 +1319,7 @@ function postBody(x){const k=PT[x.k][2];
  return`<div class="pb" style="--k:#d9b95b"><span class="bi"><span>${x.ic||'🏆'}</span></span><div class="bt2"><small>Vitrina de trofeos</small><b>${esc(x.t)}</b><p>${esc(x.season||'')}</p></div></div>`}
 let FAV={};try{FAV=JSON.parse(localStorage.getItem('nx_fav')||'{}')}catch(e){}
 const favOf=p=>p.tro.length?(p.tro.find(t=>t.n===FAV[p.id])||p.tro[0]):null;
-function vitGrid(p){const f=favOf(p);return p.tro.length?`<div class="vgr">${p.tro.map((t,i)=>`<div class="vgc ${f&&t.n===f.n?'fv':''}"><span class="fr"><span>${t.ic}</span></span><b>${esc(t.n)}</b><small>${esc(t.season||'')}</small>${f&&t.n===f.n?'<em>★ Destacado</em>':p.me?`<button class="vfb" data-fv="${i}">★ Destacar</button>`:''}</div>`).join('')}</div>`:`<p class="empty">${p.me?'Tu vitrina está vacía. Los trofeos se ganan en torneos y temporadas.':'Su vitrina todavía está vacía.'}</p>`}
+function vitGrid(p){const f=favOf(p);return p.tro.length?`<div class="vgr">${p.tro.map((t,i)=>`<div class="vgc ${f&&t.n===f.n?'fv':''}"><span class="vfr"><span>${t.ic}</span></span><b>${esc(t.n)}</b><small>${esc(t.season||'')}</small>${f&&t.n===f.n?'<em>★ Destacado</em>':p.me?`<button class="vfb" data-fv="${i}">★ Destacar</button>`:''}</div>`).join('')}</div>`:`<p class="empty">${p.me?'Tu vitrina está vacía. Los trofeos se ganan en torneos y temporadas.':'Su vitrina todavía está vacía.'}</p>`}
 function setFav(p,i){FAV[p.id]=p.tro[i].n;try{localStorage.setItem('nx_fav',JSON.stringify(FAV))}catch(e){}const y=$('scr').scrollTop;view();$('scr').scrollTop=y;SND.open()}
 function vMuro(p){const rk=p.rk||rankOf(p.xp),pos=posOf(p),P0=postsOf(p),fl=FF==='Vitrina'?null:FMAP[FF],L=P0.filter(x=>!fl||fl.includes(x.k)).slice(0,F.pn||12);
  const mx=Object.fromEntries(CATS.map(c=>[c,Math.max(.1,...PL.map(q=>q.stats[c].v))])),top=CATS.map(c=>({c,v:100*p.stats[c].v/mx[c]})).sort((a,b)=>b.v-a.v).slice(0,4);
@@ -1340,7 +1340,7 @@ function vMuro(p){const rk=p.rk||rankOf(p.xp),pos=posOf(p),P0=postsOf(p),fl=FF==
    ${postBody(x)}<div class="pf2">${[['gg','👍','Respeto'],['fire','🔥',''],['wow','😮','']].map(([k,e,l])=>`<button class="rx ${r[k]?'on':''}" data-rx="${esc(key)}|${k}">${e} ${base+(k==='gg'?2:0)+(r[k]?1:0)||''}${l?' '+l:''}</button>`).join('')}</div></article>`}).join('')||'<p class="empty">Todavía no hay actividad de este tipo.</p>'}
   ${FF!=='Vitrina'&&P0.filter(x=>!fl||fl.includes(x.k)).length>L.length?'<button class="lmore" id="pmore">Ver más actividad</button>':''}</div>`;
  const right=`<div class="wr"><div class="wbox"><h4>Medallero <small>${esc(SEASON)}</small></h4><div class="wb"><div class="md2">${['platino','oro','plata','bronce'].map(k=>`<div class="${p.n[k]?'':'z'}" style="--k:${MED[k].c}"><i>✦</i><b>${p.n[k]}</b><small>${MED[k].n}</small></div>`).join('')}<div class="${p.sync?'':'z'}" style="--k:#73dbe4"><i>⬡</i><b>${p.sync}</b><small>Sincronía</small></div><div class="${p.atm?'':'z'}" style="--k:#4fd6b8"><i>∞</i><b>${p.atm}</b><small>Atemporal</small></div></div></div></div>
-  <div class="wbox"><h4>Trofeo destacado ${p.me&&p.tro.length>1?'<button id="fvch">Cambiar</button>':''}</h4><div class="wb">${(()=>{const t=favOf(p);return t?`<button class="ftro" id="fvgo" title="Ver vitrina"><span class="fr"><span>${t.ic}</span></span><b>${esc(t.n)}</b><small>${esc(t.season||'')}</small>${p.tro.length>1?`<em>+${p.tro.length-1} en su vitrina</em>`:''}</button>`:`<p class="empty" style="padding:10px">${p.me?'Gana un torneo o una temporada para presumir tu primer trofeo.':'Aún no tiene trofeos.'}</p>`})()}</div></div>
+  <div class="wbox"><h4>Trofeo destacado ${p.me&&p.tro.length>1?'<button id="fvch">Cambiar</button>':''}</h4><div class="wb">${(()=>{const t=favOf(p);return t?`<button class="ftro" id="fvgo" title="Ver vitrina"><span class="vfr"><span>${t.ic}</span></span><b>${esc(t.n)}</b><small>${esc(t.season||'')}</small>${p.tro.length>1?`<em>+${p.tro.length-1} en su vitrina</em>`:''}</button>`:`<p class="empty" style="padding:10px">${p.me?'Gana un torneo o una temporada para presumir tu primer trofeo.':'Aún no tiene trofeos.'}</p>`})()}</div></div>
   <div class="wbox"><h4>Fuerte en <button id="gst">Estadísticas →</button></h4><div class="wb">${top.map(x=>`<div class="fb2"><span>${x.c}</span><u><i style="width:${x.v.toFixed(0)}%"></i></u><b>${x.v.toFixed(0)}</b></div>`).join('')}</div></div>
   <div class="wbox"><h4>Videos <small>${p.vids.length}</small></h4><div class="wb">${p.vids.length?`<div class="vmini">${p.vids.slice(0,4).map(v=>`<a href="${esc(v.url||'#')}" target="_blank" rel="noopener" title="${esc(v.t)}">${v.yt?`<img src="https://img.youtube.com/vi/${v.yt}/mqdefault.jpg" alt="">`:'▶'}</a>`).join('')}</div>`:'<p class="empty" style="padding:10px">Aún no hay videos.</p>'}</div></div></div>`;
  return`<div class="wall">${left}${center}${right}</div>`}
@@ -1476,7 +1476,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/players.js?v=1796369635"></script>
+<script src="nx/real/players.js?v=1796371826"></script>
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 <script>
 // Navegación entre pantallas del sitio
@@ -1487,7 +1487,7 @@ addEventListener('pointerdown',()=>SND.unlock(),{once:true});
  const go=u=>{if(!u||u===here)return false;if(u==='#ajustes'){try{NXACT('accedit')}catch(_){}return true}try{SND.open()}catch(_){}setTimeout(()=>location.href=u,140);return true};
  document.addEventListener('click',e=>{let el,u=null;
   if(el=e.target.closest('.mi,.mt,.db,.sub button,.live')){if(el.classList.contains('db')&&N(el.textContent)==='mas'&&here==='index.html')return;u=N(el.textContent)==='mas'?'index.html':dest(el.textContent)}
-  else if(el=e.target.closest('.back')){u=dest(el.textContent)||'index.html'}
+  else if(el=e.target.closest('button.back')){u=dest(el.textContent)||'index.html'}
   else if(el=e.target.closest('[data-rn]')){u=el.dataset.rn==='Panel'?'admin.html':null}
   if(u&&go(u)){e.preventDefault();e.stopPropagation()}},true);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&here!=='index.html'&&here!=='login.html'&&!document.querySelector('.on.ov,.modal.on,[class*="pop"].on')&&!e.defaultPrevented){}});

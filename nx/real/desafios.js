@@ -13,15 +13,17 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,now=Date.now();
   const res=(D.results||[]).filter(r=>r.c===c.id),pls={};res.forEach(r=>{const n=X.pname(r.p);pls[n]=(pls[n]||0)+((W.rpl&&W.rpl(r))||0)});
   const id=LIB.length;realIdx[id]=c;
   LIB.push({id,t:c.title,c:key,ach:goals.length?goals:[{n:'Objetivo del desafío',d:X.strip(c.ob_bronce||c.desc).slice(0,90),t:0,win:true,got:false}],players:Object.entries(pls).map(([p,pl])=>({p,pl})),pts:1,hard:({Fácil:.1,Normal:.3,Difícil:.6,Extrema:.9}[c.difficulty]||.3),
-   g:c.img?`linear-gradient(180deg,transparent 40%,#0b0d10cc),url('${X.url(c.img)}') center/cover`:`linear-gradient(135deg,${RC[c.rarity]||'#ffc266'}55,#0b0d10 70%),#11161a`,real:c})});
+   g:(c.img||(c.ra&&c.ra.im))?`linear-gradient(180deg,transparent 40%,#0b0d10cc),url('${X.url(c.img||c.ra.im)}') center/cover`:`linear-gradient(135deg,${RC[c.rarity]||'#ffc266'}55,#0b0d10 70%),#11161a`,real:c})});
  const PR={Nexus:'nexus',Reliquia:'anom'};FEAT.length=0;live.forEach((c,i)=>{const id=+Object.keys(realIdx).find(k=>realIdx[k]===c);const best=Math.max(-1,...mine(c).map(medIdx)),cup=+c.slots||+c.limit||+c.cupos||0,used=(D.results||[]).filter(r=>r.c===c.id).length;FEAT.push({g:id,end:fd(c.end),my:best+1,dif:c.difficulty||'Normal',pro:PR[c.rarity],cup:[Math.max(0,cup-used),cup||'?']})});FEAT.sort((a,b)=>(b.pro==='nexus')-(a.pro==='nexus'));
+ const MIS=c=>`<section class="pnl"><h3>Misión <small>${esc(c.mode||'')} · ${esc(c.category||'')}</small></h3><div style="color:#cfd6da;font-size:13px;line-height:1.5">${X.strip(c.desc)}</div>${c.rules?`<p style="color:var(--muted);font-size:12px;margin:10px 0 0"><b>Reglas:</b> ${esc(X.strip(c.rules))}</p>`:''}</section>`;
  // detalle de un desafío real: misión, objetivos por medalla y quién lo ha hecho
  const og=openGame;window.openGame=function(id,feat){const g=LIB[id];og(id,feat||!!g.real);if(!g.real)return;const c=g.real;$('det').querySelectorAll('.ach .win').forEach(e=>e.remove());
   const mi=Math.max(-1,...mine(c).map(medIdx)),ms=$('det').querySelector('.ms');
   if(ms){ms.innerHTML=MK.map((k,i)=>{const t=c['ob_'+k];if(!t)return'';return`<div class="mrow${i<=mi?' on':''}" style="--mc:${MED[i][1]}"><div class="gm2"></div><div><b>${MED[i][0]}</b><p>${esc(X.strip(t))}</p></div><em>+${(W.MED&&W.MED[k]?W.MED[k].pl:MPL[i])+(c.rarity==='Nexus'?' +'+(+c.bonus||0):'')} PL</em></div>`}).join('');
    const h=ms.parentElement.querySelector('h3');if(h)h.innerHTML=`Medallas del desafío <small>${esc({Nexus:'Protocolo Nexus',Reliquia:'Anomalía',Atemporal:'Atemporal'}[c.rarity]||'Desafío')} · ${esc(c.difficulty||'')}</small>`;
    ms.parentElement.querySelectorAll('.ptb,.ptl').forEach(e=>e.remove());
-   ms.parentElement.insertAdjacentHTML('afterend',`<section class="pnl"><h3>Misión <small>${esc(c.mode||'')} · ${esc(c.category||'')}</small></h3><div style="color:#cfd6da;font-size:13px;line-height:1.5">${X.strip(c.desc)}</div>${c.rules?`<p style="color:var(--muted);font-size:12px;margin:10px 0 0"><b>Reglas:</b> ${esc(X.strip(c.rules))}</p>`:''}</section>`)}
+   ms.parentElement.insertAdjacentHTML('afterend',MIS(c))}
+  else{const col=$('det').querySelector('.dbody>div:last-child')||$('det').querySelector('.dbody');if(col)col.insertAdjacentHTML('afterbegin',MIS(c))}
   const rows=(D.results||[]).filter(r=>r.c===c.id).map(r=>`<span>${esc(X.pname(r.p))} <em>${(W.MED&&W.MED[r.m]?W.MED[r.m].n:r.m)}</em></span>`).join('');
   const who=$('det').querySelector('.who');if(who)who.innerHTML=rows||'<span style="color:var(--muted)">Nadie lo ha completado todavía. ¡Sé el primero!</span>';
   const a=$('det').querySelector('.rab');if(a){const ra=(c.goals||[]).find(x=>x.ra);a.href=c.link||(ra?'https://retroachievements.org/achievement/'+ra.ra:'#');a.target='_blank';a.textContent=c.link?'▶ Enlace del juego':'▶ Ver en RetroAchievements'}
@@ -51,9 +53,9 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me;
  .nxev label{display:grid;gap:4px;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
  .nxev select,.nxev input{background:#11161a;border:1px solid #343c43;color:var(--txt);padding:9px 10px;font:500 13px 'Fira Sans',sans-serif}
  .nxev p{margin:0;font-size:11px;color:var(--muted)}`;document.head.appendChild(st);
- document.querySelectorAll('.tb.alt').forEach(b=>{if(/Logros/.test(b.textContent))b.onclick=()=>{try{W.win.NXG("(()=>{S.logm=1;sheetOpen('<div id=\"logm\"><div class=\"logh\"><h2>🏅 Logros</h2><button type=\"button\" class=\"btn small ghost\" data-a=\"close\" style=\"margin-left:auto\">✕ Cerrar</button></div><div class=\"logbody\">'+logros()+'</div></div>');$('#mform').classList.add('logwide')})()")}catch(e){}};if(/Emuladores/.test(b.textContent))b.onclick=()=>NXACT('emuopen')});
+ document.querySelectorAll('.tb.alt').forEach(b=>{if(/Logros/.test(b.textContent))b.onclick=()=>NXLOGROS();if(/Emuladores/.test(b.textContent))b.onclick=()=>{try{W.win.NXG('S.emi=0;emuView()')}catch(e){}}});
  // atemporales también se abren
- const at=(D.challenges||[]).filter(c=>c.rarity==='Atemporal'),atIds=at.map(c=>{const id=LIB.length;LIB.push({id,t:c.title,c:'R_at',ach:[{n:'Objetivo',d:X.strip(c.desc).slice(0,90),t:0,win:true,got:false}],players:[],pts:1,hard:.3,g:c.img?`linear-gradient(180deg,transparent 40%,#0b0d10cc),url('${X.url(c.img)}') center/cover`:'linear-gradient(135deg,#4fd6b855,#0b0d10 70%),#11161a',real:c});return id});
+ const at=(D.challenges||[]).filter(c=>c.rarity==='Atemporal'),atIds=at.map(c=>{const id=LIB.length;LIB.push({id,t:c.title,c:'R_at',ach:(c.goals||[]).length?c.goals.map((g,k)=>({n:g.name,d:g.desc||'',t:(+g.pl||0)>=50?3:(+g.pl||0)>=25?2:(+g.pl||0)>=10?1:0,pl:+g.pl||0,win:k===0,got:false})):[{n:'Objetivo',d:X.strip(c.ob_bronce||c.desc),t:0,win:true,got:false}],players:[],pts:1,hard:.3,g:(c.img||(c.ra&&c.ra.im))?`linear-gradient(180deg,transparent 40%,#0b0d10cc),url('${X.url(c.img||c.ra.im)}') center/cover`:'linear-gradient(135deg,#4fd6b855,#0b0d10 70%),#11161a',real:c});return id});
  CON['R_at']=['#4fd6b8','Atemporal'];
  document.querySelectorAll('#atl .atc').forEach((b,i)=>{if(atIds[i]!=null)b.onclick=()=>{openGame(atIds[i],false);SND.open()}});
  const MEDN={bronce:'Bronce',plata:'Plata',oro:'Oro',platino:'Platino'};
@@ -71,3 +73,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me;
    const j=await NXAPI({action:'add',etiqueta:'Evidencia',titulo:(pn+' · '+c.title+' · '+mn).slice(0,120),mensaje:'[c:'+c.id+']\nJugador: '+pn+'\nDesafío: '+c.title+'\nMedalla solicitada: '+mn+'\nVideo: '+u+'\nComentario: '+cm});
    if(j&&j.ok){$('nxev').hidden=true;$('nxevu').value='';$('nxevc').value='';NXTOAST('¡Evidencia enviada! El admin la revisará.')}else NXTOAST('No se pudo enviar. '+((j&&j.error)||''))}};
 });
+// al recargar después de participar, vuelve a abrir el mismo desafío
+NXD.then(X=>{if(!X)return;let CG=null;const og=window.openGame;window.openGame=function(id,f){CG=id;return og(id,f)};
+ const dx=()=>{const b=$('dx');if(b&&!b._nx){b._nx=1;b.addEventListener('click',()=>{CG=null})}};new MutationObserver(dx).observe($('det'),{childList:true});
+ window.NXKEEP={get:()=>{const g=CG!=null&&LIB[CG];return g&&g.real?{c:g.real.id}:null},set:o=>{if(!o||!o.c)return;const i=LIB.findIndex(g=>g.real&&g.real.id===o.c);if(i>=0)openGame(i,FEAT.some(f=>f.g===i))}}});

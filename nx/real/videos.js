@@ -23,3 +23,7 @@ NXD.then(X=>{if(!X)return;const D=X.D;
  // avatares reales en los canales
  const oc=chans;window.chans=function(){oc();document.querySelectorAll('#chl .ch[data-c]').forEach(b=>{if(b.dataset.c==='')return;const p=ps[+b.dataset.c];if(p)NXAV(b.querySelector('.av'),p.svg)})};chans();
 });
+// al cerrar el reproductor se detiene el video; sin valoraciones ni «Sigue viendo» (aún no se guardan)
+NXD.then(X=>{if(!X)return;const pl=$('pl2');if(pl)new MutationObserver(()=>{if(!pl.classList.contains('on')&&pl.querySelector('iframe'))pl.innerHTML=''}).observe(pl,{attributes:true,attributeFilter:['class']});
+ document.head.insertAdjacentHTML('beforeend','<style>#pl2 .rate{display:none!important}</style>');
+ const c=$('cont');if(c){const b=c.closest('.box');if(b)b.style.display='none'}});

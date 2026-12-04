@@ -33,4 +33,5 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,P=W.PS?W.PS():D.pass;if(!P||!(P.rewa
  const d2=window.draw;window.draw=function(){d2();paint()};
  const v2=window.view;window.view=function(i){v2(i);const x=LV[i],h=x&&!x.fin&&real(x._rw),pv=document.querySelector('#ov .pv');if(h&&pv)pv.innerHTML='<div class="ps-burst"></div>'+h};
  draw();
+ document.querySelectorAll('.ps-tabs .tb').forEach(b=>{if(b.dataset.t==='mis'||/^\s*Misiones\s*$/i.test(b.textContent))b.style.display='none'});
 });
