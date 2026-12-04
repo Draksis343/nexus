@@ -2016,14 +2016,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795449746447,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795449758675,
-   "t": "Cambio (advfill)"
-  },
-  {
    "at": 1795450003191,
    "t": "Cambio (advdel)"
   },
@@ -3613,6 +3605,14 @@
   },
   {
    "at": 1796373052697,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796373168198,
+   "t": "Cambió el tema del sitio"
+  },
+  {
+   "at": 1796373172362,
    "t": "Publicó cambios"
   }
  ],
@@ -8522,5 +8522,8 @@
     "im": "https://media.retroachievements.org/Images/026646.png"
    }
   }
- ]
+ ],
+ "theme2": {
+  "p": "invierno"
+ }
 }
