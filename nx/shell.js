@@ -1,0 +1,57 @@
+// NEXUS ARENA · contenedor del sitio.
+// Mantiene vivos el motor (datos y lógica) y la música mientras navegas: cada sección se abre dentro de #pg.
+(function(){
+ const CS=document.currentScript,V=((CS&&CS.src)||'').split('v=')[1]||String(Date.now());
+ // ---- enlaces viejos ----
+ const q=location.search,h0=decodeURIComponent((location.hash||'').replace(/^#\/?/,''));
+ if(/[?&]obs=/.test(q)){const p=new URLSearchParams(q);location.replace('obs.html?t='+encodeURIComponent(p.get('obs'))+'&v='+encodeURIComponent(p.get('v')||'llave'));return}
+ const LEG={desafios:'desafios.html',retos:'retos.html',rankings:'rankings.html',cuenta:'players.html?p=me',pase:'pase.html',tienda:'tienda.html',torneos:'torneos.html',videos:'videos.html',evento:'eventos.html',tiempo:'linea-tiempo.html',guia:'guia.html',recomendaciones:'recomendaciones.html',logros:'desafios.html',panel:'admin.html',registro:'admin.html',accs:'admin.html',historial:'admin.html'};
+ const route=()=>{const h=decodeURIComponent((location.hash||'').replace(/^#\/?/,''));if(!h)return'inicio.html';if(/^[a-z0-9-]+\.html/i.test(h))return h;const[k,id]=h.split('/');if(k==='jugadores')return'players.html'+(id?'?p='+encodeURIComponent(id):'');return LEG[k]||'inicio.html'};
+ const pg=document.getElementById('pg');
+ // ---- motor (un solo motor para todo el sitio) ----
+ const eng=document.createElement('iframe');eng.id='eng';eng.title='NEXUS';eng.setAttribute('aria-hidden','true');eng.tabIndex=-1;eng.src='nx/motor.html?v='+V;
+ const HIDE='position:fixed;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0;pointer-events:none;background:transparent',SHOW='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;opacity:1;pointer-events:auto;background:transparent';
+ eng.style.cssText=HIDE;document.body.appendChild(eng);
+ let G=null;const ready=new Promise(res=>{const to=setTimeout(()=>res(null),30000);eng.onload=()=>{const Wn=eng.contentWindow;let n=0;const t=setInterval(()=>{if(Wn.NXREADY){clearInterval(t);Wn.NXREADY.then(()=>{clearTimeout(to);
+   G=new Proxy({},{get:(_,k)=>k==='win'?Wn:typeof k==='string'?Wn.NXG(k):undefined});res(G.D&&G.D.players?G:null)},()=>res(null))}else if(++n>400){clearInterval(t);res(null)}},40)}});
+ const cw=()=>{try{return pg.contentWindow}catch(e){return null}};
+ // ---- lo que el motor avisa ----
+ window.NXPING=()=>{const w=cw();try{w&&w.NXPING&&w.NXPING()}catch(e){}};
+ window.NXOVL=on=>{eng.style.cssText=on?SHOW:HIDE;if(on)eng.removeAttribute('aria-hidden');else eng.setAttribute('aria-hidden','true');const w=cw();try{w&&w.NXOVL&&w.NXOVL(on)}catch(e){}};
+ window.NXTOAST=t=>{let e=document.getElementById('nxtoast');if(!e){e=document.createElement('div');e.id='nxtoast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),Math.min(9000,2600+String(t).length*35))};
+ // ---- música (sigue sonando al cambiar de sección) ----
+ const SECK={'desafios.html':'desafios','retos.html':'retos','rankings.html':'rankings','pase.html':'pase','tienda.html':'tienda','players.html':'jugadores','linea-tiempo.html':'tiempo','eventos.html':'evento'};
+ const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const M={a:null,src:'',muted:ls('nx_mute','0')==='1',vol:Math.max(0,Math.min(1,+ls('nx_vol','0.5'))),tv:1,cur:null,page:'',fadeT:null};
+ const snd=document.getElementById('nxsnd'),sbt=snd.querySelector('button'),srg=snd.querySelector('input');srg.value=Math.round(M.vol*100);
+ const ui=()=>{sbt.textContent=M.muted||M.vol===0?'🔇':'🔊';snd.hidden=!M.cur;sbt.title=M.cur?'Música: '+String(M.cur.name||'').replace(/\.[a-z0-9]+$/i,''):'Música'};
+ const level=()=>M.vol*M.tv;
+ const fade=(a,to,ms,done)=>{const from=a.volume,t0=performance.now();const st=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(st);else done&&done()};st()};
+ function pick(page){if(!G)return null;const D=G.D;let m=null;try{if(page==='eventos.html'){const e=(D.events||[]).find(x=>+x.start<=Date.now()&&(!+x.end||+x.end>Date.now()));if(e&&e.music&&e.music.src)m=e.music}}catch(e){}
+  if(!m){const k=SECK[page];if(k&&D.secMusic&&D.secMusic[k]&&D.secMusic[k].src)m=D.secMusic[k]}if(!m&&D.music&&D.music.src)m=D.music;return m}
+ function play(m){M.cur=m;ui();if(!m){if(M.a){const a=M.a;fade(a,0,500,()=>a.pause());M.a=null;M.src=''}return}
+  M.tv=Math.max(0,Math.min(1,m.vol==null?1:+m.vol));
+  if(M.src===m.src&&M.a){M.a.volume=level();return}
+  const old=M.a;if(old)fade(old,0,600,()=>old.pause());
+  const a=new Audio(String(m.src).replace(/^\.?\//,''));a.loop=true;a.volume=0;a.muted=M.muted;M.a=a;M.src=m.src;
+  const go=()=>{if(!M.muted)a.play().then(()=>fade(a,level(),900)).catch(()=>{})};go();['pointerdown','keydown'].forEach(ev=>addEventListener(ev,go,{once:true}))}
+ sbt.onclick=e=>{e.stopPropagation();M.muted=!M.muted;lset('nx_mute',M.muted?'1':'0');if(M.a){M.a.muted=M.muted;if(!M.muted){M.a.play().catch(()=>{});M.a.volume=level()}}snd.classList.add('op');clearTimeout(snd._t);snd._t=setTimeout(()=>snd.classList.remove('op'),2500);ui()};
+ srg.oninput=()=>{M.vol=srg.value/100;lset('nx_vol',M.vol);if(M.a)M.a.volume=level();if(M.vol>0&&M.muted){M.muted=false;lset('nx_mute','0');if(M.a){M.a.muted=false;M.a.play().catch(()=>{})}}ui()};
+ // ---- acceso a la línea de tiempo ----
+ const tl=document.getElementById('nxtl');tl.onclick=()=>{pg.contentWindow.location.href='linea-tiempo.html'};
+ // ---- cada vez que cambia la sección ----
+ pg.addEventListener('load',()=>{let w=null,path='';try{w=pg.contentWindow;path=w.location.pathname.split('/').pop()+w.location.search}catch(e){}
+  if(path){history.replaceState(null,'','#/'+path);try{document.title=w.document.title||'NEXUS ARENA'}catch(e){}}
+  const pgn=path.split('?')[0];M.page=pgn;document.body.dataset.pg=pgn.replace('.html','');
+  if(pgn!=='login.html'&&pgn!=='admin.html')ready.then(()=>play(pick(pgn)));else if(pgn==='login.html')play(null);
+  tl.hidden=['login.html','linea-tiempo.html','admin.html'].includes(pgn)});
+ // ---- API para las secciones ----
+ window.NXSHELL={ready,V,
+  async resess(){const g=await ready;if(!g)return;try{await g.sessLoad();await g.syncAll();g.ovlApply()}catch(e){}},
+  music:()=>{if(M.page)play(pick(M.page))},
+  go:u=>{pg.contentWindow.location.href=u}};
+ // atrás/adelante del navegador con #ruta
+ addEventListener('hashchange',()=>{let cur='';try{const w=pg.contentWindow;cur=w.location.pathname.split('/').pop()+w.location.search}catch(e){}const r=route();if(r!==cur)pg.contentWindow.location.replace(r)});
+ pg.src=route();
+ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();

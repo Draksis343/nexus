@@ -11,21 +11,18 @@
  const RARC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#d9b95b','Nexus':'#d9b95b','Reliquia':'#ff5c8a','Anomalía':'#ff5c8a','Atemporal':'#4fd6b8','Mítica':'#ff6b4a'};
  const strip=h=>{const d=document.createElement('div');d.innerHTML=String(h||'').replace(/<(br|\/p|\/li|\/div|\/h\d)[^>]*>/gi,' $&');return(d.textContent||'').replace(/\s+/g,' ').trim()};
  const url=u=>!u?'':/^(data:|https?:|blob:)/.test(u)?u:String(u).replace(/^\.?\//,'');
- const here=location.pathname.split('/').pop()||'index.html',LOGIN=here==='login.html',ADMP=here==='admin.html';
+ const here=location.pathname.split('/').pop()||'inicio.html',LOGIN=here==='login.html',ADMP=here==='admin.html';
  const tok=()=>{try{return localStorage.getItem('nx_tok')||''}catch(e){return''}};
+ const SH=(()=>{try{return parent!==window&&parent.NXSHELL?parent.NXSHELL:null}catch(e){return null}})();
+ // las secciones viven dentro del contenedor (index.html): si se abren solas, se mandan ahí
+ if(!SH){window.NXD=new Promise(()=>{});window.NXON=()=>{};window.NXACT=()=>{};window.NXAV=()=>{};location.replace('./#/'+here+location.search);return}
  // sin sesión no se ve nada: directo a iniciar sesión
  if(!LOGIN&&!ADMP&&!tok()){window.NXD=new Promise(()=>{});window.NXON=()=>{};window.NXACT=()=>{};window.NXAV=()=>{};location.replace('login.html?next='+encodeURIComponent(here+location.search));return}
- let FR=null,W=null,X=null;const FNS=[];
- const wait=new Promise(res=>{
-  const f=document.createElement('iframe');FR=f;const VV=((CS&&CS.src)||'').split('v=')[1]||String(Date.now());f.src='nx/motor.html?v='+VV;f.title='NEXUS';f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.allowTransparency=true;
-  f.style.cssText='position:fixed;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0;pointer-events:none;background:transparent;color-scheme:normal';
-  const to=setTimeout(()=>res(null),25000);
-  f.onload=()=>{const Wn=f.contentWindow;let n=0;const t=setInterval(()=>{if(Wn.NXREADY){clearInterval(t);Wn.NXREADY.then(()=>{clearTimeout(to);
-   const G=new Proxy({},{get:(_,k)=>k==='win'?Wn:typeof k==='string'?Wn.NXG(k):undefined});res(G.D&&G.D.players?G:null)},()=>res(null))}else if(++n>200){clearInterval(t);res(null)}},50)};
-  const add=()=>(document.body||document.documentElement).appendChild(f);if(document.body)add();else addEventListener('DOMContentLoaded',add)});
- const unload=ok=>{const l=document.getElementById('nxload');if(!l)return;if(ok){setTimeout(()=>{l.style.opacity='0';setTimeout(()=>l.remove(),400)},120)}else{const t=document.getElementById('nxlt');if(t)t.innerHTML='No se pudo conectar con el Nexus.<br>Revisa tu conexión.<br><button onclick="location.reload()">Reintentar</button>'}};
- window.NXD=wait.then(G=>{if(!G){unload(false);return null}W=G;
-  const U=G.U;if(!LOGIN&&!ADMP){if(!U){location.replace('login.html?next='+encodeURIComponent(here+location.search));return null}if(!G.myP()){location.replace('login.html?pend=1');return null}}
+ let W=null,X=null;
+ const unload=ok=>{const l=document.getElementById('nxload');if(!l)return;if(ok){setTimeout(()=>{l.style.opacity='0';setTimeout(()=>l.remove(),300)},40)}else{const t=document.getElementById('nxlt');if(t)t.innerHTML='No se pudo conectar con el Nexus.<br>Revisa tu conexión.<br><button onclick="parent.location.reload()">Reintentar</button>'}};
+ const domReady=new Promise(r=>document.readyState!=='loading'?r():addEventListener('DOMContentLoaded',()=>r()));
+ window.NXD=Promise.all([SH.ready,domReady]).then(([G])=>{if(!G){unload(false);return null}W=G;
+  const U=G.U;if(!LOGIN&&!ADMP){if(!U){location.replace('login.html?next='+encodeURIComponent(here+location.search));return null}if(!G.myP()&&!G.A){location.replace('login.html?pend=1');return null}}
   try{X=build(G)}catch(e){console.warn('NXD',e);X=null}unload(!!X);return X});
  function build(W){const D=W.D,now=Date.now();
   const R=(()=>{try{return W.ranking()}catch(e){return D.players.map(p=>({p,s:W.stats(p),g:0}))}})();
@@ -56,8 +53,7 @@
  window.NXACT=(a,data,html)=>{ACT=Date.now();if(!W){NXTOAST('Un momento, cargando…');return}try{W.win.NXRUN(a,data||{},html)}catch(e){NXTOAST('No se pudo completar la acción.')}};
  window.NXCALL=(fn,...a)=>{ACT=Date.now();if(!W)return;try{return W[fn](...a)}catch(e){console.warn(e);NXTOAST('No se pudo completar la acción.')}};
  window.NXAPI=async obj=>{if(!W)await NXD;if(!W)return{ok:false,error:'Sin conexión con NEXUS.'};return W.api(Object.assign({token:tok()},obj))};
- window.NXOVL=on=>{OV=on;if(!FR)return;FR.style.cssText=on?'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;opacity:1;pointer-events:auto;background:transparent':'position:fixed;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0;pointer-events:none;background:transparent';
-  if(on)FR.removeAttribute('aria-hidden');else{FR.setAttribute('aria-hidden','true');clearTimeout(PT);PT=setTimeout(()=>{if(window.NXONPING)NXONPING();else refresh()},window.NXONPING?150:500)}};
+ window.NXOVL=on=>{OV=on;if(!on){clearTimeout(PT);PT=setTimeout(()=>{if(window.NXONPING)NXONPING();else refresh()},window.NXONPING?150:400)}};
  // ---- fragmentos de la interfaz original dentro de las pantallas nuevas (.nxeng): sus botones ejecutan la acción real ----
  const ES=document.createElement('style');ES.textContent=`.nxeng{font:500 13px/1.5 'Fira Sans',sans-serif;color:#cfd6da}.nxeng p{margin:6px 0}.nxeng a{color:#73dbe4}
  .nxeng .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #ffc266;background:#ffc266;color:#1a1306;cursor:pointer;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;margin:4px 6px 4px 0}
@@ -76,23 +72,6 @@
   if(r.type==='avatar'){const[k,i]=String(r.v||'').split(':');if(k&&X&&X.me){const a={...W.avSt(X.me.raw),[k]:+i};return`<div style="width:78%;aspect-ratio:1;margin:auto;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#0b0d10;overflow:hidden">${W.RB.svg(a,{thumb:true})}</div>`}return''}
   if(['marco','borde','color','fondo','emblema'].includes(r.type))return`<div class="nxcos">${W.rwThumb(r.type,r.v,{a:r.a,e:r.v,c:r.c})}</div>`;
   return''}catch(e){return''}};
- // ---- música del sitio (general, por sección o del evento) con botón de bocina ----
- const SECK={'desafios.html':'desafios','retos.html':'retos','rankings.html':'rankings','pase.html':'pase','tienda.html':'tienda','players.html':'jugadores','linea-tiempo.html':'tiempo','eventos.html':'evento'};
- function music(){if(!W||ADMP)return;const D=W.D;let m=null;try{if(here==='eventos.html'){const e=(D.events||[]).find(x=>+x.start<=Date.now()&&(!+x.end||+x.end>Date.now()));if(e&&e.music&&e.music.src)m=e.music}}catch(e){}
-  if(!m){const k=SECK[here];if(k&&D.secMusic&&D.secMusic[k]&&D.secMusic[k].src)m=D.secMusic[k]}if(!m&&D.music&&D.music.src)m=D.music;if(!m)return;
-  const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
-  let muted=ls('nx_mute','0')==='1',vol=Math.max(0,Math.min(1,+ls('nx_vol','0.5')));
-  const a=new Audio(url(m.src));a.loop=true;a.volume=vol;a.muted=muted;
-  try{const st=JSON.parse(sessionStorage.getItem('nx_mpos')||'null');if(st&&st.s===m.src)a.currentTime=st.t||0}catch(e){}
-  addEventListener('pagehide',()=>{try{sessionStorage.setItem('nx_mpos',JSON.stringify({s:m.src,t:a.currentTime}))}catch(e){}});
-  const go=()=>{if(!muted)a.play().catch(()=>{})};go();['pointerdown','keydown'].forEach(ev=>addEventListener(ev,go,{once:true}));
-  const b=document.createElement('div');b.id='nxsnd';b.innerHTML=`<button title="Música: ${String(m.name||'').replace(/\.[a-z0-9]+$/i,'').replace(/"/g,'')}" aria-label="Música"></button><input type="range" min="0" max="100" aria-label="Volumen">`;
-  const st=document.createElement('style');st.textContent="#nxsnd{position:fixed;right:18px;bottom:18px;z-index:2147480000;display:flex;align-items:center;gap:8px;flex-direction:row-reverse}#nxsnd button{width:42px;height:42px;border:1px solid #343c43;background:#0b0d10dd;color:#ffc266;font-size:18px;cursor:pointer;display:grid;place-items:center;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}#nxsnd button:hover{border-color:#ffc266}#nxsnd input{width:0;opacity:0;transition:.25s;accent-color:#ffc266}#nxsnd:hover input,#nxsnd.op input{width:110px;opacity:1}@media(max-width:900px){#nxsnd{bottom:96px;right:12px}}";document.head.appendChild(st);document.body.appendChild(b);
-  const bt=b.querySelector('button'),rg=b.querySelector('input');rg.value=Math.round(vol*100);
-  const ui=()=>{bt.textContent=muted||vol===0?'🔇':'🔊'};ui();
-  bt.onclick=e=>{e.stopPropagation();muted=!muted;a.muted=muted;try{localStorage.setItem('nx_mute',muted?'1':'0')}catch(x){}if(!muted)a.play().catch(()=>{});b.classList.add('op');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('op'),2500);ui()};
-  rg.oninput=()=>{vol=rg.value/100;a.volume=vol;try{localStorage.setItem('nx_vol',vol)}catch(x){}if(vol>0&&muted){muted=false;a.muted=false;try{localStorage.setItem('nx_mute','0')}catch(x){}a.play().catch(()=>{})}ui()}}
- NXD.then(x=>{if(x)music()});
  // ---- acceso rápido a tus Holocartas por descifrar ----
  function holoBadge(){if(!X||!X.me||here==='holocartas.html')return;let n=0;try{n=W.sealedOf(X.me.raw).length}catch(e){}const old=document.getElementById('nxholo');if(old)old.remove();if(!n)return;
   const t=document.querySelector('.top');if(!t)return;const b=document.createElement('a');b.id='nxholo';b.href='holocartas.html';b.title='Holocartas por descifrar';b.innerHTML=`🎴<b>${n}</b>`;
@@ -107,8 +86,7 @@
  try{const c=JSON.parse(localStorage.getItem('nx_th2')||'null');if(c)NXTHEME(c)}catch(e){}
  NXD.then(x=>{if(!x)return;const t=x.D.theme2||null;NXTHEME(t);try{localStorage.setItem('nx_th2',JSON.stringify(t||{}))}catch(e){}});
  // ---- avisos ----
- window.NXTOAST=t=>{let e=document.getElementById('nxtoast');if(!e){e=document.createElement('div');e.id='nxtoast';e.style.cssText="position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:2147483600;max-width:min(560px,92vw);padding:12px 18px;border:1px solid #ffc266;background:#11161af7;color:#eef0ec;font:600 13px/1.45 'Fira Sans',sans-serif;box-shadow:0 12px 40px #000c;opacity:0;transition:.3s;pointer-events:none;text-align:center";document.body.appendChild(e)}
-  e.textContent=t;e.style.opacity='1';e.style.transform='translate(-50%,0)';clearTimeout(e._t);e._t=setTimeout(()=>{e.style.opacity='0';e.style.transform='translate(-50%,20px)'},Math.min(9000,2600+t.length*35))};
+ window.NXTOAST=t=>{try{parent.NXTOAST(t)}catch(e){}};
  // coloca el avatar real dentro de un rombo/círculo
  window.NXAV=(el,svg,shape)=>{if(!el||!svg)return;const cp=shape==='circ'?'circle(48% at 50% 50%)':shape==='sq'?'none':'polygon(50% 4%,96% 50%,50% 96%,4% 50%)';el.querySelectorAll('.nxav').forEach(x=>x.remove());const sp=document.createElement('span');sp.className='nxav';sp.style.cssText=`position:absolute;inset:${shape==='sq'?0:'7%'};clip-path:${cp};display:block;z-index:1;pointer-events:none`;sp.innerHTML=svg;const v=sp.querySelector('svg');if(v){v.style.cssText='width:100%;height:100%;display:block'}el.appendChild(sp);el.querySelectorAll(':scope>span:not(.nxav)').forEach(x=>x.style.visibility='hidden')};
  // tarjeta del jugador (arriba a la derecha) en todas las pantallas
@@ -125,8 +103,8 @@
   let adm=false;try{adm=!!localStorage.getItem('nx_admin')}catch(e){}const L=[['👤','Datos de mi cuenta','acc'],['🤖','Editar mi avatar','av'],...(adm?[['⚙','Panel de admin','adm']]:[]),['🛟','Sitio clásico','cl'],['🚪','Cerrar sesión','out']];
   m.innerHTML=L.map(([i,t,k])=>`<button data-g="${k}" style="display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;color:#eef0ec;cursor:pointer;padding:10px;text-align:left;font:inherit">${i} ${t}</button>`).join('');
   m.onclick=async e=>{const k=(e.target.closest('[data-g]')||{}).dataset;if(!k||!k.g)return;m.remove();
-   if(k.g==='acc')NXACT('accedit');if(k.g==='av')NXACT('rbedit');if(k.g==='cl')location.href='clasico/';if(k.g==='adm')location.href='admin.html';
-   if(k.g==='out'){if(!confirm('¿Cerrar sesión?'))return;const t=tok();try{localStorage.removeItem('nx_tok')}catch(x){}try{if(t)await NXAPI({action:'logout',token:t})}catch(x){}location.href='login.html'}};
+   if(k.g==='acc')NXACT('accedit');if(k.g==='av')NXACT('rbedit');if(k.g==='cl')top.location.href='clasico/';if(k.g==='adm')location.href='admin.html';
+   if(k.g==='out'){if(!confirm('¿Cerrar sesión?'))return;const t=tok();try{localStorage.removeItem('nx_tok')}catch(x){}try{if(t)await NXAPI({action:'logout',token:t})}catch(x){}try{W.win.NXG('U=null')}catch(x){}location.href='login.html'}};
   document.body.appendChild(m)}
  document.addEventListener('click',e=>{const g=document.getElementById('nxgear');if(g&&!e.target.closest('#nxgear,.top .icon'))g.remove();const b=e.target.closest('.top .icon');if(!b||LOGIN||ADMP)return;e.preventDefault();e.stopPropagation();gear(b)},true);
 })();

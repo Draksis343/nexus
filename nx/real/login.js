@@ -1,8 +1,8 @@
 // Inicio de sesión real (cuentas del servidor de NEXUS)
 (function(){const $=id=>document.getElementById(id);
- const q=new URLSearchParams(location.search),nx=q.get('next'),NEXT=nx&&/^[a-z-]+\.html(\?[\w=&%.-]*)?$/i.test(nx)?nx:'index.html';
+ const q=new URLSearchParams(location.search),nx=q.get('next'),NEXT=nx&&/^[a-z-]+\.html(\?[\w=&%.-]*)?$/i.test(nx)?nx:'inicio.html';
  if(q.get('pend'))msg('Tu cuenta está creada, pero el admin todavía no la activa. Vuelve a intentarlo más tarde.',1);
- const done=t=>{SND.open();$('dt').textContent=t;$('done').classList.add('on');setTimeout(()=>{location.href=NEXT},1000)};
+ const done=async t=>{try{await parent.NXSHELL.resess()}catch(e){}SND.open();$('dt').textContent=t;$('done').classList.add('on');setTimeout(()=>{location.href=NEXT},1000)};
  // ya tienes sesión: directo al inicio
  NXD.then(X=>{if(X&&X.U&&X.me&&!q.get('pend'))location.replace(NEXT)});
  $('fm').onsubmit=async e=>{e.preventDefault();const u=$('u').value.trim().toLowerCase(),p=$('p').value,n=$('n').value.trim();

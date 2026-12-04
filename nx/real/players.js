@@ -50,7 +50,7 @@ NXD.then(X=>{if(!X)return;
   if(b=t.closest('#aed')){stop();return NXACT('accedit')}
   if(b=t.closest('#ainv')){stop();location.href='holocartas.html';return}
   if(b=t.closest('#gpass')){stop();location.href='pase.html';return}
-  if(b=t.closest('#aout')){stop();if(!confirm('¿Cerrar sesión?'))return;const k=localStorage.getItem('nx_tok');localStorage.removeItem('nx_tok');try{await NXAPI({action:'logout',token:k})}catch(x){}location.href='login.html';return}
+  if(b=t.closest('#aout')){stop();if(!confirm('¿Cerrar sesión?'))return;const k=localStorage.getItem('nx_tok');localStorage.removeItem('nx_tok');try{await NXAPI({action:'logout',token:k})}catch(x){}try{X.W.win.NXG('U=null')}catch(x){}location.href='login.html';return}
   if(b=t.closest('#bshr')){stop();const u=location.origin+location.pathname+'?p='+encodeURIComponent(P().name);try{await navigator.clipboard.writeText(u);NXTOAST('Enlace del perfil copiado')}catch(x){NXTOAST(u)}return}
  },true);
  // contadores reales de la pestaña Estilo
