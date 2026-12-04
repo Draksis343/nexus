@@ -2016,18 +2016,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795450003191,
-   "t": "Cambio (advdel)"
-  },
-  {
-   "at": 1795450034957,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795450470856,
-   "t": "Cambio (evedit)"
-  },
-  {
    "at": 1795450494867,
    "t": "Cambio (evpz)"
   },
@@ -3613,6 +3601,18 @@
   },
   {
    "at": 1796373172362,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796424473568,
+   "t": "Actualizó el catálogo de RetroAchievements"
+  },
+  {
+   "at": 1796424477457,
+   "t": "Abrió la Biblioteca desde el 2026-12-04"
+  },
+  {
+   "at": 1796424483282,
    "t": "Publicó cambios"
   }
  ],
@@ -8525,5 +8525,12 @@
  ],
  "theme2": {
   "p": "invierno"
+ },
+ "lib": {
+  "games": [],
+  "catAt": 1796424469716,
+  "catN": 12235,
+  "start": 1796364000000,
+  "all": true
  }
 }
