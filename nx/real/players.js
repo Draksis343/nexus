@@ -8,7 +8,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D;
  const cats=T(()=>W.stCats(),null);if(cats&&cats.length){CATS.length=0;cats.forEach(c=>CATS.push(c))}
  const ST=T(()=>W.stTable(''),{T:{},n:{}});
  const feed=T(()=>W.feed(),[]),syncs=T(()=>W.allSyncs(),[]);
- const L=X.players.map(x=>{const p=x.raw,s=x.s,own=x.id===X.me.id;
+ const L=X.players.map(x=>{const p=x.raw,s=x.s,own=!!X.me&&x.id===X.me.id;
   const fr=Array.isArray(s.from)?+s.from[0]:+s.from||0;
   const achs=T(()=>W.allAch().filter(a=>W.has(p,a,s)).map(a=>({n:a.name,d:X.strip(a.desc||''),rar:ren(a.rar),ic:icon(a),season:a.season||'',auto:!!a.auto,hall:false,title:a.title||''})),[])
    .concat((p.hall||[]).map(h=>({n:h.name,d:X.strip(h.desc||''),rar:ren(h.rar),ic:icon(h),season:h.season||'',auto:false,hall:true,title:h.title||''})));
@@ -34,8 +34,9 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D;
     titles.filter(t=>t.at).forEach(t=>L.push({k:'titulo',at:t.at,t:t.n,rar:t.rar,from:t.from}));
     vids.forEach((v,i)=>L.push({k:'video',at:+v.at||0,t:v.t,yt:v.yt,url:v.url}));
     return L.sort((a,b)=>b.at-a.at)})(),
+   rc:{marco:mar,borde:bor,color:col,emblema:emb,fondo:fon,efecto:efe},
    fondoImg:T(()=>{const u=W.pfondo(p);return u?X.url(u):''},''),pass}});
- T(()=>{const o=W.avOwn(X.me.raw);if(o===true)Object.keys(RB.CAT).forEach(k=>RB.CAT[k].forEach((_,i)=>OWNX.add(k+':'+i)));else o.forEach(v=>OWNX.add(v))});
+ if(X.me)T(()=>{const o=W.avOwn(X.me.raw);if(o===true)Object.keys(RB.CAT).forEach(k=>RB.CAT[k].forEach((_,i)=>OWNX.add(k+':'+i)));else o.forEach(v=>OWNX.add(v))});
  PL=L;const qp=new URLSearchParams(location.search).get('p'),qq=qp&&L.find(x=>x.name===qp||x.id===qp);cur=qq?qq.id:(X.me&&X.me.id)||L[0].id;render();
 });
 // ===== sitio real: avatar, estilo, títulos, cuenta =====
@@ -45,7 +46,6 @@ NXD.then(X=>{if(!X)return;
  document.addEventListener('click',async e=>{const t=e.target;let b;
   const stop=()=>{e.preventDefault();e.stopPropagation()};
   if(b=t.closest('#bedit,#sav')){stop();return NXACT('rbedit')}
-  if(b=t.closest('.sc[data-k]')){stop();return NXACT('stysheet',{k:b.dataset.k})}
   if(b=t.closest('[data-eq]')){stop();const[n,r]=b.dataset.eq.split('|'),c=P().title,off=c&&c.n===n&&c.rar===r;return NXACT('ttlset',{n:off?'':n})}
   if(b=t.closest('#aed')){stop();return NXACT('accedit')}
   if(b=t.closest('#ainv')){stop();location.href='holocartas.html';return}
@@ -62,3 +62,40 @@ NXD.then(X=>{if(!X)return;
 });
 // admin: acciones sobre el jugador que estás viendo
 NXD.then(X=>{if(!X)return;window.NXADMX=()=>{if(MODE!=='prof')return[];const p=X.W.D.players.find(x=>x.id===cur);if(!p)return[];const n=p.name;return[['🏅 Logros de '+n,'grantsheet',{id:p.id}],['± PL','plp',{id:p.id}],['± Reliquias','rqadj',{id:p.id}],['± XP de pase','passadj',{id:p.id}],['✏️ Renombrar','editp',{id:p.id}],['📷 Foto','foto',{id:p.id}],[p.paused?'▶ Reanudar retos':'⏸ Suspender retos','pausep',{id:p.id}],['⬆ Ascender a prestigio','presti',{id:p.id}],['🗑 Borrar jugador','delp',{id:p.id}]]}});
+
+// ===== cosméticos en rombo: avatar, fondo, nombre y emblema del perfil =====
+NXD.then(X=>{if(!X)return;const W=X.W;
+ document.head.insertAdjacentHTML('beforeend','<style>.rmb .nxhav{position:absolute;inset:10%;z-index:1}.rmb>.fr,.rmb>.fi{display:none!important}.hban.nxcos{background-size:cover!important}.pcd .nxemb{margin-left:4px}</style>');
+ const oh=window.hero;window.hero=function(){oh.apply(this,arguments);const p=P();if(!p||!p.rc)return;const r=p.rc,b=document.getElementById('bav');
+  if(b){b.insertAdjacentHTML('afterbegin',`<div class="nxhav">${NXCOS.avatar({svg:RB.svg(p.av),marco:r.marco,borde:r.borde,efecto:r.efecto,size:Math.round(b.offsetWidth*.8)||160})}</div>`)}
+  const bn=document.querySelector('#hero .hban');if(bn&&r.fondo&&!p.fondoImg){bn.className='hban';bn.style.position='relative';bn.insertAdjacentHTML('afterbegin',NXCOS.bgEl(r.fondo))}
+  const h=document.querySelector('#hero h2');if(h){const sup=h.querySelector('sup');h.style.color='';h.innerHTML=NXCOS.name(p.name,r.color)+NXCOS.emblem(r.emblema)+(sup?sup.outerHTML:'')}
+  const sn=document.getElementById('snow');if(sn)sn.remove()};
+ window.react2=function(){const p=P(),el=document.querySelector('#bav .nxr .i');if(!el)return;el.innerHTML=RB.svg({...p.av,...REACT[Math.floor(Math.random()*REACT.length)]});SND.open();clearTimeout(react2.t);react2.t=setTimeout(()=>{const f=document.querySelector('#bav .nxr .i');if(f)f.innerHTML=RB.svg(P().av)},1300)};
+ // nombres con su color en la lista de tarjetas
+ const ol=window.listView;if(ol)window.listView=function(){ol.apply(this,arguments);document.querySelectorAll('.pcd').forEach(c=>{const id=c.dataset.id||c.dataset.p,p=PL.find(x=>x.id===id||x.name===(c.querySelector('.nm,.vn,b')||{}).textContent);if(!p||!p.rc)return;const n=c.querySelector('.vn,.nm');if(n&&p.rc.color){n.innerHTML=NXCOS.name(p.name,p.rc.color)}})};
+ if(MODE==='prof')render();else if(ol)listView();
+ // ===== Estilo con el diseño nuevo =====
+ const TYP={marco:['Marco','Los márgenes de antes ahora también son marcos.',['marco','borde']],fx2:['Fondo y efecto','',['fondo','efecto']],color:['Color de nombre','',['color']],emblema:['Emblema','Junto a tu nombre.',['emblema']],titulo:['Título','Se ve bajo tu nombre.',['titulo']]};
+ const css=`#nxsty{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:#05070acc;backdrop-filter:blur(8px);padding:16px}#nxsty .b{width:min(860px,100%);max-height:90vh;overflow:auto;background:linear-gradient(180deg,#1c2228,#11161a);border:1px solid #343c43;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%);padding:22px}
+ #nxsty h3{margin:0;font:700 22px 'Space Mono',monospace;text-transform:uppercase}#nxsty .sub{color:#a3adb5;font-size:12px;margin:4px 0 14px}#nxsty .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}#nxsty .tabs button{border:1px solid #343c43;background:#0b0d10;color:#a3adb5;padding:7px 12px;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}#nxsty .tabs button.on{background:var(--amber);color:#1a1306;border-color:var(--amber)}
+ #nxsty .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}#nxsty .sit{position:relative;border:1px solid #343c43;background:#0b0d10;cursor:pointer;padding:14px 8px 10px;display:grid;justify-items:center;gap:8px;text-align:center;color:#eef0ec}#nxsty .sit:hover{border-color:var(--amber)}#nxsty .sit.on{border-color:var(--teal,#4fd6b8);box-shadow:0 0 0 1px var(--teal,#4fd6b8)}#nxsty .sit.on::after{content:"✔ PUESTO";position:absolute;top:6px;right:6px;font:800 8px 'Fira Sans',sans-serif;letter-spacing:.14em;color:#4fd6b8}
+ #nxsty .sit b{font:700 12px 'Fira Sans',sans-serif}#nxsty .sit small{font:800 8px 'Fira Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}#nxsty .pv{width:96px;height:96px;display:grid;place-items:center}#nxsty .sealed{filter:grayscale(1) brightness(.6)}#nxsty .x{float:right;border:1px solid #343c43;background:#0b0d10;color:#eef0ec;width:36px;height:36px;cursor:pointer}`;
+ const RC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Nexus':'#ffc266','Reliquia':'#ff5c8a','Anomalía':'#ff5c8a'};
+ function sty(k){const me=X.me;if(!me)return;const raw=me.raw,p=PL.find(x=>x.id===me.id)||{};let own=[];try{own=W.rwOwned(raw)}catch(e){}const sealed=r=>{try{return W.isSealed(raw,r)}catch(e){return false}},svg=RB.svg(p.av||W.avSt(raw));
+  let o=document.getElementById('nxsty');if(!o){o=document.createElement('div');o.id='nxsty';document.body.appendChild(o);const s=document.createElement('style');s.textContent=css;document.head.appendChild(s)}
+  const T0=TYP[k],cur=p.rc||{};let items;
+  if(k==='titulo'){let ts=[];try{ts=W.owned(raw)}catch(e){}const eq=(()=>{try{return W.eqt(raw)}catch(e){return null}})();items=[{none:1,on:!eq},...ts.map(t=>({t,on:eq&&eq.name===t.name}))];
+   o.innerHTML=`<div class="b"><button class="x">✕</button><h3>${T0[0]}</h3><p class="sub">${T0[1]}</p>${tabs(k)}<div class="g">${items.map((x,i)=>x.none?`<button class="sit${x.on?' on':''}" data-tt=""><div class="pv" style="font-size:30px">∅</div><b>Sin título</b></button>`:`<button class="sit${x.on?' on':''}" data-tt="${esc(x.t.name)}"><div class="pv"><span style="font:800 11px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 10px;border:1px solid ${RC[x.t.rar]||'#ffc266'};color:${RC[x.t.rar]||'#ffc266'}">${esc(x.t.name)}</span></div><small style="color:${RC[x.t.rar]||'#a3adb5'}">${esc(x.t.rar==='Reliquia'?'Anomalía':x.t.rar||'')}</small></button>`).join('')}</div></div>`}
+  else{const types=T0[2],L=own.filter(r=>types.includes(r.type)),slot=r=>r.type,isOn=r=>{const c=cur[r.type];return c&&c.id===r.id};
+   const groups=types.map(t=>({t,none:!cur[t],L:L.filter(r=>r.type===t)}));
+   const tl={marco:'Marcos',borde:'Márgenes (ahora marcos)',fondo:'Fondos',efecto:'Efectos',color:'Colores',emblema:'Emblemas'};
+   o.innerHTML=`<div class="b"><button class="x">✕</button><h3>${T0[0]}</h3><p class="sub">${T0[1]}</p>${tabs(k)}${groups.map(g=>`${types.length>1?`<p class="sub" style="margin-top:14px;color:var(--amber);font:800 10px 'Fira Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase">${tl[g.t]}</p>`:''}<div class="g">${k==='marco'&&g.t==='borde'?'':`<button class="sit${(k==='marco'?!cur.marco&&!cur.borde:g.none)?' on':''}" data-eq="${g.t}" data-id=""><div class="pv">${g.t==='marco'||g.t==='borde'||g.t==='efecto'?NXCOS.avatar({svg,size:78}):'<span style="font-size:30px">∅</span>'}</div><b>Ninguno</b></button>`}${g.L.map(r=>{const sl=sealed(r);return`<button class="sit${isOn(r)?' on':''}${sl?' sealed':''}" data-eq="${r.type}" data-id="${esc(r.id)}" ${sl?'data-sealed="1"':''}><div class="pv">${NXCOS.thumb(r,svg,{size:82,name:me.name})}</div><b>${esc(r.name||'')}</b><small style="color:${RC[r.rar]||'#a3adb5'}">${sl?'🔒 Ábrela en Holocartas':esc(r.rar==='Reliquia'?'Anomalía':r.rar||'')}</small></button>`}).join('')}</div>`).join('')}${L.length?'':'<p class="sub" style="margin-top:12px">Todavía no tienes objetos de este tipo. Consíguelos en la Tienda, el Pase, eventos y logros.</p>'}</div>`}
+  o.onclick=e=>{if(e.target===o||e.target.closest('.x'))return o.remove();const tb=e.target.closest('[data-tab]');if(tb)return sty(tb.dataset.tab);
+   const tt=e.target.closest('[data-tt]');if(tt){NXACT('ttlset',{n:tt.dataset.tt});o.remove();return}
+   const b=e.target.closest('[data-eq]');if(!b)return;if(b.dataset.sealed){location.href='holocartas.html';return}const t=b.dataset.eq,id=b.dataset.id,u={};
+   if(k==='marco'){u.marco=t==='marco'&&id?id:'none';u.borde=t==='borde'&&id?id:'none'}else u[t]=id||'none';NXEQ(u);o.remove()}}
+ function tabs(k){return`<div class="tabs">${Object.entries(TYP).map(([kk,v])=>`<button data-tab="${kk}" class="${kk===k?'on':''}">${v[0]}</button>`).join('')}<button data-tab2="av" onclick="NXACT('rbedit');document.getElementById('nxsty').remove()">🤖 Avatar</button></div>`}
+ window.NXSTY=sty;
+ document.addEventListener('click',e=>{const b=e.target.closest('.sc[data-k]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();sty(b.dataset.k==='borde'?'marco':b.dataset.k)},true);
+});

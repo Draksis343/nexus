@@ -52,6 +52,8 @@
  // ---- acciones reales ----
  window.NXACT=(a,data,html)=>{ACT=Date.now();if(!W){NXTOAST('Un momento, cargando…');return}try{W.win.NXRUN(a,data||{},html)}catch(e){NXTOAST('No se pudo completar la acción.')}};
  window.NXCALL=(fn,...a)=>{ACT=Date.now();if(!W)return;try{return W[fn](...a)}catch(e){console.warn(e);NXTOAST('No se pudo completar la acción.')}};
+ // equipar varias ranuras a la vez (p. ej. marco y margen fusionados)
+ window.NXEQ=upd=>{ACT=Date.now();if(!W)return;try{W.win.NXG(`(async()=>{const p=myP();if(!p)return;const prev={...(EQ[p.id]||{})};EQ[p.id]={...prev,...${JSON.stringify(upd)}};PEND++;render();sfx('equip');const j=await api({action:'equip',token:TOK(),eq:EQ[p.id]});PEND--;if(j.ok){softSync();toast('Listo, ya lo traes puesto.')}else{EQ[p.id]=prev;render();toast(j.error||'No se pudo equipar.')}})()`)}catch(e){NXTOAST('No se pudo equipar.')}};
  window.NXAPI=async obj=>{if(!W)await NXD;if(!W)return{ok:false,error:'Sin conexión con NEXUS.'};return W.api(Object.assign({token:tok()},obj))};
  window.NXOVL=on=>{OV=on;if(!on){clearTimeout(PT);PT=setTimeout(()=>{if(window.NXONPING)NXONPING();else refresh()},window.NXONPING?150:400)}};
  // ---- fragmentos de la interfaz original dentro de las pantallas nuevas (.nxeng): sus botones ejecutan la acción real ----
@@ -70,7 +72,7 @@
   if(r.type==='reliquias')return'<div class="nxrq" style="font-size:54px;display:grid;place-items:center">💎</div>';
   if(r.type==='titulo')return`<div class="nxcos"><span style="font:800 12px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border:1px solid #ffc266;color:#ffc266;text-align:center">${E(r.name||'Título')}</span></div>`;
   if(r.type==='avatar'){const[k,i]=String(r.v||'').split(':');if(k&&X&&X.me){const a={...W.avSt(X.me.raw),[k]:+i};return`<div style="width:78%;aspect-ratio:1;margin:auto;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#0b0d10;overflow:hidden">${W.RB.svg(a,{thumb:true})}</div>`}return''}
-  if(['marco','borde','color','fondo','emblema'].includes(r.type))return`<div class="nxcos">${W.rwThumb(r.type,r.v,{a:r.a,e:r.v,c:r.c})}</div>`;
+  if(['marco','borde','color','fondo','emblema','efecto'].includes(r.type)&&window.NXCOS){let svg='';try{svg=W.RB.svg(W.avSt(X.me.raw),{thumb:true})}catch(e){}return`<div style="display:grid;place-items:center;width:100%;height:100%">${NXCOS.thumb(r,svg,{size:90,name:X.me?X.me.name:'Aa'})}</div>`}
   return''}catch(e){return''}};
  // ---- acceso rápido a tus Holocartas por descifrar ----
  function holoBadge(){if(!X||!X.me||here==='holocartas.html')return;let n=0;try{n=W.sealedOf(X.me.raw).length}catch(e){}const old=document.getElementById('nxholo');if(old)old.remove();if(!n)return;
@@ -127,7 +129,7 @@
   document.querySelectorAll('.top .chip').forEach(c=>{const b=c.querySelector('b'),sm=c.querySelector('small'),av=c.querySelector('.av');const E=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
    if(b)b.innerHTML=`${E(me.name)} <i>#${me.pos}</i>`;
    if(sm&&sm.querySelector('#reln')){sm.querySelector('#reln').textContent=me.bal;if(sm.firstChild&&sm.firstChild.nodeType===3)sm.firstChild.textContent=me.rank+' · '}else if(sm)sm.innerHTML=`${me.rank} · <em>💎 ${me.bal}</em>`;
-   if(av&&me.svg){av.style.position='relative';av.style.overflow='hidden';av.style.color='transparent';NXAV(av,me.svg,'sq')}
+   if(av&&me.svg){av.style.position='relative';av.style.overflow='visible';av.style.color='transparent';av.style.border='0';av.style.background='none';if(window.NXCOS){const c=NXCOS.of(X.W,me.raw);av.innerHTML=NXCOS.avatar({svg:me.svg,marco:c.marco,borde:c.borde,size:Math.max(30,av.offsetWidth||34)})}else NXAV(av,me.svg,'sq')}
    if(fb)c.style.background=`linear-gradient(90deg,#0b0d10e6,#0b0d1077),url('${fb}') center/cover`;c.style.cursor='pointer';c.title='Ir a mi perfil';c.onclick=()=>location.href='players.html?p=me'})}
  NXD.then(()=>chip());
  // botón de ajustes ⚙: cuenta, avisos y salir

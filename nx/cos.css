@@ -1,4 +1,4 @@
-.nxcos{--bg:#0b0d10;--p1:#1c2228;--text:#eef0ec;--p2:#141a1f;--line:#343c43;--muted:#a3adb5;--amber:#ffc266;--cyan:#73dbe4;--red:#ff7772;display:grid;place-items:center}
+.nxcos{--bg:#0b0d10;--p1:#1c2228;--text:#eef0ec;--p2:#141a1f;--line:#343c43;--muted:#a3adb5;--amber:#ffc266;--cyan:#73dbe4;--red:#ff7772}
 @property --bda{syntax:'<angle>';initial-value:0deg;inherits:false}
 .nxcos .avatar{width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid var(--cyan);color:var(--cyan);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--cyan) 14%,var(--p2)),color-mix(in srgb,var(--cyan) 14%,var(--p2)) 5px,color-mix(in srgb,var(--cyan) 22%,var(--p2)) 6px);font-family:'Space Mono';font-weight:700}
 .nxcos .avatar{overflow:hidden}
