@@ -338,7 +338,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
   <button class="mi" data-h="Gasta tus Reliquias en cosméticos. <i>(Solo si la tienda está activa)</i>">Tienda</button>
   <button class="mi" data-h="Sube de nivel, cumple misiones y reclama recompensas.">Pase de temporada <span class="cnt">NV 3</span></button>
   <button class="mi" data-h="Cumple grupos de tareas para ganar sellos y títulos.">Triunfos</button>
-  <div class="sub"><button>Guía</button><button>Recomendaciones</button></div>
+  <div class="sub"><button>Eventos</button><button>Guía</button><button>Recomendaciones</button></div>
   <div class="hint" id="hint">&nbsp;</div>
  </nav>
 
@@ -380,6 +380,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
   <button class="mt"><i>🛒</i>Tienda</button>
   <button class="mt"><i>🛡️</i>Triunfos</button>
   <button class="mt"><i>⚙</i>Ajustes</button>
+  <button class="mt small">🎉 Eventos</button>
   <button class="mt small">📖 Guía</button>
   <button class="mt small">⭐ Recomendaciones</button>
  </div>
@@ -420,7 +421,7 @@ tick();setInterval(tick,1000);
 // ---------- texto de ayuda al pasar por el menú ----------
 document.querySelectorAll('.mi').forEach((b,i)=>{b.onmouseenter=b.onfocus=()=>{$('hint').innerHTML='▸ '+b.dataset.h;SND.hover()};b.onclick=()=>SND.open()});
 const goP=(u)=>location.href=/nexus-menu/.test(location.pathname)?'nexus-perfil.html':u;
-$('mechip').onclick=()=>goP('players.html');$('mvpc').onclick=()=>location.href=(/nexus-menu/.test(location.pathname)?'nexus-perfil.html':'players.html')+'?p='+encodeURIComponent($('mvn').textContent);
+$('mechip').onclick=()=>goP('players.html?p=me');$('mvpc').onclick=()=>location.href=(/nexus-menu/.test(location.pathname)?'nexus-perfil.html':'players.html')+'?p='+encodeURIComponent($('mvn').textContent);
 document.querySelectorAll('.sub button,.mvpc,.live,.icon,.esc,.op').forEach(b=>b.addEventListener('mouseenter',()=>SND.tick()));
 $('menu').onmouseleave=()=>$('hint').innerHTML='&nbsp;';
 
@@ -484,7 +485,7 @@ const SND=(()=>{let ctx,master,NB;
  SND.hover=()=>play('k');SND.tick=()=>play('k');SND.open=()=>play('c');SND.close=()=>{};})();
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="real/index.js?v=1796360571"></script>
+<script src="real/index.js?v=1796362094"></script>
 <!-- ===== Navegación del paquete de prototipos ===== -->
 <style>
 #nxnav{position:fixed;left:14px;bottom:14px;z-index:99990;font-family:'Fira Sans',sans-serif}

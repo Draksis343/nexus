@@ -675,6 +675,19 @@ body{overflow:hidden}
  .pg{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
  .eft{padding:10px 14px}
 }
+.ftro{width:100%;border:1px solid #d9b95b44;background:radial-gradient(ellipse at 50% 30%,#d9b95b26,transparent 70%),#0b0d1099;color:var(--txt);cursor:pointer;padding:18px 10px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;transition:.2s}
+.ftro:hover{border-color:#d9b95b;box-shadow:0 0 20px #d9b95b33}
+.fr{position:relative;width:74px;height:74px;display:grid;place-items:center;font-size:32px;margin-bottom:6px}
+.fr::before{content:"";position:absolute;inset:10px;transform:rotate(45deg);border:2px solid #d9b95b;background:#d9b95b14;box-shadow:0 0 18px #d9b95b55}
+.fr>span{position:relative}
+.ftro b,.vgc b{font:700 13px 'Space Mono',monospace}
+.ftro small,.vgc small{font-size:11px;color:var(--muted)}
+.ftro em,.vgc em{font-style:normal;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.14em;color:#d9b95b;text-transform:uppercase;margin-top:4px}
+.vgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.vgc{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:16px 8px 12px;border:1px solid #d9b95b33;background:linear-gradient(180deg,#d9b95b12,#0b0d1099)}
+.vgc.fv{border-color:#d9b95b;box-shadow:0 0 18px #d9b95b33}
+.vfb{margin-top:6px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px}
+.vfb:hover{color:#d9b95b;border-color:#d9b95b}
 </style>
 </head>
 <body>
@@ -1287,7 +1300,7 @@ function react2(){const p=P(),el=$('bav').querySelector('.fi');el.innerHTML=RB.s
 
 // ================= MURO (publicaciones) =================
 const PT={logro:['🏅','desbloqueó un logro','var(--red)'],desafio:['💠','completó un desafío','var(--cyan)'],reto:['⚔️','cumplió un reto','#ff7772'],video:['🎬','subió un video','#b57bff'],titulo:['🏷','obtuvo un título','#d9b95b'],trofeo:['🏆','ganó un trofeo','#ffc266'],sync:['⬡','completó un desafío al 100 %','#73dbe4']};
-const FMAP={Todo:null,Logros:['logro','titulo','trofeo'],Desafíos:['desafio','sync'],Retos:['reto'],Videos:['video']};
+const FMAP={Todo:null,Logros:['logro','titulo','trofeo'],Desafíos:['desafio','sync'],Retos:['reto'],Videos:['video'],Vitrina:'vit'};
 const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?'hoy':d===1?'ayer':d<30?'hace '+d+' días':fmt(t)};
 function postsOf(p){if(p.posts)return p.posts;const L=[];
  p.chal.forEach(c=>{L.push({k:c.sy?'sync':'desafio',at:c.when,t:c.t,m:c.m[0],pl:MED[c.m[0]].pl,goals:c.goals,season:c.season})});
@@ -1304,7 +1317,11 @@ function postBody(x){const k=PT[x.k][2];
  if(x.k==='video')return`<a class="pb vid" style="--k:${k};text-decoration:none;color:inherit" ${x.url?`href="${esc(x.url)}" target="_blank" rel="noopener"`:''}><div class="th">${x.yt?`<img src="https://img.youtube.com/vi/${x.yt}/hqdefault.jpg" alt="">`:''}▶</div><p>${esc(x.t)}</p></a>`;
  if(x.k==='titulo')return`<div class="pb" style="--k:${RARC[x.rar]||k}"><span class="bi"><span>🏷</span></span><div class="bt2"><small>Título ${esc(x.rar)}</small><b>«${esc(x.t)}»</b><p>Por «${esc(x.from||'')}»</p></div></div>`;
  return`<div class="pb" style="--k:#d9b95b"><span class="bi"><span>${x.ic||'🏆'}</span></span><div class="bt2"><small>Vitrina de trofeos</small><b>${esc(x.t)}</b><p>${esc(x.season||'')}</p></div></div>`}
-function vMuro(p){const rk=p.rk||rankOf(p.xp),pos=posOf(p),P0=postsOf(p),fl=FMAP[FF],L=P0.filter(x=>!fl||fl.includes(x.k)).slice(0,F.pn||12);
+let FAV={};try{FAV=JSON.parse(localStorage.getItem('nx_fav')||'{}')}catch(e){}
+const favOf=p=>p.tro.length?(p.tro.find(t=>t.n===FAV[p.id])||p.tro[0]):null;
+function vitGrid(p){const f=favOf(p);return p.tro.length?`<div class="vgr">${p.tro.map((t,i)=>`<div class="vgc ${f&&t.n===f.n?'fv':''}"><span class="fr"><span>${t.ic}</span></span><b>${esc(t.n)}</b><small>${esc(t.season||'')}</small>${f&&t.n===f.n?'<em>★ Destacado</em>':p.me?`<button class="vfb" data-fv="${i}">★ Destacar</button>`:''}</div>`).join('')}</div>`:`<p class="empty">${p.me?'Tu vitrina está vacía. Los trofeos se ganan en torneos y temporadas.':'Su vitrina todavía está vacía.'}</p>`}
+function setFav(p,i){FAV[p.id]=p.tro[i].n;try{localStorage.setItem('nx_fav',JSON.stringify(FAV))}catch(e){}const y=$('scr').scrollTop;view();$('scr').scrollTop=y;SND.open()}
+function vMuro(p){const rk=p.rk||rankOf(p.xp),pos=posOf(p),P0=postsOf(p),fl=FF==='Vitrina'?null:FMAP[FF],L=P0.filter(x=>!fl||fl.includes(x.k)).slice(0,F.pn||12);
  const mx=Object.fromEntries(CATS.map(c=>[c,Math.max(.1,...PL.map(q=>q.stats[c].v))])),top=CATS.map(c=>({c,v:100*p.stats[c].v/mx[c]})).sort((a,b)=>b.v-a.v).slice(0,4);
  const left=`<div class="wl"><div class="wbox"><h4>Ficha</h4><div class="wb">${p.me&&SLOGAN?`<p class="slog">«${esc(SLOGAN)}»</p>`:''}
   <div class="fic"><span>Puesto</span><b style="color:var(--amber)">#${pos} de ${PL.length}</b></div>
@@ -1319,17 +1336,18 @@ function vMuro(p){const rk=p.rk||rankOf(p.xp),pos=posOf(p),P0=postsOf(p),fl=FMAP
   <div class="wbox"><h4>Logros <small>${p.achs.length}</small><button id="gcol">Ver todos →</button></h4><div class="wb"><div class="agr">${[...p.achs].sort((a,b)=>(RO[a.rar]??4)-(RO[b.rar]??4)).slice(0,12).map(a=>`<div class="ahx" style="--k:${RARC[a.rar]}" title="${esc(a.n)} · ${esc(a.rar)}"><span>${a.ic}</span></div>`).join('')}${Array.from({length:Math.max(0,8-p.achs.length)},()=>'<div class="ahx lk"><span>?</span></div>').join('')}</div></div></div></div>`;
  const center=`<div class="wc">${p.me?`<button class="pass" id="gpass" style="margin-bottom:12px"><span class="lv"><small>PASE</small>${p.pass.lv}</span><span class="mid2"><b>Pase de temporada</b><p>${p.pass.claim?`🎁 ${p.pass.claim} por reclamar · `:''}${Math.round(150-p.pass.pct*1.5)} XP para el nivel ${p.pass.lv+1}</p><u><i style="width:${p.pass.pct.toFixed(0)}%"></i></u></span><span class="go">›</span></button>`:''}
   <div class="ffil">${Object.keys(FMAP).map(k=>`<button class="chp ${FF===k?'on':''}" data-ff="${k}">${k}</button>`).join('')}</div>
-  ${L.map((x,i)=>{const t=PT[x.k],key=p.id+'|'+x.k+'|'+x.t,r=RXN[key]||{},base=(x.t.length*7+i*3)%9;return`<article class="post" style="animation-delay:${i*40}ms"><div class="ph"><span class="mrm" style="--k:${p.col}"><span>${RB.svg(p.av,{thumb:1})}</span></span><div class="who"><b>${esc(p.name)}</b> <span>${t[1]}</span><small>${ago(x.at)}</small></div><span class="tp" style="--k:${t[2]}"><i>${t[0]}</i></span></div>
+  ${FF==='Vitrina'?vitGrid(p):''}${FF==='Vitrina'?'':L.map((x,i)=>{const t=PT[x.k],key=p.id+'|'+x.k+'|'+x.t,r=RXN[key]||{},base=(x.t.length*7+i*3)%9;return`<article class="post" style="animation-delay:${i*40}ms"><div class="ph"><span class="mrm" style="--k:${p.col}"><span>${RB.svg(p.av,{thumb:1})}</span></span><div class="who"><b>${esc(p.name)}</b> <span>${t[1]}</span><small>${ago(x.at)}</small></div><span class="tp" style="--k:${t[2]}"><i>${t[0]}</i></span></div>
    ${postBody(x)}<div class="pf2">${[['gg','👍','Respeto'],['fire','🔥',''],['wow','😮','']].map(([k,e,l])=>`<button class="rx ${r[k]?'on':''}" data-rx="${esc(key)}|${k}">${e} ${base+(k==='gg'?2:0)+(r[k]?1:0)||''}${l?' '+l:''}</button>`).join('')}</div></article>`}).join('')||'<p class="empty">Todavía no hay actividad de este tipo.</p>'}
-  ${P0.filter(x=>!fl||fl.includes(x.k)).length>L.length?'<button class="lmore" id="pmore">Ver más actividad</button>':''}</div>`;
+  ${FF!=='Vitrina'&&P0.filter(x=>!fl||fl.includes(x.k)).length>L.length?'<button class="lmore" id="pmore">Ver más actividad</button>':''}</div>`;
  const right=`<div class="wr"><div class="wbox"><h4>Medallero <small>${esc(SEASON)}</small></h4><div class="wb"><div class="md2">${['platino','oro','plata','bronce'].map(k=>`<div class="${p.n[k]?'':'z'}" style="--k:${MED[k].c}"><i>✦</i><b>${p.n[k]}</b><small>${MED[k].n}</small></div>`).join('')}<div class="${p.sync?'':'z'}" style="--k:#73dbe4"><i>⬡</i><b>${p.sync}</b><small>Sincronía</small></div><div class="${p.atm?'':'z'}" style="--k:#4fd6b8"><i>∞</i><b>${p.atm}</b><small>Atemporal</small></div></div></div></div>
-  ${p.tro.length?`<div class="wbox"><h4>Vitrina <small>${p.tro.length} trofeos</small></h4><div class="wb"><div class="vt2">${p.tro.map(t=>`<div title="${esc(t.n)}"><span class="ti">${t.ic}</span><b>${esc(t.n)}</b></div>`).join('')}</div></div></div>`:''}
+  <div class="wbox"><h4>Trofeo destacado ${p.me&&p.tro.length>1?'<button id="fvch">Cambiar</button>':''}</h4><div class="wb">${(()=>{const t=favOf(p);return t?`<button class="ftro" id="fvgo" title="Ver vitrina"><span class="fr"><span>${t.ic}</span></span><b>${esc(t.n)}</b><small>${esc(t.season||'')}</small>${p.tro.length>1?`<em>+${p.tro.length-1} en su vitrina</em>`:''}</button>`:`<p class="empty" style="padding:10px">${p.me?'Gana un torneo o una temporada para presumir tu primer trofeo.':'Aún no tiene trofeos.'}</p>`})()}</div></div>
   <div class="wbox"><h4>Fuerte en <button id="gst">Estadísticas →</button></h4><div class="wb">${top.map(x=>`<div class="fb2"><span>${x.c}</span><u><i style="width:${x.v.toFixed(0)}%"></i></u><b>${x.v.toFixed(0)}</b></div>`).join('')}</div></div>
   <div class="wbox"><h4>Videos <small>${p.vids.length}</small></h4><div class="wb">${p.vids.length?`<div class="vmini">${p.vids.slice(0,4).map(v=>`<a href="${esc(v.url||'#')}" target="_blank" rel="noopener" title="${esc(v.t)}">${v.yt?`<img src="https://img.youtube.com/vi/${v.yt}/mqdefault.jpg" alt="">`:'▶'}</a>`).join('')}</div>`:'<p class="empty" style="padding:10px">Aún no hay videos.</p>'}</div></div></div>`;
  return`<div class="wall">${left}${center}${right}</div>`}
 function bindMuro(p){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  document.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{FF=b.dataset.ff;F.pn=12;view();SND.open()});
  document.querySelectorAll('[data-rx]').forEach(b=>b.onclick=()=>{const[a,c,d,k]=b.dataset.rx.split('|'),key=a+'|'+c+'|'+d;RXN[key]=RXN[key]||{};RXN[key][k]=!RXN[key][k];const y=$('scr').scrollTop;view();$('scr').scrollTop=y;SND.hover()});
+ document.querySelectorAll('[data-fv]').forEach(b=>b.onclick=()=>setFav(p,+b.dataset.fv));on('fvch',()=>{FF='Vitrina';view();SND.open()});on('fvgo',()=>{FF='Vitrina';view();SND.open()});
  on('pmore',()=>{F.pn=(F.pn||12)+12;const y=$('scr').scrollTop;view();$('scr').scrollTop=y});
  on('gcol',()=>{TAB='Colección';SUB.col='Logros';render()});on('gst',()=>{TAB='Estadísticas';render()});
  on('crq',e=>{e.preventDefault();rqPop()});on('bpen',penOpen)}
@@ -1458,7 +1476,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="real/players.js?v=1796360571"></script>
+<script src="real/players.js?v=1796362094"></script>
 <!-- ===== Navegación del paquete de prototipos ===== -->
 <style>
 #nxnav{position:fixed;left:14px;bottom:14px;z-index:99990;font-family:'Fira Sans',sans-serif}
