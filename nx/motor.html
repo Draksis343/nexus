@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><base href="../"><meta name="robots" content="noindex,nofollow">
 <script>/* Motor del sitio nuevo: la lógica original corre aquí, invisible. Solo se muestran sus ventanas (formularios, editor, aperturas). */
-(function(){const g=Storage.prototype.getItem,s=Storage.prototype.setItem;Storage.prototype.getItem=function(k){if(k==='nx_admin')return null;return g.call(this,k)};Storage.prototype.setItem=function(k,v){if(k==='nx_admin')return;return s.call(this,k,v)};try{sessionStorage.setItem('nx_splash','1')}catch(e){}})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+(function(){let ADM=false;try{ADM=/admin\.html$/.test(parent.location.pathname)}catch(e){}try{sessionStorage.setItem('nx_splash','1')}catch(e){}if(ADM)return;const g=Storage.prototype.getItem,s=Storage.prototype.setItem;Storage.prototype.getItem=function(k){if(k==='nx_admin')return null;return g.call(this,k)};Storage.prototype.setItem=function(k,v){if(k==='nx_admin')return;return s.call(this,k,v)};try{sessionStorage.setItem('nx_splash','1')}catch(e){}})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="description" content="NEXUS ARENA — la liga de videojuegos entre amigos: desafíos, rankings, logros, pase de temporada y más.">
 <meta property="og:type" content="website">
@@ -106,7 +106,7 @@ welcome=function(){};noteAuto=function(){};try{audio=function(){}}catch(e){}</sc
 <script>
 (function(){const P=window.parent!==window?window.parent:null;
  window.NXG=n=>{try{return eval(n)}catch(e){return undefined}};
- window.NXREADY=new Promise(res=>{const t=setInterval(()=>{if(window.__sess&&window.__sync){clearInterval(t);setTimeout(()=>{try{cAutoFin();vidFix()}catch(e){}window.__ready=1;res(true)},30)}},40);setTimeout(()=>{clearInterval(t);res(true)},20000)});
+ window.NXREADY=new Promise(res=>{const t=setInterval(()=>{if((window.__sess||A)&&window.__sync){clearInterval(t);setTimeout(()=>{try{cAutoFin();vidFix()}catch(e){}window.__ready=1;res(true)},30)}},40);setTimeout(()=>{clearInterval(t);res(true)},20000)});
  toast=function(t){try{P&&P.NXTOAST&&P.NXTOAST(String(t))}catch(e){}};
  {const r=render;render=function(){if(!window.__ready)return;const o=r.apply(this,arguments);try{P&&P.NXPING&&P.NXPING()}catch(e){}return o}}
  try{pfxStart=function(){}}catch(e){}try{xmasApply=function(){}}catch(e){}

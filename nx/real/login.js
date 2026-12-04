@@ -17,5 +17,5 @@
   if(!j.pid){msg('Tu cuenta todavía no está activada por el admin. Vuelve más tarde.',1);return}
   done('Bienvenido, '+(j.nombre||j.mostrar||u))};
  // acceso de administrador: el panel completo vive en el sitio clásico
- $('adm').onclick=()=>{location.href='clasico/'};
+ $('adm').onclick=()=>{location.href='admin.html'};
 })();

@@ -10,10 +10,10 @@
  const RARC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#d9b95b','Nexus':'#d9b95b','Reliquia':'#ff5c8a','Anomalía':'#ff5c8a','Atemporal':'#4fd6b8','Mítica':'#ff6b4a'};
  const strip=h=>{const d=document.createElement('div');d.innerHTML=String(h||'').replace(/<(br|\/p|\/li|\/div|\/h\d)[^>]*>/gi,' $&');return(d.textContent||'').replace(/\s+/g,' ').trim()};
  const url=u=>!u?'':/^(data:|https?:|blob:)/.test(u)?u:String(u).replace(/^\.?\//,'');
- const here=location.pathname.split('/').pop()||'index.html',LOGIN=here==='login.html';
+ const here=location.pathname.split('/').pop()||'index.html',LOGIN=here==='login.html',ADMP=here==='admin.html';
  const tok=()=>{try{return localStorage.getItem('nx_tok')||''}catch(e){return''}};
  // sin sesión no se ve nada: directo a iniciar sesión
- if(!LOGIN&&!tok()){window.NXD=new Promise(()=>{});window.NXON=()=>{};window.NXACT=()=>{};window.NXAV=()=>{};location.replace('login.html?next='+encodeURIComponent(here+location.search));return}
+ if(!LOGIN&&!ADMP&&!tok()){window.NXD=new Promise(()=>{});window.NXON=()=>{};window.NXACT=()=>{};window.NXAV=()=>{};location.replace('login.html?next='+encodeURIComponent(here+location.search));return}
  let FR=null,W=null,X=null;const FNS=[];
  const wait=new Promise(res=>{
   const f=document.createElement('iframe');FR=f;f.src='nx/motor.html';f.title='NEXUS';f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.allowTransparency=true;
@@ -24,7 +24,7 @@
   const add=()=>(document.body||document.documentElement).appendChild(f);if(document.body)add();else addEventListener('DOMContentLoaded',add)});
  const unload=ok=>{const l=document.getElementById('nxload');if(!l)return;if(ok){setTimeout(()=>{l.style.opacity='0';setTimeout(()=>l.remove(),400)},120)}else{const t=document.getElementById('nxlt');if(t)t.innerHTML='No se pudo conectar con el Nexus.<br>Revisa tu conexión.<br><button onclick="location.reload()">Reintentar</button>'}};
  window.NXD=wait.then(G=>{if(!G){unload(false);return null}W=G;
-  const U=G.U;if(!LOGIN){if(!U){location.replace('login.html?next='+encodeURIComponent(here+location.search));return null}if(!G.myP()){location.replace('login.html?pend=1');return null}}
+  const U=G.U;if(!LOGIN&&!ADMP){if(!U){location.replace('login.html?next='+encodeURIComponent(here+location.search));return null}if(!G.myP()){location.replace('login.html?pend=1');return null}}
   try{X=build(G)}catch(e){console.warn('NXD',e);X=null}unload(!!X);return X});
  function build(W){const D=W.D,now=Date.now();
   const R=(()=>{try{return W.ranking()}catch(e){return D.players.map(p=>({p,s:W.stats(p),g:0}))}})();
@@ -46,7 +46,7 @@
  const keepSave=()=>{try{const o={p:here,y:scrollY,s:{}};document.querySelectorAll('[id]').forEach(e=>{if(e.scrollTop>0)o.s[e.id]=e.scrollTop});if(window.NXKEEP&&NXKEEP.get)o.k=NXKEEP.get();sessionStorage.setItem('nx_keep',JSON.stringify(o))}catch(e){}};
  const keepLoad=()=>{try{const o=JSON.parse(sessionStorage.getItem('nx_keep')||'null');sessionStorage.removeItem('nx_keep');if(!o||o.p!==here)return;if(o.k&&window.NXKEEP&&NXKEEP.set)NXKEEP.set(o.k);requestAnimationFrame(()=>{scrollTo(0,o.y||0);Object.entries(o.s||{}).forEach(([i,v])=>{const e=document.getElementById(i);if(e)e.scrollTop=v})})}catch(e){}};
  function refresh(){if(OV||!DIRTY)return;if(Date.now()-ACT>45000)return;keepSave();location.reload()}
- window.NXPING=()=>{if(Date.now()-ACT>45000)return;DIRTY=1;clearTimeout(PT);PT=setTimeout(refresh,700)};
+ window.NXPING=()=>{if(window.NXONPING){clearTimeout(PT);PT=setTimeout(()=>{if(!OV)NXONPING()},250);return}if(Date.now()-ACT>45000)return;DIRTY=1;clearTimeout(PT);PT=setTimeout(refresh,700)};
  window.NXON=fn=>{NXD.then(x=>{if(x)try{fn(x)}catch(e){console.warn('NXON',e)}})};
  window.NXREFRESH=()=>{keepSave();location.reload()};
  NXD.then(x=>{if(x)setTimeout(keepLoad,60)});
@@ -55,7 +55,7 @@
  window.NXCALL=(fn,...a)=>{ACT=Date.now();if(!W)return;try{return W[fn](...a)}catch(e){console.warn(e);NXTOAST('No se pudo completar la acción.')}};
  window.NXAPI=async obj=>{if(!W)await NXD;if(!W)return{ok:false,error:'Sin conexión con NEXUS.'};return W.api(Object.assign({token:tok()},obj))};
  window.NXOVL=on=>{OV=on;if(!FR)return;FR.style.cssText=on?'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;opacity:1;pointer-events:auto;background:transparent':'position:fixed;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0;pointer-events:none;background:transparent';
-  if(on)FR.removeAttribute('aria-hidden');else{FR.setAttribute('aria-hidden','true');clearTimeout(PT);PT=setTimeout(refresh,500)}};
+  if(on)FR.removeAttribute('aria-hidden');else{FR.setAttribute('aria-hidden','true');clearTimeout(PT);PT=setTimeout(()=>{if(window.NXONPING)NXONPING();else refresh()},window.NXONPING?150:500)}};
  // ---- fragmentos de la interfaz original dentro de las pantallas nuevas (.nxeng): sus botones ejecutan la acción real ----
  const ES=document.createElement('style');ES.textContent=`.nxeng{font:500 13px/1.5 'Fira Sans',sans-serif;color:#cfd6da}.nxeng p{margin:6px 0}.nxeng a{color:#73dbe4}
  .nxeng .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #ffc266;background:#ffc266;color:#1a1306;cursor:pointer;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;margin:4px 6px 4px 0}
@@ -90,11 +90,11 @@
  // botón de ajustes ⚙: cuenta, avisos y salir
  function gear(b){let m=document.getElementById('nxgear');if(m){m.remove();return}m=document.createElement('div');m.id='nxgear';const r=b.getBoundingClientRect();
   m.style.cssText=`position:fixed;top:${r.bottom+8}px;right:${Math.max(8,innerWidth-r.right)}px;z-index:2147482000;min-width:230px;background:#0b0d10f7;border:1px solid #343c43;box-shadow:0 20px 50px #000c;padding:6px;font:600 13px 'Fira Sans',sans-serif`;
-  const L=[['👤','Datos de mi cuenta','acc'],['🤖','Editar mi avatar','av'],['🛟','Sitio clásico','cl'],['🚪','Cerrar sesión','out']];
+  let adm=false;try{adm=!!localStorage.getItem('nx_admin')}catch(e){}const L=[['👤','Datos de mi cuenta','acc'],['🤖','Editar mi avatar','av'],...(adm?[['⚙','Panel de admin','adm']]:[]),['🛟','Sitio clásico','cl'],['🚪','Cerrar sesión','out']];
   m.innerHTML=L.map(([i,t,k])=>`<button data-g="${k}" style="display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;color:#eef0ec;cursor:pointer;padding:10px;text-align:left;font:inherit">${i} ${t}</button>`).join('');
   m.onclick=async e=>{const k=(e.target.closest('[data-g]')||{}).dataset;if(!k||!k.g)return;m.remove();
-   if(k.g==='acc')NXACT('accedit');if(k.g==='av')NXACT('rbedit');if(k.g==='cl')location.href='clasico/';
+   if(k.g==='acc')NXACT('accedit');if(k.g==='av')NXACT('rbedit');if(k.g==='cl')location.href='clasico/';if(k.g==='adm')location.href='admin.html';
    if(k.g==='out'){if(!confirm('¿Cerrar sesión?'))return;const t=tok();try{localStorage.removeItem('nx_tok')}catch(x){}try{if(t)await NXAPI({action:'logout',token:t})}catch(x){}location.href='login.html'}};
   document.body.appendChild(m)}
- document.addEventListener('click',e=>{const g=document.getElementById('nxgear');if(g&&!e.target.closest('#nxgear,.top .icon'))g.remove();const b=e.target.closest('.top .icon');if(!b||LOGIN)return;e.preventDefault();e.stopPropagation();gear(b)},true);
+ document.addEventListener('click',e=>{const g=document.getElementById('nxgear');if(g&&!e.target.closest('#nxgear,.top .icon'))g.remove();const b=e.target.closest('.top .icon');if(!b||LOGIN||ADMP)return;e.preventDefault();e.stopPropagation();gear(b)},true);
 })();
