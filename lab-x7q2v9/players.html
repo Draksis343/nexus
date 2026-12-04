@@ -1093,7 +1093,7 @@ const roman=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||n;
 function rankOf(xp){let i=0;RANKS.forEach((r,k)=>{if(xp>=r[1])i=k});const nx=RANKS[i+1];return{name:RANKS[i][0],c:RANKS[i][2],from:RANKS[i][1],next:nx?[nx[1],nx[0]]:null,lvl:i}}
 
 // ================= datos de ejemplo =================
-const ACH=[['Primer paso','Completa tu primer desafío','Común','🎯'],['Racha de 3','Tres desafíos seguidos','Rara','🔥'],['Coleccionista','10 medallas en una temporada','Épica','💠'],['Sincronizado','Logra una Sincronía Total','Rara','⬡'],['Sin morir','Termina un desafío sin morir','Épica','💀'],['Pirata','Gana el reto del parche','Nexus','🏴‍☠️'],['Madrugador','Primero en entregar evidencia','Común','🌅'],['Debugger','Reporta 3 bugs del sitio','Rara','🐞'],['Frío extremo','Sobrevive al WinterFest','Anomalía','❄️'],['Explorador','Visita todas las secciones','Común','🧭'],['Velocista','Speedrun bajo el tiempo','Épica','⚡'],['Atemporal','Completa un desafío atemporal','Atemporal','∞'],['Veterano','Llega al rango Veterano','Rara','🎖'],['En equipo','Gana un torneo por equipos','Épica','🤝']];
+const ACH=[['Primer paso','Completa tu primer desafío','Común','🎯'],['Racha de 3','Tres desafíos seguidos','Rara','🔥'],['Coleccionista','10 medallas en una temporada','Épica','💠'],['Sincronizado','Gana tu primera Sincronía (7 días de racha)','Rara','⬡'],['Sin morir','Termina un desafío sin morir','Épica','💀'],['Pirata','Gana el reto del parche','Nexus','🏴‍☠️'],['Madrugador','Primero en entregar evidencia','Común','🌅'],['Debugger','Reporta 3 bugs del sitio','Rara','🐞'],['Frío extremo','Sobrevive al WinterFest','Anomalía','❄️'],['Explorador','Visita todas las secciones','Común','🧭'],['Velocista','Speedrun bajo el tiempo','Épica','⚡'],['Atemporal','Completa un desafío atemporal','Atemporal','∞'],['Veterano','Llega al rango Veterano','Rara','🎖'],['En equipo','Gana un torneo por equipos','Épica','🤝']];
 const GAMES=['Crash Bandicoot','Spyro the Dragon','Biome Spiral Parkour','Silent Hill','Metal Slug X','Tony Hawk 2','Resident Evil 2','Castlevania SOTN','Minecraft · Supervivencia','Tekken 3','Ape Escape','Medievil'];
 const NAMES=[['DarkPlayer',820],['Draksis',260,1],['Elramasan',540],['TheroggerxD',150],['Itzy0w0',330],['Akiaseru',95],['PAROXTINE',60],['Shadoms',2150]];
 function rng(seed){let h=7;for(const ch of seed)h=(h*31+ch.charCodeAt(0))%2147483647;return()=>(h=h*48271%2147483647)/2147483647}
@@ -1286,7 +1286,7 @@ function hero(){const p=P(),rk=p.rk||rankOf(p.xp),pos=posOf(p),own=p.me,nc=p.cos
 function react2(){const p=P(),el=$('bav').querySelector('.fi');el.innerHTML=RB.svg({...p.av,...REACT[Math.floor(Math.random()*REACT.length)]});SND.open();clearTimeout(react2.t);react2.t=setTimeout(()=>{const f=$('bav')&&$('bav').querySelector('.fi');if(f)f.innerHTML=RB.svg(P().av)},1300)}
 
 // ================= MURO (publicaciones) =================
-const PT={logro:['🏅','desbloqueó un logro','var(--red)'],desafio:['💠','completó un desafío','var(--cyan)'],reto:['⚔️','cumplió un reto','#ff7772'],video:['🎬','subió un video','#b57bff'],titulo:['🏷','obtuvo un título','#d9b95b'],trofeo:['🏆','ganó un trofeo','#ffc266'],sync:['⬡','logró una Sincronía Total','#73dbe4']};
+const PT={logro:['🏅','desbloqueó un logro','var(--red)'],desafio:['💠','completó un desafío','var(--cyan)'],reto:['⚔️','cumplió un reto','#ff7772'],video:['🎬','subió un video','#b57bff'],titulo:['🏷','obtuvo un título','#d9b95b'],trofeo:['🏆','ganó un trofeo','#ffc266'],sync:['⬡','completó un desafío al 100 %','#73dbe4']};
 const FMAP={Todo:null,Logros:['logro','titulo','trofeo'],Desafíos:['desafio','sync'],Retos:['reto'],Videos:['video']};
 const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?'hoy':d===1?'ayer':d<30?'hace '+d+' días':fmt(t)};
 function postsOf(p){if(p.posts)return p.posts;const L=[];
@@ -1299,7 +1299,7 @@ function postsOf(p){if(p.posts)return p.posts;const L=[];
  return p.posts=L.sort((a,b)=>b.at-a.at)}
 function postBody(x){const k=PT[x.k][2];
  if(x.k==='logro')return`<div class="pb" style="--k:${RARC[x.rar]||k}"><span class="bi"><span>${x.ic}</span></span><div class="bt2"><small>${esc(x.rar)}</small><b>${esc(x.t)}</b><p>${esc(x.d||'')}${x.title?` · 🎁 Título «${esc(x.title)}»`:''}</p></div></div>`;
- if(x.k==='desafio'||x.k==='sync'){const m=MED[x.m]||MED.bronce,ok=(x.goals||[]).filter(g=>g.ok).length;return`<div class="pb" style="--k:${m.c}"><span class="bi"><span style="color:${m.c}">✦</span></span><div class="bt2"><small>Medalla de ${m.n}${x.k==='sync'?' · ✦ Sincronía Total':''}</small><b>${esc(x.t)}</b><p>${x.goals&&x.goals.length?`Logros del desafío ${ok}/${x.goals.length} · `:''}${esc(x.season||'')}</p></div><span class="pl3">+${x.pl}</span></div>`}
+ if(x.k==='desafio'||x.k==='sync'){const m=MED[x.m]||MED.bronce,ok=(x.goals||[]).filter(g=>g.ok).length;return`<div class="pb" style="--k:${m.c}"><span class="bi"><span style="color:${m.c}">✦</span></span><div class="bt2"><small>Medalla de ${m.n}${x.k==='sync'?' · ✦ Todo completado':''}</small><b>${esc(x.t)}</b><p>${x.goals&&x.goals.length?`Logros del desafío ${ok}/${x.goals.length} · `:''}${esc(x.season||'')}</p></div><span class="pl3">+${x.pl}</span></div>`}
  if(x.k==='reto')return`<div class="pb" style="--k:#ff7772"><span class="bi"><span>⚔️</span></span><div class="bt2"><small>Reto cumplido</small><b>${esc(x.t)}</b></div><span class="pl3">+${x.pl||0}</span></div>`;
  if(x.k==='video')return`<a class="pb vid" style="--k:${k};text-decoration:none;color:inherit" ${x.url?`href="${esc(x.url)}" target="_blank" rel="noopener"`:''}><div class="th">${x.yt?`<img src="https://img.youtube.com/vi/${x.yt}/hqdefault.jpg" alt="">`:''}▶</div><p>${esc(x.t)}</p></a>`;
  if(x.k==='titulo')return`<div class="pb" style="--k:${RARC[x.rar]||k}"><span class="bi"><span>🏷</span></span><div class="bt2"><small>Título ${esc(x.rar)}</small><b>«${esc(x.t)}»</b><p>Por «${esc(x.from||'')}»</p></div></div>`;
@@ -1458,7 +1458,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="real/players.js?v=1796350527"></script>
+<script src="real/players.js?v=1796350615"></script>
 <!-- ===== Navegación del paquete de prototipos ===== -->
 <style>
 #nxnav{position:fixed;left:14px;bottom:14px;z-index:99990;font-family:'Fira Sans',sans-serif}

@@ -452,7 +452,7 @@ details ol,details ul{padding-left:20px;margin:8px 0}
 </nav>
 <script>
 const $=id=>document.getElementById(id);
-const G={PL:'Puntos de liga. Deciden el ranking de la temporada y empiezan de cero cuando termina.',XP:'Experiencia. Te sube de rango y nunca se pierde.',Reliquias:'La moneda de Nexus Arena. Se gasta en la Tienda.',Sincronía:'Medalla que ganas al completar TODO un desafío. Se acumula y no se gasta: abre objetos exclusivos.',Prestigio:'Al llegar a Leyenda reinicias tu XP y ganas un número romano dorado (I, II, III…).',Protocolo:'Tipo especial de desafío: Nexus, Atemporal o Anomalía.',Ronda:'Cada periodo dentro de una temporada. Al cerrarla se arman retos nuevos.',Temporada:'Varias rondas seguidas. Al terminar se guarda el ranking y los PL vuelven a cero.',Título:'Un nombre especial que se muestra junto al tuyo. Se gana, no se compra.',Holocarta:'Carta que se revela al abrir un núcleo de recompensas.',Evidencia:'El enlace de YouTube que demuestra que cumpliste un desafío o reto.'};
+const G={PL:'Puntos de liga. Deciden el ranking de la temporada y empiezan de cero cuando termina.',XP:'Experiencia. Te sube de rango y nunca se pierde.',Reliquias:'La moneda de Nexus Arena. Se gasta en la Tienda.',Sincronía:'Medalla que ganas con una racha de 7 días seguidos consiguiendo logros. Se acumula y no se gasta: abre objetos exclusivos.',Prestigio:'Al llegar a Leyenda reinicias tu XP y ganas un número romano dorado (I, II, III…).',Protocolo:'Tipo especial de desafío: Nexus, Atemporal o Anomalía.',Ronda:'Cada periodo dentro de una temporada. Al cerrarla se arman retos nuevos.',Temporada:'Varias rondas seguidas. Al terminar se guarda el ranking y los PL vuelven a cero.',Título:'Un nombre especial que se muestra junto al tuyo. Se gana, no se compra.',Holocarta:'Carta que se revela al abrir un núcleo de recompensas.',Evidencia:'El enlace de YouTube que demuestra que cumpliste un desafío o reto.'};
 const g=t=>`<span class="g" data-g="${t}">${t}</span>`;
 const MED=[['Participación','#a3adb5',5,15],['Bronce','#ca906c',10,25],['Plata','#c6d2da',20,35],['Oro','#ffc266',30,45],['Platino','#c7f5f7',40,55]];
 const RK=[['Recluta',0,'#4fd6b8'],['Rival',200,'#5aa9ff'],['Veterano',500,'#b57bff'],['Élite',900,'#73dbe4'],['Maestro',1400,'#ff7772'],['Leyenda',2000,'#ffc266']];
@@ -473,10 +473,13 @@ const T=[
  {g:'Progreso',id:'rangos',i:'⭐',k:'#5aa9ff',t:'Rangos y Prestigio',s:`Tu ${g('XP')} te sube de rango. Al llegar a Leyenda puedes ascender a ${g('Prestigio')}.`,
   v:`<div class="lad">${RK.map(([n,x,c],i)=>`<div style="--k:${c}"><b>${n}</b><u style="height:${20+i*20}px"></u><small>${x} XP</small></div>`).join('')}</div>`,
   p:[['🎖','Cada rango te da su insignia automáticamente.'],['✦','Prestigio: reinicias XP y ganas un número romano dorado junto a tu nombre.']],m:''},
- {g:'Progreso',id:'logros',i:'🎯',k:'#73dbe4',t:'Logros y Sincronía Total',s:`Completa TODO un desafío y logras la ${g('Sincronía')} Total.`,
-  v:`<div class="eq"><span class="tk">Todas las medallas</span><span class="gop">+</span><span class="tk">Todos sus logros</span><span class="gop">=</span><span class="tk res">⬡ Sincronía Total</span></div>`,
-  p:[['➕','Plus de PL: la mitad de tu mejor medalla.'],['⬡','Una Medalla de Sincronía que no se gasta.'],['🛒','Abre objetos exclusivos en la Tienda.']],
-  m:`<p>Los logros del desafío son metas extra (por ejemplo, «sin recibir daño»). Cada uno da PL aparte. Los logros generales los ves en tu perfil, en Colección.</p>`},
+ {g:'Progreso',id:'logros',i:'🎯',k:'#ff7772',t:'Logros',s:'Los logros son hazañas especiales. Algunos desafíos traen logros propios que dan PL extra.',
+  v:`<div class="chips"><span><b>🎯</b>Logros del desafío: metas extra como «sin recibir daño»</span><span><b>🏅</b>Logros generales: se quedan en tu Colección</span></div>`,
+  p:[['➕','Cada logro del desafío da PL aparte de tus medallas.'],['⚠','Los logros Anomalía tienen cupo limitado.']],m:''},
+ {g:'Progreso',id:'sincronia',i:'⬡',k:'#73dbe4',t:'Sincronía (racha diaria)',s:`Consigue al menos un logro al día. Al llegar a 7 días seguidos ganas una ${g('Sincronía')}.`,
+  v:`<div class="eq">${[1,2,3,4,5,6].map(d=>`<span class="tk" style="padding:10px 12px">${d}</span>`).join('')}<span class="tk res">⬡ Día 7</span></div>
+   <div class="chips" style="justify-content:center;margin-top:14px"><span><b>I</b>7 días</span><span><b>II</b>14 días</span><span><b>III</b>30 días</span></div>`,
+  p:[['⬡','Al día 7: una Medalla de Sincronía y +10 PL.'],['🔥','Si un día no consigues ningún logro, la racha vuelve a empezar.'],['🛒','Se acumulan y no se gastan: abren objetos exclusivos en la Tienda.']],m:''},
  {g:'Progreso',id:'triunfos',i:'🛡',k:'#e8c66a',t:'Triunfos y títulos',s:`Cumple un grupo de tareas y ganas un sello con su ${g('Título')}.`,
   v:flow([['📋','Tareas','completa el grupo','#a3adb5'],['🛡','Sello','dorado en tu colección','#e8c66a'],['🏷','Título','equípalo en tu perfil','#ffc266']]),
   p:[['🥇','Los sellos activos son dorados.'],['🥈','Los de legado son plateados: ya no se pueden conseguir.'],['🚫','Los títulos no se compran, solo se ganan.']],m:''},
@@ -489,9 +492,9 @@ const T=[
  {g:'Competencia',id:'rankings',i:'🏆',k:'#ffc266',t:'Rankings y temporadas',s:`El ranking general ordena por ${g('PL')} de la ${g('Temporada')} actual.`,
   v:`<div class="chips"><span><b>1</b>General (PL)</span><span><b>2</b>Histórico</span><span><b>3</b>Coleccionistas</span><span><b>4</b>Experiencia</span></div><p style="font-size:12px;color:var(--muted);margin:12px 0 0">Empate: más platinos → oros → platas → resultados → quién llegó antes.</p>`,
   p:[['🏛','El campeón de cada temporada entra al Salón de la Fama.'],['🏆','Los trofeos se ganan en torneos y al cerrar temporada.']],m:''},
- {g:'Competencia',id:'mvp',i:'⭐',k:'#ffc266',t:'MVP y racha',s:'El MVP es quien sumó más PL en los últimos 7 días.',
+ {g:'Competencia',id:'mvp',i:'⭐',k:'#ffc266',t:'MVP de la semana',s:'El MVP es quien sumó más PL en los últimos 7 días.',
   v:`<div class="eq"><span class="tk">7 días</span><span class="gop">→</span><span class="tk res" style="border-color:var(--amber);color:var(--amber)">⭐ MVP de la semana</span></div>`,
-  p:[['🔥','Racha: semanas seguidas con al menos un resultado.'],['🛟','Si esta semana no juegas, tu racha se salva hasta que termine la siguiente.']],m:''},
+  p:[['🏅','Aparece en el Command Center con su robot y sus PL de la semana.'],['👆','Tócalo para ver su perfil.']],m:''},
  {g:'Extras',id:'tienda',i:'💎',k:'#73dbe4',t:'Tienda y Reliquias',s:`Gana ${g('Reliquias')} jugando y gástalas en cosméticos.`,
   v:`<div class="chips"><span><b>+1–5</b>Calendario de adviento</span><span><b>+5–20</b>Pase</span><span><b>+20</b>Logros Anomalía</span><span><b>+5</b>Torneos</span><span><b>+3</b>Racha de 7 días</span></div>`,
   p:[['🔄','La rotación diaria cambia a medianoche.'],['👤','Pruébate todo en el probador antes de comprar.'],['⬡','Algunos objetos piden Sincronía además de Reliquias.']],m:''},
