@@ -79,57 +79,72 @@ NXD.then(X=>{if(!X)return;let CG=null;const og=window.openGame;window.openGame=f
  window.NXKEEP={get:()=>{const g=CG!=null&&LIB[CG];return g&&g.real?{c:g.real.id}:null},set:o=>{if(!o||!o.c)return;const i=LIB.findIndex(g=>g.real&&g.real.id===o.c);if(i>=0)openGame(i,FEAT.some(f=>f.g===i))}}});
 // admin: acciones sobre el desafío abierto
 NXD.then(X=>{if(!X)return;window.NXADMX=()=>{const k=window.NXKEEP&&NXKEEP.get();const c=k&&k.c&&(X.W.D.challenges||[]).find(x=>x.id===k.c);if(!c)return[];return[['✏️ Editar «'+c.title+'»','editc',{id:c.id}],['🏅 Resultados / medallas','reg',{c:c.id}],['➕ Logro del desafío','newgoal',{c:c.id}],['🗑 Borrar desafío','delc',{id:c.id}]]}});
-// ===== Biblioteca RetroAchievements real (juegos que elige el admin) =====
+// ===== Biblioteca RetroAchievements abierta: cualquier juego que juegue la liga =====
 NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me,T=(f,d)=>{try{return f()}catch(e){return d}};
- const G=T(()=>W.libGames(),[])||[],LT=T(()=>W.LIBT,null)||[['Común','#a3adb5',1,''],['Rara','#5aa9ff',2,''],['Épica','#b57bff',4,''],['Legendaria','#ffc266',8,'']],LM=T(()=>W.LIBM,null)||[],cap=T(()=>W.libCap(),100);
+ const LS=T(()=>W.libStart(),0),G=LS?T(()=>W.libGames(),[])||[]:[],LT=T(()=>W.LIBT,null)||[['Común','#a3adb5',1],['Rara','#5aa9ff',2],['Épica','#b57bff',4],['Legendaria','#ffc266',8]],LM=T(()=>W.LIBM,null)||[],cap=T(()=>W.libCap(),100);
  const tab=document.querySelector('.tb[data-v="lib"]'),boxes=[...document.querySelectorAll('.box')],bx=re=>boxes.find(e=>re.test(e.textContent));
  const wkBox=bx(/PL de Biblioteca/),tiBox=bx(/Cuánto PL da cada logro/);
- if(!G.length){if(tab)tab.style.display='none';return}
- document.head.insertAdjacentHTML('beforeend','<style>@media(max-width:900px){.tb[data-v]{grid-column:span 2!important;font-size:10px!important;letter-spacing:.08em!important}.tb.alt{grid-column:span 3!important}}</style>');
+ if(!LS){if(tab)tab.style.display='none';return}
+ document.head.insertAdjacentHTML('beforeend',`<style>@media(max-width:900px){.tb[data-v]{grid-column:span 2!important;font-size:10px!important;letter-spacing:.08em!important}.tb.alt{grid-column:span 3!important}}
+ #grid.lbg{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important}
+ .lbc{display:flex;flex-direction:column;gap:9px;text-align:left;padding:14px 15px 13px;background:linear-gradient(180deg,#141a1ff0,#0e1216f0);border:1px solid #2a3238;border-left:3px solid var(--k);color:#e9edef;font:inherit;cursor:pointer;position:relative;transition:border-color .15s,transform .15s}
+ .lbc:hover{border-color:#4a5560;border-left-color:var(--k);transform:translateY(-2px)}
+ .lbc .k1{display:flex;gap:6px;align-items:center;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--k)}
+ .lbc .k1 em{margin-left:auto;font-style:normal;color:#ffc266;border:1px solid #ffc26688;padding:2px 6px}
+ .lbc b.tt{font:700 16px 'Chakra Petch',sans-serif;line-height:1.15;color:#fff}
+ .lbc .k2{display:flex;justify-content:space-between;font-size:11.5px;color:#9aa6ae}.lbc .k2 i{font-style:normal;color:#ffc266;font-weight:800}
+ .lbc .pg2{height:4px;background:#ffffff12}.lbc .pg2 i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),#ffc266)}
+ .lbc .who2{display:flex;gap:4px;flex-wrap:wrap}.lbc .who2 u{text-decoration:none;font:800 9.5px 'Fira Sans',sans-serif;padding:3px 6px;background:#ffffff0d;border:1px solid #ffffff1a;color:#cfd6da}.lbc .who2 u.me{border-color:#73dbe4aa;color:#73dbe4}
+ .lbw{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.lbw span{font:700 10.5px 'Fira Sans',sans-serif;padding:2px 7px;background:#73dbe414;border:1px solid #73dbe433;color:#bfe9ee}.lbw span.me{background:#ffc26618;border-color:#ffc26655;color:#ffd99a}
+ .lbt{width:100%;border-collapse:collapse;font-size:13px}.lbt td{padding:8px 6px;border-bottom:1px solid #ffffff10}.lbt td:last-child{text-align:right;color:#ffc266;font-weight:800}.lbt tr.me td:first-child{color:#73dbe4;font-weight:800}
+ .lbld{padding:30px;text-align:center;color:#9aa6ae}</style>`);
  {const at=document.querySelector('.tb[data-v="atem"]'),mq=matchMedia('(max-width:900px)'),f=()=>{if(at)at.textContent=mq.matches?'∞ Atemporal':'∞ Protocolo Atemporal'};f();mq.addEventListener('change',f)}
  if(tab){tab.style.display='';tab.insertAdjacentHTML('beforeend',` <span class="c">${G.length}</span>`)}
- const img=u=>!u?'':/^https?:/.test(u)?u:'https://media.retroachievements.org'+u,badge=b=>!b?'':/^https?:/.test(b)?b:'https://media.retroachievements.org/Badge/'+encodeURIComponent(b)+'.png';
- const HC=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return'hsl('+(Math.abs(h)%360)+' 70% 60%)'};
- const tier=(g,a)=>T(()=>W.libTier(g,a),0),plOf=(g,a)=>LT[tier(g,a)][2]*(g.ft?2:1);
- const ids=G.map(g=>{const key='L_'+(g.cn||'RA');if(!CON[key])CON[key]=[HC(g.cn),g.cn||'RA'];const m=T(()=>W.libMine(me.id,g),{got:{},n:0,pc:0,pl:0,ms:[]});
-  const pls=X.players.map(p=>({p:p.name,pl:T(()=>W.libMine(p.id,g).pl,0),n:T(()=>W.libMine(p.id,g).n,0)})).filter(x=>x.n>0).sort((a,b)=>b.pl-a.pl);
-  const id=LIB.length,im=img(g.ig||g.ti||g.bx||g.ic);
-  LIB.push({id,t:g.t,c:key,lib:g,mine:m,ach:g.L.map(a=>({n:a.t,d:a.d,t:tier(g,a),got:!!m.got[a.id],win:/win/i.test(a.ty||''),pl:plOf(g,a),b:a.b})),players:pls,pts:1,hard:0,
-   g:im?`linear-gradient(180deg,transparent 40%,#0b0d10cc),url('${im}') center/cover`:`linear-gradient(135deg,${HC(g.cn)}55,#0b0d10 70%),#11161a`});return id});
- // destacados de la biblioteca también en «Destacados»
+ const badge=b=>!b?'':/^https?:/.test(b)?b:'https://media.retroachievements.org/Badge/'+encodeURIComponent(b)+'.png';
+ const HC=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return'hsl('+(Math.abs(h)%360)+' 70% 62%)'};
+ const nm=pid=>(X.byId[pid]||{}).name||'¿?',ago=t=>{const m=(Date.now()-t)/6e4;return m<60?'hace '+Math.max(1,Math.round(m))+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d'};
  const fd=t=>t?new Date(+t).toLocaleDateString('es-MX',{day:'numeric',month:'short'}):'fin de temporada';
+ const ids=G.map(g=>{const key='L_'+(g.cn||'RA');if(!CON[key])CON[key]=[HC(g.cn),g.cn||'RA'];const m=T(()=>W.libMine(me.id,g),{got:{},n:0,pc:0,pl:0,ms:[],last:0});
+  const pls=X.players.map(p=>{const x=T(()=>W.libMine(p.id,g),{n:0,pl:0,last:0,ms:[]});return{id:p.id,p:p.name,pl:x.pl,n:x.n,last:x.last,ms:x.ms}}).filter(x=>x.n>0).sort((a,b)=>b.pl-a.pl||b.n-a.n);
+  const id=LIB.length;LIB.push({id,t:g.t,c:key,lib:g,mine:m,players:pls,last:Math.max(0,...pls.map(x=>x.last)),ach:[],pts:1,hard:0,g:`linear-gradient(135deg,${HC(g.cn)}44,#0b0d10 70%),#11161a`});return id});
  ids.forEach(i=>{const g=LIB[i];if(g.lib.ft)FEAT.push({g:i,end:fd(D.sEnd),my:LM.filter(m=>g.mine.ms.includes(m[0])).length,dif:'',lib:1})});
- // rejilla: solo juegos de la biblioteca
- const q=$('q');if(q)q.placeholder='Buscar en la biblioteca de la liga…';
- const ord=$('ord');if(ord)ord.innerHTML='<option value="pop">Más jugados por la liga</option><option value="az">A → Z</option><option value="ft">Destacados primero</option><option value="mine">Mis juegos</option>';
+ const q=$('q');if(q)q.placeholder='Buscar en los juegos de la liga…';
+ const ord=$('ord');if(ord)ord.innerHTML='<option value="rec">Actividad reciente</option><option value="pop">Más jugados por la liga</option><option value="ft">Destacados primero</option><option value="az">A → Z</option><option value="mine">Mis juegos</option>';
  window.drawChips=function(){const ks=[...new Set(ids.map(i=>LIB[i].c))];$('chips').innerHTML=['',...ks].map(k=>`<button class="chp${k===CF?' on':''}" data-k="${k}">${k?esc(CON[k][1]):'Todas'}</button>`).join('');
   $('chips').querySelectorAll('.chp').forEach(b=>b.onclick=()=>{CF=b.dataset.k;drawChips();drawLib();SND.tick()})};
- window.drawLib=function(){const qq=(q&&q.value||'').trim().toLowerCase(),o=ord?ord.value:'pop';let L=ids.map(i=>LIB[i]).filter(g=>(!CF||g.c===CF)&&(!qq||g.t.toLowerCase().includes(qq)));
-  if(o==='az')L.sort((a,b)=>a.t.localeCompare(b.t));else if(o==='ft')L.sort((a,b)=>(!!b.lib.ft)-(!!a.lib.ft)||a.t.localeCompare(b.t));else if(o==='mine')L=L.filter(g=>g.mine.n);else L.sort((a,b)=>b.players.length-a.players.length||a.t.localeCompare(b.t));
-  $('grid').innerHTML=L.map(g=>{const n=g.mine.n;return`<button class="gc" data-g="${g.id}">${cover(g)}<span class="cs" style="--k:${CON[g.c][0]}">${esc(CON[g.c][1])}</span>${g.lib.ft?'<span class="ft">★ ×2</span>':''}
-   <div class="bd"><b>${esc(g.t)}</b><div class="mt2"><span>${g.ach.length} logros</span>${g.mine.pl?`<em>+${g.mine.pl} PL</em>`:''}</div>${n?`<div class="pg"><i style="width:${100*n/g.ach.length}%"></i></div>`:''}${g.players.length?`<div class="lg">${g.players.slice(0,4).map(x=>`<u title="${esc(x.p)}">${esc(x.p.slice(0,2).toUpperCase())}</u>`).join('')}</div>`:''}</div></button>`}).join('')||'<p style="color:var(--muted)">No hay juegos con ese filtro.</p>';
-  const m2=$('more2');if(m2)m2.style.display='none';bindOpen($('grid'))};
- // detalle de un juego de la biblioteca
- const og=window.openGame;window.openGame=function(id,f){const g=LIB[id];if(!g||!g.lib)return og(id,f);const L=g.lib,m=g.mine,F=!!L.ft,got=g.ach.filter(a=>a.got).length;
-  const sinceT=+L.since?new Date(+L.since).toLocaleDateString('es-MX',{day:'numeric',month:'long'}):'';
+ window.drawLib=function(){const qq=(q&&q.value||'').trim().toLowerCase(),o=ord?ord.value:'rec';let L=ids.map(i=>LIB[i]).filter(g=>(!CF||g.c===CF)&&(!qq||g.t.toLowerCase().includes(qq)));
+  if(o==='az')L.sort((a,b)=>a.t.localeCompare(b.t));else if(o==='ft')L.sort((a,b)=>(!!b.lib.ft)-(!!a.lib.ft)||b.last-a.last);else if(o==='mine')L=L.filter(g=>g.mine.n).sort((a,b)=>b.mine.last-a.mine.last);else if(o==='pop')L.sort((a,b)=>b.players.length-a.players.length||b.last-a.last);else L.sort((a,b)=>b.last-a.last);
+  const gr=$('grid');gr.classList.add('lbg');
+  gr.innerHTML=L.map(g=>{const n=g.mine.n,na=g.lib.na||0;return`<button class="lbc" data-g="${g.id}" style="--k:${CON[g.c][0]}"><div class="k1">${esc(CON[g.c][1])}${g.lib.ft?'<em>★ ×2</em>':''}</div><b class="tt">${esc(g.t)}</b>
+   <div class="k2"><span>${n?`Tú: ${n}${na?' / '+na:''} logros`:`${na||'¿?'} logros`}</span>${g.mine.pl?`<i>+${g.mine.pl} PL</i>`:''}</div>${n&&na?`<div class="pg2"><i style="width:${Math.min(100,100*n/na)}%"></i></div>`:''}
+   <div class="k2"><span>${g.players.length} de la liga · ${g.last?ago(g.last):''}</span></div><div class="who2">${g.players.slice(0,6).map(x=>`<u class="${x.id===me.id?'me':''}">${esc(x.p)} · ${x.n}</u>`).join('')}</div></button>`}).join('')
+   ||`<p class="lbld">${ids.length?'No hay juegos con ese filtro.':'Todavía nadie de la liga ha conseguido logros en Hardcore desde que abrió la Biblioteca. ¡Juega lo que quieras en RetroAchievements y aparecerá aquí!'}</p>`;
+  const m2=$('more2');if(m2)m2.style.display='none';gr.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>openGame(+b.dataset.g))};
+ const CACHE={};
+ const og=window.openGame;window.openGame=async function(id,f){const g=LIB[id];if(!g||!g.lib)return og(id,f);const L=g.lib,m=g.mine,F=!!L.ft;
+  $('det').innerHTML=`<button class="dx" id="dx">✕</button><div class="lbld">Leyendo los logros de «${esc(g.t)}»…</div>`;$('det').classList.add('on');$('det').scrollTop=0;SND.open();$('dx').onclick=closeDet;
+  let j=CACHE[L.id];if(!j){j=await NXAPI({action:'libgame',game:L.id});if(j&&j.ok)CACHE[L.id]=j}
+  if(!$('det').classList.contains('on'))return;
+  const A=j&&j.ok?j.L:(L.L||[]).map(a=>({id:a.id,t:a.t,d:a.d,p:a.p,b:a.b,ty:a.ty,nh:a.nh})),nph=j&&j.ok?+j.g.nph||0:+L.nph||0;
+  const who={};g.players.forEach(x=>{const mm=T(()=>W.libMine(x.id,L).got,{});Object.keys(mm).forEach(a=>{(who[a]=who[a]||[]).push({id:x.id,p:x.p,at:mm[a].at,t:mm[a].t})})});
+  const tierNow=a=>{if(!nph)return 0;const pc=100*(+a.nh||0)/nph;return pc>=20?0:pc>=5?1:pc>=1?2:3};
+  const rows=A.map(a=>{const W2=(who[a.id]||[]).sort((x,y)=>x.at-y.at),mine=W2.find(x=>x.id===me.id),t=mine?mine.t:tierNow(a),tt=LT[t];
+   return`<div class="ach${mine?'':' lk'}" style="--k:${tt[1]}"><div class="ic">${a.b?`<img src="${badge(a.b)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:(mine?'✔':'◆')}</div><div><b>${esc(a.t)}${/win/i.test(a.ty||'')?'<span class="win">TERMINA EL JUEGO</span>':''}${mine?'<span class="ok">✔</span>':''}</b><p>${esc(a.d||'')}</p>${W2.length?`<div class="lbw">${W2.map(x=>`<span class="${x.id===me.id?'me':''}" title="${new Date(x.at).toLocaleString('es-MX')}">${esc(x.p)} · ${fd(x.at)}</span>`).join('')}</div>`:''}</div><div class="v"><b>+${tt[2]*(F?2:1)} PL</b><small>${tt[0]}</small></div></div>`}).join('');
+  const got=A.filter(a=>m.got[a.id]).length;
   $('det').innerHTML=`<button class="dx" id="dx">✕</button>
-  <div class="dhero">${cover(g)}<div class="in"><div class="bdg">${F?'<span class="bg2 a">★ Destacado · PL ×2</span>':''}<span class="bg2 k" style="--k:${CON[g.c][0]}">${esc(CON[g.c][1])}</span><span class="bg2">${g.ach.length} logros</span><span class="bg2">${g.players.length} de la liga lo juegan</span>${sinceT?`<span class="bg2">Cuenta desde el ${sinceT}</span>`:''}</div>
-   <h2>${esc(g.t)}</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="rab" href="https://retroachievements.org/game/${+L.id}" target="_blank" rel="noopener">▶ Ver en RetroAchievements</a></div></div></div>
-  <div class="dbody"><section class="pnl"><h3>Logros <small>${got} / ${g.ach.length} TUYOS · SOLO HARDCORE</small></h3>
-   ${g.ach.map(a=>{const t=LT[a.t];return`<div class="ach${a.got?'':' lk'}" style="--k:${t[1]}"><div class="ic">${a.b?`<img src="${badge(a.b)}" alt="" style="width:100%;height:100%;object-fit:cover">`:(a.got?'✔':'◆')}</div><div><b>${esc(a.n)}${a.win?'<span class="win">TERMINA EL JUEGO</span>':''}${a.got?'<span class="ok">✔</span>':''}</b><p>${esc(a.d||'')}</p></div><div class="v"><b>+${a.pl} PL</b><small>${t[0]}</small></div></div>`}).join('')}</section>
-   <div style="display:grid;gap:18px">
+  <div class="dhero" style="min-height:0;padding-top:40px"><div class="in" style="position:relative"><div class="bdg">${F?'<span class="bg2 a">★ Destacado · PL ×2</span>':''}<span class="bg2 k" style="--k:${CON[g.c][0]}">${esc(CON[g.c][1])}</span><span class="bg2">${A.length||L.na||'?'} logros</span><span class="bg2">${g.players.length} de la liga lo juegan</span></div>
+   <h2>${esc(g.t)}</h2></div></div>
+  <div class="dbody"><section class="pnl"><h3>Logros <small>${got} / ${A.length} TUYOS · SOLO HARDCORE</small></h3>${rows||`<p style="color:#ff9f8f">${j&&j.error?esc(j.error):'No se pudieron leer los logros (falta actualizar el servidor a la v23).'}</p>`}</section>
+   <div style="display:grid;gap:18px;align-content:start">
+   <section class="pnl"><h3>La liga en este juego</h3>${g.players.length?`<table class="lbt">${g.players.map(x=>`<tr class="${x.id===me.id?'me':''}"><td>${esc(x.p)}</td><td>${x.n}${A.length?' / '+A.length:''} logros${x.ms.length?' · '+x.ms.map(k=>({bronce:'🥉',plata:'🥈',oro:'🥇',platino:'💎'})[k]).join(''):''}</td><td>+${x.pl} PL</td></tr>`).join('')}</table>`:'<p style="margin:0;color:var(--muted)">Nadie lo ha jugado todavía.</p>'}</section>
    ${F?`<section class="pnl"><h3>Medallas del destacado <small>PL ×2</small></h3><div class="ms">${LM.map((x,k)=>`<div class="mrow${m.ms.includes(x[0])?' on':''}" style="--mc:${MED[k][1]}"><div class="gm2"></div><div><b>${x[1]}</b><p>${x[2]}</p></div><em>+${x[3]*2} PL</em></div>`).join('')}</div>
-    <div class="ptb"><i style="width:${Math.min(100,m.pc*100)}%"></i><u style="left:40%;--mc:#c9d1d8"></u><u style="left:75%;--mc:#ffc266"></u></div><div class="ptl"><span>TUS PUNTOS: ${m.pts||0} / ${m.tot||0}</span><span>${Math.round((m.pc||0)*100)}%</span></div></section>`
-   :`<section class="pnl"><h3>Cómo suma <small>BIBLIOTECA</small></h3><p style="margin:0;color:#cfd6da;font-size:13px">Cada logro que consigas en Hardcore desde que el juego entró a la biblioteca suma PL según su rareza, con un tope de <b style="color:var(--amber)">${cap} PL por semana</b>. Este juego no tiene medallas porque no está destacado; si el admin lo destaca, aparecen las medallas y todo vale el doble (sin tope).</p></section>`}
-   <section class="pnl"><h3>Tu progreso</h3><p style="margin:0;color:#cfd6da;font-size:13px">Llevas <b style="color:var(--amber)">+${m.pl||0} PL</b> en este juego. ${T(()=>W.raU(W.myP()),'')?'Tu cuenta de RetroAchievements está vinculada.':'<b style="color:#ff9f8f">Vincula tu cuenta de RetroAchievements</b> en tu perfil para que cuente.'}</p></section>
-   <section class="pnl"><h3>La liga en este juego</h3><div class="who">${g.players.map(x=>`<span>${esc(x.p)} <em>+${x.pl} PL</em></span>`).join('')||'<span style="color:var(--muted)">Nadie lo ha jugado todavía. ¡Sé el primero!</span>'}</div></section>
-  </div></div>`;
-  $('det').classList.add('on');$('det').scrollTop=0;SND.open();$('dx').onclick=closeDet};
- // lateral: PL de la semana y tabla de rareza
+    <div class="ptb"><i style="width:${Math.min(100,m.pc*100)}%"></i><u style="left:40%;--mc:#c9d1d8"></u><u style="left:75%;--mc:#ffc266"></u></div><div class="ptl"><span>TUS PUNTOS: ${m.pts||0} / ${L.tp||m.tot||0}</span><span>${Math.round((m.pc||0)*100)}%</span></div></section>`
+   :`<section class="pnl"><h3>Cómo suma</h3><p style="margin:0;color:#cfd6da;font-size:13px">Cada logro Hardcore suma PL según qué tan raro es (la rareza se guarda al momento de conseguirlo). Tope de <b style="color:var(--amber)">${cap} PL por semana</b> entre todos los juegos; se reinicia el lunes. Llevas <b style="color:var(--amber)">+${m.pl||0} PL</b> aquí.</p></section>`}
+   <a class="rab" href="https://retroachievements.org/game/${+L.id}" target="_blank" rel="noopener" style="justify-self:start">Ver en RetroAchievements ↗</a>
+  </div></div>`;$('dx').onclick=closeDet};
  if(wkBox){wkBox.style.display='';const u=T(()=>W.libWeekPL(me.id),0);wkBox.querySelector('.r b').innerHTML=`${u} <em>/ ${cap}</em>`;wkBox.querySelector('.hpb i').style.width=Math.min(100,cap?100*u/cap:0)+'%';
   const p=wkBox.querySelector('p');if(p)p.textContent='Tope semanal de la Biblioteca para que sea justo. Se reinicia el lunes. Los Destacados no cuentan para el tope.'}
  if(tiBox){tiBox.style.display='';$('tiers').innerHTML=LT.map((t,k)=>`<div class="tier" style="--k:${t[1]}"><i></i><span>${t[0]} · ${['20% o más de jugadores lo tiene','5–20% lo tiene','1–5% lo tiene','Menos del 1%'][k]}</span><b>+${t[2]} PL</b></div>`).join('')+`<div class="tier" style="--k:var(--amber)"><i></i><span>En un juego Destacado</span><b>×2</b></div>`}
  drawChips();drawLib();drawFeat();
- // destacados de la biblioteca: su tarjeta abre el detalle de la biblioteca
- document.querySelectorAll('#fz [data-g]').forEach(b=>{const g=LIB[+b.dataset.g];if(g&&g.lib){const t=b.querySelector('.tl');if(t)t.textContent='Biblioteca · cuenta hasta '+fd(D.sEnd);const g2=b.querySelector('.gm');if(g2)g2.textContent=(CON[g.c][1])+' · '+g.ach.length+' logros'}});
+ document.querySelectorAll('#fz [data-g]').forEach(b=>{const g=LIB[+b.dataset.g];if(g&&g.lib){const t=b.querySelector('.tl');if(t)t.textContent='Biblioteca · cuenta hasta '+fd(D.sEnd);const g2=b.querySelector('.gm');if(g2)g2.textContent=CON[g.c][1]+' · '+(g.lib.na||'')+' logros'}});
 });
