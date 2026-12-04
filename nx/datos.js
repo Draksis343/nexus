@@ -79,12 +79,6 @@
   if(!document.getElementById('nxhbk')){const k=document.createElement('style');k.id='nxhbk';k.textContent='@keyframes nxhb{50%{box-shadow:0 0 4px #73dbe422}}';document.head.appendChild(k)}
   t.insertBefore(b,t.firstChild)}
  NXD.then(()=>holoBadge());
- // ---- tema del sitio nuevo (lo elige el admin; se guarda en los datos como theme2) ----
- window.NXTHEMES={nexus:{n:'Nexus',a:'#ffc266',c:'#73dbe4',h:0,s:1,d:'El original: ámbar y cian.'},invierno:{n:'Invierno',a:'#bfe9ff',c:'#73dbe4',h:25,s:.9,d:'Hielo, azules fríos.'},infierno:{n:'Infierno',a:'#ff7a3a',c:'#ffc266',h:-160,s:1.2,d:'Brasas y fuego.'},navidad:{n:'Navidad',a:'#ff5a5a',c:'#4fd6b8',h:-170,s:1.05,d:'Rojo y verde festivo.'},neon:{n:'Neón',a:'#ff6bc6',c:'#73dbe4',h:110,s:1.25,d:'Rosa y morado arcade.'},esmeralda:{n:'Esmeralda',a:'#3ddc84',c:'#ffc266',h:-40,s:1,d:'Verde selva.'},halloween:{n:'Halloween',a:'#ff8a3d',c:'#b57bff',h:-130,s:1.1,d:'Calabaza y morado.'},sombra:{n:'Sombra',a:'#e6e6e6',c:'#a3adb5',h:0,s:0,d:'Blanco y negro elegante.'}};
- window.NXTHEME=t=>{t=t||{};const P=NXTHEMES[t.p]||NXTHEMES.nexus,a=t.a||P.a,c=t.c||P.c,r=document.documentElement;r.style.setProperty('--amber',a);r.style.setProperty('--cyan',c);
-  let st=document.getElementById('nxth');if(!st){st=document.createElement('style');st.id='nxth';document.head.appendChild(st)}st.textContent=`.scene{filter:hue-rotate(${P.h}deg) saturate(${P.s})}`};
- try{const c=JSON.parse(localStorage.getItem('nx_th2')||'null');if(c)NXTHEME(c)}catch(e){}
- NXD.then(x=>{if(!x)return;const t=x.D.theme2||null;NXTHEME(t);try{localStorage.setItem('nx_th2',JSON.stringify(t||{}))}catch(e){}});
  // ---- modo admin dentro de cada sección (como el sitio anterior) ----
  const ADMQ={
   'inicio.html':[['📰 Nueva noticia','newn'],['🛠 Notas de versión','notes'],['🗳 Nueva encuesta','polled'],['🎉 Evento en el inicio','evplace'],['📝 Ajustes de la temporada','settings']],
