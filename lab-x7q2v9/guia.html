@@ -460,12 +460,12 @@ const flow=a=>`<div class="flow">${a.map(([i,b,s,k])=>`<div><span class="gdia" s
 const T=[
  {g:'Lo básico',id:'jugar',i:'🎮',k:'#73dbe4',t:'Cómo jugar',s:`Juegas un desafío, mandas tu ${g('Evidencia')} y el admin te da una medalla.`,
   v:flow([['📂','Abre','el desafío','#73dbe4'],['🎥','Graba','tu partida','#b57bff'],['▶','Sube','a YouTube','#ff7772'],['📎','Envía','el enlace'],['🏅','Medalla','en tu perfil','#4fd6b8']]),
-  p:[['🙌','Es voluntario: faltar una semana no te quita puntos.'],['🔁','Puedes intentarlo varias veces; cuenta tu mejor resultado.'],['▶','Solo se aceptan enlaces de YouTube.']],
+  p:[['🙌','Es voluntario: faltar una semana no te quita puntos.'],['🔁','Puedes intentarlo varias veces e ir sumando medallas.'],['▶','Solo se aceptan enlaces de YouTube.']],
   m:`<ol><li>Inicia sesión y abre el desafío.</li><li>Despliega <b>Enviar evidencia</b>.</li><li>Elige la medalla que pides y pega el enlace.</li><li>El admin la revisa y te la registra.</li></ol>`},
- {g:'Lo básico',id:'medallas',i:'🏅',k:'#ffc266',t:'Medallas, PL y XP',s:`Cada medalla te da ${g('PL')} para el ranking y ${g('XP')} para subir de rango.`,
+ {g:'Lo básico',id:'medallas',i:'🏅',k:'#ffc266',t:'Medallas, PL y XP',s:`Puedes ganar todas las medallas de un desafío, y cada una suma sus ${g('PL')} y ${g('XP')}.`,
   v:`<div class="gmt">${MED.map(([n,c,pl,xp])=>`<div style="--k:${c}"><i>✦</i><b>${n}</b><span>+${pl} PL</span><small>+${xp} XP</small></div>`).join('')}</div>`,
-  p:[['☝️','Solo cuenta tu mejor medalla de cada desafío.'],['🔄','Los PL vuelven a cero cada temporada.'],['♾️','La XP y tus medallas son para siempre.']],
-  m:`<p>Bronce es cumplir el objetivo principal; Plata, Oro y Platino piden más. Si lo intentas y no lo logras, recibes Participación.</p>`},
+  p:[['➕','Se acumulan: Bronce + Plata + Oro + Platino = +100 PL.'],['🔄','Los PL vuelven a cero cada temporada.'],['♾️','La XP y tus medallas son para siempre.']],
+  m:`<p>Cada medalla tiene su propio objetivo: Bronce es el principal y Plata, Oro y Platino piden más. Puedes conseguir todas en el mismo desafío, en un intento o en varios. Si lo intentas y no consigues ninguna, recibes Participación.</p>`},
  {g:'Lo básico',id:'protocolos',i:'◆',k:'#ffc266',t:'Protocolos y dificultad',s:`Algunos desafíos son especiales: los ${g('Protocolo')}s. Los demás solo muestran su dificultad.`,
   v:`<div class="pc3"><div style="--k:#ffc266"><b>◆ Nexus</b><small>El desafío estrella. Dura toda la temporada y da PL extra.</small></div><div style="--k:#4fd6b8"><b>∞ Atemporal</b><small>Sin fecha límite y muy difícil. No da PL: da un título y Medalla Atemporal.</small></div><div style="--k:#ff5c8a"><b>⚠ Anomalía</b><small>Cupo limitado: solo los primeros X jugadores pueden conseguirlo.</small></div></div>
    <div class="difs">${[['Fácil','#4fd6b8',1],['Normal','#73dbe4',2],['Difícil','#ffc266',3],['Extrema','#ff7772',4]].map(([n,c,v])=>`<span style="--k:${c}"><u>${[1,2,3,4].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</u>${n}</span>`).join('')}</div>`,
