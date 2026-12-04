@@ -1977,7 +1977,7 @@
  "credit": {
   "label": "Creado por:",
   "names": "",
-  "img": "img/credit-1794720388667.png"
+  "img": "img/credit-1796369902483.png"
  },
  "fb": {
   "url": "https://script.google.com/macros/s/AKfycby9lLOnM1_YvtJgoz_2Ktsspbc4knPT2tzgg1-zuGZEusaTUYdK0vK0HlRk8MJl4E4I/exec"
@@ -2015,14 +2015,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795449309196,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795449392611,
-   "t": "Cambio (advday)"
-  },
   {
    "at": 1795449443402,
    "t": "Cambio (advday)"
@@ -3613,6 +3605,14 @@
   },
   {
    "at": 1796199394901,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796369904336,
+   "t": "Editó el pie de página"
+  },
+  {
+   "at": 1796369908764,
    "t": "Publicó cambios"
   }
  ],
