@@ -12,7 +12,10 @@ NXD.then(X=>{if(!X)return;const W=X.W,Wn=W.win;
   $('alog').onclick=()=>run('login');const cp=document.querySelector('.top .chip');if(cp)cp.style.visibility='hidden';$('rail').style.visibility='hidden';const sb=document.querySelector('.ad-search,.srch,[id=cpo]');const pb=$('pub');if(pb)pb.style.display='none';
   try{if(sessionStorage.getItem('nx_alog')){sessionStorage.removeItem('nx_alog');NXTOAST('No se pudo abrir el panel con esos datos. Revisa usuario, repositorio y que el token tenga permiso «Contents: Read and write».')}}catch(e){}
   $('alog').addEventListener('click',()=>{try{sessionStorage.setItem('nx_alog','1')}catch(e){}});
-  window.NXONPING=()=>{if(isA())location.reload();else try{sessionStorage.removeItem('nx_alog')}catch(e){}};return}
+  // espera a que el inicio de sesión termine de verdad (token revisado y datos cargados) antes de recargar
+  const ok=()=>{try{const a=G('A');return!!(a&&a.sha&&localStorage.getItem('nx_admin'))}catch(e){return false}};
+  let pt=null;$('alog').addEventListener('click',()=>{clearInterval(pt);let n=0;pt=setInterval(()=>{if(ok()){clearInterval(pt);location.reload()}else if(++n>120){clearInterval(pt);try{sessionStorage.removeItem('nx_alog')}catch(e){}}},500)});
+  window.NXONPING=()=>{if(ok())location.reload()};return}
  try{sessionStorage.removeItem('nx_alog')}catch(e){}
  // ---------- ocultar lo que todavía no existe en el sitio ----------
  const NO=new Set(['rangos','titulos','biblio','tope','sinc','montos','reglas','pago','misiones','misprog','hist','rota','forja','creador','mc','sonidos','equipos','premios']);
