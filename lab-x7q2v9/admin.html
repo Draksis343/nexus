@@ -785,7 +785,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="real/admin.js?v=1796360213"></script>
+<script src="real/admin.js?v=1796360571"></script>
 <!-- ===== Navegación del paquete de prototipos ===== -->
 <style>
 #nxnav{position:fixed;left:14px;bottom:14px;z-index:99990;font-family:'Fira Sans',sans-serif}
@@ -802,17 +802,17 @@ addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </style>
 <div id="nxnav"><div class="pn" id="nxpn"></div><button id="nxbtn" title="Mapa del prototipo">🧭 Prototipo</button></div>
 <script>
-(()=>{const P=[['Sitio',[['🔐','Inicio de sesión','login.html'],['🏠','Inicio','index.html'],['📖','Guía','guia.html'],['💬','Recomendaciones','recomendaciones.html'],['💠','Desafíos + biblioteca RA','desafios.html'],['🎯','Misiones diarias','misiones.html'],['🛡️','Triunfos y sellos','triunfos.html'],['⚔️','Retos','retos.html'],['🏆','Torneos','torneos.html'],['📊','Rankings','rankings.html'],['🎬','Videos','videos.html'],['👥','Players','players.html'],['🧍','Creador de personajes (3D PS1)','creador.html'],['🛒','Tienda','tienda.html'],['🎟️','Pase de temporada','pase.html'],['🎴','Holocartas','holocartas.html'],['🧭','Línea de tiempo','linea-tiempo.html']]],['Admin',[['⚙️','Panel de admin','admin.html'],['⚒️','Forja de emblemas','forja.html']]]];
+(()=>{const P=[['Sitio',[['🔐','Inicio de sesión','login.html'],['🏠','Inicio','index.html'],['📖','Guía','guia.html'],['💬','Recomendaciones','recomendaciones.html'],['🎉','Eventos','eventos.html'],['💠','Desafíos + biblioteca RA','desafios.html'],['🎯','Misiones diarias','misiones.html'],['🛡️','Triunfos y sellos','triunfos.html'],['⚔️','Retos','retos.html'],['🏆','Torneos','torneos.html'],['📊','Rankings','rankings.html'],['🎬','Videos','videos.html'],['👥','Players','players.html'],['🧍','Creador de personajes (3D PS1)','creador.html'],['🛒','Tienda','tienda.html'],['🎟️','Pase de temporada','pase.html'],['🎴','Holocartas','holocartas.html'],['🧭','Línea de tiempo','linea-tiempo.html']]],['Admin',[['⚙️','Panel de admin','admin.html'],['⚒️','Forja de emblemas','forja.html']]]];
  const here=location.pathname.split('/').pop()||'index.html';
  document.getElementById('nxpn').innerHTML=P.map(([g,L])=>`<h5>${g}</h5>`+L.map(([i,n,u])=>`<a href="${u}" class="${u===here?'cur':''}">${i} ${n}</a>`).join('')).join('')+'<p>Prototipo navegable. Los datos son de ejemplo y las opciones de prueba siguen activas.</p>';
  document.getElementById('nxbtn').onclick=e=>{e.stopPropagation();document.getElementById('nxnav').classList.toggle('on')};
  document.addEventListener('click',e=>{if(!e.target.closest('#nxnav'))document.getElementById('nxnav').classList.remove('on')});
  const N=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
- const MAP=[['pase de temporada','pase.html'],['desafios','desafios.html'],['retos','retos.html'],['torneos','torneos.html'],['rankings','rankings.html'],['videos','videos.html'],['jugadores','players.html'],['players','players.html'],['triunfos','triunfos.html'],['guía','guia.html'],['recomendaciones','recomendaciones.html'],['guia','guia.html'],['tienda','tienda.html'],['pase','pase.html'],['inicio','index.html'],['sitio','index.html'],['panel','admin.html'],['ajustes','admin.html']];
+ const MAP=[['pase de temporada','pase.html'],['desafios','desafios.html'],['retos','retos.html'],['torneos','torneos.html'],['rankings','rankings.html'],['videos','videos.html'],['jugadores','players.html'],['players','players.html'],['triunfos','triunfos.html'],['guía','guia.html'],['recomendaciones','recomendaciones.html'],['eventos','eventos.html'],['ver evento','eventos.html'],['guia','guia.html'],['tienda','tienda.html'],['pase','pase.html'],['inicio','index.html'],['sitio','index.html'],['panel','admin.html'],['ajustes','admin.html']];
  const dest=t=>{t=N(t);for(const[k,u]of MAP)if(t===k||t.endsWith(' '+k)||t.startsWith(k+' '))return u;return null};
  const go=u=>{if(!u||u===here)return false;try{SND.open()}catch(_){}setTimeout(()=>location.href=u,140);return true};
  document.addEventListener('click',e=>{let el,u=null;
-  if(el=e.target.closest('.mi,.mt,.db,.sub button')){if(el.classList.contains('db')&&N(el.textContent)==='mas'&&here==='index.html')return;u=N(el.textContent)==='mas'?'index.html':dest(el.textContent)}
+  if(el=e.target.closest('.mi,.mt,.db,.sub button,.live')){if(el.classList.contains('db')&&N(el.textContent)==='mas'&&here==='index.html')return;u=N(el.textContent)==='mas'?'index.html':dest(el.textContent)}
   else if(el=e.target.closest('.back')){u=dest(el.textContent)||'index.html'}
   else if(el=e.target.closest('[data-o="forja"]')){u='forja.html'}
   else if(el=e.target.closest('[data-rn]')){u=el.dataset.rn==='Panel'?'admin.html':null}
