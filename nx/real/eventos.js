@@ -22,3 +22,8 @@ NXD.then(X=>{if(!X)return;const W=X.W;
   if(b.id==='leave')NXACT('evleave',{id:ev.id});
   if(b.id==='advc'){let k=0;try{k=W.advToday(ev)}catch(x){}NXACT('advclaim',{id:ev.id,d:k})}},true);
 });
+// holocartas del evento con la vista real de cada recompensa
+NXD.then(X=>{if(!X)return;const st=document.createElement('style');st.textContent='.hc .hi.nxr{width:96px;height:96px}.hc .hi.nxr::before{display:none}.hc .hi.nxr .nxcos>*{transform:scale(1.15)}';document.head.appendChild(st);
+ const paint=()=>{const e=(X.D.events||[]).find(x=>x.id===CUR);if(!e)return;let core=[];try{core=X.W.evCore(e)}catch(x){core=e.core||[]}
+  document.querySelectorAll('.holo .hc').forEach((c,i)=>{const r=core[i],h=r&&NXRW(r),hi=c.querySelector('.hi');if(h&&hi){hi.classList.add('nxr');hi.innerHTML=h}})};
+ const od=window.detail;window.detail=function(e){od(e);paint()};paint()});

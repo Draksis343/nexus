@@ -100,14 +100,15 @@
 <script src="js/secciones/panel.js"></script>
 <script src="js/secciones/juego-secreto.js"></script>
 <script>window.__sess=0;window.__sync=0;{const a=sessLoad;sessLoad=async function(){try{return await a.apply(this,arguments)}finally{window.__sess=1}}}{const b=syncAll;syncAll=function(){return b.apply(this,arguments).finally(()=>{window.__sync=1})}}
+{const a2=load;load=async function(){const r=await a2.apply(this,arguments);try{if(localStorage.getItem('nx_tok'))syncAll()}catch(e){}return r}}
 welcome=function(){};noteAuto=function(){};try{audio=function(){}}catch(e){}</script>
 <script src="js/arranque.js"></script>
 <script>
 (function(){const P=window.parent!==window?window.parent:null;
  window.NXG=n=>{try{return eval(n)}catch(e){return undefined}};
- window.NXREADY=new Promise(res=>{const t=setInterval(()=>{if(window.__sess&&window.__sync){clearInterval(t);setTimeout(()=>res(true),30)}},40);setTimeout(()=>{clearInterval(t);res(true)},20000)});
+ window.NXREADY=new Promise(res=>{const t=setInterval(()=>{if(window.__sess&&window.__sync){clearInterval(t);setTimeout(()=>{try{cAutoFin();vidFix()}catch(e){}window.__ready=1;res(true)},30)}},40);setTimeout(()=>{clearInterval(t);res(true)},20000)});
  toast=function(t){try{P&&P.NXTOAST&&P.NXTOAST(String(t))}catch(e){}};
- {const r=render;render=function(){const o=r.apply(this,arguments);try{P&&P.NXPING&&P.NXPING()}catch(e){}return o}}
+ {const r=render;render=function(){if(!window.__ready)return;const o=r.apply(this,arguments);try{P&&P.NXPING&&P.NXPING()}catch(e){}return o}}
  try{pfxStart=function(){}}catch(e){}try{xmasApply=function(){}}catch(e){}
  // acciones pedidas por la página: simula el botón original
  window.NXRUN=(a,data,html)=>{let h=null;if(html){h=document.createElement('div');h.style.display='none';h.innerHTML=html;document.body.appendChild(h);setTimeout(()=>h.remove(),4000)}const b=document.createElement('button');b.type='button';b.dataset.a=a;Object.entries(data||{}).forEach(([k,v])=>{if(v!=null)b.dataset[k]=v});b.style.display='none';document.body.appendChild(b);b.click();setTimeout(()=>b.remove(),50)};

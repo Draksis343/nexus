@@ -22,9 +22,10 @@
   f.onload=()=>{const Wn=f.contentWindow;let n=0;const t=setInterval(()=>{if(Wn.NXREADY){clearInterval(t);Wn.NXREADY.then(()=>{clearTimeout(to);
    const G=new Proxy({},{get:(_,k)=>k==='win'?Wn:typeof k==='string'?Wn.NXG(k):undefined});res(G.D&&G.D.players?G:null)},()=>res(null))}else if(++n>200){clearInterval(t);res(null)}},50)};
   const add=()=>(document.body||document.documentElement).appendChild(f);if(document.body)add();else addEventListener('DOMContentLoaded',add)});
- window.NXD=wait.then(G=>{if(!G){NXTOAST('No se pudo conectar con NEXUS. Revisa tu conexión y recarga.');return null}W=G;
+ const unload=ok=>{const l=document.getElementById('nxload');if(!l)return;if(ok){setTimeout(()=>{l.style.opacity='0';setTimeout(()=>l.remove(),400)},120)}else{const t=document.getElementById('nxlt');if(t)t.innerHTML='No se pudo conectar con el Nexus.<br>Revisa tu conexión.<br><button onclick="location.reload()">Reintentar</button>'}};
+ window.NXD=wait.then(G=>{if(!G){unload(false);return null}W=G;
   const U=G.U;if(!LOGIN){if(!U){location.replace('login.html?next='+encodeURIComponent(here+location.search));return null}if(!G.myP()){location.replace('login.html?pend=1');return null}}
-  try{X=build(G)}catch(e){console.warn('NXD',e);X=null}return X});
+  try{X=build(G)}catch(e){console.warn('NXD',e);X=null}unload(!!X);return X});
  function build(W){const D=W.D,now=Date.now();
   const R=(()=>{try{return W.ranking()}catch(e){return D.players.map(p=>({p,s:W.stats(p),g:0}))}})();
   const players=R.map((x,i)=>{const p=x.p,s=x.s;let svg='',col=PALS[i%PALS.length];
@@ -66,6 +67,13 @@
  document.addEventListener('click',e=>{const b=e.target.closest('.nxeng [data-a]');if(!b)return;e.preventDefault();e.stopPropagation();
   const box=b.closest('.nxeng');let h='';box.querySelectorAll('input,select,textarea').forEach(i=>{const c=i.cloneNode(false);c.setAttribute('value',i.value);if(i.tagName==='SELECT'){h+=`<input ${i.id?`id="${i.id}"`:''} class="${i.className}" ${Object.entries(i.dataset).map(([k,v])=>`data-${k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${v}"`).join(' ')} value="${String(i.value).replace(/"/g,'&quot;')}">`}else if(i.tagName==='TEXTAREA'){h+=`<textarea ${i.id?`id="${i.id}"`:''} class="${i.className}">${i.value.replace(/</g,'&lt;')}</textarea>`}else h+=c.outerHTML});
   NXACT(b.dataset.a,{...b.dataset},h)},true);
+ // ---- vista real de una recompensa/cosmético (misma que el sitio original; necesita nx/cos.css) ----
+ window.NXRW=r=>{if(!r||!W)return'';const E=t=>String(t??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));try{
+  if(r.type==='reliquias')return'<div class="nxrq" style="font-size:54px;display:grid;place-items:center">💎</div>';
+  if(r.type==='titulo')return`<div class="nxcos"><span style="font:800 12px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border:1px solid #ffc266;color:#ffc266;text-align:center">${E(r.name||'Título')}</span></div>`;
+  if(r.type==='avatar'){const[k,i]=String(r.v||'').split(':');if(k&&X&&X.me){const a={...W.avSt(X.me.raw),[k]:+i};return`<div style="width:78%;aspect-ratio:1;margin:auto;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#0b0d10;overflow:hidden">${W.RB.svg(a,{thumb:true})}</div>`}return''}
+  if(['marco','borde','color','fondo','emblema'].includes(r.type))return`<div class="nxcos">${W.rwThumb(r.type,r.v,{a:r.a,e:r.v,c:r.c})}</div>`;
+  return''}catch(e){return''}};
  // ---- avisos ----
  window.NXTOAST=t=>{let e=document.getElementById('nxtoast');if(!e){e=document.createElement('div');e.id='nxtoast';e.style.cssText="position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:2147483600;max-width:min(560px,92vw);padding:12px 18px;border:1px solid #ffc266;background:#11161af7;color:#eef0ec;font:600 13px/1.45 'Fira Sans',sans-serif;box-shadow:0 12px 40px #000c;opacity:0;transition:.3s;pointer-events:none;text-align:center";document.body.appendChild(e)}
   e.textContent=t;e.style.opacity='1';e.style.transform='translate(-50%,0)';clearTimeout(e._t);e._t=setTimeout(()=>{e.style.opacity='0';e.style.transform='translate(-50%,20px)'},Math.min(9000,2600+t.length*35))};
