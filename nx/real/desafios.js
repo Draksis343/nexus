@@ -84,7 +84,6 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me,T=(f,d)=>{try{return f()}cat
  const LS=T(()=>W.libStart(),0),G=LS?T(()=>W.libGames(),[])||[]:[],LT=T(()=>W.LIBT,null)||[['Común','#a3adb5',1],['Rara','#5aa9ff',2],['Épica','#b57bff',4],['Legendaria','#ffc266',8]],LM=T(()=>W.LIBM,null)||[],cap=T(()=>W.libCap(),100);
  const tab=document.querySelector('.tb[data-v="lib"]'),boxes=[...document.querySelectorAll('.box')],bx=re=>boxes.find(e=>re.test(e.textContent));
  const wkBox=bx(/PL de Biblioteca/),tiBox=bx(/Cuánto PL da cada logro/);
- if(!LS){if(tab)tab.style.display='none';return}
  document.head.insertAdjacentHTML('beforeend',`<style>@media(max-width:900px){.tb[data-v]{grid-column:span 2!important;font-size:10px!important;letter-spacing:.08em!important}.tb.alt{grid-column:span 3!important}}
  #grid.lbg{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important}
  .lbc{display:flex;flex-direction:column;gap:9px;text-align:left;padding:14px 15px 13px;background:linear-gradient(180deg,#141a1ff0,#0e1216f0);border:1px solid #2a3238;border-left:3px solid var(--k);color:#e9edef;font:inherit;cursor:pointer;position:relative;transition:border-color .15s,transform .15s}
@@ -97,8 +96,9 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me,T=(f,d)=>{try{return f()}cat
  .lbc .who2{display:flex;gap:4px;flex-wrap:wrap}.lbc .who2 u{text-decoration:none;font:800 9.5px 'Fira Sans',sans-serif;padding:3px 6px;background:#ffffff0d;border:1px solid #ffffff1a;color:#cfd6da}.lbc .who2 u.me{border-color:#73dbe4aa;color:#73dbe4}
  .lbw{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.lbw span{font:700 10.5px 'Fira Sans',sans-serif;padding:2px 7px;background:#73dbe414;border:1px solid #73dbe433;color:#bfe9ee}.lbw span.me{background:#ffc26618;border-color:#ffc26655;color:#ffd99a}
  .lbt{width:100%;border-collapse:collapse;font-size:13px}.lbt td{padding:8px 6px;border-bottom:1px solid #ffffff10}.lbt td:last-child{text-align:right;color:#ffc266;font-weight:800}.lbt tr.me td:first-child{color:#73dbe4;font-weight:800}
- .lbld{padding:30px;text-align:center;color:#9aa6ae}</style>`);
+ .lbld{grid-column:1/-1;padding:30px;text-align:center;color:#9aa6ae}</style>`);
  {const at=document.querySelector('.tb[data-v="atem"]'),mq=matchMedia('(max-width:900px)'),f=()=>{if(at)at.textContent=mq.matches?'∞ Atemporal':'∞ Protocolo Atemporal'};f();mq.addEventListener('change',f)}
+ if(!LS){const gr=$('grid');if(gr)gr.insertAdjacentHTML('beforebegin','<div id="lbcl" style="margin:0 0 14px;padding:12px 14px;border:1px solid #ffc26655;border-left:3px solid #ffc266;background:#ffc2660d;color:#e9d9b8;font-size:13px">La Biblioteca todavía no está abierta: puedes ver los juegos, pero los logros aún no suman PL. El admin la abre desde el panel.</div>')}
  if(tab){tab.style.display='';tab.insertAdjacentHTML('beforeend',` <span class="c">${G.length}</span>`)}
  const badge=b=>!b?'':/^https?:/.test(b)?b:'https://media.retroachievements.org/Badge/'+encodeURIComponent(b)+'.png';
  const HC=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return'hsl('+(Math.abs(h)%360)+' 70% 62%)'};
@@ -127,7 +127,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me,T=(f,d)=>{try{return f()}cat
   gr.innerHTML=V.map((g,k)=>{const n=g.mine.n,na=g.lib.na||0;return`<button class="lbc" data-k="${k}" style="--k:${CON[g.c][0]}"><div class="k1">${esc(CON[g.c][1])}${g.lib.ft?'<em>★ ×2</em>':''}</div><b class="tt">${esc(g.t)}</b>
    <div class="k2"><span>${n?`Tú: ${n}${na?' / '+na:''} logros`:`${na||'¿?'} logros${g.lib.tp?' · '+g.lib.tp+' pts':''}`}</span>${g.mine.pl?`<i>+${g.mine.pl} PL</i>`:''}</div>${n&&na?`<div class="pg2"><i style="width:${Math.min(100,100*n/na)}%"></i></div>`:''}
    <div class="k2"><span>${g.players.length?`${g.players.length} de la liga · ${ago(g.last)}`:'Nadie de la liga lo ha jugado'}</span></div>${g.players.length?`<div class="who2">${g.players.slice(0,6).map(x=>`<u class="${x.id===me.id?'me':''}">${esc(x.p)} · ${x.n}</u>`).join('')}</div>`:''}</button>`}).join('')
-   ||`<p class="lbld">${ALL.length?'No hay juegos con ese filtro.':'Todavía nadie de la liga ha conseguido logros en Hardcore desde que abrió la Biblioteca. ¡Juega lo que quieras en RetroAchievements y aparecerá aquí!'}</p>`;
+   ||`<p class="lbld">${ALL.length?'No hay juegos con ese filtro.':(LS?'Todavía nadie de la liga ha conseguido logros en Hardcore desde que abrió la Biblioteca. ¡Juega lo que quieras en RetroAchievements y aparecerá aquí!':'Aún no hay juegos para mostrar: el admin tiene que abrir la Biblioteca y cargar el catálogo completo desde el panel.')}</p>`;
   gr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>openAny(V[+b.dataset.k]));
   const m2=$('more2');if(m2){m2.style.display=L.length>SHOWN?'block':'none';m2.textContent='Ver más juegos ('+(L.length-SHOWN)+')';m2.onclick=()=>{SHOWN+=96;drawLib()}}};
  if(q){let tq;q.addEventListener('input',e=>{e.stopImmediatePropagation();clearTimeout(tq);tq=setTimeout(()=>{SHOWN=48;drawLib()},180)},true)}
