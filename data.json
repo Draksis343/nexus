@@ -2016,18 +2016,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795449443402,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795449464277,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795449706486,
-   "t": "Cambio (advday)"
-  },
-  {
    "at": 1795449746447,
    "t": "Cambio (advday)"
   },
@@ -3613,6 +3601,18 @@
   },
   {
    "at": 1796369908764,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796369918381,
+   "t": "Cambió el fondo del sitio"
+  },
+  {
+   "at": 1796369923779,
+   "t": "Cambió el fondo del sitio"
+  },
+  {
+   "at": 1796373052697,
    "t": "Publicó cambios"
   }
  ],
