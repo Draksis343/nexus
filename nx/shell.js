@@ -49,7 +49,13 @@
  window.NXSHELL={ready,V,
   async resess(){const g=await ready;if(!g)return;try{await g.sessLoad();await g.syncAll();g.ovlApply()}catch(e){}},
   music:()=>{if(M.page)play(pick(M.page))},
-  go:u=>{pg.contentWindow.location.href=u}};
+  go:u=>{pg.contentWindow.location.href=u},
+  sfx:k=>SFX(k)};
+ // ---- sonidos de botones del sitio nuevo (D.sfx2; por defecto los dos sonidos nuevos) ----
+ const SFX0={hover:'snd/nx-cursor.mp3',tick:'snd/nx-cursor.mp3',open:'snd/nx-clic.mp3',close:'',ok:'snd/nx-clic.mp3',back:''},SP={},SLT={};
+ function SFX(k){try{if(!(k in SFX0))return;const now=Date.now();if(now-(SLT[k]||0)<(k==='hover'?70:40))return;SLT[k]=now;
+  const w=eng.contentWindow;let src=SFX0[k],vol=.8;try{if(w&&w.NXG){if(!w.NXG('FXON()'))return;const c=w.NXG('(D.sfx2||{})')||{};if(c[k]!=null&&c[k]!=='')src=c[k]==='-'?'':c[k];if(c.vol!=null&&c.vol!=='')vol=Math.max(0,Math.min(1,+c.vol))}}catch(e){}
+  if(!src)return;const a=(SP[src]=SP[src]||new Audio(src)).cloneNode();a.volume=vol;a.play().catch(()=>{})}catch(e){}}
  // atrás/adelante del navegador con #ruta
  addEventListener('hashchange',()=>{let cur='';try{const w=pg.contentWindow;cur=w.location.pathname.split('/').pop()+w.location.search}catch(e){}const r=route();if(r!==cur)pg.contentWindow.location.replace(r)});
  pg.src=route();

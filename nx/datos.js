@@ -144,7 +144,6 @@
  document.addEventListener('click',e=>{const g=document.getElementById('nxgear');if(g&&!e.target.closest('#nxgear,.top .icon'))g.remove();const b=e.target.closest('.top .icon');if(!b||LOGIN||ADMP)return;e.preventDefault();e.stopPropagation();gear(b)},true);
 })();
 
-// sonidos personalizados del admin (Panel → Sonidos de los botones) en las pantallas nuevas
-NXD.then(X=>{if(!X)return;let S;try{S=SND}catch(e){return}if(!S)return;const F=X.D.sfx||{},k=n=>F[n]&&/^snd\//.test(F[n])?F[n]:null,pool={};
- const play=src=>{try{if(localStorage.getItem('nx_fxoff'))return;const a=(pool[src]=pool[src]||new Audio(src)).cloneNode();a.volume=.85;a.play().catch(()=>{})}catch(e){}};
- const h=k('navhover'),c=k('navclick'),o=k('dzopen')||c;if(h)S.hover=()=>play(h);if(c)S.tick=()=>play(c);if(o)S.open=()=>play(o);window.NXSFX=n=>{const s=k(n);if(s)play(s)}});
+// sonidos de los botones: todos pasan por el reproductor del contenedor (lista nueva del panel)
+NXD.then(()=>{let S;try{S=SND}catch(e){return}if(!S)return;const P=k=>()=>{try{parent.NXSHELL.sfx(k)}catch(e){}};
+ S.hover=P('hover');S.tick=P('tick');S.open=P('open');S.close=P('close');window.NXSFX=k=>{try{parent.NXSHELL.sfx(k)}catch(e){}}});
