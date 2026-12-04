@@ -8,9 +8,12 @@ NXD.then(X=>{if(!X)return;const W=X.W,Wn=W.win;
  const fd=t=>t?new Date(+t).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}):'—';
  const run=(a,d)=>NXACT(a,d||{});
  // ---------- sin sesión de admin: pedir acceso ----------
- if(!isA()){$('main').innerHTML=`<div style="max-width:520px;margin:60px auto;text-align:center"><div style="font-size:42px">🔐</div><h2 style="font:700 24px 'Space Mono',monospace;margin:10px 0">Acceso de administrador</h2><p class="ad-lead">Entra con tu usuario de GitHub, el repositorio y tu token (los mismos que usabas en el sitio anterior). Se guardan solo en este dispositivo.</p><button class="bt y" id="alog" style="margin-top:10px">Entrar como admin</button></div>`;
-  $('alog').onclick=()=>run('login');const cp=document.querySelector('.top .chip');if(cp)cp.style.visibility='hidden';$('rail').style.visibility='hidden';const pb=$('pub');if(pb)pb.style.display='none';
-  window.NXONPING=()=>{if(isA())location.reload()};return}
+ if(!isA()){$('main').innerHTML=`<div style="position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;pointer-events:none"><div style="max-width:520px;text-align:center;pointer-events:auto"><div style="font-size:42px">🔐</div><h2 style="font:700 24px 'Space Mono',monospace;margin:10px 0">Acceso de administrador</h2><p class="ad-lead">Entra con tu usuario de GitHub, el repositorio y tu token (los mismos que usabas en el sitio anterior). Se guardan solo en este dispositivo.</p><button class="bt y" id="alog" style="margin-top:10px">Entrar como admin</button></div></div>`;
+  $('alog').onclick=()=>run('login');const cp=document.querySelector('.top .chip');if(cp)cp.style.visibility='hidden';$('rail').style.visibility='hidden';const sb=document.querySelector('.ad-search,.srch,[id=cpo]');const pb=$('pub');if(pb)pb.style.display='none';
+  try{if(sessionStorage.getItem('nx_alog')){sessionStorage.removeItem('nx_alog');NXTOAST('No se pudo abrir el panel con esos datos. Revisa usuario, repositorio y que el token tenga permiso «Contents: Read and write».')}}catch(e){}
+  $('alog').addEventListener('click',()=>{try{sessionStorage.setItem('nx_alog','1')}catch(e){}});
+  window.NXONPING=()=>{if(isA())location.reload();else try{sessionStorage.removeItem('nx_alog')}catch(e){}};return}
+ try{sessionStorage.removeItem('nx_alog')}catch(e){}
  // ---------- ocultar lo que todavía no existe en el sitio ----------
  const NO=new Set(['rangos','titulos','biblio','tope','sinc','montos','reglas','pago','misiones','misprog','hist','rota','forja','creador','mc','sonidos','equipos','premios']);
  for(let i=IT.length-1;i>=0;i--)if(NO.has(IT[i].id))IT.splice(i,1);

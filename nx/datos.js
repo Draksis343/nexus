@@ -6,6 +6,7 @@
 //  NXAPI(obj) ..... llama al servidor de cuentas con tu sesión
 //  NXTOAST(texto) . aviso flotante
 (function(){
+ const CS=document.currentScript;
  const PALS=['#73dbe4','#ffc266','#3ddc84','#5aa9ff','#ff7772','#ff8a3d','#ff6bc6','#b57bff','#4fd6b8','#d9b95b'];
  const RARC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#d9b95b','Nexus':'#d9b95b','Reliquia':'#ff5c8a','Anomalía':'#ff5c8a','Atemporal':'#4fd6b8','Mítica':'#ff6b4a'};
  const strip=h=>{const d=document.createElement('div');d.innerHTML=String(h||'').replace(/<(br|\/p|\/li|\/div|\/h\d)[^>]*>/gi,' $&');return(d.textContent||'').replace(/\s+/g,' ').trim()};
@@ -16,7 +17,7 @@
  if(!LOGIN&&!ADMP&&!tok()){window.NXD=new Promise(()=>{});window.NXON=()=>{};window.NXACT=()=>{};window.NXAV=()=>{};location.replace('login.html?next='+encodeURIComponent(here+location.search));return}
  let FR=null,W=null,X=null;const FNS=[];
  const wait=new Promise(res=>{
-  const f=document.createElement('iframe');FR=f;f.src='nx/motor.html';f.title='NEXUS';f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.allowTransparency=true;
+  const f=document.createElement('iframe');FR=f;const VV=((CS&&CS.src)||'').split('v=')[1]||String(Date.now());f.src='nx/motor.html?v='+VV;f.title='NEXUS';f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.allowTransparency=true;
   f.style.cssText='position:fixed;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0;pointer-events:none;background:transparent;color-scheme:normal';
   const to=setTimeout(()=>res(null),25000);
   f.onload=()=>{const Wn=f.contentWindow;let n=0;const t=setInterval(()=>{if(Wn.NXREADY){clearInterval(t);Wn.NXREADY.then(()=>{clearTimeout(to);
