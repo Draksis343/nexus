@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>NEXUS ARENA · OBS</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;min-height:100%;color:#eef0ec;font-family:'Fira Sans',sans-serif;background:radial-gradient(ellipse at 50% -10%,#17302e,#07090b 65%)}
+html.clear,html.clear body{background:transparent!important}
+#app{padding:3vw;box-sizing:border-box;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.ttl{display:flex;align-items:center;gap:16px;margin-bottom:2vw}.ttl .dia{width:44px;height:44px;position:relative}.ttl .dia::before{content:"";position:absolute;inset:6px;transform:rotate(45deg);border:2px solid #ffc266;box-shadow:0 0 16px #ffc26677}.ttl .dia::after{content:"";position:absolute;inset:16px;border-radius:50%;border:2px solid #73dbe4}
+.ttl b{font:700 clamp(20px,2.6vw,44px)/1 'Space Mono',monospace;text-transform:uppercase}.ttl small{display:block;font:800 clamp(9px,.8vw,13px) 'Fira Sans',sans-serif;letter-spacing:.24em;color:#ffc266;text-transform:uppercase}
+.nxvs{transform-origin:center}.big .nxvs{padding:3vw}.big .nxvs .sd i{width:min(14vw,180px);height:min(14vw,180px);font-size:3vw}.big .nxvs .sd b{font-size:2.4vw}.big .nxvs .sc{font-size:8vw}
+.clear .nxvs,.clear .nxm{background:#0b0d10cc}
+.wait{text-align:center;color:#a3adb5;font:700 18px 'Space Mono',monospace}
+</style></head><body><div id="app"><p class="wait">Cargando torneo…</p></div>
+<script src="nx/trn.js"></script>
+<script>
+(function(){const q=new URLSearchParams(location.search),id=q.get('t')||q.get('obs'),v=q.get('v')||'llave';if(q.get('bg')==='0')document.documentElement.classList.add('clear');
+ let D=null,T=null;NXTRN.css();
+ const draw=()=>{const a=document.getElementById('app');if(!D||!T){a.innerHTML='<p class="wait">No encontré ese torneo.</p>';return}
+  const head=`<div class="ttl"><span class="dia"></span><div><small>${T.game||'Torneo'} · NEXUS ARENA</small><b>${(T.title||'').replace(/</g,'&lt;')}</b></div></div>`;
+  if(v==='vs'){const h=NXTRN.vs(D,T);a.className='big';a.innerHTML=(q.get('bg')==='0'?'':head)+(h||'<p class="wait">Esperando la siguiente partida…</p>')}
+  else{a.className='';a.innerHTML=head+NXTRN.bracket(D,T,{})}};
+ const load=async()=>{try{const r=await fetch('data.json?t='+Date.now());const d=await r.json();D=d;const L=((d.trn||{}).L)||[];const t=L.find(x=>x.id===id);if(t&&(!T||JSON.stringify(t)!==JSON.stringify(T)))T=t;draw()}catch(e){}};
+ load();setInterval(load,5000);
+ // cambios al instante desde el panel del admin (misma computadora)
+ try{const bc=new BroadcastChannel('nx-obs');bc.onmessage=e=>{if(e.data&&e.data.t&&e.data.t.id===id){T=e.data.t;draw()}}}catch(e){}
+})();
+</script></body></html>
