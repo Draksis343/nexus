@@ -44,7 +44,7 @@
   if(path){history.replaceState(null,'','#/'+path);try{document.title=w.document.title||'NEXUS ARENA'}catch(e){}}
   const pgn=path.split('?')[0];M.page=pgn;document.body.dataset.pg=pgn.replace('.html','');
   if(!['login.html','admin.html','forja.html'].includes(pgn))ready.then(()=>play(pick(pgn)));else if(pgn==='login.html')play(null);
-  tl.hidden=['login.html','linea-tiempo.html','admin.html','forja.html'].includes(pgn)});
+  tl.hidden=pgn!=='inicio.html'});
  // ---- API para las secciones ----
  window.NXSHELL={ready,V,
   async resess(){const g=await ready;if(!g)return;try{await g.sessLoad();await g.syncAll();g.ovlApply()}catch(e){}},

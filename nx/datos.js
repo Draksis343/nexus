@@ -97,17 +97,17 @@
   'holocartas.html':[['🎴 Probar apertura','lootdemo']],
  };
  function admBar(){if(!W||LOGIN||ADMP)return;let A=null;try{A=W.A}catch(e){}if(!A)return;
-  const st=document.createElement('style');st.textContent=`#nxadm{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147481000;display:flex;align-items:center;gap:6px;padding:6px;background:#0b0d10f2;border:1px solid #ffc26688;box-shadow:0 12px 40px #000c;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+  const st=document.createElement('style');st.textContent=`#nxadm{position:fixed;left:12px;bottom:12px;z-index:2147481000;display:flex;align-items:center;gap:6px;padding:6px;background:#0b0d10f2;border:1px solid #ffc26688;box-shadow:0 12px 40px #000c;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
   #nxadm button,#nxadm a{border:1px solid #343c43;background:#14191d;color:#eef0ec;cursor:pointer;padding:8px 12px;font:inherit;letter-spacing:inherit;text-decoration:none;white-space:nowrap}
   #nxadm .tg{color:#ffc266;border-color:#ffc26666}#nxadm .pb{background:#ffc266;color:#1a1306;border-color:#ffc266}#nxadm .pb[disabled]{opacity:.35;cursor:default}
-  #nxadm .dt{color:#ff9f8f;padding:0 6px}#nxadm.min .hd{display:none}
-  #nxadmm{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);z-index:2147481001;min-width:280px;max-height:60vh;overflow:auto;background:#0b0d10f7;border:1px solid #343c43;box-shadow:0 20px 50px #000c;padding:6px}
+  #nxadm .dt{color:#ff9f8f;padding:0 6px}#nxadm.min .hd{display:none!important}#nxadm.min{padding:0;background:none;border:0;box-shadow:none;clip-path:none;opacity:.28;transition:opacity .2s}#nxadm.min:hover,#nxadm.min.dirty{opacity:1}#nxadm.min .tg{width:28px;height:28px;padding:0;display:grid;place-items:center;font-size:13px;background:#0b0d10cc;position:relative}#nxadm.min .tg span{display:none}#nxadm.min.dirty .tg::after{content:'';position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:#ffc266;box-shadow:0 0 8px #ffc266}body[data-nxpg=inicio] #nxadm.min{left:72px}
+  #nxadmm{position:fixed;left:12px;bottom:62px;z-index:2147481001;min-width:280px;max-height:60vh;overflow:auto;background:#0b0d10f7;border:1px solid #343c43;box-shadow:0 20px 50px #000c;padding:6px}
   #nxadmm button{display:flex;width:100%;gap:10px;border:0;background:none;color:#eef0ec;cursor:pointer;padding:10px 12px;text-align:left;font:600 13px 'Fira Sans',sans-serif}#nxadmm button:hover{background:#ffffff0d;color:#ffc266}#nxadmm h6{margin:8px 10px 4px;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.2em;color:#a3adb5;text-transform:uppercase}
-  @media(max-width:900px){#nxadm{bottom:88px;max-width:96vw;overflow-x:auto}#nxadmm{bottom:138px}}`;document.head.appendChild(st);
-  const b=document.createElement('div');b.id='nxadm';try{if(localStorage.getItem('nx_admmin')==='1')b.classList.add('min')}catch(e){}
-  b.innerHTML=`<button class="tg" data-x="min" title="Mostrar/ocultar herramientas">⚙ Admin</button><span class="hd" style="display:contents"><button data-x="menu">Editar aquí ▾</button><a href="admin.html">Panel</a><span class="dt" id="nxadmd"></span><button data-x="undo" title="Deshacer">↶</button><button class="pb" data-x="pub">Publicar</button></span>`;
+  @media(max-width:900px){#nxadm{bottom:88px;max-width:calc(100vw - 24px);overflow-x:auto}#nxadmm{bottom:138px;max-width:calc(100vw - 24px)}}`;document.head.appendChild(st);
+  const b=document.createElement('div');b.id='nxadm';b.classList.add('min');document.body.dataset.nxpg=here.replace('.html','');
+  b.innerHTML=`<button class="tg" data-x="min" title="Herramientas de admin">⚙<span> Admin</span></button><span class="hd" style="display:contents"><button data-x="menu">Editar aquí ▾</button><a href="admin.html">Panel</a><span class="dt" id="nxadmd"></span><button data-x="undo" title="Deshacer">↶</button><button class="pb" data-x="pub">Publicar</button></span>`;
   document.body.appendChild(b);
-  const upd=()=>{let n=0,d=false;try{n=W.UNDO.length;d=!!W.dirty}catch(e){}const e=document.getElementById('nxadmd');if(e)e.textContent=d?(n||1)+(n===1?' cambio':' cambios')+' sin publicar':'';const p=b.querySelector('.pb');if(p)p.disabled=!d};upd();setInterval(upd,1500);
+  const upd=()=>{let n=0,d=false;try{n=W.UNDO.length;d=!!W.dirty}catch(e){}const e=document.getElementById('nxadmd');if(e)e.textContent=d?(n||1)+(n===1?' cambio':' cambios')+' sin publicar':'';const p=b.querySelector('.pb');if(p)p.disabled=!d;b.classList.toggle('dirty',d)};upd();setInterval(upd,1500);
   const menu=()=>{let m=document.getElementById('nxadmm');if(m){m.remove();return}m=document.createElement('div');m.id='nxadmm';
    const L=(ADMQ[here]||[]).slice(),X2=(typeof window.NXADMX==='function'?window.NXADMX():[])||[];
    m.innerHTML=(X2.length?`<h6>Lo que estás viendo</h6>`+X2.map((x,i)=>`<button data-i="x${i}">${x[0]}</button>`).join(''):'')+(L.length?`<h6>Esta sección</h6>`+L.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join(''):'')+`<h6>General</h6><button data-i="g0">⚙ Panel completo</button><button data-i="g1">📥 Evidencias por revisar</button>`;
@@ -116,7 +116,7 @@
     if(i[0]==='x'){const x=X2[+i.slice(1)];return NXACT(x[1],x[2]||{})}const x=L[+i];if(x[1]==='nextround'&&!confirm('¿Pasar a la siguiente ronda de retos?'))return;NXACT(x[1],x[2]||{})};
    document.body.appendChild(m)};
   b.onclick=e=>{const x=(e.target.closest('[data-x]')||{}).dataset;if(!x||!x.x)return;
-   if(x.x==='min'){b.classList.toggle('min');try{localStorage.setItem('nx_admmin',b.classList.contains('min')?'1':'0')}catch(e){}}
+   if(x.x==='min'){b.classList.toggle('min');if(b.classList.contains('min')){const m=document.getElementById('nxadmm');if(m)m.remove()}}
    if(x.x==='menu')menu();if(x.x==='undo')NXACT('undo');if(x.x==='pub')NXACT('publish')};
   document.addEventListener('click',e=>{const m=document.getElementById('nxadmm');if(m&&!e.target.closest('#nxadmm,#nxadm'))m.remove()})}
  NXD.then(x=>{if(x)admBar()});
