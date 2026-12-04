@@ -85,6 +85,8 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me,T=(f,d)=>{try{return f()}cat
  const tab=document.querySelector('.tb[data-v="lib"]'),boxes=[...document.querySelectorAll('.box')],bx=re=>boxes.find(e=>re.test(e.textContent));
  const wkBox=bx(/PL de Biblioteca/),tiBox=bx(/Cuánto PL da cada logro/);
  if(!G.length){if(tab)tab.style.display='none';return}
+ document.head.insertAdjacentHTML('beforeend','<style>@media(max-width:900px){.tb[data-v]{grid-column:span 2!important;font-size:10px!important;letter-spacing:.08em!important}.tb.alt{grid-column:span 3!important}}</style>');
+ {const at=document.querySelector('.tb[data-v="atem"]'),mq=matchMedia('(max-width:900px)'),f=()=>{if(at)at.textContent=mq.matches?'∞ Atemporal':'∞ Protocolo Atemporal'};f();mq.addEventListener('change',f)}
  if(tab){tab.style.display='';tab.insertAdjacentHTML('beforeend',` <span class="c">${G.length}</span>`)}
  const img=u=>!u?'':/^https?:/.test(u)?u:'https://media.retroachievements.org'+u,badge=b=>!b?'':/^https?:/.test(b)?b:'https://media.retroachievements.org/Badge/'+encodeURIComponent(b)+'.png';
  const HC=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return'hsl('+(Math.abs(h)%360)+' 70% 60%)'};
