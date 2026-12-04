@@ -108,18 +108,30 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me,T=(f,d)=>{try{return f()}cat
   const pls=X.players.map(p=>{const x=T(()=>W.libMine(p.id,g),{n:0,pl:0,last:0,ms:[]});return{id:p.id,p:p.name,pl:x.pl,n:x.n,last:x.last,ms:x.ms}}).filter(x=>x.n>0).sort((a,b)=>b.pl-a.pl||b.n-a.n);
   const id=LIB.length;LIB.push({id,t:g.t,c:key,lib:g,mine:m,players:pls,last:Math.max(0,...pls.map(x=>x.last)),ach:[],pts:1,hard:0,g:`linear-gradient(135deg,${HC(g.cn)}44,#0b0d10 70%),#11161a`});return id});
  ids.forEach(i=>{const g=LIB[i];if(g.lib.ft)FEAT.push({g:i,end:fd(D.sEnd),my:LM.filter(m=>g.mine.ms.includes(m[0])).length,dif:'',lib:1})});
- const q=$('q');if(q)q.placeholder='Buscar en los juegos de la liga…';
+ // catálogo completo de RetroAchievements (lo carga el admin en ra-catalogo.json)
+ const LG={};ids.forEach(i=>{LG[+LIB[i].lib.id]=i});let ALL=ids.map(i=>LIB[i]),CAT=null,SHOWN=48;
+ const conKey=cn=>{const k='L_'+(cn||'RA');if(!CON[k])CON[k]=[HC(cn),cn||'RA'];return k};
+ const catAt=+((D.lib||{}).catAt)||0;
+ if(catAt)fetch('ra-catalogo.json?v='+catAt).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.g))return;CAT=j;
+  const extra=j.g.filter(x=>LG[x[0]]==null).map(x=>({gid:x[0],t:x[1],c:conKey(j.c[x[2]]),lib:{id:x[0],t:x[1],cn:j.c[x[2]]||'',na:x[3],tp:x[4]},players:[],mine:{n:0,pl:0,got:{},ms:[],last:0},last:0,cat:1}));
+  ALL=ids.map(i=>LIB[i]).concat(extra);if(tab){const c=tab.querySelector('.c');if(c)c.textContent=ALL.length>999?(ALL.length/1000).toFixed(1).replace('.0','')+'k':ALL.length}drawChips();drawLib()}).catch(()=>{});
+ const openAny=o=>{if(!o.cat)return openGame(o.id);if(o.id==null){o.id=LIB.length;LIB.push(Object.assign(o,{ach:[],pts:1,hard:0,g:''}))}openGame(o.id)};
+ const q=$('q');if(q)q.placeholder=catAt?'Buscar entre todos los juegos de RetroAchievements…':'Buscar en los juegos de la liga…';
  const ord=$('ord');if(ord)ord.innerHTML='<option value="rec">Actividad reciente</option><option value="pop">Más jugados por la liga</option><option value="ft">Destacados primero</option><option value="az">A → Z</option><option value="mine">Mis juegos</option>';
- window.drawChips=function(){const ks=[...new Set(ids.map(i=>LIB[i].c))];$('chips').innerHTML=['',...ks].map(k=>`<button class="chp${k===CF?' on':''}" data-k="${k}">${k?esc(CON[k][1]):'Todas'}</button>`).join('');
-  $('chips').querySelectorAll('.chp').forEach(b=>b.onclick=()=>{CF=b.dataset.k;drawChips();drawLib();SND.tick()})};
- window.drawLib=function(){const qq=(q&&q.value||'').trim().toLowerCase(),o=ord?ord.value:'rec';let L=ids.map(i=>LIB[i]).filter(g=>(!CF||g.c===CF)&&(!qq||g.t.toLowerCase().includes(qq)));
-  if(o==='az')L.sort((a,b)=>a.t.localeCompare(b.t));else if(o==='ft')L.sort((a,b)=>(!!b.lib.ft)-(!!a.lib.ft)||b.last-a.last);else if(o==='mine')L=L.filter(g=>g.mine.n).sort((a,b)=>b.mine.last-a.mine.last);else if(o==='pop')L.sort((a,b)=>b.players.length-a.players.length||b.last-a.last);else L.sort((a,b)=>b.last-a.last);
-  const gr=$('grid');gr.classList.add('lbg');
-  gr.innerHTML=L.map(g=>{const n=g.mine.n,na=g.lib.na||0;return`<button class="lbc" data-g="${g.id}" style="--k:${CON[g.c][0]}"><div class="k1">${esc(CON[g.c][1])}${g.lib.ft?'<em>★ ×2</em>':''}</div><b class="tt">${esc(g.t)}</b>
-   <div class="k2"><span>${n?`Tú: ${n}${na?' / '+na:''} logros`:`${na||'¿?'} logros`}</span>${g.mine.pl?`<i>+${g.mine.pl} PL</i>`:''}</div>${n&&na?`<div class="pg2"><i style="width:${Math.min(100,100*n/na)}%"></i></div>`:''}
-   <div class="k2"><span>${g.players.length} de la liga · ${g.last?ago(g.last):''}</span></div><div class="who2">${g.players.slice(0,6).map(x=>`<u class="${x.id===me.id?'me':''}">${esc(x.p)} · ${x.n}</u>`).join('')}</div></button>`}).join('')
-   ||`<p class="lbld">${ids.length?'No hay juegos con ese filtro.':'Todavía nadie de la liga ha conseguido logros en Hardcore desde que abrió la Biblioteca. ¡Juega lo que quieras en RetroAchievements y aparecerá aquí!'}</p>`;
-  const m2=$('more2');if(m2)m2.style.display='none';gr.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>openGame(+b.dataset.g))};
+ window.drawChips=function(){const ks=[...new Set(ALL.map(g=>g.c))].sort((a,b)=>CON[a][1].localeCompare(CON[b][1]));$('chips').innerHTML=['',...ks].map(k=>`<button class="chp${k===CF?' on':''}" data-k="${k}">${k?esc(CON[k][1]):'Todas'}</button>`).join('');
+  $('chips').querySelectorAll('.chp').forEach(b=>b.onclick=()=>{CF=b.dataset.k;SHOWN=48;drawChips();drawLib();SND.tick()})};
+ window.drawLib=function(){const qq=(q&&q.value||'').trim().toLowerCase(),o=ord?ord.value:'rec';let L=ALL.filter(g=>(!CF||g.c===CF)&&(!qq||g.t.toLowerCase().includes(qq)));
+  const az=(a,b)=>a.t.localeCompare(b.t);
+  if(o==='az')L.sort(az);else if(o==='ft')L.sort((a,b)=>(!!b.lib.ft)-(!!a.lib.ft)||b.last-a.last||az(a,b));else if(o==='mine')L=L.filter(g=>g.mine.n).sort((a,b)=>b.mine.last-a.mine.last);else if(o==='pop')L.sort((a,b)=>b.players.length-a.players.length||b.last-a.last||az(a,b));else L.sort((a,b)=>b.last-a.last||az(a,b));
+  const gr=$('grid');gr.classList.add('lbg');const V=L.slice(0,SHOWN);
+  gr.innerHTML=V.map((g,k)=>{const n=g.mine.n,na=g.lib.na||0;return`<button class="lbc" data-k="${k}" style="--k:${CON[g.c][0]}"><div class="k1">${esc(CON[g.c][1])}${g.lib.ft?'<em>★ ×2</em>':''}</div><b class="tt">${esc(g.t)}</b>
+   <div class="k2"><span>${n?`Tú: ${n}${na?' / '+na:''} logros`:`${na||'¿?'} logros${g.lib.tp?' · '+g.lib.tp+' pts':''}`}</span>${g.mine.pl?`<i>+${g.mine.pl} PL</i>`:''}</div>${n&&na?`<div class="pg2"><i style="width:${Math.min(100,100*n/na)}%"></i></div>`:''}
+   <div class="k2"><span>${g.players.length?`${g.players.length} de la liga · ${ago(g.last)}`:'Nadie de la liga lo ha jugado'}</span></div>${g.players.length?`<div class="who2">${g.players.slice(0,6).map(x=>`<u class="${x.id===me.id?'me':''}">${esc(x.p)} · ${x.n}</u>`).join('')}</div>`:''}</button>`}).join('')
+   ||`<p class="lbld">${ALL.length?'No hay juegos con ese filtro.':'Todavía nadie de la liga ha conseguido logros en Hardcore desde que abrió la Biblioteca. ¡Juega lo que quieras en RetroAchievements y aparecerá aquí!'}</p>`;
+  gr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>openAny(V[+b.dataset.k]));
+  const m2=$('more2');if(m2){m2.style.display=L.length>SHOWN?'block':'none';m2.textContent='Ver más juegos ('+(L.length-SHOWN)+')';m2.onclick=()=>{SHOWN+=96;drawLib()}}};
+ if(q){let tq;q.addEventListener('input',e=>{e.stopImmediatePropagation();clearTimeout(tq);tq=setTimeout(()=>{SHOWN=48;drawLib()},180)},true)}
+ if(ord)ord.addEventListener('change',()=>{SHOWN=48},true);
  const CACHE={};
  const og=window.openGame;window.openGame=async function(id,f){const g=LIB[id];if(!g||!g.lib)return og(id,f);const L=g.lib,m=g.mine,F=!!L.ft;
   $('det').innerHTML=`<button class="dx" id="dx">✕</button><div class="lbld">Leyendo los logros de «${esc(g.t)}»…</div>`;$('det').classList.add('on');$('det').scrollTop=0;SND.open();$('dx').onclick=closeDet;
