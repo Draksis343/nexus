@@ -11,7 +11,7 @@
  const RARC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#d9b95b','Nexus':'#d9b95b','Reliquia':'#ff5c8a','Anomalía':'#ff5c8a','Atemporal':'#4fd6b8','Mítica':'#ff6b4a'};
  const strip=h=>{const d=document.createElement('div');d.innerHTML=String(h||'').replace(/<(br|\/p|\/li|\/div|\/h\d)[^>]*>/gi,' $&');return(d.textContent||'').replace(/\s+/g,' ').trim()};
  const url=u=>!u?'':/^(data:|https?:|blob:)/.test(u)?u:String(u).replace(/^\.?\//,'');
- const here=location.pathname.split('/').pop()||'inicio.html',LOGIN=here==='login.html',ADMP=here==='admin.html';
+ const here=location.pathname.split('/').pop()||'inicio.html',LOGIN=here==='login.html',ADMP=here==='admin.html'||here==='forja.html';
  const tok=()=>{try{return localStorage.getItem('nx_tok')||''}catch(e){return''}};
  const SH=(()=>{try{return parent!==window&&parent.NXSHELL?parent.NXSHELL:null}catch(e){return null}})();
  // las secciones viven dentro del contenedor (index.html): si se abren solas, se mandan ahí
@@ -143,3 +143,8 @@
   document.body.appendChild(m)}
  document.addEventListener('click',e=>{const g=document.getElementById('nxgear');if(g&&!e.target.closest('#nxgear,.top .icon'))g.remove();const b=e.target.closest('.top .icon');if(!b||LOGIN||ADMP)return;e.preventDefault();e.stopPropagation();gear(b)},true);
 })();
+
+// sonidos personalizados del admin (Panel → Sonidos de los botones) en las pantallas nuevas
+NXD.then(X=>{if(!X)return;let S;try{S=SND}catch(e){return}if(!S)return;const F=X.D.sfx||{},k=n=>F[n]&&/^snd\//.test(F[n])?F[n]:null,pool={};
+ const play=src=>{try{if(localStorage.getItem('nx_fxoff'))return;const a=(pool[src]=pool[src]||new Audio(src)).cloneNode();a.volume=.85;a.play().catch(()=>{})}catch(e){}};
+ const h=k('navhover'),c=k('navclick'),o=k('dzopen')||c;if(h)S.hover=()=>play(h);if(c)S.tick=()=>play(c);if(o)S.open=()=>play(o);window.NXSFX=n=>{const s=k(n);if(s)play(s)}});

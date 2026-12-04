@@ -95,7 +95,7 @@
   return`<span class="nxcos nxname"><span class="nm-fx-${v.replace(/^fx:/,'')}">${E}</span></span>`}
  // ---- todo lo equipado de un jugador ----
  function of(W,p){const g=t=>{try{return W.cos(p,t)||null}catch(e){return null}};return{marco:g('marco'),borde:g('borde'),fondo:g('fondo'),efecto:g('efecto'),color:g('color'),emblema:g('emblema')}}
- function emblem(r){if(!r||!r.v)return'';return`<span class="nxcos" style="display:inline-block"><span class="emb ${r.a?'ea-'+String(r.a).replace(/\W/g,''):''}" style="margin:0 0 0 6px">${String(r.v).slice(0,4)}</span></span>`}
+ function emblem(r){if(!r||!r.v)return'';if(/^img\/|\.(svg|png|webp)$/i.test(String(r.v)))return`<span class="nxcos" style="display:inline-block"><img src="${String(r.v).replace(/"/g,'')}" alt="" style="width:1.3em;height:1.3em;object-fit:contain;vertical-align:-.25em;margin:0 0 0 6px"></span>`;return`<span class="nxcos" style="display:inline-block"><span class="emb ${r.a?'ea-'+String(r.a).replace(/\W/g,''):''}" style="margin:0 0 0 6px">${String(r.v).slice(0,4)}</span></span>`}
  function bgEl(r,extra){return r&&r.v?`<div class="nxcos" style="position:absolute;inset:0;z-index:0;overflow:hidden;${extra||''}"><div class="fbp bg-${String(r.v).replace(/\W/g,'')}" style="width:100%!important;height:100%!important;border:0;border-radius:0"></div></div>`:''}
  // vista previa de una recompensa cosmética para tienda, pase, holocartas…
  function thumb(r,svg,o){o=o||{};if(!r)return'';if(r.type==='marco'||r.type==='borde')return avatar({svg,marco:r,size:o.size||90});
