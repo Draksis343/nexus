@@ -6,6 +6,8 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
  const TRIM=T(()=>W.TRIM,{manual:['Lo entrega el admin','Admin']});
  const RARS=['Común','Rara','Épica','Legendaria','Mítica','Reliquia','Nexus'];
  const TYPES=['Permanente','Temporada','Legado','Secreto'];
+ // imágenes propias de los sellos con sus colores reales (sin teñir)
+ {const sv0=window.svgOf;window.svgOf=function(c,o){if(c&&c.mode==='img'&&c.img)c=Object.assign({},c,{tint:false});return sv0(c,o)}}
  // ---- datos reales → formato de la pantalla ----
  function load(){const L=meRaw?T(()=>W.triOf(meRaw),[]):T(()=>(X.D.tri||[]).map(s=>({...s,t:(s.t||[]).map(t=>({...t,v:0,goal:Math.max(1,+t.goal||1),ok:false})),done:false})),[]);
   SEALS.length=0;L.forEach(s=>{const any=s.t.some(t=>t.ok),sec=s.type==='Secreto'||s.secret;
