@@ -7,11 +7,12 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
  const RARS=['Común','Rara','Épica','Legendaria','Mítica','Reliquia','Nexus'];
  const TYPES=['Permanente','Temporada','Legado','Secreto'];
  // imágenes propias: se tiñen con el color del sello salvo que el sello diga «colores originales» (marca #nt)
- {const sv0=window.svgOf;window.svgOf=function(c,o){if(c&&c.mode==='img'&&/#nt$/.test(c.img||''))c=Object.assign({},c,{tint:false});return sv0(c,o)}}
+ {const sv0=window.svgOf;window.svgOf=function(c,o){if(c&&c.mode==='img'&&/^#fx:/.test(c.img||'')){const r=(X.D.tri||[]).find(x=>x.id===c.img.slice(4));if(r&&r.fxc&&r.fxc.kind!=='trofeo')return sv0(Object.assign({},r.fxc,{shine:!!c.shine}),o).replace('viewBox="0 0 240 240"','viewBox=" 0 0 240 240"')}
+  if(c&&c.mode==='img'&&/#nt$/.test(c.img||''))c=Object.assign({},c,{tint:false});return sv0(c,o)}}
  // ---- datos reales → formato de la pantalla ----
  function load(){const L=meRaw?T(()=>W.triOf(meRaw),[]):T(()=>(X.D.tri||[]).map(s=>({...s,t:(s.t||[]).map(t=>({...t,v:0,goal:Math.max(1,+t.goal||1),ok:false})),done:false})),[]);
   SEALS.length=0;L.forEach(s=>{const any=s.t.some(t=>t.ok),sec=s.type==='Secreto'||s.secret;
-   SEALS.push({id:s.id,n:s.n||'Sello',d:s.d||'',title:s.title||'',type:s.type==='Temporada'&&s.tn?s.tn:(s.type||'Permanente'),legacy:s.type==='Legado'||!!s.legacy,secret:sec,ic:s.ic||'estrella',img:s.img?s.img+(s.tint===false?'#nt':''):'',raw:s,
+   SEALS.push({id:s.id,n:s.n||'Sello',d:s.d||'',title:s.title||'',type:s.type==='Temporada'&&s.tn?s.tn:(s.type||'Permanente'),legacy:s.type==='Legado'||!!s.legacy,secret:sec,ic:s.ic||'estrella',img:s.fxc?'#fx:'+s.id:s.img?s.img+(s.tint===false?'#nt':''):'',raw:s,
     t:s.t.map(t=>[sec&&!any&&!t.ok?'???':(t.n||'Triunfo'),sec&&!any&&!t.ok?'Sigue jugando…':(t.d||(TRIM[t.m]||TRIM.manual)[0]),Math.min(t.v,t.goal),t.goal,t.src||(TRIM[t.m]||TRIM.manual)[1],t.ic||s.ic||'estrella'])})});
   EQT=T(()=>W.U&&W.U.titulo,null)||null}
  // ---- quitar el aviso de «próximamente» y cablear la pantalla ----
@@ -22,7 +23,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
  #trd *{box-sizing:border-box}#trd input,#trd select,#trd textarea{width:100%;min-width:0;background:#0b0d10;border:1px solid #343c43;color:#eef0ec;padding:8px 10px;font:600 13px 'Fira Sans',sans-serif;text-transform:none;letter-spacing:0}#trd textarea{min-height:56px;resize:vertical}
  #trd .nxsec{margin:16px 0 8px;font:800 10.5px 'Fira Sans',sans-serif;letter-spacing:.18em;color:#ffc266;text-transform:uppercase;display:flex;align-items:center;gap:10px}#trd .nxsec::after{content:'';flex:1;height:1px;background:#343c43}
  #trd .tr2{display:grid;grid-template-columns:52px 1.2fr 1.6fr 1.3fr 80px 34px;gap:6px;align-items:center;padding:8px;border:1px solid #262d33;background:#0b0d10;margin-bottom:6px}#trd .tr2 .ic2{width:48px;height:48px}#trd .tr2 .ic2 svg{width:100%;height:100%}
- #trd .icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin-top:6px}#trd .icg button{height:54px;border:1px solid #262d33;background:#0b0d10;cursor:pointer;padding:2px}#trd .icg button.on{border-color:#ffc266;box-shadow:0 0 0 1px #ffc266}#trd .icg svg{width:100%;height:100%}
+ #trd .icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin-top:6px}#trd .icg button{height:54px;border:1px solid #262d33;background:#0b0d10;cursor:pointer;padding:2px}#trd .icg button.on{border-color:#ffc266;box-shadow:0 0 0 1px #ffc266}#trd .icg svg{width:100%;height:100%}#trd .fxg{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}#trd .fxg button{height:74px}
  #trd .nxft{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}#trd .nxpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}#trd .nxpl label{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid #262d33;background:#0b0d10;font-size:13px;letter-spacing:0;text-transform:none;color:#eef0ec;cursor:pointer}#trd .nxpl input{width:16px!important;height:16px;padding:0;flex:none}
  @media(max-width:700px){#trd .nxg{grid-template-columns:1fr}#trd .tr2{grid-template-columns:44px 1fr 34px}#trd .tr2 .hm{grid-column:2/3}}</style>`);
  document.querySelectorAll('.tpan>div[style*="dashed"]').forEach(e=>e.remove());
@@ -57,6 +58,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
    ${s.type==='Temporada'?`<label class="nxw">Nombre de la temporada (se muestra en la etiqueta)<input data-f="tn" value="${E2(s.tn||X.D.season||'')}"></label>`:''}
    <label class="nxw">Imagen propia del sello (opcional; si no, usa el icono)<input type="file" accept="image/*" id="trimg"><small style="text-transform:none;letter-spacing:0">${s.img?'Tiene imagen · <a href="#" id="trimgx" style="color:#ff9f8f">quitar</a>':'Sin imagen'}</small></label>
    <label class="nxw">Color de la imagen<select data-f="tint"><option value="1"${s.tint!==false?' selected':''}>Teñir con el color del sello (sube el símbolo en BLANCO con fondo transparente)</option><option value="0"${s.tint===false?' selected':''}>Dejar los colores originales de la imagen</option></select></label></div>
+   <div class="nxsec">Diseño de la forja (opcional)</div>${FX().length?`<div class="icg fxg"><button data-fx="" class="${s.fxid==null?'on':''}" title="Sin diseño de la forja" style="font:800 10px Fira Sans,sans-serif;color:#8a959c">NINGUNO</button>${FX().map(f=>`<button data-fx="${f.id}" class="${+s.fxid===+f.id?'on':''}" title="${E2(f.name)}">${window.svgOf(Object.assign({},f.c,{shine:false}),{anim:false})}</button>`).join('')}</div><small style="display:block;margin-top:6px;font-size:11.5px;color:#8a959c">Si eliges un diseño, el sello se ve igual que en la forja (en vez de la imagen o el icono).</small>`:`<p style="font-size:12px;color:#8a959c;margin:0">Aún no hay emblemas guardados en la forja.</p>`}
    <div class="nxsec">Icono del sello</div><div class="icg">${ICS.map(k=>`<button data-ic="${k}" class="${s.ic===k?'on':''}" title="${E2(IC[k].n||k)}">${tIcon(k,true)}</button>`).join('')}</div>
    <div class="nxsec">Triunfos del sello</div>
    ${s.t.map((t,i)=>`<div class="tr2" data-i="${i}"><div class="ic2" title="Cambiar icono" data-tic="${i}" style="cursor:pointer">${tIcon(t.ic||s.ic,true)}</div><input data-t="n" value="${E2(t.n)}" placeholder="Nombre del triunfo"><input data-t="d" class="hm" value="${E2(t.d)}" placeholder="Cómo se consigue"><select data-t="m" class="hm">${opt(Object.entries(TRIM).map(([k,v])=>[k,v[0]]),t.m||'manual')}</select><input data-t="goal" class="hm" type="number" min="1" value="${+t.goal||1}" title="Cuántos se necesitan" ${!t.m||t.m==='manual'?'disabled':''}><button class="nxtb r" data-tdel="${i}" title="Quitar">✕</button></div>`).join('')}
@@ -64,12 +66,14 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
    <p style="font-size:12px;color:#8a959c;margin:10px 0 0">Los triunfos con «Lo entrega el admin» se marcan desde «🎖 Entregar». Los demás se cumplen solos con lo que cada jugador hace en el sitio.</p>
    <div class="nxft"><button class="nxtb" data-tx="close">Cancelar</button><button class="nxtb y" data-tx="saveed">Guardar sello</button></div></div>`;ov.classList.add('on')}
  const IMG={};
+ const FX=()=>(X.D.forja||[]).filter(f=>f&&f.c&&(f.kind||f.c.kind)!=='trofeo');
  ov.addEventListener('input',e=>{if(!ED)return;const f=e.target.dataset.f,t=e.target.dataset.t;if(f){ED[f]=f==='tint'?e.target.value!=='0':e.target.value;if(f==='type')drawEd()}if(t){const i=+e.target.closest('[data-i]').dataset.i;ED.t[i][t]=t==='goal'?Math.max(1,+e.target.value||1):e.target.value;if(t==='m'){if(!e.target.value||e.target.value==='manual')ED.t[i].goal=1;drawEd()}}});
  ov.addEventListener('change',e=>{if(e.target.id==='trimg'){const f=e.target.files[0];if(!f)return;if(f.size>1.5e6)return NXTOAST('La imagen pesa más de 1.5 MB.');const r=new FileReader();r.onload=()=>{IMG[ED.id]={b64:String(r.result).split(',')[1],ext:(f.name.split('.').pop()||'png').toLowerCase().replace(/[^a-z0-9]/g,'')};ED.img=r.result;drawEd()};r.readAsDataURL(f)}});
  let TIC=null;
  ov.addEventListener('click',async e=>{const b=e.target;
   const ic=b.closest('[data-ic]');if(ic&&ED){if(TIC!=null){ED.t[TIC].ic=ic.dataset.ic;TIC=null}else ED.ic=ic.dataset.ic;drawEd();return}
   const ti=b.closest('[data-tic]');if(ti){TIC=+ti.dataset.tic;NXTOAST('Elige el icono del triunfo en la cuadrícula de arriba.');ov.querySelector('.icg').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const fx=b.closest('[data-fx]');if(fx&&ED){const f=FX().find(z=>String(z.id)===fx.dataset.fx);if(f){ED.fxid=+f.id;ED.fxc=JSON.parse(JSON.stringify(f.c))}else{delete ED.fxid;delete ED.fxc}drawEd();return}
   const td=b.closest('[data-tdel]');if(td){ED.t.splice(+td.dataset.tdel,1);drawEd();return}
   if(b.id==='trimgx'){e.preventDefault();ED.img='';delete IMG[ED.id];drawEd();return}
   const sz=b.closest('[data-season]');if(sz){const S=(X.D.seasons||[])[+sz.dataset.season],names=new Set(((S||{}).rows||[]).map(r=>String(r.name).toLowerCase()));ov.querySelectorAll('.nxpl input').forEach(i=>{if(names.has(i.dataset.n))i.checked=true});return}
