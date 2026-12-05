@@ -92,7 +92,7 @@
  function name(text,r){const E=String(text).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));if(!r||!r.v)return`<span class="nxname">${E}</span>`;
   const v=String(r.v);if(/^#[0-9a-f]{3,8}$/i.test(v))return`<span class="nxname" style="color:${v}">${E}</span>`;
   if(v==='degradado')return`<span class="nxname" style="background:linear-gradient(90deg,var(--amber),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent">${E}</span>`;
-  return`<span class="nxcos nxname"><span class="nm-fx-${v.replace(/^fx:/,'')}">${E}</span></span>`}
+  return`<span class="nxcos nxname"><span class="nm-fx-${v.replace(/^fx:/,'')}" style="-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;background-size:200% auto;animation:nmv 3s linear infinite">${E}</span></span>`}
  // ---- todo lo equipado de un jugador ----
  function of(W,p){const g=t=>{try{return W.cos(p,t)||null}catch(e){return null}};return{marco:g('marco'),borde:g('borde'),fondo:g('fondo'),efecto:g('efecto'),color:g('color'),emblema:g('emblema')}}
  function emblem(r){if(!r||!r.v)return'';if(/^img\/|\.(svg|png|webp)$/i.test(String(r.v)))return`<span class="nxcos" style="display:inline-block"><img src="${String(r.v).replace(/"/g,'')}" alt="" style="width:1.3em;height:1.3em;object-fit:contain;vertical-align:-.25em;margin:0 0 0 6px"></span>`;return`<span class="nxcos" style="display:inline-block"><span class="emb ${r.a?'ea-'+String(r.a).replace(/\W/g,''):''}" style="margin:0 0 0 6px">${String(r.v).slice(0,4)}</span></span>`}

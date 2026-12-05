@@ -119,7 +119,7 @@
    m.innerHTML=(X2.length?`<h6>Lo que estás viendo</h6>`+X2.map((x,i)=>`<button data-i="x${i}">${x[0]}</button>`).join(''):'')+(L.length?`<h6>Esta sección</h6>`+L.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join(''):'')+`<h6>General</h6><button data-i="g0">⚙ Panel completo</button><button data-i="g1">📥 Evidencias por revisar</button>`;
    m.onclick=e=>{const k=(e.target.closest('[data-i]')||{}).dataset;if(!k)return;m.remove();const i=k.i;
     if(i==='g0')return location.href='admin.html';if(i==='g1')return NXACT('evpend');
-    if(i[0]==='x'){const x=X2[+i.slice(1)];return NXACT(x[1],x[2]||{})}const x=L[+i];if(x[1]==='nextround'&&!confirm('¿Pasar a la siguiente ronda de retos?'))return;NXACT(x[1],x[2]||{})};
+    if(i[0]==='x'){const x=X2[+i.slice(1)];return NXACT(x[1],x[2]||{})}const x=L[+i];if(x[1]==='coscat')return location.href='admin.html?cc=1';if(x[1]==='nextround'&&!confirm('¿Pasar a la siguiente ronda de retos?'))return;NXACT(x[1],x[2]||{})};
    document.body.appendChild(m)};
   b.onclick=e=>{const x=(e.target.closest('[data-x]')||{}).dataset;if(!x||!x.x)return;
    if(x.x==='min'){b.classList.toggle('min');if(b.classList.contains('min')){const m=document.getElementById('nxadmm');if(m)m.remove()}}
