@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1796428866"><script src="nx/datos.js?v=1796428866"></script><script src="nx/logros.js?v=1796428866"></script><script src="nx/tema.js?v=1796428866"></script><script src="nx/cosr.js?v=1796428866"></script><script src="nx/trn.js?v=1796428866"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1796429560"><script src="nx/datos.js?v=1796429560"></script><script src="nx/logros.js?v=1796429560"></script><script src="nx/tema.js?v=1796429560"></script><script src="nx/cosr.js?v=1796429560"></script><script src="nx/trn.js?v=1796429560"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Línea de tiempo</title>
@@ -529,7 +529,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/linea-tiempo.js?v=1796428866"></script>
+<script src="nx/real/linea-tiempo.js?v=1796429560"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
@@ -538,10 +538,30 @@ addEventListener('pointerdown',()=>SND.unlock(),{once:true});
  const dest=t=>{t=N(t);for(const[k,u]of MAP)if(t===k||t.endsWith(' '+k)||t.startsWith(k+' '))return u;return null};
  const go=u=>{if(!u||u===here)return false;if(u==='#ajustes'){try{NXACT('accedit')}catch(_){}return true}try{SND.open()}catch(_){}setTimeout(()=>location.href=u,140);return true};
  document.addEventListener('click',e=>{let el,u=null;
-  if(el=e.target.closest('.mi,.mt,.db,.sub button,.live')){if(el.classList.contains('db')&&N(el.textContent)==='mas'&&here==='inicio.html')return;u=N(el.textContent)==='mas'?'inicio.html':dest(el.textContent)}
+  if(e.target.closest('nav.dock [data-u],#nxmore'))return;if(el=e.target.closest('.mi,.mt,.db,.sub button,.live')){if(el.classList.contains('db')&&N(el.textContent)==='mas'&&here==='inicio.html')return;u=N(el.textContent)==='mas'?'inicio.html':dest(el.textContent)}
   else if(el=e.target.closest('button.back')){u=dest(el.textContent)||'inicio.html'}
   else if(el=e.target.closest('[data-rn]')){u=el.dataset.rn==='Panel'?'admin.html':null}
   if(u&&go(u)){e.preventDefault();e.stopPropagation()}},true);
+ // ---- barra inferior del celular: igual en todas las pantallas y con destinos fijos ----
+ const SEC=[['inicio.html','⌂','Inicio'],['retos.html','⚔️','Retos'],['torneos.html','🏟️','Torneos'],['eventos.html','🎉','Eventos'],['players.html?p=me','🪪','Mi perfil'],['players.html','👥','Players'],['tienda.html','🛒','Tienda'],['holocartas.html','🎴','Holocartas'],['videos.html','🎬','Videos'],['triunfos.html','🛡️','Triunfos'],['linea-tiempo.html','🕒','Línea de tiempo'],['guia.html','📖','Guía'],['recomendaciones.html','⭐','Recomendaciones'],['#ajustes','⚙','Ajustes de cuenta']];
+ const MAIN=['inicio.html','rankings.html','desafios.html','pase.html'];
+ const dockFix=()=>{const d=document.querySelector('nav.dock');if(!d||d.dataset.nx)return;d.dataset.nx=1;const cur=here,isMain=MAIN.includes(cur);
+  d.innerHTML=`<button class="db${cur==='inicio.html'?' on':''}" data-u="inicio.html"><i>⌂</i>Inicio</button><button class="db${cur==='rankings.html'?' on':''}" data-u="rankings.html"><i>🏆</i>Rankings</button><button class="db main${cur==='desafios.html'?' on':''}" data-u="desafios.html"><div class="gemb"></div><span>Desafíos</span></button><button class="db${cur==='pase.html'?' on':''}" data-u="pase.html"><i>🎟️</i>Pase</button><button class="db${isMain?'':' on'}" data-u="#mas"><i>☰</i>Más</button>`;
+  d.style.zIndex='40';const om=document.getElementById('more');if(om)om.style.display='none';
+  const st=document.createElement('style');st.textContent=`#nxmore{position:fixed;inset:0;z-index:2147480000;display:none}#nxmore.on{display:block}#nxmore .bk{position:absolute;inset:0;background:#000a;backdrop-filter:blur(3px)}
+  #nxmore .sh{position:absolute;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;padding:16px 14px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#141a1ffa,#0b0d10fd);border-top:1px solid #ffc26666;box-shadow:0 -20px 50px #000c;animation:nxmu .22s ease-out}
+  @keyframes nxmu{from{transform:translateY(30px);opacity:0}}#nxmore h4{margin:0 0 12px;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.2em;color:#ffc266;text-transform:uppercase;display:flex;justify-content:space-between}#nxmore h4 button{background:none;border:0;color:#cfd6da;font-size:18px;cursor:pointer}
+  #nxmore .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#nxmore .g button{display:grid;justify-items:center;gap:6px;padding:12px 4px;background:#ffffff08;border:1px solid #ffffff14;color:#e9edef;font:700 11.5px 'Fira Sans',sans-serif;cursor:pointer}
+  #nxmore .g button i{font-style:normal;font-size:20px}#nxmore .g button.on{border-color:#73dbe4aa;color:#73dbe4;background:#73dbe412}`;document.head.appendChild(st);
+  const m=document.createElement('div');m.id='nxmore';const curF=location.pathname.split('/').pop()+location.search;
+  m.innerHTML=`<div class="bk"></div><div class="sh"><h4>Más secciones <button aria-label="Cerrar">✕</button></h4><div class="g">${SEC.map(([u,i,n])=>`<button data-u="${u}" class="${u===curF||(u===cur&&!/\?/.test(curF))?'on':''}"><i>${i}</i>${n}</button>`).join('')}</div></div>`;document.body.appendChild(m)};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dockFix);else dockFix();
+ const spk=on=>{try{const e=parent.document.getElementById('nxsnd');if(e)e.style.visibility=on?'hidden':''}catch(_){}};
+ const goU=u=>{const m=document.getElementById('nxmore');if(u==='#mas'){if(m){m.classList.toggle('on');spk(m.classList.contains('on'));try{SND.open()}catch(_){}}return}
+  if(m)m.classList.remove('on');spk(false);if(u==='#ajustes'){try{NXACT('accedit')}catch(_){}return}
+  const curF=location.pathname.split('/').pop()+location.search;if(u===curF||(u===here&&!location.search))return;try{SND.open()}catch(_){}location.href=u};
+ document.addEventListener('click',e=>{const b=e.target.closest('nav.dock [data-u],#nxmore [data-u]');if(b){e.preventDefault();e.stopImmediatePropagation();goU(b.dataset.u);return}
+  if(e.target.closest('#nxmore .bk,#nxmore h4 button')){e.preventDefault();e.stopImmediatePropagation();document.getElementById('nxmore').classList.remove('on');spk(false)}},true);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&here!=='inicio.html'&&here!=='login.html'&&!document.querySelector('.on.ov,.modal.on,[class*="pop"].on')&&!e.defaultPrevented){}});
 })();
 </script>
