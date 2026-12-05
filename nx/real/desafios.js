@@ -136,7 +136,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me,T=(f,d)=>{try{return f()}cat
  const LG={};ids.forEach(i=>{LG[+LIB[i].lib.id]=i});let ALL=ids.map(i=>LIB[i]),CAT=null,SHOWN=48;
  const conKey=cn=>{const k='L_'+(cn||'RA');if(!CON[k])CON[k]=[HC(cn),cn||'RA'];return k};
  // logros de antes (avance de cada quien en todos sus juegos, sin PL)
- const HG={};X.players.forEach(p=>{const R=T(()=>W.raProg(p.id),{h:[]});(R.h||[]).forEach(([gid,t,cn,na,nh,ls])=>{if(!nh)return;const o=HG[gid]=HG[gid]||{t,cn,na,L:[]};o.L.push({id:p.id,p:p.name,n:nh,last:ls*1000})})});
+ const HG={};X.players.forEach(p=>{const R=T(()=>W.raProg(p.id),{h:[]});(R.h||[]).forEach(([gid,t,cn,na,nh,ls,ns])=>{nh=nh||+ns||0;if(!nh)return;const o=HG[gid]=HG[gid]||{t,cn,na,L:[]};o.L.push({id:p.id,p:p.name,n:nh,last:ls*1000})})});
  const addHist=g=>{const h=HG[+g.lib.id];if(!h)return;g.lib.na=g.lib.na||h.na;h.L.forEach(x=>{const e=g.players.find(y=>y.id===x.id);if(e){e.n=Math.max(e.n,x.n);e.last=Math.max(e.last||0,x.last)}else g.players.push({id:x.id,p:x.p,pl:0,n:x.n,last:x.last,ms:[]});if(x.id===me.id){g.mine.n=Math.max(g.mine.n,x.n);g.mine.last=Math.max(g.mine.last||0,x.last)}});g.players.sort((a,b)=>b.pl-a.pl||b.n-a.n);g.last=Math.max(g.last||0,...g.players.map(x=>x.last||0))};
  ids.forEach(i=>addHist(LIB[i]));
  Object.keys(HG).forEach(gid=>{if(LG[gid]!=null)return;const h=HG[gid],o={gid:+gid,t:h.t,c:conKey(h.cn),lib:{id:+gid,t:h.t,cn:h.cn,na:h.na},players:[],mine:{n:0,pl:0,got:{},ms:[],last:0},last:0,cat:1};addHist(o);ALL.push(o);LG[gid]=-1});
