@@ -1830,6 +1830,13 @@
    "title": "📊 Nuevo: Estadísticas de jugador",
    "at": 1795591620000,
    "body": "<p>Ahora cada perfil tiene la pestaña <strong>Estadísticas</strong>, donde se ve en qué tipo de juego eres más fuerte.</p>\n<p><strong>🕸️ Tu gráfica de araña</strong><br>\nMuestra tus puntos en las 10 categorías: Habilidad, Supervivencia, Velocidad, Resistencia, Exploración, Creatividad, Cooperación, Combate, Sigilo y Caos. Cada eje se mide contra el mejor de la liga en esa categoría: si llegas a la orilla, eres el número uno en eso.</p>\n<p><strong>🏅 Cómo se ganan puntos</strong><br>\nCada desafío y cada reto suma puntos a su categoría según las medallas que consigas:</p>\n<ul>\n<li>Participación: 0.5</li>\n<li>Bronce: 1</li>\n<li>Plata: 2</li>\n<li>Oro: 3</li>\n<li>Platino: 4</li>\n</ul>\n<p>Si sacas las 4 medallas de un desafío o reto, te llevas <strong>10 puntos</strong> de un jalón. Completar todo vale la pena. Los logros de desafío no suman a las estadísticas.</p>\n<p><strong>⚔️ Compárate</strong><br>\nCon «Comparar con…» pones tu gráfica encima de la de otro jugador. También verás el promedio de la liga como línea punteada y tus 2 mejores categorías, más 2 en las que te falta mejorar.</p>\n<p><strong>🗓️ Por temporada</strong><br>\nFiltra para ver solo una temporada o todo tu historial.</p>\n<p><strong>🎯 Retos con categoría</strong><br>\nAl definir un reto ahora eliges su categoría, y lo que saque tu rival cuenta para sus estadísticas en esa categoría.</p>\n<p>Tu gráfica se irá llenando con cada desafío y reto que cumplas. ¡A ver quién domina cada categoría!</p>"
+  },
+  {
+   "id": "mx9qj2ub5pa",
+   "ver": "v1.0",
+   "title": "🛠 · ¡Bienvenidos al nuevo NEXUS ARENA!",
+   "at": 1796434140000,
+   "body": "<p>El sitio cambió por completo. Ahora se siente como el menú de un videojuego y todo está a un clic.</p>\n<p><strong>🎮 Nueva interfaz</strong></p>\n<ul>\n<li>Nuevo Command Center como pantalla de inicio, con novedades, el MVP de la semana y el evento en vivo.</li>\n<li>Todas las secciones se rediseñaron: Desafíos, Retos, Torneos, Rankings, Players, Tienda, Pase, Eventos, Videos, Triunfos y Guía.</li>\n<li>Moverse entre secciones es más rápido y la música ya no se corta al cambiar de pantalla.</li>\n<li>Cada sección tiene su propia música. Puedes bajarle el volumen o silenciarla con la bocina de la esquina.</li>\n<li>Botones con sonidos nuevos.</li>\n<li>En celular, la barra de abajo es igual en todas las pantallas y el botón «Más» abre todas las secciones.</li>\n<li>La Línea de tiempo ahora se abre desde el icono del reloj, en la esquina del Command Center.</li>\n</ul>\n<p><strong>👤 Perfiles y estilo</strong></p>\n<ul>\n<li>Perfiles nuevos con muro de actividad, colección, estadísticas y vitrina.</li>\n<li>Los marcos del avatar regresan con su diseño original: brújula, laurel, coronas, alas y muchos más.</li>\n<li>Nueva ventana de Estilo para equipar tu marco, fondo, efecto, color de nombre, emblema y título.</li>\n<li>Acceso directo a tu inventario desde el engrane (arriba a la derecha).</li>\n<li>Los márgenes de perfil se retiraron; ahora solo existen los marcos del avatar.</li>\n</ul>\n<p><strong>🎴 Holocartas</strong></p>\n<ul>\n<li>Las recompensas de logros y eventos ahora llegan como Holocartas cifradas.</li>\n<li>Descífralas en la nueva sección Holocartas para descubrir qué te tocó.</li>\n<li>Las recompensas son sorpresa: antes de descifrarlas solo verás la rareza de la carta.</li>\n</ul>\n<p><strong>📚 Biblioteca de RetroAchievements</strong></p>\n<ul>\n<li>Nueva pestaña Biblioteca en Desafíos: busca entre todos los juegos con logros de RetroAchievements.</li>\n<li>Juega lo que quieras: cada logro en Hardcore suma PL según su rareza (Común +1, Rara +2, Épica +4, Legendaria +8).</li>\n<li>La rareza se fija en el momento en que consigues el logro.</li>\n<li>Tope de 100 PL por semana; se reinicia cada lunes.</li>\n<li><strong>Juegos destacados:</strong> valen el doble, no cuentan para el tope y dan medallas de Bronce, Plata, Oro y Platino según tu avance.</li>\n<li>Mira qué logros tiene cada quien de la liga sin salir del sitio.</li>\n</ul>\n<p><strong>🏆 Desafíos, torneos y eventos</strong></p>\n<ul>\n<li>En los desafíos con RetroAchievements ves cada logro y a qué medalla pertenece.</li>\n<li>Torneos con llaves y marcador en vivo.</li>\n<li>Nueva página de Eventos con desafíos y logros del evento, calendario de adviento y recompensas.</li>\n</ul>\n<p><strong>🎬 Videos</strong></p>\n<ul>\n<li>Ahora puedes valorar los videos con estrellas.</li>\n</ul>\n<p><strong>⚙️ Otros</strong></p>\n<ul>\n<li>Los Rankings muestran el marco de cada jugador en el podio y en la tabla.</li>\n<li>Temas con nieve y escarcha.</li>\n<li>Muchas correcciones de errores.</li>\n</ul>\n<p>¿Encontraste algo raro? Mándalo en Recomendaciones. ¡Nos vemos en la arena! ❄️🔥</p>"
   }
  ],
  "polls": [
@@ -2015,14 +2022,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795450494867,
-   "t": "Cambio (evpz)"
-  },
-  {
-   "at": 1795450511195,
-   "t": "Publicó cambios"
-  },
   {
    "at": 1795450736716,
    "t": "Cambio (advday)"
@@ -3613,6 +3612,14 @@
   },
   {
    "at": 1796424483282,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796434182947,
+   "t": "Agregó una nota de actualización"
+  },
+  {
+   "at": 1796434244548,
    "t": "Publicó cambios"
   }
  ],
