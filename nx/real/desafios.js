@@ -28,6 +28,29 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,now=Date.now();
   const who=$('det').querySelector('.who');if(who)who.innerHTML=rows||'<span style="color:var(--muted)">Nadie lo ha completado todavía. ¡Sé el primero!</span>';
   const a=$('det').querySelector('.rab');if(a){const ra=(c.goals||[]).find(x=>x.ra);a.href=c.link||(ra?'https://retroachievements.org/achievement/'+ra.ra:'#');a.target='_blank';a.textContent=c.link?'▶ Enlace del juego':'▶ Ver en RetroAchievements'}
   const lg=$('det').querySelector('.pnl h3 small');if(lg&&!(c.goals||[]).length)lg.textContent='OBJETIVO GENERAL'};
+ // desafíos con RetroAchievements: lista real de logros por medalla (sirve aunque no tengan textos de objetivos)
+ const BADGE=b=>!b?'':/^https?:/.test(b)?b:'https://media.retroachievements.org/Badge/'+encodeURIComponent(b)+'.png';
+ const MKN={bronce:'Bronce',plata:'Plata',oro:'Oro',platino:'Platino',goal:'Objetivo extra'};
+ const raFix=c=>{const ra=c.ra;if(!ra||!Array.isArray(ra.L)||!ra.as)return;const AS=ra.as,L=ra.L.filter(a=>AS[a.id]);if(!L.length)return;
+  const lo=ra.old?0:+ra.since||0,hc=ra.hc!==false,R=(()=>{try{return W.raRows()||[]}catch(e){return[]}})();
+  const got=new Set(R.filter(r=>r.p===X.me.id&&+r.at>=lo&&(!hc||r.h)).map(r=>+r.a));
+  const ord=k=>k==='goal'?9:MK.indexOf(k);L.sort((a,b)=>ord(AS[a.id])-ord(AS[b.id]));
+  const gpl=id=>{const g=(c.goals||[]).find(x=>+x.ra===+id);return g?+g.pl||0:(+((ra.gpl||{})[id])||0)};
+  const plOf=k=>(W.MED&&W.MED[k]?W.MED[k].pl:[10,20,35,50][MK.indexOf(k)]||0);
+  const rows=L.map(a=>{const k=AS[a.id],i=MK.indexOf(k),col=i>=0?MED[i][1]:'#73dbe4',ok=got.has(+a.id);
+   return`<div class="ach${ok?'':' lk'}" style="--k:${col}"><div class="ic">${a.b?`<img src="${BADGE(a.b)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:(ok?'✔':'◆')}</div><div><b>${esc(a.t||'Logro')}${ok?'<span class="ok">✔</span>':''}</b><p>${esc(a.d||'')}</p></div><div class="v"><b style="color:${col}">${k==='goal'?(gpl(a.id)?'+'+gpl(a.id)+' PL':'Extra'):MKN[k]}</b><small>${k==='goal'?'Objetivo extra':'Medalla · +'+plOf(k)+' PL'}</small></div></div>`}).join('');
+  const sec=[...$('det').querySelectorAll('.pnl')].find(p=>/^\s*Logros/i.test((p.querySelector('h3')||{}).textContent||''));
+  if(sec)sec.innerHTML=`<h3>Logros <small>${L.filter(a=>got.has(+a.id)).length} / ${L.length} TUYOS · ${hc?'SOLO HARDCORE':'HARDCORE O SOFTCORE'}</small></h3>${rows}`;
+  // medallas sin texto: decir qué logros piden
+  const ms=$('det').querySelector('.ms');if(ms){const mi=Math.max(-1,...mine(c).map(medIdx));ms.innerHTML=MK.map((k,i)=>{const ids=L.filter(a=>AS[a.id]===k);if(!c['ob_'+k]&&!ids.length)return'';
+    const need=Math.min(ids.length,Math.max(1,+((ra.need||{})[k])||ids.length)),txt=c['ob_'+k]?X.strip(c['ob_'+k]):(need<ids.length?`Consigue ${need} de estos: `:'Consigue ')+ids.map(a=>'«'+a.t+'»').join(', ');
+    return`<div class="mrow${i<=mi?' on':''}" style="--mc:${MED[i][1]}"><div class="gm2"></div><div><b>${MED[i][0]}</b><p>${esc(txt)}</p></div><em>+${plOf(k)+(c.rarity==='Nexus'?+c.bonus||0:0)} PL</em></div>`}).join('')}
+  // misión sin texto
+  const mis=[...$('det').querySelectorAll('.pnl')].find(p=>/^\s*Misi/i.test((p.querySelector('h3')||{}).textContent||''));const md=mis&&mis.querySelector('div');
+  if(md&&!md.textContent.trim()){const g=ra.g||{};md.textContent=`Desafío automático de RetroAchievements${g.t?' en '+g.t+(g.cn?' ('+g.cn+')':''):''}. Cada medalla se gana sola al desbloquear sus logros${hc?' en Hardcore':''}${lo?' desde el '+new Date(lo).toLocaleDateString('es-MX',{day:'numeric',month:'long'}):''}.`}
+  const a2=$('det').querySelector('.rab');if(a2&&ra.g&&ra.g.id&&!c.link){a2.href='https://retroachievements.org/game/'+ra.g.id}
+  [...$('det').querySelectorAll('.dhero .bg2')].forEach(e=>{if(/LOGROS?$/i.test(e.textContent.trim()))e.textContent=L.length+(L.length===1?' logro':' logros')})};
+ window.NXRAFIX=raFix;
  // atemporales reales
  const at=(D.challenges||[]).filter(c=>c.rarity==='Atemporal');
  $('atl').innerHTML=at.length?at.map(c=>{const n=(D.atem||[]).filter(x=>x.c===c.id||x.t===c.title).length;return`<button class="atc"><span class="sy">∞</span><div><div class="tg2">${proTag('atem')}${difTag(c.difficulty)}</div><b>${esc(c.title)}</b><p style="margin:2px 0 0;color:var(--muted);font-size:12px">${esc(c.game||'')} · ${esc(X.strip(c.desc).slice(0,80))}</p><small style="color:#4fd6b8;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.14em">SIN FECHA LÍMITE · ${n} LO HAN LOGRADO</small></div></button>`}).join(''):'<p style="color:var(--muted)">No hay desafíos atemporales.</p>';
@@ -52,7 +75,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me;
  .nxev{margin-top:14px;padding:14px;border:1px solid var(--line);background:#0b0d10cc;display:grid;gap:10px;max-width:520px}
  .nxev label{display:grid;gap:4px;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
  .nxev select,.nxev input{background:#11161a;border:1px solid #343c43;color:var(--txt);padding:9px 10px;font:500 13px 'Fira Sans',sans-serif}
- .nxev p{margin:0;font-size:11px;color:var(--muted)}`;document.head.appendChild(st);
+ .nxev p{margin:0;font-size:11px;color:var(--muted)}.nxev[hidden]{display:none!important}`;document.head.appendChild(st);
  document.querySelectorAll('.tb.alt').forEach(b=>{if(/Logros/.test(b.textContent))b.onclick=()=>NXLOGROS();if(/Emuladores/.test(b.textContent))b.onclick=()=>{try{W.win.NXG('S.emi=0;emuView()')}catch(e){}}});
  // atemporales también se abren
  const at=(D.challenges||[]).filter(c=>c.rarity==='Atemporal'),atIds=at.map(c=>{const id=LIB.length;LIB.push({id,t:c.title,c:'R_at',ach:(c.goals||[]).length?c.goals.map((g,k)=>({n:g.name,d:g.desc||'',t:(+g.pl||0)>=50?3:(+g.pl||0)>=25?2:(+g.pl||0)>=10?1:0,pl:+g.pl||0,win:k===0,got:false})):[{n:'Objetivo',d:X.strip(c.ob_bronce||c.desc),t:0,win:true,got:false}],players:[],pts:1,hard:.3,g:(c.img||(c.ra&&c.ra.im))?`linear-gradient(180deg,transparent 40%,#0b0d10cc),url('${X.url(c.img||c.ra.im)}') center/cover`:'linear-gradient(135deg,#4fd6b855,#0b0d10 70%),#11161a',real:c});return id});
@@ -160,3 +183,5 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me,T=(f,d)=>{try{return f()}cat
  drawChips();drawLib();drawFeat();
  document.querySelectorAll('#fz [data-g]').forEach(b=>{const g=LIB[+b.dataset.g];if(g&&g.lib){const t=b.querySelector('.tl');if(t)t.textContent='Biblioteca · cuenta hasta '+fd(D.sEnd);const g2=b.querySelector('.gm');if(g2)g2.textContent=CON[g.c][1]+' · '+(g.lib.na||'')+' logros'}});
 });
+// los logros reales de RA van al final, después de los demás ajustes del detalle
+NXD.then(X=>{if(!X||!window.NXRAFIX)return;const og=window.openGame;window.openGame=function(id,f){const r=og(id,f);const g=LIB[id];if(g&&g.real)try{window.NXRAFIX(g.real)}catch(e){}return r}});
