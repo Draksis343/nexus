@@ -2023,14 +2023,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795452638206,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452639773,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
    "at": 1795452641173,
    "t": "Quitó un artículo de la tienda"
   },
@@ -3620,6 +3612,14 @@
   },
   {
    "at": 1796453221170,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796455314680,
+   "t": "Borró el sello «Campeón»"
+  },
+  {
+   "at": 1796455388852,
    "t": "Publicó cambios"
   }
  ],
@@ -8937,58 +8937,6 @@
      "ic": "estrella",
      "m": "pase_nivel",
      "goal": 10
-    }
-   ]
-  },
-  {
-   "id": "scamp",
-   "n": "Campeón",
-   "d": "Gloria en los torneos de la liga.",
-   "title": "Campeón",
-   "rar": "Legendaria",
-   "type": "Permanente",
-   "ic": "copa",
-   "rep": true,
-   "t": [
-    {
-     "id": "tcamp1",
-     "n": "Primer torneo",
-     "d": "Juega un torneo.",
-     "ic": "copa",
-     "m": "torneos",
-     "goal": 1
-    },
-    {
-     "id": "tcamp2",
-     "n": "Semifinal",
-     "d": "Llega a semifinales.",
-     "ic": "rango",
-     "m": "torneo_semi",
-     "goal": 1
-    },
-    {
-     "id": "tcamp3",
-     "n": "Final",
-     "d": "Juega una final.",
-     "ic": "corona",
-     "m": "torneo_final",
-     "goal": 1
-    },
-    {
-     "id": "tcamp4",
-     "n": "Capitán",
-     "d": "Sé capitán de tu equipo en un torneo.",
-     "ic": "escudo",
-     "m": "manual",
-     "goal": 1
-    },
-    {
-     "id": "tcamp5",
-     "n": "Destructor",
-     "d": "Destruye el Nexus enemigo en un torneo por equipos.",
-     "ic": "cristal",
-     "m": "manual",
-     "goal": 1
     }
    ]
   },
