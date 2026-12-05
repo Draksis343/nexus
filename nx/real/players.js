@@ -68,7 +68,7 @@ NXD.then(X=>{if(!X)return;window.NXADMX=()=>{if(MODE!=='prof')return[];const p=X
 
 // ===== cosméticos en rombo: avatar, fondo, nombre y emblema del perfil =====
 NXD.then(X=>{if(!X)return;const W=X.W;
- document.head.insertAdjacentHTML('beforeend','<style>.rmb .nxhav{position:absolute;inset:0;z-index:1;display:grid;place-items:center}.rmb>.fr,.rmb>.fi,.rmb>.ring{display:none!important}.rmb .lv{z-index:5}.hban.nxcos{background-size:cover!important}.pcd .nxemb{margin-left:4px}</style>');
+ document.head.insertAdjacentHTML('beforeend','<style>.rmb .nxhav{position:absolute;inset:0;z-index:1;display:grid;place-items:center}.rmb>.fr,.rmb>.fi,.rmb>.ring{display:none!important}.rmb .lv{display:none!important}#bpen{display:none!important}.hban.nxcos{background-size:cover!important}.pcd .nxemb{margin-left:4px}</style>');
  const oh=window.hero;window.hero=function(){oh.apply(this,arguments);const p=P();if(!p||!p.rc)return;const r=p.rc,b=document.getElementById('bav');
   if(b){b.insertAdjacentHTML('afterbegin',`<div class="nxhav">${NXCOS.avatar({svg:RB.svg(p.av),marco:r.marco,efecto:r.efecto,size:Math.round(b.offsetWidth*1.05)||170})}</div>`)}
   const bn=document.querySelector('#hero .hban');if(bn&&r.fondo&&!p.fondoImg){bn.className='hban';bn.style.position='relative';bn.insertAdjacentHTML('afterbegin',NXCOS.bgEl(r.fondo))}

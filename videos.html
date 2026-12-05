@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1796455524"><script src="nx/datos.js?v=1796455524"></script><script src="nx/logros.js?v=1796455524"></script><script src="nx/tema.js?v=1796455524"></script><script src="nx/cosr.js?v=1796455524"></script><script src="nx/trn.js?v=1796455524"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1796455929"><script src="nx/datos.js?v=1796455929"></script><script src="nx/logros.js?v=1796455929"></script><script src="nx/tema.js?v=1796455929"></script><script src="nx/cosr.js?v=1796455929"></script><script src="nx/trn.js?v=1796455929"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Videos</title>
@@ -473,19 +473,19 @@ const by=v=>`<span class="by"><span class="dot" style="--c:${CH[v.c][1]}"><span>
 const list=()=>V.filter(v=>(!F.t||v.k===F.t)&&(F.s===''||String(v.s)===F.s)&&(F.ch===null||v.c===F.ch)&&(!F.q||(v.t+v.g+CH[v.c][0]).toLowerCase().includes(F.q)));
 // mejor valorado: promedio ajustado por número de votos (min. 3)
 const score=v=>(v.avg*v.n+3.5*3)/(v.n+3);
-function draw(){const L=list(),top=L.filter(v=>v.n>=3).sort((a,b)=>score(b)-score(a)).slice(0,3);HI=Math.min(HI,Math.max(0,top.length-1));const h=top[HI];
+function draw(){const L=list(),top0=L.filter(v=>v.n>=3).sort((a,b)=>score(b)-score(a)).slice(0,3),top=top0.length?top0:L.slice(0,1);HI=Math.min(HI,Math.max(0,top.length-1));const h=top[HI];
  $('hero').style.setProperty('--g',h?h.gr:'#11161a');
  $('hero').innerHTML=h?`<div class="art">${h.e}</div><div class="sh"></div><div class="dots">${top.map((_,i)=>`<u class="${i===HI?'on':''}"></u>`).join('')}</div>
- <div class="in"><span class="top3">★ ${HI===0?'Mejor valorado':'Top '+(HI+1)} ${F.ch!==null?'del canal':F.s===''?'de siempre':'de la temporada'}</span><h2>${esc(h.t)}</h2><p>${esc(h.g)} · ${h.k} · ${h.at} · ${h.du}</p>
+ <div class="in"><span class="top3">★ ${!top0.length?'Más reciente':HI===0?'Mejor valorado':'Top '+(HI+1)} ${F.ch!==null?'del canal':F.s===''?'de siempre':'de la temporada'}</span><h2>${esc(h.t)}</h2><p>${[esc(h.g),h.k,h.at,h.du].filter(Boolean).join(' · ')}</p>
  <div class="acts">${by(h)}${starsRO(h.avg,h.n)}</div><div class="acts"><button class="btn2" data-v="${h.id}">▶ Ver ahora</button><button class="btn2 ghost" data-ch="${h.c}">Ir al canal</button></div></div>
- <div class="nav"><button id="hp">‹</button><button id="hn">›</button></div>`:`<div class="sh"></div><div class="in"><h2>Sin videos todavía</h2><p>Cuando alguien suba un video aparecerá aquí.</p></div>`;
- if(h){$('hp').onclick=e=>{e.stopPropagation();HI=(HI-1+top.length)%top.length;draw();SND.hover()};$('hn').onclick=e=>{e.stopPropagation();HI=(HI+1)%top.length;draw();SND.hover()}}
+ ${top.length>1?'<div class="nav"><button id="hp">‹</button><button id="hn">›</button></div>':''}`:`<div class="sh"></div><div class="in"><h2>Sin videos todavía</h2><p>Cuando alguien suba un video aparecerá aquí.</p></div>`;
+ if(h&&$('hp')){$('hp').onclick=e=>{e.stopPropagation();HI=(HI-1+top.length)%top.length;draw();SND.hover()};$('hn').onclick=e=>{e.stopPropagation();HI=(HI+1)%top.length;draw();SND.hover()}}
  const rec=L.filter(v=>v!==h);$('rt').textContent=F.ch!==null?'Videos de '+CH[F.ch][0]:'Recientes';$('rc').textContent=rec.length+' videos';
  $('grid').innerHTML=rec.map(v=>`<button class="vc" data-v="${v.id}" style="--g:${v.gr}"><div class="th">${v.e}<span class="tg">${v.k}</span><span class="du">${v.du}</span><span class="pl">▶</span></div><div class="bd"><b>${esc(v.t)}</b><div class="mt">${by(v)}<span>${v.at}</span></div>${starsRO(v.avg,v.n)}</div></button>`).join('')||'<p style="color:var(--muted)">No hay videos con estos filtros.</p>';
  document.querySelectorAll('[data-v]').forEach(b=>{b.onclick=e=>{e.stopPropagation();play(+b.dataset.v)};b.onmouseenter=()=>SND.hover()});
  document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=e=>{e.stopPropagation();F.ch=+b.dataset.ch;HI=0;chans();draw();SND.open()});
  $('hero').onclick=()=>h&&play(h.id)}
-function chans(){$('chl').innerHTML=`<button class="ch${F.ch===null?' on':''}" style="--c:var(--amber)" data-c=""><div class="av"><span>★</span></div><div><b>Todos</b><small>${V.length} videos</small></div></button>`+CH.map((c,i)=>{const n=V.filter(v=>v.c===i).length;return`<button class="ch${F.ch===i?' on':''}" style="--c:${c[1]}" data-c="${i}"><div class="av"><span>${esc(c[0].slice(0,2).toUpperCase())}</span></div><div><b>${esc(c[0])}</b><small>${n} video${n===1?'':'s'}</small></div>${i<2?'<span class="nw" title="Video nuevo"></span>':''}</button>`}).join('');
+function chans(){$('chl').innerHTML=`<button class="ch${F.ch===null?' on':''}" style="--c:var(--amber)" data-c=""><div class="av"><span>★</span></div><div><b>Todos</b><small>${V.length} videos</small></div></button>`+CH.map((c,i)=>{const n=V.filter(v=>v.c===i).length;return`<button class="ch${F.ch===i?' on':''}" style="--c:${c[1]}" data-c="${i}"><div class="av"><span>${esc(c[0].slice(0,2).toUpperCase())}</span></div><div><b>${esc(c[0])}</b><small>${n} video${n===1?'':'s'}</small></div></button>`}).join('');
  $('chl').querySelectorAll('.ch').forEach(b=>{b.onclick=()=>{F.ch=b.dataset.c===''?null:+b.dataset.c;HI=0;chans();draw();SND.open()};b.onmouseenter=()=>SND.hover()})}
 $('cont').innerHTML=[[2,64],[4,30]].map(([i,p])=>`<div class="cw" data-v="${i}"><div class="th" style="--g:${V[i].gr}"><i style="width:${p}%"></i></div><div><b>${esc(V[i].t)}</b><small>${CH[V[i].c][0]}</small></div></div>`).join('');
 function play(id){const v=V[id];$('pl2').innerHTML=`<div class="pb"><button class="dx" id="px">✕</button><div class="scr" style="--g:${v.gr}">${v.e}</div>
@@ -550,7 +550,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/videos.js?v=1796455524"></script>
+<script src="nx/real/videos.js?v=1796455929"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
