@@ -1,6 +1,6 @@
 // Torneos reales: lista, llaves, marcador en vivo e inscripción. El admin controla el marcador aquí mismo.
 NXD.then(X=>{if(!X)return;const W=X.W,me=X.me;
- const D=()=>W.D,L=()=>((D().trn||{}).L)||[],ADM=!!W.A;
+ const T2=(f,d)=>{try{return f()}catch(e){return d}},D=()=>W.D,L=()=>((D().trn||{}).L)||[],ADM=!!W.A;
  const adm=document.querySelector('.tb.adm');if(adm){if(ADM){adm.style.display='';adm.onclick=e=>{e.stopImmediatePropagation();NXACT('tnew')}}else adm.style.display='none'}
  document.querySelectorAll('.rcol .nextm,.rcol .obsb').forEach(e=>(e.closest('.box')||e).style.display='none');
  const ST={'Inscripción':['INSCRIPCIONES','#4fd6b8','#06231d','ins'],'En curso':['EN CURSO','#d6453b','#fff','act'],'Finalizado':['FINALIZADO','#a3adb5','#111','fin']};
@@ -27,6 +27,9 @@ NXD.then(X=>{if(!X)return;const W=X.W,me=X.me;
    ${pz?`<div class="sec">Premios</div><div class="pz">${pz}</div>`:''}`;
   o.onclick=e=>{if(e.target.closest('.x')){o.remove();OPEN=null;return}const b=e.target.closest('[data-ta]');if(!b)return;e.preventDefault();const d={...b.dataset},a=d.ta;delete d.ta;NXACT(a,d)}}
  window.open=function(id){det(id)};
+ // chip «EN VIVO»: solo si hay un torneo en vivo en curso; si no, se oculta
+ {const gl=document.getElementById('golive');if(gl){const lv=L().find(t=>t.status==='En curso'&&t.mode==='vivo'&&t.live)||L().find(t=>t.status==='En curso'&&t.mode==='vivo');
+  if(!lv)gl.style.display='none';else{const r=lv.live?lv.live[0]:-1,rn=r>=0?T2(()=>W.tRN(lv,r),''):'';gl.querySelector('b').textContent=lv.title||'Torneo';gl.querySelector('small').textContent='EN VIVO'+(rn?' · '+rn.toUpperCase():'');gl.onclick=e=>{e.stopImmediatePropagation();det(lv.id)}}}}
  window.NXKEEP={get:()=>OPEN?{t:OPEN}:null,set:o=>{if(o&&o.t)det(o.t)}};
  draw();
  if(!L().length)$('posters').innerHTML=`<p style="color:var(--muted);padding:20px;border:1px dashed #ffffff1a;text-align:center">Todavía no hay torneos.${ADM?' Crea uno con «＋ Nuevo torneo».':' Cuando el admin abra uno, aquí podrás inscribirte.'}</p>`;
