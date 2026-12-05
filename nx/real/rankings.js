@@ -9,7 +9,8 @@ NXD.then(X=>{if(!X)return;const D=X.D;
  sel.onchange=()=>{try{SND.open()}catch(e){}set(sel.value==='cur'?cur:hist[+sel.value].rows);draw()};
  // avatares reales sobre las iniciales
  const svg=Object.fromEntries(X.players.map(p=>[p.name,p.svg]));
- const od=draw;window.draw=function(){od();document.querySelectorAll('.pd .av, .rw .mav').forEach(el=>{const n=el.closest('.pd,.rw').querySelector('b').textContent;if(svg[n])NXAV(el,svg[n])});
+ document.head.insertAdjacentHTML('beforeend','<style>.nxcv::before{display:none!important}.nxcv .nxcw{position:absolute;inset:-8%;display:grid;place-items:center;z-index:1}</style>');
+ const od=draw;window.draw=function(){od();document.querySelectorAll('.pd .av, .rw .mav').forEach(el=>{const n=el.closest('.pd,.rw').querySelector('b').textContent,p=X.players.find(q=>q.name===n);if(!svg[n])return;const pod=el.matches('.pd .av');let c={};try{c=NXCOS.of(X.W,p.raw)}catch(e){}el.classList.add('nxcv');el.querySelectorAll(':scope>span').forEach(x=>x.style.display='none');el.querySelectorAll('.nxcw').forEach(x=>x.remove());const w=document.createElement('div');w.className='nxcw';w.innerHTML=NXCOS.avatar({svg:svg[n],marco:c.marco,borde:c.borde,efecto:pod?c.efecto:null,size:Math.round((el.offsetWidth||40)*(pod?1.15:1.1))});el.appendChild(w)});
   document.querySelectorAll('.rw').forEach(r=>r.classList.toggle('me',r.querySelector('b').textContent===X.me.name))};
  // tarjetas de campeones
  const hc=document.querySelectorAll('.hc');

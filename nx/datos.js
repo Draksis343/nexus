@@ -70,6 +70,8 @@
  // ---- vista real de una recompensa/cosmético (misma que el sitio original; necesita nx/cos.css) ----
  // recompensas sorpresa: antes de descifrarla solo se ve una holocarta del color de su rareza
  const HRC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#ffc266','Mítica':'#ff6b4a','Reliquia':'#e0675c','Nexus':'#d9b95b'};
+ // avatares redondos en todo el sitio nuevo (los marcos originales son circulares)
+ {const cs=document.createElement('style');cs.textContent=`.psw .nm .mav,.pi .mav,.mrm,.mrm span,.mvpc .mav,.stack span,.stack span i,.pl .m,.pl .m i,.top .chip .av,.top .av{clip-path:circle(50%)!important;border-radius:50%}.nxavc::before,.nxavc::after{transform:none!important;border-radius:50%!important;inset:4%!important}`;document.head.appendChild(cs)}
  window.NXMYST=()=>!!(X&&X.D&&X.D.rwMyst!==false);
  window.NXRCOL=r=>HRC[r]||'#a3adb5';
  window.NXRNAME=r=>r==='Reliquia'?'Anomalía':(r||'Común');
@@ -129,7 +131,7 @@
  // ---- avisos ----
  window.NXTOAST=t=>{try{parent.NXTOAST(t)}catch(e){}};
  // coloca el avatar real dentro de un rombo/círculo
- window.NXAV=(el,svg,shape)=>{if(!el||!svg)return;const cp=shape==='circ'?'circle(48% at 50% 50%)':shape==='sq'?'none':'polygon(50% 4%,96% 50%,50% 96%,4% 50%)';el.querySelectorAll('.nxav').forEach(x=>x.remove());const sp=document.createElement('span');sp.className='nxav';sp.style.cssText=`position:absolute;inset:${shape==='sq'?0:'7%'};clip-path:${cp};display:block;z-index:1;pointer-events:none`;sp.innerHTML=svg;const v=sp.querySelector('svg');if(v){v.style.cssText='width:100%;height:100%;display:block'}el.appendChild(sp);el.querySelectorAll(':scope>span:not(.nxav)').forEach(x=>x.style.visibility='hidden')};
+ window.NXAV=(el,svg,shape)=>{if(!el||!svg)return;if(shape!=='sq')el.classList.add('nxavc');const cp=shape==='sq'?'none':'circle(46% at 50% 50%)';el.querySelectorAll('.nxav').forEach(x=>x.remove());const sp=document.createElement('span');sp.className='nxav';sp.style.cssText=`position:absolute;inset:${shape==='sq'?0:'7%'};clip-path:${cp};display:block;z-index:1;pointer-events:none`;sp.innerHTML=svg;const v=sp.querySelector('svg');if(v){v.style.cssText='width:100%;height:100%;display:block'}el.appendChild(sp);el.querySelectorAll(':scope>span:not(.nxav)').forEach(x=>x.style.visibility='hidden')};
  // tarjeta del jugador (arriba a la derecha) en todas las pantallas
  function chip(){if(!X||!X.me)return;const me=X.me;let fb='';try{const u=X.W.pfondo(me.raw);if(u)fb=url(u)}catch(e){}
   document.querySelectorAll('.top .chip').forEach(c=>{const b=c.querySelector('b'),sm=c.querySelector('small'),av=c.querySelector('.av');const E=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));

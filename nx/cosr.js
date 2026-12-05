@@ -60,7 +60,7 @@
  const lights=(cols,n=16)=>Array.from({length:n},(_,i)=>{const t=i/n,side=Math.floor(t*4),u=(t*4)%1,P=[[50,0],[100,50],[50,100],[0,50],[50,0]],a=P[side],b=P[side+1],x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u;return`<i class="lt" style="left:${x}%;top:${y}%;color:${cols[i%cols.length]};animation-delay:${(i%3)*.45}s"></i>`}).join('');
  /** Avatar en rombo con el marco equipado.
   *  o: {svg|img, marco, borde, efecto, size(px), w(grosor %)} — marco/borde/efecto son recompensas {type,v} */
- function avatar(o){o=o||{};const fr=o.marco||o.borde||null,R=recipe(fr)||{b:'#343c43'},sz=o.size||80,cls=['nxr'];
+ function avatar(o){if(!window.NXROMBO)return avatarC(o);o=o||{};const fr=o.marco||o.borde||null,R=recipe(fr)||{b:'#343c43'},sz=o.size||80,cls=['nxr'];
   if(R.g)cls.push('gl');if(R.px)cls.push('px');if(R.a)cls.push(...R.a.split(' '));
   const st=`--sz:${o.size?sz+'px':'100%'};--szpx:${sz}px;--fb:${R.b};--fg:${R.g||'transparent'};--w:${o.w||(fr?8:5)}%;${R.in?`--fi:${R.in};--w2:4%;`:''}${R.dots?`--dtc:${R.dots};`:''}`;
   const pic=o.img?`<img src="${o.img}" alt="">`:(o.svg||'');
@@ -70,6 +70,14 @@
   if(R.d)x+=`<span class="dc">${R.d}</span>`;if(R.s)x+=`<span class="sd l">${R.s}</span><span class="sd r">${R.s}</span>`;
   if(o.efecto)x+=`<canvas class="fx" data-fx="${String(o.efecto.v||'').replace(/"/g,'')}" data-c="${String(o.efecto.c||'').replace(/"/g,'')}"></canvas>`;
   return`<div class="${cls.join(' ')}" style="${st}">${x}</div>`}
+ // ---- diseño circular (los marcos originales del sitio, tal cual) ----
+ const ORN=new Set(['ano2027','brujula','coronanav','estrellanav','fuego8','galaxia','galleta','gloria','laurel','luces','marquesina','portal','prisma','tormenta','tplasma']);
+ const CCSS=`.nxrc{position:relative;display:inline-grid;place-items:center;flex:none;vertical-align:middle}.nxrc>.avatar{margin:0!important;position:relative}.nxrc>.avatar>.pic{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;z-index:1}.nxrc>.avatar>.pic>svg,.nxrc>.avatar>.pic>img{width:100%;height:100%;object-fit:cover;display:block}.nxrc>canvas.fx{position:absolute;inset:-6%;width:112%;height:112%;z-index:4;pointer-events:none}`;
+ {const s2=document.createElement('style');s2.id='nxcosc';s2.textContent=CCSS;(document.head||document.documentElement).appendChild(s2)}
+ function avatarC(o){o=o||{};const sz=o.size||80,fr=o.marco&&o.marco.v?String(o.marco.v).replace(/\W/g,''):'',bd=!fr&&o.borde&&o.borde.v?String(o.borde.v).replace(/\W/g,''):'';
+  const k=fr&&ORN.has(fr)?.6:fr?.74:.8,inr=Math.round(sz*k),pic=o.img?`<img src="${o.img}" alt="">`:(o.svg||'');
+  const fx=o.efecto?`<canvas class="fx" data-fx="${String(o.efecto.v||'').replace(/"/g,'')}" data-c="${String(o.efecto.c||'').replace(/"/g,'')}" data-rd="1"></canvas>`:'';
+  return`<div class="nxcos nxrc" style="width:${o.size?sz+'px':'100%'};height:${o.size?sz+'px':'100%'};--s:${sz}px"><div class="avatar${fr?' fr-'+fr:''}${bd?' bd-'+bd:''}" style="width:${inr}px;height:${inr}px;font-size:${Math.round(inr*.38)}px"><span class="pic">${pic}</span></div>${fx}</div>`}
  // ---- efectos animados (partículas alrededor del avatar) ----
  const EM={regalos:['🎁'],caramelos:['🍬','🍭'],trineo:['🛷'],monedas:['🪙'],invasores:['👾'],petalos:['🌸'],copos:['❄️'],estrellasnav:['⭐','✨'],luces:['💡']};
  const PC={oro:'#ffc266',brillos:'#ffffff',chispas:'#ffe08a',fuego:'#ff7a3a',luciernagas:'#d9ff8a',burbujas:'#73dbe4',estrellas:'#ffffff',polvo:'#c4f0ff',aurora:'#3ddc84',rayos:'#73dbe4',humo:'#a3adb5',confeti:'*',orbes:'#b57bff',ondas:'#73dbe4',vortice:'#b57bff',snow:'#ffffff',matrix:'#3ddc84',pix8:'*'};
@@ -78,7 +86,7 @@
   const N=em?7:k==='matrix'?14:k==='ondas'||k==='orbes'||k==='vortice'?6:22;const R=()=>({x:Math.random()*W,y:Math.random()*H,v:.3+Math.random()*.9,p:Math.random()*6.3,r:1+Math.random()*2.4,c:col==='*'?['#ff4d4d','#ffc266','#3ddc84','#4a8cff','#ff6bc6'][Math.floor(Math.random()*5)]:col});const P=Array.from({length:N},R);
   const f=()=>{if(!c.isConnected){live.delete(c);return}x.clearRect(0,0,W,H);const cx=W/2,cy=H/2;P.forEach((q,i)=>{q.p+=.03;
    if(em){q.y+=q.v*.7;x.globalAlpha=.9;x.font=`${Math.round(W*.09)}px serif`;x.fillText(em[i%em.length],q.x,q.y);if(q.y>H+10){q.y=-10;q.x=Math.random()*W}return}
-   if(k==='ondas'){const r=((q.p*12+i*20)%(W*.6));x.strokeStyle=col;x.globalAlpha=Math.max(0,1-r/(W*.6))*.7;x.lineWidth=2;x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r,cy);x.lineTo(cx,cy+r);x.lineTo(cx-r,cy);x.closePath();x.stroke();return}
+   if(k==='ondas'){const r=((q.p*12+i*20)%(W*.6));x.strokeStyle=col;x.globalAlpha=Math.max(0,1-r/(W*.6))*.7;x.lineWidth=2;x.beginPath();if(c.dataset.rd)x.arc(cx,cy,r,0,7);else{x.moveTo(cx,cy-r);x.lineTo(cx+r,cy);x.lineTo(cx,cy+r);x.lineTo(cx-r,cy);x.closePath()}x.stroke();return}
    if(k==='orbes'||k==='vortice'){const a=q.p*(k==='vortice'?1.6:1)+i*1.05,rr=W*(k==='vortice'?.18+.2*((i/N+q.p*.05)%1):.42);x.fillStyle=col;x.globalAlpha=.85;x.beginPath();x.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,q.r*1.6,0,7);x.fill();return}
    if(k==='matrix'){q.y+=q.v*3;x.fillStyle=col;x.globalAlpha=.8;x.font=`${Math.round(W*.07)}px monospace`;x.fillText(String.fromCharCode(0x30a0+Math.floor(Math.random()*90)),q.x,q.y);if(q.y>H){q.y=0;q.x=Math.random()*W}return}
    if(k==='rayos'){if(Math.random()<.03){x.strokeStyle=col;x.globalAlpha=.9;x.lineWidth=1.5;x.beginPath();let px=Math.random()*W,py=0;x.moveTo(px,py);for(let s=0;s<6;s++){px+=(Math.random()-.5)*W*.2;py+=H/6;x.lineTo(px,py)}x.stroke()}return}
