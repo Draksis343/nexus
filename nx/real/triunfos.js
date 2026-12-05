@@ -6,12 +6,12 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
  const TRIM=T(()=>W.TRIM,{manual:['Lo entrega el admin','Admin']});
  const RARS=['Común','Rara','Épica','Legendaria','Mítica','Reliquia','Nexus'];
  const TYPES=['Permanente','Temporada','Legado','Secreto'];
- // imágenes propias de los sellos con sus colores reales (sin teñir)
- {const sv0=window.svgOf;window.svgOf=function(c,o){if(c&&c.mode==='img'&&c.img)c=Object.assign({},c,{tint:false});return sv0(c,o)}}
+ // imágenes propias: se tiñen con el color del sello salvo que el sello diga «colores originales» (marca #nt)
+ {const sv0=window.svgOf;window.svgOf=function(c,o){if(c&&c.mode==='img'&&/#nt$/.test(c.img||''))c=Object.assign({},c,{tint:false});return sv0(c,o)}}
  // ---- datos reales → formato de la pantalla ----
  function load(){const L=meRaw?T(()=>W.triOf(meRaw),[]):T(()=>(X.D.tri||[]).map(s=>({...s,t:(s.t||[]).map(t=>({...t,v:0,goal:Math.max(1,+t.goal||1),ok:false})),done:false})),[]);
   SEALS.length=0;L.forEach(s=>{const any=s.t.some(t=>t.ok),sec=s.type==='Secreto'||s.secret;
-   SEALS.push({id:s.id,n:s.n||'Sello',d:s.d||'',title:s.title||'',type:s.type==='Temporada'&&s.tn?s.tn:(s.type||'Permanente'),legacy:s.type==='Legado'||!!s.legacy,secret:sec,ic:s.ic||'estrella',img:s.img||'',raw:s,
+   SEALS.push({id:s.id,n:s.n||'Sello',d:s.d||'',title:s.title||'',type:s.type==='Temporada'&&s.tn?s.tn:(s.type||'Permanente'),legacy:s.type==='Legado'||!!s.legacy,secret:sec,ic:s.ic||'estrella',img:s.img?s.img+(s.tint===false?'#nt':''):'',raw:s,
     t:s.t.map(t=>[sec&&!any&&!t.ok?'???':(t.n||'Triunfo'),sec&&!any&&!t.ok?'Sigue jugando…':(t.d||(TRIM[t.m]||TRIM.manual)[0]),Math.min(t.v,t.goal),t.goal,t.src||(TRIM[t.m]||TRIM.manual)[1],t.ic||s.ic||'estrella'])})});
   EQT=T(()=>W.U&&W.U.titulo,null)||null}
  // ---- quitar el aviso de «próximamente» y cablear la pantalla ----
@@ -55,7 +55,8 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
    <label>Tipo<select data-f="type">${opt([['Permanente','Permanente · se gana una vez'],['Temporada','De temporada · luego queda como Legado'],['Legado','Legado · lo entregas tú'],['Secreto','Secreto · se revela al cumplir el primero']],s.type)}</select></label>
    <label>Rareza del título<select data-f="rar">${opt(RARS.map(r=>[r,r==='Reliquia'?'Anomalía':r]),s.rar||'Épica')}</select></label>
    ${s.type==='Temporada'?`<label class="nxw">Nombre de la temporada (se muestra en la etiqueta)<input data-f="tn" value="${E2(s.tn||X.D.season||'')}"></label>`:''}
-   <label class="nxw">Imagen propia del sello (opcional; si no, usa el icono)<input type="file" accept="image/*" id="trimg"><small style="text-transform:none;letter-spacing:0">${s.img?'Tiene imagen · <a href="#" id="trimgx" style="color:#ff9f8f">quitar</a>':'Sin imagen'}</small></label></div>
+   <label class="nxw">Imagen propia del sello (opcional; si no, usa el icono)<input type="file" accept="image/*" id="trimg"><small style="text-transform:none;letter-spacing:0">${s.img?'Tiene imagen · <a href="#" id="trimgx" style="color:#ff9f8f">quitar</a>':'Sin imagen'}</small></label>
+   <label class="nxw">Color de la imagen<select data-f="tint"><option value="1"${s.tint!==false?' selected':''}>Teñir con el color del sello (sube el símbolo en BLANCO con fondo transparente)</option><option value="0"${s.tint===false?' selected':''}>Dejar los colores originales de la imagen</option></select></label></div>
    <div class="nxsec">Icono del sello</div><div class="icg">${ICS.map(k=>`<button data-ic="${k}" class="${s.ic===k?'on':''}" title="${E2(IC[k].n||k)}">${tIcon(k,true)}</button>`).join('')}</div>
    <div class="nxsec">Triunfos del sello</div>
    ${s.t.map((t,i)=>`<div class="tr2" data-i="${i}"><div class="ic2" title="Cambiar icono" data-tic="${i}" style="cursor:pointer">${tIcon(t.ic||s.ic,true)}</div><input data-t="n" value="${E2(t.n)}" placeholder="Nombre del triunfo"><input data-t="d" class="hm" value="${E2(t.d)}" placeholder="Cómo se consigue"><select data-t="m" class="hm">${opt(Object.entries(TRIM).map(([k,v])=>[k,v[0]]),t.m||'manual')}</select><input data-t="goal" class="hm" type="number" min="1" value="${+t.goal||1}" title="Cuántos se necesitan" ${!t.m||t.m==='manual'?'disabled':''}><button class="nxtb r" data-tdel="${i}" title="Quitar">✕</button></div>`).join('')}
@@ -63,7 +64,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
    <p style="font-size:12px;color:#8a959c;margin:10px 0 0">Los triunfos con «Lo entrega el admin» se marcan desde «🎖 Entregar». Los demás se cumplen solos con lo que cada jugador hace en el sitio.</p>
    <div class="nxft"><button class="nxtb" data-tx="close">Cancelar</button><button class="nxtb y" data-tx="saveed">Guardar sello</button></div></div>`;ov.classList.add('on')}
  const IMG={};
- ov.addEventListener('input',e=>{if(!ED)return;const f=e.target.dataset.f,t=e.target.dataset.t;if(f){ED[f]=e.target.value;if(f==='type')drawEd()}if(t){const i=+e.target.closest('[data-i]').dataset.i;ED.t[i][t]=t==='goal'?Math.max(1,+e.target.value||1):e.target.value;if(t==='m'){if(!e.target.value||e.target.value==='manual')ED.t[i].goal=1;drawEd()}}});
+ ov.addEventListener('input',e=>{if(!ED)return;const f=e.target.dataset.f,t=e.target.dataset.t;if(f){ED[f]=f==='tint'?e.target.value!=='0':e.target.value;if(f==='type')drawEd()}if(t){const i=+e.target.closest('[data-i]').dataset.i;ED.t[i][t]=t==='goal'?Math.max(1,+e.target.value||1):e.target.value;if(t==='m'){if(!e.target.value||e.target.value==='manual')ED.t[i].goal=1;drawEd()}}});
  ov.addEventListener('change',e=>{if(e.target.id==='trimg'){const f=e.target.files[0];if(!f)return;if(f.size>1.5e6)return NXTOAST('La imagen pesa más de 1.5 MB.');const r=new FileReader();r.onload=()=>{IMG[ED.id]={b64:String(r.result).split(',')[1],ext:(f.name.split('.').pop()||'png').toLowerCase().replace(/[^a-z0-9]/g,'')};ED.img=r.result;drawEd()};r.readAsDataURL(f)}});
  let TIC=null;
  ov.addEventListener('click',async e=>{const b=e.target;
