@@ -19,7 +19,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,Wn=W.win;
  try{sessionStorage.removeItem('nx_alog')}catch(e){}
  // ---------- ocultar lo que todavía no existe en el sitio ----------
  const NO=new Set(['sinc','reglas','pago','misiones','misprog','hist','rota','creador','mc','equipos','premios']);
- for(let i=IT.length-1;i>=0;i--)if(NO.has(IT[i].id))IT.splice(i,1);{const k=IT.findIndex(x=>x.id==='cosm'),it={id:'sorpresa',cat:'economia',ic:'🎴',n:'Recompensas sorpresa',d:'Las recompensas de logros y eventos se ven como una holocarta de su rareza hasta que la descifren.',k:'sorpresa holocarta oculta recompensa spoiler',t:'list',v:''};IT.splice(k<0?IT.length:k+1,0,it);BY.sorpresa=it}
+ for(let i=IT.length-1;i>=0;i--)if(NO.has(IT[i].id))IT.splice(i,1);{const lt=BY.loot;if(lt){lt.n='Probar descifrado de holocarta';lt.d='Ve la animación de Holocartas como la ve un jugador (no gasta ni guarda nada).';lt.k='probar holocarta descifrar animacion nucleo'}}{const k=IT.findIndex(x=>x.id==='cosm'),it={id:'sorpresa',cat:'economia',ic:'🎴',n:'Recompensas sorpresa',d:'Las recompensas de logros y eventos se ven como una holocarta de su rareza hasta que la descifren.',k:'sorpresa holocarta oculta recompensa spoiler',t:'list',v:''};IT.splice(k<0?IT.length:k+1,0,it);BY.sorpresa=it}
  // ---------- estado real ----------
  const ev0=()=>(DD().events||[]).find(e=>e.cc)||(DD().events||[])[0];
  const tog=()=>{const D=DD();TOG.retoson=!D.retosOff;TOG.trnon=!!(D.trn&&D.trn.on);TOG.shopon=!!(D.shop&&D.shop.on);const e=ev0();TOG.evento=!!(e&&e.cc);TOG.musicaon=!!D.music};
@@ -125,11 +125,12 @@ NXD.then(X=>{if(!X)return;const W=X.W,Wn=W.win;
   if(d.mlib){if(d.pv){mStop();MPV=new Audio(d.mlib);MPV.play().catch(()=>{});return}mStop();const old=mGet(d.slot);mSet(d.slot,JSON.stringify({src:d.mlib,name:d.n,vol:old&&old.vol!=null?old.vol:1}));NXTOAST('Canción asignada. Publica para que la escuchen todos.')}});
  const oc2=window.close;window.close=function(){mStop();oc2()};
  // ---------- qué hace cada opción ----------
- const ACT={ajtemp:'settings',ronda:'nextround',trofeos:'trcfg',tarde:'sfix',cerrar:'closes',nuevoj:'newp',nuevod:'newc',nuevol:'newa',emus:'emuedit',nuevor:'newd',random:'randd',nuevot:'tnew',nuevoe:'evnew',push:'pushsend',cosm:'coscat',loot:'lootdemo',ra:'rasetup',arcade:'arcreset',fondo:'bgx',logo:'slogo',pie:'creditedit',evid:'evpend',publicar:'publish',deshacer:'undo',versiones:'vers',descargar:'dl',xp:'passcfg',rel:'shopcfg'};
+ const ACT={ajtemp:'settings',ronda:'nextround',trofeos:'trcfg',tarde:'sfix',cerrar:'closes',nuevoj:'newp',nuevod:'newc',nuevol:'newa',emus:'emuedit',nuevor:'newd',random:'randd',nuevot:'tnew',nuevoe:'evnew',push:'pushsend',cosm:'coscat',ra:'rasetup',arcade:'arcreset',fondo:'bgx',logo:'slogo',pie:'creditedit',evid:'evpend',publicar:'publish',deshacer:'undo',versiones:'vers',descargar:'dl',xp:'passcfg',rel:'shopcfg'};
  const LIS={musica:'musica',tema:'tema',tiempo:'tiempo',editj:'editj',cuentas:'cuentas',listad:'listad',predef:'predef',penal:'penal',calif:'calif',plazo:'plazo',obs:'torneos',nucleo:'nucleo',adviento:'adviento',noticias:'noticias',encuestas:'encuestas',videos:'videos',arts:'arts',pase:'pase',recos:'recos',registro:'registro'};
  const TGA={retoson:'retoson',trnon:'trnon',shopon:'shopon',evento:'evcc'};
  let OPEN=null;
  window.open=function(id){const x=BY[id];if(!x)return;RECENT=[id,...RECENT.filter(r=>r!==id)].slice(0,4);
+  if(id==='loot'){location.href='holocartas.html?demo=1';return}
   if(TGA[id]){const e=ev0();return run(TGA[id],id==='evento'&&e?{id:e.id}:{})}
   if(ACT[id]){if(id==='ronda'&&!confirm('¿Pasar a la siguiente ronda de retos?'))return;return run(ACT[id])}
   if(LIS[id]){OPEN=id;const c=CATS.find(k=>k[0]===x.cat);drawer(`${c[1]} ${c[2]}`,`${x.ic} ${esc(x.n)}`,esc(x.d),L[LIS[id]]());if(id==='tema'){THIMG=null;THP=null;thVis()}return}
