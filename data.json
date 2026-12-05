@@ -2023,22 +2023,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795452641173,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452643078,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452655558,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452658125,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
    "at": 1795452661023,
    "t": "Quitó un artículo de la tienda"
   },
@@ -3621,6 +3605,22 @@
   {
    "at": 1796455388852,
    "t": "Publicó cambios"
+  },
+  {
+   "at": 1796457456996,
+   "t": "Quitó un artículo de la tienda"
+  },
+  {
+   "at": 1796457463851,
+   "t": "Quitó un artículo de la tienda"
+  },
+  {
+   "at": 1796457466844,
+   "t": "Quitó un artículo de la tienda"
+  },
+  {
+   "at": 1796457797110,
+   "t": "Publicó cambios"
   }
  ],
  "events": [
@@ -4979,25 +4979,6 @@
     "feat": false
    },
    {
-    "id": "smwti2der4ay19",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2derh9w19",
-     "type": "marco",
-     "v": "laurel",
-     "name": "Marco Laurel de campeón",
-     "desc": "",
-     "rar": "Épica",
-     "a": "",
-     "c": ""
-    },
-    "price": 100,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
     "id": "smwti2der7a020",
     "at": 1794761307747,
     "rw": {
@@ -5380,26 +5361,6 @@
     "old": 0
    },
    {
-    "id": "smwti2der99u44",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2der4ps44",
-     "type": "marco",
-     "v": "reno",
-     "name": "Marco Astas de reno",
-     "desc": "",
-     "rar": "Épica",
-     "a": "",
-     "c": ""
-    },
-    "price": 60,
-    "sync": 0,
-    "stock": 0,
-    "until": 1798740000000,
-    "feat": false,
-    "old": 0
-   },
-   {
     "id": "smwti2der00s45",
     "at": 1794761307747,
     "rw": {
@@ -5478,25 +5439,6 @@
     "until": 1798740000000,
     "feat": false,
     "old": 0
-   },
-   {
-    "id": "smwti2derlq550",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2deru2d50",
-     "type": "marco",
-     "v": "ano2027",
-     "name": "Marco Año nuevo 2027",
-     "desc": "",
-     "rar": "Nexus",
-     "a": "",
-     "c": ""
-    },
-    "price": 180,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
    },
    {
     "id": "smwti2deror852",
