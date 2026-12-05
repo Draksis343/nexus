@@ -2023,14 +2023,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795452630962,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452633029,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
    "at": 1795452635110,
    "t": "Quitó un artículo de la tienda"
   },
@@ -3620,6 +3612,14 @@
   },
   {
    "at": 1796452813877,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796453028100,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796453032535,
    "t": "Publicó cambios"
   }
  ],
@@ -8693,7 +8693,7 @@
    "c": {
     "name": "Frio o caliente",
     "kind": "insignia",
-    "rar": "Épica",
+    "rar": "Legendaria",
     "shape": "sello",
     "pal": "oro",
     "pal2": "amatista",
