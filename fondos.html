@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
+<link rel="stylesheet" href="nx/cos.css?v=1796445887"><script src="nx/datos.js?v=1796445887"></script><script src="nx/logros.js?v=1796445887"></script><script src="nx/tema.js?v=1796445887"></script><script src="nx/cosr.js?v=1796445887"></script><script src="nx/trn.js?v=1796445887"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forja de fondos · NEXUS ARENA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Fira+Sans:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--amber:#ffc266;--cyan:#73dbe4;--line:#343c43;--muted:#8a959c}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#05070a;color:#eef0ec;font:14px 'Fira Sans',sans-serif;overflow:hidden}
+#pv{position:fixed;inset:0;z-index:0}
+.fp{position:fixed;left:16px;top:16px;bottom:16px;width:360px;z-index:5;display:flex;flex-direction:column;background:linear-gradient(180deg,#141a1ff2,#0b0d10f5);border:1px solid var(--line);backdrop-filter:blur(10px);transition:transform .3s}
+.fp.hide{transform:translateX(calc(-100% - 20px))}
+.fh{padding:16px 18px 10px;border-bottom:1px solid var(--line)}.fh small{font:800 9.5px 'Fira Sans',sans-serif;letter-spacing:.2em;color:var(--amber)}.fh h1{margin:2px 0 0;font:700 22px 'Chakra Petch',sans-serif;letter-spacing:.02em}
+.fb{flex:1;overflow:auto;padding:6px 14px 14px;scrollbar-width:thin}
+.sec{border-bottom:1px solid #ffffff10;padding:10px 0}.sec>h4{margin:0;display:flex;align-items:center;gap:8px;cursor:pointer;font:800 10.5px 'Fira Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#cfd6da;user-select:none}.sec>h4 .ar{margin-left:auto;color:var(--muted);transition:transform .2s}.sec.cl>h4 .ar{transform:rotate(-90deg)}.sec.cl>.bd{display:none}
+.sec>h4 .tg{width:30px;height:16px;border-radius:9px;background:#343c43;position:relative;flex:none;border:0;cursor:pointer;padding:0}.sec>h4 .tg::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#8a959c;transition:.2s}.sec>h4 .tg.on{background:#4fd6b855}.sec>h4 .tg.on::after{left:16px;background:#4fd6b8}
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:10px}.f{display:grid;gap:4px;font-size:11px;color:var(--muted)}.f.w{grid-column:1/-1}
+.f input[type=range]{width:100%;accent-color:var(--amber)}.f input[type=color]{width:100%;height:30px;border:1px solid var(--line);background:#0b0d10;padding:2px;cursor:pointer}
+.f input[type=text],.f select{width:100%;background:#0b0d10;border:1px solid var(--line);color:#eef0ec;padding:7px 9px;font:600 13px 'Fira Sans',sans-serif}
+.f .v{float:right;color:#cfd6da}
+.bt{border:1px solid var(--line);background:#14191d;color:#eef0ec;cursor:pointer;padding:8px 12px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}.bt:hover{border-color:#55616b}.bt.y{background:linear-gradient(90deg,#c9f4f5,var(--amber));color:#1a1306;border-color:transparent}.bt.r{color:#ff9f8f}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.lib{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}.lib .it{position:relative;height:62px;border:1px solid var(--line);overflow:hidden;cursor:pointer;background:#0b0d10}.lib .it.on{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}.lib .it .nxs{pointer-events:none}.lib .it span{position:absolute;left:0;right:0;bottom:0;padding:3px 6px;font:700 10.5px 'Fira Sans',sans-serif;background:linear-gradient(transparent,#000c);z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lib .it .x{position:absolute;top:3px;right:3px;z-index:3;width:20px;height:20px;border:0;background:#000a;color:#ff9f8f;cursor:pointer;font-size:11px;display:none}.lib .it:hover .x{display:block}.lib .it .use{position:absolute;top:3px;left:3px;z-index:3;font:800 8.5px 'Fira Sans',sans-serif;padding:2px 5px;background:var(--amber);color:#1a1306}
+.ff{padding:12px 14px;border-top:1px solid var(--line);display:grid;gap:8px}.ff .row .bt{flex:1}
+#fx{position:fixed;top:16px;right:16px;z-index:6;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:#0b0d10e6;color:#eef0ec;font-size:18px;cursor:pointer}#fx small{position:absolute;bottom:-16px;font:800 8.5px 'Fira Sans',sans-serif;letter-spacing:.14em;color:var(--muted)}#fx:hover{border-color:var(--amber);color:var(--amber)}
+#fh{position:fixed;top:16px;right:72px;z-index:6;height:44px;padding:0 14px;border:1px solid var(--line);background:#0b0d10e6;color:#eef0ec;cursor:pointer;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.tip{position:fixed;right:16px;bottom:16px;z-index:6;max-width:320px;padding:10px 12px;background:#0b0d10d9;border:1px solid var(--line);font-size:12px;color:#cfd6da}
+@media(max-width:700px){.fp{left:0;right:0;top:auto;bottom:0;width:auto;height:62vh}.fp.hide{transform:translateY(calc(100% - 46px))}.tip{display:none}#fh{right:68px}}
+</style></head><body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
+<div id="pv"></div>
+<aside class="fp" id="fp"><div class="fh"><small>Panel de admin · Herramientas</small><h1>Forja de fondos</h1></div><div class="fb" id="fb"></div>
+ <div class="ff"><div class="row"><button class="bt" id="bsave">💾 Guardar</button><button class="bt y" id="buse">✓ Usar en el sitio</button></div><button class="bt" id="bpub">☁ Publicar</button></div></aside>
+<button id="fh">Ocultar panel</button><button id="fx" title="Salir (Esc)">✕<small>ESC</small></button>
+<div class="tip">Mueve el cursor: las capas se mueven a distinta profundidad. Lo que ves aquí es exactamente como se verá de fondo en el sitio.</div>
+<script src="nx/escena.js"></script>
+<script>
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+let R=NXSCENE.def(),CUR=null,IMG=null,OPEN={gen:1,cie:1};
+const SILK=Object.entries(NXSCENE.SIL);
+const SEC=[
+ ['gen','⚙ General',null,[['name','text','Nombre',1],['sp','range','Velocidad',0,.2,3,.1],['par','range','Movimiento con el cursor',0,0,2,.1],['vig','range','Viñeta (bordes oscuros)',1,0,1,.05]]],
+ ['cie','🌌 Cielo',null,[['sky.c1','color','Arriba'],['sky.c2','color','Centro'],['sky.c3','color','Abajo'],['sky.ang','range','Ángulo',0,0,360,1]]],
+ ['est','✦ Estrellas','stars.on',[['stars.c','color','Color'],['stars.n','range','Cantidad',0,0,400,5]]],
+ ['aur','〰 Aurora','aur.on',[['aur.c1','color','Color 1'],['aur.c2','color','Color 2'],['aur.op','range','Intensidad',1,0,1,.05]]],
+ ['glo','☀ Resplandor','glow.on',[['glow.c','color','Color'],['glow.op','range','Intensidad',0,0,1,.05],['glow.x','range','Horizontal',0,0,100,1],['glow.y','range','Vertical',0,0,120,1],['glow.s','range','Tamaño',1,10,120,1]]],
+ ['ray','▤ Rayos de luz','rays.on',[['rays.c','color','Color'],['rays.op','range','Intensidad',0,0,.3,.01]]],
+ ['swp','⟋ Barrido brillante','sweep.on',[['sweep.c','color','Color'],['sweep.op','range','Intensidad',0,0,.3,.01]]],
+ ['rin','◇ Portal (anillos)','ring.on',[['ring.c','color','Color 1'],['ring.c2','color','Color 2'],['ring.x','range','Horizontal',0,0,100,1],['ring.y','range','Vertical',0,0,100,1],['ring.s','range','Tamaño',1,8,80,1]]],
+ ...[0,1,2].map(i=>['s'+i,['⛰ Siluetas (atrás)','⛰ Siluetas (en medio)','⛰ Siluetas (al frente)'][i],'sil.'+i+'.on',[['sil.'+i+'.k','select','Forma',0,SILK],['sil.'+i+'.c','color','Color'],['sil.'+i+'.y','range','Altura',0,5,100,1],['sil.'+i+'.op','range','Opacidad',0,0,1,.05],['sil.'+i+'.seed','seed','Variación',1]]]),
+ ['fog','☁ Niebla','fog.on',[['fog.c','color','Color'],['fog.op','range','Intensidad',0,0,.3,.01]]],
+ ['img','🖼 Imagen propia',null,[['img.file','file','Imagen (se sube al guardar)',1],['img.op','range','Opacidad',0,0,1,.05],['img.blend','select','Mezcla',0,[['normal','Normal'],['screen','Aclarar'],['overlay','Superponer'],['multiply','Oscurecer'],['soft-light','Luz suave']]]]]];
+const get=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],R);
+const set=(p,v)=>{const ks=p.split('.'),l=ks.pop();let o=R;ks.forEach(k=>{if(o[k]==null)o[k]=/^\d+$/.test(k)?{}:{};o=o[k]});o[l]=v};
+function field([p,t,lab,w,a,b,c]){const v=get(p),cl='f'+(w?' w':'');
+ if(t==='text')return`<label class="${cl}">${lab}<input type="text" data-p="${p}" value="${E(v)}"></label>`;
+ if(t==='color')return`<label class="${cl}">${lab}<input type="color" data-p="${p}" value="${E(v)}"></label>`;
+ if(t==='range')return`<label class="${cl}">${lab} <b class="v">${v}</b><input type="range" data-p="${p}" min="${a}" max="${b}" step="${c}" value="${v}"></label>`;
+ if(t==='select')return`<label class="${cl}">${lab}<select data-p="${p}">${a.map(([k,n])=>`<option value="${k}"${String(v)===String(k)?' selected':''}>${n}</option>`).join('')}</select></label>`;
+ if(t==='seed')return`<div class="${cl}">${lab}<button class="bt" data-seed="${p}">🎲 Otra forma</button></div>`;
+ if(t==='file')return`<label class="${cl}">${lab}<input type="file" accept="image/*" id="fimg"><span style="font-size:11px">${R.img&&R.img.src?(IMG?'Lista para subir':E(R.img.src)):'Ninguna'}${R.img&&R.img.src?' · <a href="#" id="imgx" style="color:#ff9f8f">quitar</a>':''}</span></label>`;return''}
+function lib(){const L=(window.X0&&X0.D.bgs)||[],use=((X0&&X0.D.theme2||{}).bg||{});
+ return`<div class="row" style="margin-top:6px"><select id="pre" class="bt" style="flex:1;text-transform:none;letter-spacing:0"><option value="">Plantillas…</option>${Object.keys(NXSCENE.presets).map(k=>`<option>${E(k)}</option>`).join('')}</select><button class="bt" id="rnd">🎲 Sorpresa</button><button class="bt" id="new">＋ Nuevo</button></div>
+ <div class="lib">${L.map(b=>`<div class="it${CUR===b.id?' on':''}" data-id="${E(b.id)}">${NXSCENE.html(Object.assign({},b.r,{par:0}))}<span>${E(b.name||b.r.name||'Fondo')}</span>${use.m==='forja'&&use.id===b.id?'<i class="use">EN USO</i>':''}<button class="x" data-del="${E(b.id)}" title="Borrar">✕</button></div>`).join('')||'<p style="grid-column:1/-1;font-size:12px;color:var(--muted);margin:4px 0">Aún no guardas fondos. Arma uno y pulsa Guardar.</p>'}</div>`}
+function draw(){const fb=$('fb'),sc=fb.scrollTop;fb.innerHTML=`<div class="sec"><h4>📚 Mis fondos</h4>${lib()}</div>`+SEC.map(([id,n,tg,F])=>`<div class="sec${OPEN[id]?'':' cl'}" data-s="${id}"><h4>${n}${tg?`<button class="tg${get(tg)?' on':''}" data-tg="${tg}" title="Mostrar u ocultar"></button>`:''}<span class="ar">▾</span></h4><div class="bd">${F.map(field).join('')}</div></div>`).join('');fb.scrollTop=sc}
+let tm=0;const prev=()=>{clearTimeout(tm);tm=setTimeout(()=>NXSCENE.render($('pv'),R),40)};
+document.addEventListener('input',e=>{const p=e.target.dataset.p;if(!p)return;let v=e.target.value;if(e.target.type==='range'){v=+v;const b=e.target.parentNode.querySelector('.v');if(b)b.textContent=v}set(p,v);prev()});
+document.addEventListener('change',e=>{if(e.target.id==='pre'&&e.target.value){R=NXSCENE.full(NXSCENE.presets[e.target.value]);R.name=e.target.value;CUR=null;IMG=null;draw();prev()}
+ if(e.target.id==='fimg'){const f=e.target.files[0];if(!f)return;if(f.size>3e6)return NXTOAST('La imagen pesa más de 3 MB.');const r=new FileReader();r.onload=()=>{IMG={b64:String(r.result).split(',')[1],ext:(f.name.split('.').pop()||'jpg').toLowerCase()};set('img.src',r.result);draw();prev()};r.readAsDataURL(f)}});
+document.addEventListener('click',e=>{const t=e.target;
+ const tg=t.closest('[data-tg]');if(tg){e.stopPropagation();set(tg.dataset.tg,get(tg.dataset.tg)?0:1);tg.classList.toggle('on');prev();return}
+ const h=t.closest('.sec>h4');if(h&&h.parentNode.dataset.s){const s=h.parentNode.dataset.s;OPEN[s]=!OPEN[s];h.parentNode.classList.toggle('cl');return}
+ const sd=t.closest('[data-seed]');if(sd){set(sd.dataset.seed,Math.floor(Math.random()*9999));prev();return}
+ if(t.id==='imgx'){e.preventDefault();set('img.src','');IMG=null;draw();prev();return}
+ if(t.id==='rnd'){R=NXSCENE.full(NXSCENE.random());CUR=null;IMG=null;draw();prev();return}
+ if(t.id==='new'){R=NXSCENE.def();CUR=null;IMG=null;draw();prev();return}
+ const dl=t.closest('[data-del]');if(dl){e.stopPropagation();if(!confirm('¿Borrar este fondo de tu biblioteca?'))return;edit(`D.bgs=(D.bgs||[]).filter(b=>b.id!==${JSON.stringify(dl.dataset.del)})`,'Borró un fondo de la forja');if(CUR===dl.dataset.del)CUR=null;draw();return}
+ const it=t.closest('.lib .it');if(it){const b=((X0.D.bgs)||[]).find(x=>x.id===it.dataset.id);if(b){R=NXSCENE.full(b.r);CUR=b.id;IMG=null;draw();prev()}return}});
+$('fh').onclick=()=>{const h=$('fp').classList.toggle('hide');$('fh').textContent=h?'Mostrar panel':'Ocultar panel'};
+const salir=()=>{location.href='admin.html'};$('fx').onclick=salir;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){e.preventDefault();salir()}},true);
+let X0=null;const edit=(code,msg)=>{try{X0.W.win.NXG(`(()=>{pre=JSON.stringify(D);${code};pend=${JSON.stringify(msg)};touch()})()`)}catch(e){NXTOAST('No se pudo guardar.')}};
+async function guardar(){if(!X0)return null;const id=CUR||('bg'+Date.now().toString(36));
+ if(IMG&&IMG.b64){try{NXTOAST('Subiendo imagen…');const path='img/fondos/'+id+'.'+(IMG.ext.replace(/[^a-z0-9]/g,'')||'jpg');await X0.W.repoPut(path,IMG.b64,'Imagen de fondo de la forja');set('img.src',path);IMG=null}catch(e){NXTOAST('No se pudo subir la imagen. Revisa tu sesión de admin.');return null}}
+ const r=JSON.parse(JSON.stringify(R));if(/^data:/.test((r.img||{}).src||''))r.img.src='';const o={id,name:R.name||'Fondo',r};
+ edit(`D.bgs=(D.bgs||[]).filter(b=>b.id!==${JSON.stringify(id)}).concat([${JSON.stringify(o).replace(/</g,'\\u003c')}]);if(D.theme2&&D.theme2.bg&&D.theme2.bg.m==='forja'&&D.theme2.bg.id===${JSON.stringify(id)})D.theme2.bg.r=${JSON.stringify(r).replace(/</g,'\\u003c')}`,'Guardó el fondo «'+o.name+'»');CUR=id;return o}
+$('bsave').onclick=async()=>{const o=await guardar();if(o){draw();NXTOAST('Guardado en tu biblioteca. Publica para que lo vean todos.')}};
+$('buse').onclick=async()=>{const o=await guardar();if(!o)return;edit(`D.theme2=Object.assign({p:'nexus'},D.theme2||{},{bg:{m:'forja',id:${JSON.stringify(o.id)},r:${JSON.stringify(o.r).replace(/</g,'\\u003c')}}})`,'Puso el fondo «'+o.name+'» en el sitio');draw();NXTOAST('Listo: este es el fondo del sitio. Publica para que lo vean todos.')};
+$('bpub').onclick=()=>NXACT('publish');
+NXD.then(X=>{X0=X;if(!X||!X.W||!(()=>{try{return X.W.A}catch(e){return null}})()){document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#0b0d10f2;color:#cfd6da;font:600 15px Fira Sans,sans-serif;text-align:center">La forja de fondos es solo para el admin.<br><br><a href="admin.html" style="color:#ffc266">Ir al panel de admin</a></div>');return}
+ const u=((X.D.theme2||{}).bg||{});if(u.m==='forja'&&u.r){R=NXSCENE.full(u.r);CUR=u.id||null}draw();prev()});
+draw();prev();
+</script>
+<script>
+// Navegación entre pantallas del sitio
+(()=>{const here=location.pathname.split('/').pop()||'inicio.html';
+ const N=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+ const MAP=[['pase de temporada','pase.html'],['desafios','desafios.html'],['retos','retos.html'],['torneos','torneos.html'],['rankings','rankings.html'],['videos','videos.html'],['jugadores','players.html'],['players','players.html'],['triunfos','triunfos.html'],['recomendaciones','recomendaciones.html'],['eventos','eventos.html'],['ver evento','eventos.html'],['guia','guia.html'],['tienda','tienda.html'],['pase','pase.html'],['holocartas','holocartas.html'],['linea de tiempo','linea-tiempo.html'],['inicio','inicio.html'],['sitio','inicio.html'],['panel','admin.html'],['ajustes','#ajustes']];
+ const dest=t=>{t=N(t);for(const[k,u]of MAP)if(t===k||t.endsWith(' '+k)||t.startsWith(k+' '))return u;return null};
+ const go=u=>{if(!u||u===here)return false;if(u==='#ajustes'){try{NXACT('accedit')}catch(_){}return true}try{SND.open()}catch(_){}setTimeout(()=>location.href=u,140);return true};
+ document.addEventListener('click',e=>{let el,u=null;
+  if(e.target.closest('nav.dock [data-u],#nxmore'))return;if(el=e.target.closest('.mi,.mt,.db,.sub button,.live')){if(el.classList.contains('db')&&N(el.textContent)==='mas'&&here==='inicio.html')return;u=N(el.textContent)==='mas'?'inicio.html':dest(el.textContent)}
+  else if(el=e.target.closest('button.back')){u=dest(el.textContent)||'inicio.html'}
+  else if(el=e.target.closest('[data-rn]')){u=el.dataset.rn==='Panel'?'admin.html':null}
+  if(u&&go(u)){e.preventDefault();e.stopPropagation()}},true);
+ // ---- barra inferior del celular: igual en todas las pantallas y con destinos fijos ----
+ const SEC=[['inicio.html','⌂','Inicio'],['retos.html','⚔️','Retos'],['torneos.html','🏟️','Torneos'],['eventos.html','🎉','Eventos'],['players.html?p=me','🪪','Mi perfil'],['players.html','👥','Players'],['tienda.html','🛒','Tienda'],['holocartas.html','🎴','Holocartas'],['videos.html','🎬','Videos'],['triunfos.html','🛡️','Triunfos'],['linea-tiempo.html','🕒','Línea de tiempo'],['guia.html','📖','Guía'],['recomendaciones.html','⭐','Recomendaciones'],['#ajustes','⚙','Ajustes de cuenta']];
+ const MAIN=['inicio.html','rankings.html','desafios.html','pase.html'];
+ const dockFix=()=>{const d=document.querySelector('nav.dock');if(!d||d.dataset.nx)return;d.dataset.nx=1;const cur=here,isMain=MAIN.includes(cur);
+  d.innerHTML=`<button class="db${cur==='inicio.html'?' on':''}" data-u="inicio.html"><i>⌂</i>Inicio</button><button class="db${cur==='rankings.html'?' on':''}" data-u="rankings.html"><i>🏆</i>Rankings</button><button class="db main${cur==='desafios.html'?' on':''}" data-u="desafios.html"><div class="gemb"></div><span>Desafíos</span></button><button class="db${cur==='pase.html'?' on':''}" data-u="pase.html"><i>🎟️</i>Pase</button><button class="db${isMain?'':' on'}" data-u="#mas"><i>☰</i>Más</button>`;
+  d.style.zIndex='40';const om=document.getElementById('more');if(om)om.style.display='none';
+  const st=document.createElement('style');st.textContent=`#nxmore{position:fixed;inset:0;z-index:2147480000;display:none}#nxmore.on{display:block}#nxmore .bk{position:absolute;inset:0;background:#000a;backdrop-filter:blur(3px)}
+  #nxmore .sh{position:absolute;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;padding:16px 14px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#141a1ffa,#0b0d10fd);border-top:1px solid #ffc26666;box-shadow:0 -20px 50px #000c;animation:nxmu .22s ease-out}
+  @keyframes nxmu{from{transform:translateY(30px);opacity:0}}#nxmore h4{margin:0 0 12px;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.2em;color:#ffc266;text-transform:uppercase;display:flex;justify-content:space-between}#nxmore h4 button{background:none;border:0;color:#cfd6da;font-size:18px;cursor:pointer}
+  #nxmore .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#nxmore .g button{display:grid;justify-items:center;gap:6px;padding:12px 4px;background:#ffffff08;border:1px solid #ffffff14;color:#e9edef;font:700 11.5px 'Fira Sans',sans-serif;cursor:pointer}
+  #nxmore .g button i{font-style:normal;font-size:20px}#nxmore .g button.on{border-color:#73dbe4aa;color:#73dbe4;background:#73dbe412}`;document.head.appendChild(st);
+  const m=document.createElement('div');m.id='nxmore';const curF=location.pathname.split('/').pop()+location.search;
+  m.innerHTML=`<div class="bk"></div><div class="sh"><h4>Más secciones <button aria-label="Cerrar">✕</button></h4><div class="g">${SEC.map(([u,i,n])=>`<button data-u="${u}" class="${u===curF||(u===cur&&!/\?/.test(curF))?'on':''}"><i>${i}</i>${n}</button>`).join('')}</div></div>`;document.body.appendChild(m)};
+ const subFix=()=>{const sb=document.querySelector('.sub');if(!sb||/Holocartas/.test(sb.textContent))return;const b0=sb.querySelector('button');if(!b0)return;const b=b0.cloneNode(true);b.textContent='🎴 Holocartas';sb.appendChild(b)};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{dockFix();subFix()});else{dockFix();subFix()}
+ const spk=on=>{try{const e=parent.document.getElementById('nxsnd');if(e)e.style.visibility=on?'hidden':''}catch(_){}};
+ const goU=u=>{const m=document.getElementById('nxmore');if(u==='#mas'){if(m){m.classList.toggle('on');spk(m.classList.contains('on'));try{SND.open()}catch(_){}}return}
+  if(m)m.classList.remove('on');spk(false);if(u==='#ajustes'){try{NXACT('accedit')}catch(_){}return}
+  const curF=location.pathname.split('/').pop()+location.search;if(u===curF||(u===here&&!location.search))return;try{SND.open()}catch(_){}location.href=u};
+ document.addEventListener('click',e=>{const b=e.target.closest('nav.dock [data-u],#nxmore [data-u]');if(b){e.preventDefault();e.stopImmediatePropagation();goU(b.dataset.u);return}
+  if(e.target.closest('#nxmore .bk,#nxmore h4 button')){e.preventDefault();e.stopImmediatePropagation();document.getElementById('nxmore').classList.remove('on');spk(false)}},true);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&here!=='inicio.html'&&here!=='login.html'&&!document.querySelector('.on.ov,.modal.on,[class*="pop"].on')&&!e.defaultPrevented){}});
+})();
+</script>
+</body></html>

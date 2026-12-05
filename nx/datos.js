@@ -11,7 +11,7 @@
  const RARC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#d9b95b','Nexus':'#d9b95b','Reliquia':'#ff5c8a','Anomalía':'#ff5c8a','Atemporal':'#4fd6b8','Mítica':'#ff6b4a'};
  const strip=h=>{const d=document.createElement('div');d.innerHTML=String(h||'').replace(/<(br|\/p|\/li|\/div|\/h\d)[^>]*>/gi,' $&');return(d.textContent||'').replace(/\s+/g,' ').trim()};
  const url=u=>!u?'':/^(data:|https?:|blob:)/.test(u)?u:String(u).replace(/^\.?\//,'');
- const here=location.pathname.split('/').pop()||'inicio.html',LOGIN=here==='login.html',ADMP=here==='admin.html'||here==='forja.html';
+ const here=location.pathname.split('/').pop()||'inicio.html',LOGIN=here==='login.html',ADMP=['admin.html','forja.html','fondos.html'].includes(here);
  const tok=()=>{try{return localStorage.getItem('nx_tok')||''}catch(e){return''}};
  const SH=(()=>{try{return parent!==window&&parent.NXSHELL?parent.NXSHELL:null}catch(e){return null}})();
  // las secciones viven dentro del contenedor (index.html): si se abren solas, se mandan ahí

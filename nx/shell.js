@@ -43,7 +43,7 @@
  pg.addEventListener('load',()=>{let w=null,path='';try{w=pg.contentWindow;path=w.location.pathname.split('/').pop()+w.location.search}catch(e){}
   if(path){history.replaceState(null,'','#/'+path);try{document.title=w.document.title||'NEXUS ARENA'}catch(e){}}
   const pgn=path.split('?')[0];M.page=pgn;document.body.dataset.pg=pgn.replace('.html','');
-  if(!['login.html','admin.html','forja.html'].includes(pgn))ready.then(()=>play(pick(pgn)));else if(pgn==='login.html')play(null);
+  if(!['login.html','admin.html','forja.html','fondos.html'].includes(pgn))ready.then(()=>play(pick(pgn)));else if(pgn==='login.html')play(null);
   tl.hidden=pgn!=='inicio.html'});
  // ---- API para las secciones ----
  window.NXSHELL={ready,V,
