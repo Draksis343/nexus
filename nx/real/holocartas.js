@@ -1,6 +1,6 @@
 // Holocartas reales: las recompensas cifradas de tu cuenta (eventos y logros) se descifran aquí.
 NXD.then(X=>{if(!X)return;const W=X.W,raw=X.me.raw;
- const IC={marco:'🖼️',fondo:'🌌',efecto:'✨',emblema:'🔰',color:'🎨',borde:'⭕',avatar:'🤖',reliquias:'💎',titulo:'🏷️',trofeo:'🏆',insignia:'🎖️'},TN={marco:'Marco de perfil',fondo:'Fondo de tarjeta',efecto:'Efecto de perfil',emblema:'Emblema',color:'Color de nombre',borde:'Marco de perfil',avatar:'Pieza de robot',reliquias:'Reliquias',titulo:'Título',trofeo:'Trofeo',insignia:'Insignia'};
+ const IC={marco:'🖼️',fondo:'🌌',efecto:'✨',emblema:'🔰',color:'🎨',borde:'⭕',avatar:'🤖',reliquias:'💎',titulo:'🏷️',trofeo:'🏆',insignia:'🎖️'},TN={booster:'Booster',objeto:'Objeto',marco:'Marco de perfil',fondo:'Fondo de tarjeta',efecto:'Efecto de perfil',emblema:'Emblema',color:'Color de nombre',borde:'Marco de perfil',avatar:'Pieza de robot',reliquias:'Reliquias',titulo:'Título',trofeo:'Trofeo',insignia:'Insignia'};
  const RMAP=r=>({'Común':'Común','Rara':'Rara','Épica':'Épica','Legendaria':'Nexus','Nexus':'Nexus','Reliquia':'Nexus','Anomalía':'Nexus','Mítica':'Nexus'}[r]||'Rara');
  let Q=[];try{Q=W.sealedOf(raw)}catch(e){}
  const DEMO=/[?&]demo=1/.test(location.search);

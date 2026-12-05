@@ -17,13 +17,13 @@ const libFeat=()=>(libCfg().games||[]).filter(g=>g&&g.ft&&!g.off);
 // semana que empieza el lunes 00:00 (hora local)
 function libWeek(t){const d=new Date(+t);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
 let LIBC=null,LIBK='';
-function libCache(){const LS=libStart(),k=LIBR.length+'|'+LIBGM.length+'|'+LS+'|'+libCap()+'|'+(D.season||'')+'|'+libFeat().map(g=>g.id+':'+(+g.since||0)+':'+(g.L||[]).length).join();if(LIBC&&LIBK===k)return LIBC;LIBK=k;
+function libCache(){const LS=libStart(),k=(typeof PASSC!=='undefined'?PASSC.length:0)+'|'+LIBR.length+'|'+LIBGM.length+'|'+LS+'|'+libCap()+'|'+(D.season||'')+'|'+libFeat().map(g=>g.id+':'+(+g.since||0)+':'+(g.L||[]).length).join();if(LIBC&&LIBK===k)return LIBC;LIBK=k;
  const F={};libFeat().forEach(g=>{F[+g.id]=g});const M={};LIBGM.forEach(g=>{M[+g.id]=g});
  const feed=[],got={},wk={},cap=libCap();
  const R=LIBR.filter(r=>LS&&r[3]*1000>=LS).slice().sort((x,y)=>x[3]-y[3]),seen={};
  R.forEach(r=>{const [p,a,g,ts,t,pt,n]=r,at=ts*1000,key=p+'|'+a;if(seen[key])return;seen[key]=1;
   const f=F[g]&&at>=(+F[g].since||0),base=LIBT[Math.max(0,Math.min(3,+t||0))][2],full=base*(f?2:1);let pl=full;
-  if(!f){const w=p+'|'+libWeek(at),u=wk[w]||0;pl=Math.max(0,Math.min(full,cap-u));wk[w]=u+pl}
+  if(!f&&!(typeof bstOn==='function'&&bstOn(p,'tope',at))){const w=p+'|'+libWeek(at),u=wk[w]||0;pl=Math.max(0,Math.min(full,cap-u));wk[w]=u+pl}
   (got[p+'|'+g]=got[p+'|'+g]||{})[a]={at,pt:+pt||0,t:+t||0,n};
   const gt=(M[g]||F[g]||{}).t||'Juego';
   feed.push({p,at,s:D.season,pl,g,a,t:'Biblioteca · '+gt+' · «'+n+'»',bt:LIBT[+t||0][0]+(f?' · ★ ×2':''),lib:1,cut:pl<full,tr:+t||0,f:!!f})});

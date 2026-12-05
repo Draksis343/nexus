@@ -61,8 +61,11 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,now=Date.now();
  // PL reales de cada logro del desafío
  const og2=window.openGame;window.openGame=function(id,f){og2(id,f);const g=LIB[id];if(!g.real)return;$('det').querySelectorAll('.ach').forEach((el,i)=>{const a=g.ach[i];if(!a)return;const v=el.querySelector('.v');if(v)v.innerHTML=a.pl?`<b>+${a.pl} PL</b><small>Logro del desafío</small>`:'<small>Objetivo</small>'})};
  // racha y sincronías reales del jugador
- const sy=document.querySelector('.sync');if(sy){const st=X.me.streak||0,syn=X.me.sync||0;sy.querySelector('.r b').innerHTML=`🔥 ${st} <em>${st===1?'semana':'semanas'}</em>`;sy.querySelector('.sc b').textContent=syn;
-  sy.querySelectorAll('.streak i').forEach((e,i)=>{if(i<6)e.classList.toggle('on',i<st)});sy.querySelectorAll('.sylv .sl').forEach((e,i)=>e.classList.toggle('on',i<syn))}
+ const sy=document.querySelector('.sync');if(sy){const R=X.W.dStreak?X.W.dStreak(X.me.raw):{cur:0,best:0,ms:[],free:0,today:false},st=R.cur,cyc=st?((st-1)%7)+1:0,lv=[7,14,30];
+  sy.querySelector('.r span').textContent='Racha diaria';sy.querySelector('.r b').innerHTML=`🔥 ${st} <em>${st===1?'día':'días'}</em>`;
+  sy.querySelectorAll('.streak i').forEach((e,i)=>{e.classList.toggle('on',i<cyc)});
+  const pp=sy.querySelector('p');if(pp)pp.innerHTML=`Consigue al menos un logro al día (Biblioteca de RetroAchievements o logros del sitio). Al día <b>7</b> ganas <b style="color:var(--amber)">+10 PL</b>, al <b>14</b> <b style="color:var(--amber)">+15 PL</b> y al <b>30</b> <b style="color:var(--amber)">+30 PL</b>.${st&&!R.today?' <b style="color:#ff9f8f">Hoy aún no consigues ninguno.</b>':''}${R.free?` <span style="color:#73dbe4">🧊 ${R.free} protector${R.free===1?'':'es'} de racha.</span>`:''}`;
+  sy.querySelectorAll('.sylv .sl').forEach((e,i)=>e.classList.toggle('on',st>=lv[i]));const sc=sy.querySelector('.sc');if(sc)sc.innerHTML=`<b>${R.ms.length}</b><small>Premios de<br>racha</small>`}
  drawFeat();drawLib()});
 // ===== sitio real: participar, evidencias, logros y emuladores =====
 NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me;
