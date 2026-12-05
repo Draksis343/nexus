@@ -2023,14 +2023,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795452507749,
-   "t": "Agregó el catálogo completo a la tienda"
-  },
-  {
-   "at": 1795452562066,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
    "at": 1795452567385,
    "t": "Quitó un artículo de la tienda"
   },
@@ -3620,6 +3612,14 @@
   },
   {
    "at": 1796447219331,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796452584062,
+   "t": "Guardó el sello «Frio o caliente»"
+  },
+  {
+   "at": 1796452614246,
    "t": "Publicó cambios"
   }
  ],
@@ -8560,6 +8560,68 @@
     }
    ],
    "legacy": true,
+   "secret": false
+  },
+  {
+   "id": "smxa1742t",
+   "n": "Frio o caliente",
+   "d": "Completa actividades de la temporada: ¿Invierno o infierno?",
+   "title": "Llama invernal",
+   "rar": "Nexus",
+   "type": "Permanente",
+   "ic": "estrella",
+   "t": [
+    {
+     "id": "tmxa1742t",
+     "n": "Un 4to puesto no le hace daño a nadie",
+     "d": "Consíguelas en desafíos o retos",
+     "ic": "estrella",
+     "m": "medallas",
+     "goal": 4
+    },
+    {
+     "id": "tmxa1dcms1",
+     "n": "¿Como?, ¿No es el primero?",
+     "d": "Consíguelas en desafíos o retos",
+     "ic": "estrella",
+     "m": "oros",
+     "goal": 2
+    },
+    {
+     "id": "tmxa1eead2",
+     "n": "Desafiante",
+     "d": "Participa en los desafíos destacados",
+     "ic": "estrella",
+     "m": "desafios",
+     "goal": 2
+    },
+    {
+     "id": "tmxa1f1xh3",
+     "n": "Retro gamer",
+     "d": "Juega cualquier juego de la biblioteca de RetroAchievements",
+     "ic": "estrella",
+     "m": "ra_total",
+     "goal": 10
+    },
+    {
+     "id": "tmxa1fwv64",
+     "n": "Por la liga",
+     "d": "Haz desafíos, juega cualquier juego de la biblioteca o haz retos",
+     "ic": "estrella",
+     "m": "pl",
+     "goal": 300
+    },
+    {
+     "id": "tmxa1gxmr5",
+     "n": "Este si es el primero",
+     "d": "Consíguela en desafíos o retos",
+     "ic": "estrella",
+     "m": "platinos",
+     "goal": 1
+    }
+   ],
+   "tint": false,
+   "legacy": false,
    "secret": false
   }
  ],
