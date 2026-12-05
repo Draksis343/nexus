@@ -103,3 +103,32 @@ NXD.then(X=>{if(!X)return;const W=X.W;
  {const qs=new URLSearchParams(location.search).get('sty');if(qs&&X.me&&cur===X.me.id)setTimeout(()=>{try{sty(qs)}catch(e){}},300)}
  document.addEventListener('click',e=>{const b=e.target.closest('.sc[data-k]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();sty(b.dataset.k==='borde'?'marco':b.dataset.k)},true);
 });
+// ===== RetroAchievements en el perfil: lo que está jugando y su avance (Biblioteca) =====
+NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d:v}catch(e){return d}};
+ const LT=T(()=>W.LIBT,[['Común','#a3adb5',1],['Rara','#5aa9ff',2],['Épica','#b57bff',4],['Legendaria','#ffc266',8]]);
+ const ago2=t=>{const m=(Date.now()-t)/6e4;return m<60?'hace '+Math.max(1,Math.round(m))+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d'};
+ const E=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+ // juegos del jugador, el más reciente primero (si retoma uno viejo, vuelve arriba)
+ const games=pid=>{const C=T(()=>W.libCache(),null);if(!C)return[];const M={};T(()=>W.LIBGM,[]).forEach(g=>{M[g.id]=g});T(()=>W.libFeat(),[]).forEach(g=>{M[g.id]=Object.assign({},M[g.id]||{id:g.id,t:g.t,cn:g.cn,na:(g.L||[]).length},{ft:1})});
+  return Object.keys(C.got).filter(k=>k.startsWith(pid+'|')).map(k=>{const gid=+k.split('|')[1],got=C.got[k],L=Object.entries(got).map(([a,v])=>({a:+a,...v})).sort((x,y)=>y.at-x.at),g=M[gid]||{id:gid,t:'Juego '+gid,cn:'',na:0};
+   return{g,L,n:L.length,na:+g.na||0,last:L[0]?L[0].at:0,pl:C.feed.filter(x=>x.p===pid&&x.g===gid).reduce((s,x)=>s+x.pl,0)}}).sort((a,b)=>b.last-a.last)};
+ const card=(x,big)=>{const pc=x.na?Math.min(100,100*x.n/x.na):0;return`<div class="nxra${big?' nxbig':''}"><div class="h"><span class="cn">${E(x.g.cn||'RetroAchievements')}${x.g.ft?' · <b style="color:#ffc266">★ Destacado</b>':''}</span><span class="t2">${ago2(x.last)}</span></div>
+  <b class="gt">${E(x.g.t)}</b><div class="bar"><i style="width:${pc}%"></i></div><div class="h"><span>${x.n}${x.na?' / '+x.na:''} logros${x.na?' · '+Math.round(pc)+'%':''}</span><span class="pl">+${x.pl} PL</span></div>
+  <div class="nxch">${x.L.slice(0,big?6:4).map(a=>`<span style="--k:${(LT[a.t]||LT[0])[1]}" title="${E(new Date(a.at).toLocaleString('es-MX'))}">${E(a.n||'Logro')}</span>`).join('')}${x.L.length>(big?6:4)?`<span class="more">+${x.L.length-(big?6:4)}</span>`:''}</div>
+  <div class="lk"><a href="https://retroachievements.org/game/${+x.g.id}" target="_blank" rel="noopener">Ver en RetroAchievements ↗</a></div></div>`};
+ document.head.insertAdjacentHTML('beforeend',`<style>.nxra{padding:12px 13px;border:1px solid #2a3238;border-left:3px solid #73dbe4;background:linear-gradient(180deg,#141a1ff0,#0e1216f0);display:grid;gap:7px;margin-bottom:10px;align-content:start;align-self:start}.nxrab{display:block;width:100%;grid-column:1/-1}
+ .nxra .h{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#9aa6ae}.nxra .cn{font:800 9px 'Fira Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#73dbe4}.nxra .t2{font-size:10.5px}
+ .nxra .gt{font:700 15px 'Chakra Petch',sans-serif;color:#fff;line-height:1.2}.nxra.nxbig .gt{font-size:19px}.nxra .bar{height:5px;background:#ffffff12}.nxra .bar i{display:block;height:100%;background:linear-gradient(90deg,#73dbe4,#ffc266)}
+ .nxra .pl{color:#ffc266;font-weight:800}.nxra .nxch{display:flex;flex-wrap:wrap;gap:4px}.nxra .nxch span{font:700 10px 'Fira Sans',sans-serif;padding:3px 7px;border:1px solid color-mix(in srgb,var(--k) 55%,transparent);color:var(--k);background:color-mix(in srgb,var(--k) 10%,transparent)}.nxra .nxch .more{--k:#9aa6ae}
+ .nxra .lk a{font-size:11px;color:#73dbe4;text-decoration:none}.nxrag{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.nxrah{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 10px;color:#9aa6ae;font-size:12px}.nxrah b{color:#fff;font:700 15px 'Chakra Petch',sans-serif}</style>`);
+ FMAP['RetroAchievements']='ra';
+ const v0=window.vMuro;window.vMuro=function(p){let h=v0(p);const G=games(p.id),on=T(()=>W.libStart(),0);
+  // «Jugando ahora» arriba de la columna derecha
+  const now=G[0]?`<div class="wbox"><h4>🕹️ Jugando ahora</h4><div class="wb">${card(G[0])}${G.length>1?`<button class="chp" data-ff="RetroAchievements" style="width:100%">Ver sus ${G.length} juegos →</button>`:''}</div></div>`:'';
+  if(now)h=h.replace('<div class="wr">','<div class="wr">'+now);
+  if(FF==='RetroAchievements'){const body=G.length?`<div class="nxrah" style="grid-column:1/-1"><b>${G.length} ${G.length===1?'juego':'juegos'} en RetroAchievements</b><span>${G.reduce((s,x)=>s+x.n,0)} logros Hardcore · +${G.reduce((s,x)=>s+x.pl,0)} PL</span></div><div class="nxrab">${card(G[0],1)}</div><div class="nxrag">${G.slice(1).map(x=>card(x)).join('')}</div>`
+    :`<p class="empty">${!on?'La Biblioteca de RetroAchievements todavía no está abierta.':!p.ra?'Este jugador todavía no vincula su cuenta de RetroAchievements.':'Todavía no ha conseguido logros en Hardcore desde que abrió la Biblioteca.'}</p>`;
+   h=h.replace('<p class="empty">Todavía no hay actividad de este tipo.</p>',body)}
+  return h};
+ try{render()}catch(e){}
+});
