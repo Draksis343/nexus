@@ -46,6 +46,7 @@ NXD.then(X=>{if(!X)return;
  document.addEventListener('click',async e=>{const t=e.target;let b;
   const stop=()=>{e.preventDefault();e.stopPropagation()};
   if(b=t.closest('#bedit,#sav')){stop();return NXACT('rbedit')}
+  if(t.closest('#nxsty'))return;
   if(b=t.closest('[data-eq]')){stop();const[n,r]=b.dataset.eq.split('|'),c=P().title,off=c&&c.n===n&&c.rar===r;return NXACT('ttlset',{n:off?'':n})}
   if(b=t.closest('#aed')){stop();return NXACT('accedit')}
   if(b=t.closest('#ainv')){stop();location.href='holocartas.html';return}

@@ -43,7 +43,7 @@
  let OV=false,PT=null,ACT=0,DIRTY=0;
  const keepSave=()=>{try{const o={p:here,y:scrollY,s:{}};document.querySelectorAll('[id]').forEach(e=>{if(e.scrollTop>0)o.s[e.id]=e.scrollTop});if(window.NXKEEP&&NXKEEP.get)o.k=NXKEEP.get();sessionStorage.setItem('nx_keep',JSON.stringify(o))}catch(e){}};
  const keepLoad=()=>{try{const o=JSON.parse(sessionStorage.getItem('nx_keep')||'null');sessionStorage.removeItem('nx_keep');if(!o||o.p!==here)return;if(o.k&&window.NXKEEP&&NXKEEP.set)NXKEEP.set(o.k);requestAnimationFrame(()=>{scrollTo(0,o.y||0);Object.entries(o.s||{}).forEach(([i,v])=>{const e=document.getElementById(i);if(e)e.scrollTop=v})})}catch(e){}};
- const busy=()=>{try{return W&&((+W.PEND||0)>0||!!W._sp)}catch(e){return false}};
+ const busy=()=>{try{return W&&((+W.PEND||0)>0||!!W._sp||(+W.win.__inf||0)>0)}catch(e){return false}};
  function refresh(){if(!DIRTY)return;if(OV||busy()){clearTimeout(PT);PT=setTimeout(refresh,600);return}keepSave();location.reload()}
  window.NXPING=()=>{if(window.NXONPING){clearTimeout(PT);PT=setTimeout(()=>{if(!OV)NXONPING()},250);return}if(!OV&&Date.now()-ACT>45000)return;DIRTY=1;clearTimeout(PT);PT=setTimeout(refresh,900)};
  window.NXON=fn=>{NXD.then(x=>{if(x)try{fn(x)}catch(e){console.warn('NXON',e)}})};
