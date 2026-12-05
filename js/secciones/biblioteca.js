@@ -6,7 +6,9 @@
 let RATES=[];
 const LIBT=[['Común','#a3adb5',1,'Lo desbloquea mucha gente'],['Rara','#5aa9ff',2,'Requiere habilidad'],['Épica','#b57bff',4,'Muy pocos lo tienen'],['Legendaria','#ffc266',8,'Casi imposible']];
 const LIBM=[['bronce','Bronce','Pasarte el juego',10],['plata','Plata','40% de los puntos del juego',20],['oro','Oro','75% de los puntos del juego',35],['platino','Platino','Maestría: el 100%',50]];
-let LIBR=[],LIBGM=[];
+let LIBR=[],LIBGM=[],RAP=[];
+// lo que está jugando y el avance de todos sus juegos (incluye logros de antes; no dan PL)
+function raProg(pid){return RAP.find(x=>x.p===pid)||{p:pid,n:null,h:[]}}
 const libCfg=()=>D.lib||{};
 const libStart=()=>libCfg().all===false?0:+libCfg().start||0;
 const libCap=()=>{const c=libCfg().cap;return c!=null&&c!==''&&isFinite(+c)&&+c>=0?+c:100};
