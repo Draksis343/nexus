@@ -26,7 +26,7 @@ function libCache(){const LS=libStart(),k=LIBR.length+'|'+LIBGM.length+'|'+LS+'|
   if(!f){const w=p+'|'+libWeek(at),u=wk[w]||0;pl=Math.max(0,Math.min(full,cap-u));wk[w]=u+pl}
   (got[p+'|'+g]=got[p+'|'+g]||{})[a]={at,pt:+pt||0,t:+t||0,n};
   const gt=(M[g]||F[g]||{}).t||'Juego';
-  feed.push({p,at,s:D.season,pl,g,a,t:'Biblioteca · '+gt+' · «'+n+'»',bt:LIBT[+t||0][0]+(f?' · ★ ×2':''),lib:1,cut:pl<full})});
+  feed.push({p,at,s:D.season,pl,g,a,t:'Biblioteca · '+gt+' · «'+n+'»',bt:LIBT[+t||0][0]+(f?' · ★ ×2':''),lib:1,cut:pl<full,tr:+t||0,f:!!f})});
  // medallas de los destacados por % de puntos
  Object.values(F).forEach(g=>{const L=g.L||[],tot=L.reduce((s,a)=>s+(+a.p||0),0)||(M[g.id]||{}).tp||1,win=L.filter(a=>/win/i.test(a.ty||'')).map(a=>+a.id),since=+g.since||0;
   D.players.forEach(p=>{const m=got[p.id+'|'+g.id];if(!m)return;const E=Object.entries(m).map(([a,v])=>({a:+a,...v})).filter(x=>x.at>=since).sort((x,y)=>x.at-y.at);let pts=0;const hit={};

@@ -8683,6 +8683,358 @@
     "legacy": false,
     "desc": "Completa actividades de la temporada: ¿Invierno o infierno?"
    }
+  },
+  {
+   "id": "sduel",
+   "n": "Duelista",
+   "d": "Domina los retos 1 contra 1. Reta, acepta y gana.",
+   "title": "Duelista",
+   "rar": "Épica",
+   "type": "Permanente",
+   "ic": "espada",
+   "rep": true,
+   "t": [
+    {
+     "id": "tduel1",
+     "n": "Primer duelo",
+     "d": "Cumple tu primer reto.",
+     "ic": "espada",
+     "m": "retos",
+     "goal": 1
+    },
+    {
+     "id": "tduel2",
+     "n": "Sin miedo",
+     "d": "Acepta 5 retos.",
+     "ic": "escudo",
+     "m": "retos_acept",
+     "goal": 5
+    },
+    {
+     "id": "tduel3",
+     "n": "Racha de duelos",
+     "d": "Cumple 3 retos seguidos.",
+     "ic": "rayo",
+     "m": "retos_racha",
+     "goal": 3
+    },
+    {
+     "id": "tduel4",
+     "n": "Retador",
+     "d": "Reta a 5 jugadores distintos.",
+     "ic": "diana",
+     "m": "retados_dist",
+     "goal": 5
+    },
+    {
+     "id": "tduel5",
+     "n": "Invicto",
+     "d": "Cumple 5 retos sin fallar ninguno.",
+     "ic": "corona",
+     "m": "retos_invicto",
+     "goal": 5
+    },
+    {
+     "id": "tduel6",
+     "n": "Revancha",
+     "d": "Cumple un reto de alguien que ya cumplió uno tuyo.",
+     "ic": "llama",
+     "m": "revancha",
+     "goal": 1
+    }
+   ]
+  },
+  {
+   "id": "sarq",
+   "n": "Arqueólogo",
+   "d": "Excava la biblioteca de RetroAchievements: juegos viejos, logros nuevos.",
+   "title": "Arqueólogo",
+   "rar": "Legendaria",
+   "type": "Permanente",
+   "ic": "pocion",
+   "rep": true,
+   "t": [
+    {
+     "id": "tarq1",
+     "n": "Primeras ruinas",
+     "d": "Consigue 10 logros Hardcore en la Biblioteca.",
+     "ic": "cima",
+     "m": "ra",
+     "goal": 10
+    },
+    {
+     "id": "tarq2",
+     "n": "Coleccionista",
+     "d": "Consigue 50 logros Hardcore en la Biblioteca.",
+     "ic": "copa",
+     "m": "ra",
+     "goal": 50
+    },
+    {
+     "id": "tarq3",
+     "n": "Destacado",
+     "d": "Consigue 20 logros en juegos destacados.",
+     "ic": "estrella",
+     "m": "ra_dest",
+     "goal": 20
+    },
+    {
+     "id": "tarq4",
+     "n": "Difícil de verdad",
+     "d": "Consigue 5 logros Épicos o Legendarios.",
+     "ic": "calavera",
+     "m": "ra_dif",
+     "goal": 5
+    },
+    {
+     "id": "tarq5",
+     "n": "Maestría",
+     "d": "Completa un juego al 100% en Hardcore.",
+     "ic": "corona",
+     "m": "ra_100",
+     "goal": 1
+    },
+    {
+     "id": "tarq6",
+     "n": "Cinco consolas",
+     "d": "Juega en 5 consolas distintas.",
+     "ic": "mando",
+     "m": "ra_cons",
+     "goal": 5
+    },
+    {
+     "id": "tarq7",
+     "n": "Medalla de oro",
+     "d": "Gana una medalla de oro en un juego destacado.",
+     "ic": "rango",
+     "m": "ra_medoro",
+     "goal": 1
+    },
+    {
+     "id": "tarq8",
+     "n": "Tope semanal",
+     "d": "Llega al tope de PL de una semana.",
+     "ic": "rayo",
+     "m": "ra_tope",
+     "goal": 1
+    }
+   ]
+  },
+  {
+   "id": "sinq",
+   "n": "Inquebrantable",
+   "d": "Constancia ante todo: rachas, sincronías y días seguidos.",
+   "title": "Inquebrantable",
+   "rar": "Épica",
+   "type": "Permanente",
+   "ic": "reloj",
+   "rep": true,
+   "t": [
+    {
+     "id": "tinq1",
+     "n": "Sincronizado",
+     "d": "Gana una medalla de Sincronía.",
+     "ic": "reloj",
+     "m": "syncs",
+     "goal": 1
+    },
+    {
+     "id": "tinq2",
+     "n": "Doble sincronía",
+     "d": "Gana 3 medallas de Sincronía.",
+     "ic": "reloj",
+     "m": "syncs",
+     "goal": 3
+    },
+    {
+     "id": "tinq3",
+     "n": "Misionero",
+     "d": "Completa 3 misiones del pase.",
+     "ic": "estrella",
+     "m": "pase_mis",
+     "goal": 3
+    },
+    {
+     "id": "tinq4",
+     "n": "Al pie de la letra",
+     "d": "Completa todas las misiones del pase.",
+     "ic": "corazon",
+     "m": "pase_mis",
+     "goal": 5
+    },
+    {
+     "id": "tinq5",
+     "n": "Sin faltar",
+     "d": "Participa en 4 desafíos seguidos sin saltarte ninguno.",
+     "ic": "escudo",
+     "m": "desafios_seg",
+     "goal": 4
+    },
+    {
+     "id": "tinq6",
+     "n": "Madrugador",
+     "d": "Reclama el regalo del adviento 10 días seguidos.",
+     "ic": "copo",
+     "m": "adviento_racha",
+     "goal": 10
+    }
+   ]
+  },
+  {
+   "id": "srey",
+   "n": "Rey del Invierno",
+   "d": "Solo durante WinterFest. Al terminar la temporada queda como Legado.",
+   "title": "Rey del Invierno",
+   "rar": "Legendaria",
+   "type": "Temporada",
+   "tn": "¿Invierno o infierno?",
+   "ic": "copo",
+   "t": [
+    {
+     "id": "trey1",
+     "n": "Copos",
+     "d": "Reclama 15 regalos del calendario de adviento.",
+     "ic": "copo",
+     "m": "adviento",
+     "goal": 15
+    },
+    {
+     "id": "trey2",
+     "n": "Fogata",
+     "d": "Prende la caldera en el servidor de Minecraft.",
+     "ic": "llama",
+     "m": "manual",
+     "goal": 1
+    },
+    {
+     "id": "trey3",
+     "n": "Misiones de nieve",
+     "d": "Completa 10 misiones de FTB Quests del evento.",
+     "ic": "cima",
+     "m": "manual",
+     "goal": 1
+    },
+    {
+     "id": "trey4",
+     "n": "Desafío helado",
+     "d": "Gana una medalla en un desafío de la temporada.",
+     "ic": "rango",
+     "m": "medallas",
+     "goal": 1
+    },
+    {
+     "id": "trey5",
+     "n": "Holocartas de temporada",
+     "d": "Descifra 5 Holocartas.",
+     "ic": "rombo",
+     "m": "holo",
+     "goal": 5
+    },
+    {
+     "id": "trey6",
+     "n": "Pase invernal",
+     "d": "Llega al nivel 10 del pase.",
+     "ic": "estrella",
+     "m": "pase_nivel",
+     "goal": 10
+    }
+   ]
+  },
+  {
+   "id": "scamp",
+   "n": "Campeón",
+   "d": "Gloria en los torneos de la liga.",
+   "title": "Campeón",
+   "rar": "Legendaria",
+   "type": "Permanente",
+   "ic": "copa",
+   "rep": true,
+   "t": [
+    {
+     "id": "tcamp1",
+     "n": "Primer torneo",
+     "d": "Juega un torneo.",
+     "ic": "copa",
+     "m": "torneos",
+     "goal": 1
+    },
+    {
+     "id": "tcamp2",
+     "n": "Semifinal",
+     "d": "Llega a semifinales.",
+     "ic": "rango",
+     "m": "torneo_semi",
+     "goal": 1
+    },
+    {
+     "id": "tcamp3",
+     "n": "Final",
+     "d": "Juega una final.",
+     "ic": "corona",
+     "m": "torneo_final",
+     "goal": 1
+    },
+    {
+     "id": "tcamp4",
+     "n": "Capitán",
+     "d": "Sé capitán de tu equipo en un torneo.",
+     "ic": "escudo",
+     "m": "manual",
+     "goal": 1
+    },
+    {
+     "id": "tcamp5",
+     "n": "Destructor",
+     "d": "Destruye el Nexus enemigo en un torneo por equipos.",
+     "ic": "cristal",
+     "m": "manual",
+     "goal": 1
+    }
+   ]
+  },
+  {
+   "id": "scol",
+   "n": "Coleccionista",
+   "d": "Holocartas, cosméticos y más: llena tu vitrina.",
+   "title": "Coleccionista",
+   "rar": "Épica",
+   "type": "Permanente",
+   "ic": "rombo",
+   "rep": true,
+   "t": [
+    {
+     "id": "tcol1",
+     "n": "Descifrador",
+     "d": "Descifra 10 Holocartas.",
+     "ic": "rombo",
+     "m": "holo",
+     "goal": 10
+    },
+    {
+     "id": "tcol2",
+     "n": "Nexus",
+     "d": "Obtén una Holocarta Nexus (Legendaria o más).",
+     "ic": "cristal",
+     "m": "holo_nexus",
+     "goal": 1
+    },
+    {
+     "id": "tcol3",
+     "n": "Comprador",
+     "d": "Compra 5 objetos en la tienda.",
+     "ic": "copa",
+     "m": "tienda",
+     "goal": 5
+    },
+    {
+     "id": "tcol4",
+     "n": "Estilo propio",
+     "d": "Equipa marco, fondo y emblema a la vez.",
+     "ic": "estrella",
+     "m": "estilo",
+     "goal": 1
+    }
+   ]
   }
  ],
  "trg": {
