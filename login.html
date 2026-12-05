@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1796429560"><script src="nx/datos.js?v=1796429560"></script><script src="nx/logros.js?v=1796429560"></script><script src="nx/tema.js?v=1796429560"></script><script src="nx/cosr.js?v=1796429560"></script><script src="nx/trn.js?v=1796429560"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1796431172"><script src="nx/datos.js?v=1796431172"></script><script src="nx/logros.js?v=1796431172"></script><script src="nx/tema.js?v=1796431172"></script><script src="nx/cosr.js?v=1796431172"></script><script src="nx/trn.js?v=1796431172"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Iniciar sesión</title>
@@ -448,7 +448,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/login.js?v=1796429560"></script>
+<script src="nx/real/login.js?v=1796431172"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
@@ -474,7 +474,8 @@ addEventListener('pointerdown',()=>SND.unlock(),{once:true});
   #nxmore .g button i{font-style:normal;font-size:20px}#nxmore .g button.on{border-color:#73dbe4aa;color:#73dbe4;background:#73dbe412}`;document.head.appendChild(st);
   const m=document.createElement('div');m.id='nxmore';const curF=location.pathname.split('/').pop()+location.search;
   m.innerHTML=`<div class="bk"></div><div class="sh"><h4>Más secciones <button aria-label="Cerrar">✕</button></h4><div class="g">${SEC.map(([u,i,n])=>`<button data-u="${u}" class="${u===curF||(u===cur&&!/\?/.test(curF))?'on':''}"><i>${i}</i>${n}</button>`).join('')}</div></div>`;document.body.appendChild(m)};
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dockFix);else dockFix();
+ const subFix=()=>{const sb=document.querySelector('.sub');if(!sb||/Holocartas/.test(sb.textContent))return;const b0=sb.querySelector('button');if(!b0)return;const b=b0.cloneNode(true);b.textContent='🎴 Holocartas';sb.appendChild(b)};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{dockFix();subFix()});else{dockFix();subFix()}
  const spk=on=>{try{const e=parent.document.getElementById('nxsnd');if(e)e.style.visibility=on?'hidden':''}catch(_){}};
  const goU=u=>{const m=document.getElementById('nxmore');if(u==='#mas'){if(m){m.classList.toggle('on');spk(m.classList.contains('on'));try{SND.open()}catch(_){}}return}
   if(m)m.classList.remove('on');spk(false);if(u==='#ajustes'){try{NXACT('accedit')}catch(_){}return}

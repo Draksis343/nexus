@@ -97,5 +97,6 @@ NXD.then(X=>{if(!X)return;const W=X.W;
    if(k==='marco'){u.marco=t==='marco'&&id?id:'none';u.borde=t==='borde'&&id?id:'none'}else u[t]=id||'none';NXEQ(u);o.remove()}}
  function tabs(k){return`<div class="tabs">${Object.entries(TYP).map(([kk,v])=>`<button data-tab="${kk}" class="${kk===k?'on':''}">${v[0]}</button>`).join('')}<button data-tab2="av" onclick="NXACT('rbedit');document.getElementById('nxsty').remove()">🤖 Avatar</button></div>`}
  window.NXSTY=sty;
+ {const qs=new URLSearchParams(location.search).get('sty');if(qs&&X.me&&cur===X.me.id)setTimeout(()=>{try{sty(qs)}catch(e){}},300)}
  document.addEventListener('click',e=>{const b=e.target.closest('.sc[data-k]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();sty(b.dataset.k==='borde'?'marco':b.dataset.k)},true);
 });
