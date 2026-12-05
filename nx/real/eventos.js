@@ -25,7 +25,10 @@ NXD.then(X=>{if(!X)return;const W=X.W;
 // holocartas del evento con la vista real de cada recompensa
 NXD.then(X=>{if(!X)return;const st=document.createElement('style');st.textContent='.hc .hi.nxr{width:96px;height:96px}.hc .hi.nxr::before{display:none}.hc .hi.nxr .nxcos>*{transform:scale(1.15)}';document.head.appendChild(st);
  const paint=()=>{const e=(X.D.events||[]).find(x=>x.id===CUR);if(!e)return;let core=[];try{core=X.W.evCore(e)}catch(x){core=e.core||[]}
-  document.querySelectorAll('.holo .hc').forEach((c,i)=>{const r=core[i],h=r&&NXRW(r),hi=c.querySelector('.hi');if(h&&hi){hi.classList.add('nxr');hi.innerHTML=h}})};
+  let mine=new Set();try{const raw=X.me&&X.me.raw;if(raw)X.W.rwOwned(raw).forEach(r=>{if(r.ev===e.id&&!X.W.isSealed(raw,r))mine.add(String(r.id))})}catch(x){}const my=window.NXMYST&&NXMYST();
+  document.querySelectorAll('.holo .hc').forEach((c,i)=>{const r=core[i],hi=c.querySelector('.hi');if(!r||!hi)return;
+   if(my&&!mine.has('ev-'+e.id+'-'+r.id)){hi.classList.add('nxr');hi.innerHTML=NXHOLO(r.rar,84);c.title='Holocarta '+NXRNAME(r.rar);const b=c.querySelector('.hn b');if(b)b.textContent='Holocarta sorpresa';return}
+   const h=NXRW(r);if(h){hi.classList.add('nxr');hi.innerHTML=h}})};
  const od=window.detail;window.detail=function(e){od(e);paint()};paint()});
 // admin: evento abierto
 NXD.then(X=>{if(!X)return;window.NXADMX=()=>{const e=(X.W.D.events||[]).find(x=>x.id===CUR);if(!e)return[];return[['✏️ Editar «'+e.title+'»','evedit',{id:e.id}],['🎁 Agregar recompensa','evpz',{id:e.id}],['📅 Calendario de adviento','advcfg',{id:e.id}],['💎 Rellenar días vacíos','advfill',{id:e.id}],['🎵 Música del evento','evmus',{id:e.id}],[e.cc?'Quitar del inicio':'Poner en el inicio','evcc',{id:e.id}],['🗑 Borrar evento','evdel',{id:e.id}]]}});

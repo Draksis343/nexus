@@ -68,6 +68,12 @@
   const box=b.closest('.nxeng');let h='';box.querySelectorAll('input,select,textarea').forEach(i=>{const c=i.cloneNode(false);c.setAttribute('value',i.value);if(i.tagName==='SELECT'){h+=`<input ${i.id?`id="${i.id}"`:''} class="${i.className}" ${Object.entries(i.dataset).map(([k,v])=>`data-${k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${v}"`).join(' ')} value="${String(i.value).replace(/"/g,'&quot;')}">`}else if(i.tagName==='TEXTAREA'){h+=`<textarea ${i.id?`id="${i.id}"`:''} class="${i.className}">${i.value.replace(/</g,'&lt;')}</textarea>`}else h+=c.outerHTML});
   NXACT(b.dataset.a,{...b.dataset},h)},true);
  // ---- vista real de una recompensa/cosmético (misma que el sitio original; necesita nx/cos.css) ----
+ // recompensas sorpresa: antes de descifrarla solo se ve una holocarta del color de su rareza
+ const HRC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#ffc266','Mítica':'#ff6b4a','Reliquia':'#e0675c','Nexus':'#d9b95b'};
+ window.NXMYST=()=>!!(X&&X.D&&X.D.rwMyst!==false);
+ window.NXRCOL=r=>HRC[r]||'#a3adb5';
+ window.NXRNAME=r=>r==='Reliquia'?'Anomalía':(r||'Común');
+ window.NXHOLO=(rar,sz)=>{const c=HRC[rar]||'#a3adb5',z=sz||84;return`<div class="nxholo" style="--hc:${c};width:${z}px;height:${z}px;margin:auto;position:relative;display:grid;place-items:center"><div style="position:absolute;inset:8%;transform:rotate(45deg);border:2px solid var(--hc);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--hc) 45%,transparent),#0b0d10 70%);box-shadow:0 0 18px color-mix(in srgb,var(--hc) 55%,transparent),inset 0 0 14px color-mix(in srgb,var(--hc) 40%,transparent)"></div><b style="position:relative;font:800 ${Math.round(z*.36)}px 'Chakra Petch',sans-serif;color:#fff;text-shadow:0 0 10px var(--hc)">?</b></div>`};
  window.NXRW=r=>{if(!r||!W)return'';const E=t=>String(t??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));try{
   if(r.type==='reliquias')return'<div class="nxrq" style="font-size:54px;display:grid;place-items:center">💎</div>';
   if(r.type==='titulo')return`<div class="nxcos"><span style="font:800 12px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border:1px solid #ffc266;color:#ffc266;text-align:center">${E(r.name||'Título')}</span></div>`;
