@@ -74,7 +74,7 @@
  const ORN=new Set(['ano2027','brujula','coronanav','estrellanav','fuego8','galaxia','galleta','gloria','laurel','luces','marquesina','portal','prisma','tormenta','tplasma']);
  const CCSS=`.nxrc{position:relative;display:inline-grid;place-items:center;flex:none;vertical-align:middle}.nxrc>.avatar{margin:0!important;position:relative}.nxrc>.avatar>.pic{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;z-index:1}.nxrc>.avatar>.pic>svg,.nxrc>.avatar>.pic>img{width:100%;height:100%;object-fit:cover;display:block}.nxrc>canvas.fx{position:absolute;inset:-6%;width:112%;height:112%;z-index:4;pointer-events:none}`;
  {const s2=document.createElement('style');s2.id='nxcosc';s2.textContent=CCSS;(document.head||document.documentElement).appendChild(s2)}
- function avatarC(o){o=o||{};const sz=o.size||80,fr=o.marco&&o.marco.v?String(o.marco.v).replace(/\W/g,''):'',bd=!fr&&o.borde&&o.borde.v?String(o.borde.v).replace(/\W/g,''):'';
+ function avatarC(o){o=o||{};const sz=o.size||80,fr=o.marco&&o.marco.v?String(o.marco.v).replace(/\W/g,''):'',bd='';
   const k=fr&&ORN.has(fr)?.6:fr?.74:.8,inr=Math.round(sz*k),pic=o.img?`<img src="${o.img}" alt="">`:(o.svg||'');
   const fx=o.efecto?`<canvas class="fx" data-fx="${String(o.efecto.v||'').replace(/"/g,'')}" data-c="${String(o.efecto.c||'').replace(/"/g,'')}" data-rd="1"></canvas>`:'';
   return`<div class="nxcos nxrc" style="width:${o.size?sz+'px':'100%'};height:${o.size?sz+'px':'100%'};--s:${sz}px"><div class="avatar${fr?' fr-'+fr:''}${bd?' bd-'+bd:''}" style="width:${inr}px;height:${inr}px;font-size:${Math.round(inr*.38)}px"><span class="pic">${pic}</span></div>${fx}</div>`}

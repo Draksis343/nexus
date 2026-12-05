@@ -54,6 +54,8 @@ NXD.then(X=>{if(!X)return;
   if(b=t.closest('#aout')){stop();if(!confirm('¿Cerrar sesión?'))return;const k=localStorage.getItem('nx_tok');localStorage.removeItem('nx_tok');try{await NXAPI({action:'logout',token:k})}catch(x){}try{X.W.win.NXG('U=null')}catch(x){}location.href='login.html';return}
   if(b=t.closest('#bshr')){stop();const u=location.origin+location.pathname+'?p='+encodeURIComponent(P().name);try{await navigator.clipboard.writeText(u);NXTOAST('Enlace del perfil copiado')}catch(x){NXTOAST(u)}return}
  },true);
+ // los márgenes de perfil ya no existen: se quita su tarjeta del Estilo
+ document.head.insertAdjacentHTML('beforeend','<style>.sc[data-k=borde]{display:none!important}</style>');
  // contadores reales de la pestaña Estilo
  const ov=window.view;window.view=function(){ov.apply(this,arguments);if(TAB!=='Estilo')return;let own=[];try{own=X.W.rwOwned(P().raw||X.me.raw)}catch(e){}const n=t=>own.filter(r=>t==='fx2'?['fondo','efecto'].includes(r.type):r.type===t).length;
   document.querySelectorAll('.sc[data-k]').forEach(b=>{const k=b.dataset.k,sm=b.querySelector('small');if(!sm||k==='titulo')return;const c=n(k);sm.textContent=c===1?'1 desbloqueado':c+' desbloqueados'});
@@ -68,7 +70,7 @@ NXD.then(X=>{if(!X)return;window.NXADMX=()=>{if(MODE!=='prof')return[];const p=X
 NXD.then(X=>{if(!X)return;const W=X.W;
  document.head.insertAdjacentHTML('beforeend','<style>.rmb .nxhav{position:absolute;inset:0;z-index:1;display:grid;place-items:center}.rmb>.fr,.rmb>.fi,.rmb>.ring{display:none!important}.rmb .lv{z-index:5}.hban.nxcos{background-size:cover!important}.pcd .nxemb{margin-left:4px}</style>');
  const oh=window.hero;window.hero=function(){oh.apply(this,arguments);const p=P();if(!p||!p.rc)return;const r=p.rc,b=document.getElementById('bav');
-  if(b){b.insertAdjacentHTML('afterbegin',`<div class="nxhav">${NXCOS.avatar({svg:RB.svg(p.av),marco:r.marco,borde:r.borde,efecto:r.efecto,size:Math.round(b.offsetWidth*1.05)||170})}</div>`)}
+  if(b){b.insertAdjacentHTML('afterbegin',`<div class="nxhav">${NXCOS.avatar({svg:RB.svg(p.av),marco:r.marco,efecto:r.efecto,size:Math.round(b.offsetWidth*1.05)||170})}</div>`)}
   const bn=document.querySelector('#hero .hban');if(bn&&r.fondo&&!p.fondoImg){bn.className='hban';bn.style.position='relative';bn.insertAdjacentHTML('afterbegin',NXCOS.bgEl(r.fondo))}
   const h=document.querySelector('#hero h2');if(h){const sup=h.querySelector('sup');h.style.color='';h.innerHTML=NXCOS.name(p.name,r.color)+NXCOS.emblem(r.emblema)+(sup?sup.outerHTML:'')}
   const sn=document.getElementById('snow');if(sn)sn.remove()};
@@ -77,7 +79,7 @@ NXD.then(X=>{if(!X)return;const W=X.W;
  const ol=window.listView;if(ol)window.listView=function(){ol.apply(this,arguments);document.querySelectorAll('.pcd').forEach(c=>{const id=c.dataset.id||c.dataset.p,p=PL.find(x=>x.id===id||x.name===(c.querySelector('.nm,.vn,b')||{}).textContent);if(!p||!p.rc)return;const n=c.querySelector('.vn,.nm');if(n&&p.rc.color){n.innerHTML=NXCOS.name(p.name,p.rc.color)}})};
  if(MODE==='prof')render();else if(ol)listView();
  // ===== Estilo con el diseño nuevo =====
- const TYP={marco:['Marco','Los márgenes de antes ahora también son marcos.',['marco','borde']],fx2:['Fondo y efecto','',['fondo','efecto']],color:['Color de nombre','',['color']],emblema:['Emblema','Junto a tu nombre.',['emblema']],titulo:['Título','Se ve bajo tu nombre.',['titulo']]};
+ const TYP={marco:['Marco','El marco alrededor de tu avatar.',['marco']],fx2:['Fondo y efecto','',['fondo','efecto']],color:['Color de nombre','',['color']],emblema:['Emblema','Junto a tu nombre.',['emblema']],titulo:['Título','Se ve bajo tu nombre.',['titulo']]};
  const css=`#nxsty{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:#05070acc;backdrop-filter:blur(8px);padding:16px}#nxsty .b{width:min(860px,100%);max-height:90vh;overflow:auto;background:linear-gradient(180deg,#1c2228,#11161a);border:1px solid #343c43;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%);padding:22px}
  #nxsty h3{margin:0;font:700 22px 'Space Mono',monospace;text-transform:uppercase}#nxsty .sub{color:#a3adb5;font-size:12px;margin:4px 0 14px}#nxsty .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}#nxsty .tabs button{border:1px solid #343c43;background:#0b0d10;color:#a3adb5;padding:7px 12px;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}#nxsty .tabs button.on{background:var(--amber);color:#1a1306;border-color:var(--amber)}
  #nxsty .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}#nxsty .sit{position:relative;border:1px solid #343c43;background:#0b0d10;cursor:pointer;padding:14px 8px 10px;display:grid;justify-items:center;gap:8px;text-align:center;color:#eef0ec}#nxsty .sit:hover{border-color:var(--amber)}#nxsty .sit.on{border-color:var(--teal,#4fd6b8);box-shadow:0 0 0 1px var(--teal,#4fd6b8)}#nxsty .sit.on::after{content:"✔ PUESTO";position:absolute;top:6px;right:6px;font:800 8px 'Fira Sans',sans-serif;letter-spacing:.14em;color:#4fd6b8}
@@ -95,7 +97,7 @@ NXD.then(X=>{if(!X)return;const W=X.W;
   o.onclick=e=>{if(e.target===o||e.target.closest('.x'))return o.remove();const tb=e.target.closest('[data-tab]');if(tb)return sty(tb.dataset.tab);
    const tt=e.target.closest('[data-tt]');if(tt){NXACT('ttlset',{n:tt.dataset.tt});o.remove();return}
    const b=e.target.closest('[data-eq]');if(!b)return;if(b.dataset.sealed){location.href='holocartas.html';return}const t=b.dataset.eq,id=b.dataset.id,u={};
-   if(k==='marco'){u.marco=t==='marco'&&id?id:'none';u.borde=t==='borde'&&id?id:'none'}else u[t]=id||'none';NXEQ(u);o.remove()}}
+   if(k==='marco'){u.marco=id||'none';u.borde='none'}else u[t]=id||'none';NXEQ(u);o.remove()}}
  function tabs(k){return`<div class="tabs">${Object.entries(TYP).map(([kk,v])=>`<button data-tab="${kk}" class="${kk===k?'on':''}">${v[0]}</button>`).join('')}<button data-tab2="av" onclick="NXACT('rbedit');document.getElementById('nxsty').remove()">🤖 Avatar</button></div>`}
  window.NXSTY=sty;
  {const qs=new URLSearchParams(location.search).get('sty');if(qs&&X.me&&cur===X.me.id)setTimeout(()=>{try{sty(qs)}catch(e){}},300)}

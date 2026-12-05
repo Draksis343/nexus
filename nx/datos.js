@@ -137,7 +137,7 @@
   document.querySelectorAll('.top .chip').forEach(c=>{const b=c.querySelector('b'),sm=c.querySelector('small'),av=c.querySelector('.av');const E=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
    if(b)b.innerHTML=`${E(me.name)} <i>#${me.pos}</i>`;
    if(sm&&sm.querySelector('#reln')){sm.querySelector('#reln').textContent=me.bal;if(sm.firstChild&&sm.firstChild.nodeType===3)sm.firstChild.textContent=me.rank+' · '}else if(sm)sm.innerHTML=`${me.rank} · <em>💎 ${me.bal}</em>`;
-   if(av&&me.svg){av.style.position='relative';av.style.overflow='visible';av.style.color='transparent';av.style.border='0';av.style.background='none';if(window.NXCOS){const c=NXCOS.of(X.W,me.raw);av.innerHTML=NXCOS.avatar({svg:me.svg,marco:c.marco,borde:c.borde,size:Math.max(30,av.offsetWidth||34)})}else NXAV(av,me.svg,'sq')}
+   if(av&&me.svg){av.style.position='relative';av.style.overflow='visible';av.style.color='transparent';av.style.border='0';av.style.background='none';if(window.NXCOS){const c=NXCOS.of(X.W,me.raw);av.innerHTML=NXCOS.avatar({svg:me.svg,marco:c.marco,size:Math.max(30,av.offsetWidth||34)})}else NXAV(av,me.svg,'sq')}
    if(fb)c.style.background=`linear-gradient(90deg,#0b0d10e6,#0b0d1077),url('${fb}') center/cover`;c.style.cursor='pointer';c.title='Ir a mi perfil';c.onclick=()=>location.href='players.html?p=me'})}
  NXD.then(()=>chip());
  // botón de ajustes ⚙: cuenta, avisos y salir

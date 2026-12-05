@@ -7,7 +7,8 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,shop=D.shop||{},now=Date.now();if(!(
  const own=T(()=>W.rwOwned(raw),[]),key=r=>r.type+'|'+String(r.v);
  const ownK=new Set(own.map(key));
  const avail=i=>T(()=>W.shopOpen(i),true)||T(()=>W.shopMine(raw.id,i),false);
- ITEMS=shop.items.filter(i=>i.rw&&avail(i)).map((i,k)=>{const r=i.rw;return{id:k,_id:i.id,_it:i,t:r.type,n:r.name,r:r.rar==='Reliquia'?'Anomalía':(r.rar||'Común'),p:+i.price||0,v:r.v,nw:now-(+i.at||0)<14*864e5?1:0,sync:+i.sync||0,feat:!!i.feat,_k:key(r)}}).filter(x=>TN[x.t]);
+ ITEMS=shop.items.filter(i=>i.rw&&avail(i)).map((i,k)=>{const r=i.rw;return{id:k,_id:i.id,_it:i,t:r.type,n:r.name,r:r.rar==='Reliquia'?'Anomalía':(r.rar||'Común'),p:+i.price||0,v:r.v,nw:now-(+i.at||0)<14*864e5?1:0,sync:+i.sync||0,feat:!!i.feat,_k:key(r)}}).filter(x=>TN[x.t]&&x.t!=='borde');
+ {const bi=TYPES.findIndex(t=>t[0]==='borde');if(bi>=0)TYPES.splice(bi,1)}
  OWN=new Set(ITEMS.filter(x=>ownK.has(x._k)).map(x=>x.id));
  EQ={marco:null,fondo:null,emblema:null,color:null,borde:null,efecto:null};
  Object.keys(EQ).forEach(t=>{const c=T(()=>W.cos(raw,t),null);if(c){const f=ITEMS.find(x=>x._k===key(c));if(f)EQ[t]=f.id}});
@@ -36,7 +37,7 @@ NXD.then(X=>{if(!X||!window.NXCOS)return;
  const ot=window.tryv;window.tryv=function(){ot.apply(this,arguments);const g=k=>{const v=k in TRY?TRY[k]:EQ[k];return v==null?null:ITEMS.find(x=>x.id===v)},tav=document.querySelector('#tryc .tav');if(!tav)return;
   const av=(()=>{const a=g('avatar');if(!a)return ME.av;const[k,i]=String(a.v).split(':');return{...ME.av,[k]:+i}})();
   const mk=g('marco'),bk=g('borde'),fx=g('efecto'),bg=g('fondo'),cl=g('color'),em=g('emblema');
-  tav.innerHTML=NXCOS.avatar({svg:RB.svg(av,{thumb:1}),marco:rw(mk),borde:mk?null:rw(bk),efecto:rw(fx),size:Math.round(tav.offsetWidth||180)});
+  tav.innerHTML=NXCOS.avatar({svg:RB.svg(av,{thumb:1}),marco:rw(mk),efecto:rw(fx),size:Math.round(tav.offsetWidth||180)});
   const bgv=document.querySelector('#tryc .bgv');if(bgv){bgv.remove()}const stg=document.querySelector('#tryc .tstage');if(stg&&bg){stg.style.position='relative';stg.insertAdjacentHTML('afterbegin',NXCOS.bgEl(rw(bg)));const tv=stg.querySelector('.tav');if(tv){tv.style.position='relative';tv.style.zIndex=1}}
   const nm=document.querySelector('#tryc .tname b');if(nm){nm.removeAttribute('style');nm.innerHTML=NXCOS.name(ME.name,rw(cl))+NXCOS.emblem(rw(em))}const e2=document.querySelector('#tryc .tname em');if(e2)e2.remove()};
  if(typeof boot==='function')boot();
