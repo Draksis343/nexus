@@ -2023,10 +2023,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795452661023,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
    "at": 1795452663434,
    "t": "Quitó un artículo de la tienda"
   },
@@ -3620,6 +3616,10 @@
   },
   {
    "at": 1796457797110,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796457830299,
    "t": "Publicó cambios"
   }
  ],
