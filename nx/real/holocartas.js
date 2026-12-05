@@ -10,6 +10,10 @@ NXD.then(X=>{if(!X)return;const W=X.W,raw=X.me.raw;
  let CURR=null;
  document.querySelectorAll('.pn').forEach(e=>{const h=e.querySelector('h3');if(!h)return;if(/Nombres que van|Cómo se abre/.test(h.textContent))e.style.display='none';if(/toca una/.test(h.textContent))h.textContent='Las 4 rarezas'});
  const cnt=()=>{N=Q.length;$('ncnt').textContent='◆ '+N};cnt();
+ // ?abrir=<id>: abrir esa holocarta en cuanto la pantalla esté lista (p. ej. al reclamar el regalo del adviento)
+ {const m=location.search.match(/[?&]abrir=([^&]+)/);if(m&&!DEMO){const id=decodeURIComponent(m[1]),i=Q.findIndex(r=>r.id===id);if(i>0)Q.unshift(Q.splice(i,1)[0]);
+  if(i>=0){let n=0;const tk=setInterval(()=>{const h=document.getElementById('hc');if(++n>60)return clearInterval(tk);if(h&&h.classList.contains('ready')&&!busy){clearInterval(tk);h.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));h.click()}},150)}
+  try{history.replaceState(null,'',location.pathname)}catch(e){}}}
  // catálogo con lo que se puede ganar en los eventos
  const core=(X.D.events||[]).flatMap(e=>e.core||[]);core.forEach(c=>{const r=RMAP(c.rar);if(LOOT[r])LOOT[r].unshift([c.type==='emblema'&&c.v?c.v:IC[c.type]||'🎁',c.type==='reliquias'?(c.v||'')+' Reliquias':c.name,TN[c.type]||c.type])});
  const od=decrypt;
