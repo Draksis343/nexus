@@ -34,6 +34,6 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,now=Date.now(),esc=s=>String(s??'').
  // eslogan
  if(D.slogan){const s=document.querySelector('.logo small');if(s)s.textContent=D.slogan.toLowerCase().replace(/(^|\.\s*)\S/g,m=>m.toUpperCase()).replace(/\.\s*/g,' · ').replace(/ · $/,'')}
  // Triunfos aún en vista previa
- document.querySelectorAll('.mi,.mt').forEach(b=>{if(/Triunfos/.test(b.textContent)&&!b.querySelector('.nxpr'))b.insertAdjacentHTML('beforeend',' <span class="tag nxpr" style="background:#343c43;color:#cfd6da">PRONTO</span>')});
+ if(!(X.D.tri||[]).length)document.querySelectorAll('.mi,.mt').forEach(b=>{if(/Triunfos/.test(b.textContent)&&!b.querySelector('.nxpr'))b.insertAdjacentHTML('beforeend',' <span class="tag nxpr" style="background:#343c43;color:#cfd6da">PRONTO</span>')});
 });
 NXD.then(X=>{if(!X)return;window.NXADMX=()=>(X.W.D.news||[]).slice().sort((a,b)=>b.at-a.at).slice(0,6).map(n=>['✏️ '+n.title,'editn',{id:n.id}])});
