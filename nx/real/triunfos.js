@@ -7,7 +7,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
  const RARS=['Común','Rara','Épica','Legendaria','Mítica','Reliquia','Nexus'];
  const TYPES=['Permanente','Temporada','Legado','Secreto'];
  // imágenes propias: se tiñen con el color del sello salvo que el sello diga «colores originales» (marca #nt)
- {const sv0=window.svgOf;window.svgOf=function(c,o){if(c&&c.mode==='img'&&/^#fx:/.test(c.img||'')){const r=(X.D.tri||[]).find(x=>x.id===c.img.slice(4));if(r&&r.fxc&&r.fxc.kind!=='trofeo')return sv0(Object.assign({},r.fxc,{shine:!!c.shine}),o).replace('viewBox="0 0 240 240"','viewBox=" 0 0 240 240"')}
+ {const sv0=window.svgOf;window.svgOf=function(c,o){if(c&&c.mode==='img'&&/^#fx:/.test(c.img||'')){const r=(X.D.tri||[]).find(x=>x.id===c.img.slice(4));if(r&&r.fxc&&r.fxc.kind!=='trofeo')return sv0(Object.assign({},r.fxc,{shine:!!c.shine}),o).replace('viewBox="0 0 240 240"','viewBox="22 14 196 214"')}
   if(c&&c.mode==='img'&&/#nt$/.test(c.img||''))c=Object.assign({},c,{tint:false});return sv0(c,o)}}
  // ---- datos reales → formato de la pantalla ----
  function load(){const L=meRaw?T(()=>W.triOf(meRaw),[]):T(()=>(X.D.tri||[]).map(s=>({...s,t:(s.t||[]).map(t=>({...t,v:0,goal:Math.max(1,+t.goal||1),ok:false})),done:false})),[]);
@@ -16,7 +16,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
     t:s.t.map(t=>[sec&&!any&&!t.ok?'???':(t.n||'Triunfo'),sec&&!any&&!t.ok?'Sigue jugando…':(t.d||(TRIM[t.m]||TRIM.manual)[0]),Math.min(t.v,t.goal),t.goal,t.src||(TRIM[t.m]||TRIM.manual)[1],t.ic||s.ic||'estrella'])})});
   EQT=T(()=>W.U&&W.U.titulo,null)||null}
  // ---- quitar el aviso de «próximamente» y cablear la pantalla ----
- document.head.insertAdjacentHTML('beforeend',`<style>#nxtrbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.nxtb{border:1px solid #343c43;background:#14191d;color:#eef0ec;cursor:pointer;padding:8px 12px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}.nxtb.y{background:linear-gradient(90deg,#c9f4f5,#ffc266);color:#1a1306;border-color:transparent}.nxtb.r{color:#ff9f8f}
+ document.head.insertAdjacentHTML('beforeend',`<style>@media(min-width:900px){.tpan{width:100%!important;max-width:min(1280px,94vw)!important;padding:22px 34px 28px!important}.sg:not(.sm){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:22px 20px!important}.sg.sm .sc{flex:0 0 120px!important}}#nxtrbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.nxtb{border:1px solid #343c43;background:#14191d;color:#eef0ec;cursor:pointer;padding:8px 12px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}.nxtb.y{background:linear-gradient(90deg,#c9f4f5,#ffc266);color:#1a1306;border-color:transparent}.nxtb.r{color:#ff9f8f}
  .nxemp{padding:40px 20px;text-align:center;color:#9aa6ae;font-size:14px;border:1px dashed #343c43}
  #trd{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:#05070acc;backdrop-filter:blur(6px);padding:14px}#trd.on{display:grid}#trd .nxb{width:min(900px,100%);max-height:94vh;overflow:auto;background:linear-gradient(180deg,#1c2228,#11161a);border:1px solid #343c43;padding:20px}
  #trd h3{margin:0 0 12px;font:700 20px 'Chakra Petch',sans-serif}#trd .nxg{display:grid;grid-template-columns:1fr 1fr;gap:10px}#trd label{display:grid;gap:4px;font:700 10.5px 'Fira Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a959c}#trd label.nxw{grid-column:1/-1}
