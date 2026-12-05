@@ -50,7 +50,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,Wn=W.win;
  const rowL=(ic,t,p,acts)=>`<div class="ad-row"><span class="ic">${ic}</span><div class="t"><b>${t}</b>${p?`<p>${p}</p>`:''}</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${acts}</div></div>`;
  const list=a=>`<div class="ad-list">${a.join('')||'<p class="ad-lead">No hay nada todavía.</p>'}</div>`;
  // ---- cuadrícula visual para editar (tienda, logros, pase, eventos, desafíos…) ----
- const RCOL={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#ffc266','Mítica':'#ff6b4a','Reliquia':'#e0675c','Nexus':'#d9b95b','Atemporal':'#73dbe4'};
+ const RCOL={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#ffc266','Mítica':'#ff6b4a','Reliquia':'#e0675c','Nexus':'#d9b95b','Atemporal':'#73dbe4','Dorado':'#ffd36b'};
  const dA=d=>Object.entries(d||{}).map(([k,v])=>`data-${k}="${esc(v)}"`).join(' ');
  const RWI={titulo:'🏷️',sync:'✦',reliquia:'💎',pl:'⭐',xp:'⚡',holo:'🎴',pack:'📦',caja:'🎁'};
  const rwPV=(r,sz)=>{if(!r)return'🎁';try{if(['marco','fondo','efecto','emblema','color','borde'].includes(r.type)&&window.NXCOS)return NXCOS.thumb(r,T(()=>{const me=G('myP')();return G('RB').svg(G('avSt')(me),{thumb:true})},''),{size:sz||96,name:'Nexus'})}catch(e){}return`<span style="font-size:${Math.round((sz||96)*.42)}px">${RWI[r.type]||'🎁'}</span>`};

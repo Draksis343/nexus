@@ -6,7 +6,7 @@ const absU=u=>{try{return /^(https?:|data:|blob:)/.test(u)?u:new URL(u,document.
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MED={participacion:{n:'Part.',pl:5,xp:15,c:'#a3adb5'},bronce:{n:'Bronce',pl:10,xp:25,c:'#ca906c'},plata:{n:'Plata',pl:20,xp:35,c:'#c6d2da'},oro:{n:'Oro',pl:30,xp:45,c:'#ffc266'},platino:{n:'Platino',pl:40,xp:55,c:'#c7f5f7'}};
 const RANKS=[[0,'Recluta'],[200,'Rival'],[500,'Veterano'],[900,'Élite'],[1400,'Maestro'],[2000,'Leyenda']];
-const RAR={'Común':{c:'#a3adb5'},Rara:{c:'#5aa9ff'},'Épica':{c:'#b57bff'},Nexus:{c:'#d9b95b'},Reliquia:{c:'#b5564e'},Atemporal:{c:'#4fd6b8'}};
+const RAR={'Común':{c:'#a3adb5'},Rara:{c:'#5aa9ff'},'Épica':{c:'#b57bff'},Nexus:{c:'#d9b95b'},Reliquia:{c:'#b5564e'},Atemporal:{c:'#4fd6b8'},Dorado:{c:'#ffd36b'}};
 const rc=r=>(RAR[r]||RAR['Común']).c;
 const rbadge=r=>r==='Nexus'?'<span class="badge nexus">Nexus</span>':`<span class="badge" style="color:${rc(r)}">${esc(RAR[r]?r:'Común')}</span>`;
 const DIFF=['Fácil','Medio','Difícil'];

@@ -8,7 +8,7 @@
 (function(){
  const CS=document.currentScript;
  const PALS=['#73dbe4','#ffc266','#3ddc84','#5aa9ff','#ff7772','#ff8a3d','#ff6bc6','#b57bff','#4fd6b8','#d9b95b'];
- const RARC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#d9b95b','Nexus':'#d9b95b','Reliquia':'#ff5c8a','Anomalía':'#ff5c8a','Atemporal':'#4fd6b8','Mítica':'#ff6b4a'};
+ const RARC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#d9b95b','Nexus':'#d9b95b','Reliquia':'#ff5c8a','Anomalía':'#ff5c8a','Atemporal':'#4fd6b8','Mítica':'#ff6b4a','Dorado':'#ffd36b'};
  const strip=h=>{const d=document.createElement('div');d.innerHTML=String(h||'').replace(/<(br|\/p|\/li|\/div|\/h\d)[^>]*>/gi,' $&');return(d.textContent||'').replace(/\s+/g,' ').trim()};
  const url=u=>!u?'':/^(data:|https?:|blob:)/.test(u)?u:String(u).replace(/^\.?\//,'');
  const here=location.pathname.split('/').pop()||'inicio.html',LOGIN=here==='login.html',ADMP=['admin.html','forja.html','fondos.html'].includes(here);
@@ -69,7 +69,7 @@
   NXACT(b.dataset.a,{...b.dataset},h)},true);
  // ---- vista real de una recompensa/cosmético (misma que el sitio original; necesita nx/cos.css) ----
  // recompensas sorpresa: antes de descifrarla solo se ve una holocarta del color de su rareza
- const HRC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#ffc266','Mítica':'#ff6b4a','Reliquia':'#e0675c','Nexus':'#d9b95b'};
+ const HRC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#ffc266','Mítica':'#ff6b4a','Reliquia':'#e0675c','Nexus':'#d9b95b','Dorado':'#ffd36b'};
  // avatares redondos en todo el sitio nuevo (los marcos originales son circulares)
  {const cs=document.createElement('style');cs.textContent=`.psw .nm .mav,.pi .mav,.mrm,.mrm span,.mvpc .mav,.stack span,.stack span i,.pl .m,.pl .m i,.top .chip .av,.top .av{clip-path:circle(50%)!important;border-radius:50%}.nxavc::before,.nxavc::after{transform:none!important;border-radius:50%!important;inset:4%!important}`;document.head.appendChild(cs)}
  window.NXMYST=()=>!!(X&&X.D&&X.D.rwMyst!==false);
