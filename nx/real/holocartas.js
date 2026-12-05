@@ -26,3 +26,35 @@ NXD.then(X=>{if(!X)return;const W=X.W,raw=X.me.raw;
   if(t.closest('#ragain')){e.stopPropagation();e.preventDefault();fresh(true);try{SND.open()}catch(x){}if(!Q.length)NXTOAST('Ya descifraste todas tus holocartas.');return}
  },true);
 });
+// ===== sonido de holocarta: digital y glitcheado (se genera en el navegador) =====
+NXD.then(X=>{if(!X)return;const T=(f,d)=>{try{return f()}catch(e){return d}};
+ const on=()=>T(()=>X.W.FXON(),true)!==false,VOL=()=>{const v=T(()=>X.D.sfx2&&X.D.sfx2.vol,null);return(v==null||v===''?.8:+v)*.75};
+ let C=null;const ctx=()=>{if(!C)C=new(window.AudioContext||window.webkitAudioContext)();if(C.state==='suspended')C.resume();return C};
+ const out=()=>{const c=ctx(),g=c.createGain();g.gain.value=VOL();const comp=c.createDynamicsCompressor();g.connect(comp);comp.connect(c.destination);return g};
+ // reduce los bits de la señal (sonido digital "roto")
+ const crush=(c,bits)=>{const w=c.createWaveShaper(),n=4096,cu=new Float32Array(n),st=Math.pow(2,bits);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;cu[i]=Math.round(x*st)/st}w.curve=cu;return w};
+ const NB=c=>{if(NB.b&&NB.b.sampleRate===c.sampleRate)return NB.b;const b=c.createBuffer(1,c.sampleRate*.5,c.sampleRate),d=b.getChannelData(0);let h=0;for(let i=0;i<d.length;i++){if(i%6===0)h=Math.random()*2-1;d[i]=h}return NB.b=b};
+ const burst=(dst,t,d,f,q,g)=>{const c=ctx(),s=c.createBufferSource(),bp=c.createBiquadFilter(),a=c.createGain();s.buffer=NB(c);bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q||4;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.004);a.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(bp);bp.connect(a);a.connect(dst);s.start(t,Math.random()*.3);s.stop(t+d+.02)};
+ const tone=(dst,t,d,f,type,g,f2)=>{const c=ctx(),o=c.createOscillator(),a=c.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.005);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a);a.connect(dst);o.start(t);o.stop(t+d+.02)};
+ // 1) la carta se "corrompe" al empezar a descifrar
+ const glitch=()=>{if(!on())return;const c=ctx(),o=out(),cr=crush(c,3);cr.connect(o);const t=c.currentTime+.01;
+  tone(cr,t,.5,1400,'sawtooth',.18,70);
+  for(let i=0;i<10;i++){const tt=t+Math.random()*.55;burst(o,tt,.02+Math.random()*.05,300+Math.random()*5000,3+Math.random()*8,.35)}
+  for(let i=0;i<7;i++){const tt=t+.04+i*.07+Math.random()*.02;tone(cr,tt,.035,[220,1760,440,3520,330,2640,110][i],'square',.12)}};
+ // 2) cada paso de la ruleta: un "bip" de datos que sube de tono
+ let STEP=0;const blip=()=>{if(!on())return;const c=ctx(),o=out(),t=c.currentTime+.005,f=380*Math.pow(2,Math.min(STEP,24)/12);STEP++;
+  tone(o,t,.045,f,'square',.09);tone(o,t+.012,.03,f*2.01,'square',.04);if(STEP%3===0)burst(o,t,.018,7000,2,.12)};
+ // 3) revelación según la rareza: arpegio digital + destello
+ const NOTES={'Común':[0,7,12],'Rara':[0,4,7,12],'Épica':[0,3,7,10,15],'Nexus':[0,4,7,11,14,19,24]};
+ const rev=r=>{if(!on())return;const c=ctx(),o=out(),cr=crush(c,5),t=c.currentTime+.02,base=r==='Nexus'?261.6:r==='Épica'?293.7:r==='Rara'?329.6:349.2,N=NOTES[r]||NOTES.Rara;cr.connect(o);
+  burst(o,t,.12,2500,1,.4);tone(cr,t,.25,90,'square',.2,45);
+  N.forEach((s,i)=>{const tt=t+.06+i*.055;tone(cr,tt,.32,base*Math.pow(2,s/12),'square',.11);tone(o,tt,.36,base*2*Math.pow(2,s/12),'triangle',.07)});
+  const end=t+.06+N.length*.055;const sh=c.createBufferSource(),hp=c.createBiquadFilter(),a=c.createGain();sh.buffer=NB(c);hp.type='highpass';hp.frequency.value=6000;a.gain.setValueAtTime(.0001,end);a.gain.exponentialRampToValueAtTime(r==='Nexus'?.25:.14,end+.05);a.gain.exponentialRampToValueAtTime(.001,end+(r==='Nexus'?1.4:.8));sh.loop=true;sh.connect(hp);hp.connect(a);a.connect(o);sh.start(end);sh.stop(end+1.5);
+  if(r==='Nexus'||r==='Épica'){[0,4,7].forEach(s=>tone(o,end,1.2,base*Math.pow(2,s/12),'sawtooth',.05));tone(o,end,1,55,'sine',.3,40)}};
+ // conectar con la animación
+ const r0=window.roulette,v0=window.reveal;
+ window.roulette=function(r){STEP=0;let S0;try{S0=SND.hover;SND.hover=blip}catch(e){}const x=r0(r);setTimeout(()=>{try{if(SND.hover===blip)SND.hover=S0}catch(e){}},6000);return x};
+ window.reveal=function(){const r=(LOOTNOW||[])[0];let S0;try{S0=SND.open;SND.open=()=>{}}catch(e){}rev(r);const x=v0();setTimeout(()=>{try{SND.open=S0}catch(e){}},50);return x};
+ // al tocar la carta para descifrar
+ document.addEventListener('pointerdown',e=>{const h=document.getElementById('hc');if(e.target.closest('#hc')&&h&&h.classList.contains('ready')&&!busy&&(typeof N==='undefined'||N>0)){let S0;try{S0=SND.open;SND.open=()=>{};setTimeout(()=>{SND.open=S0},450)}catch(x){}glitch()}},true);
+});
