@@ -19,7 +19,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,Wn=W.win;
  try{sessionStorage.removeItem('nx_alog')}catch(e){}
  // ---------- ocultar lo que todavía no existe en el sitio ----------
  const NO=new Set(['sinc','reglas','pago','misiones','misprog','hist','rota','creador','mc','equipos','premios']);
- for(let i=IT.length-1;i>=0;i--)if(NO.has(IT[i].id))IT.splice(i,1);{const lt=BY.loot;if(lt){lt.n='Probar descifrado de holocarta';lt.d='Ve la animación de Holocartas como la ve un jugador (no gasta ni guarda nada).';lt.k='probar holocarta descifrar animacion nucleo'}}{const fj=BY.forja,it2={id:'fondos',cat:fj?fj.cat:'herr',ic:'🌄',n:'Forja de fondos',d:'Arma fondos animados por capas (cielo, siluetas, portal, aurora…) y ponlos en el sitio.',k:'fondo escena forja capas parallax',t:'nav',v:'',nw:1};IT.splice(IT.indexOf(fj)+1,0,it2);BY.fondos=it2}{const k=IT.findIndex(x=>x.id==='cosm'),it={id:'sorpresa',cat:'economia',ic:'🎴',n:'Recompensas sorpresa',d:'Las recompensas de logros y eventos se ven como una holocarta de su rareza hasta que la descifren.',k:'sorpresa holocarta oculta recompensa spoiler',t:'list',v:''};IT.splice(k<0?IT.length:k+1,0,it);BY.sorpresa=it}
+ for(let i=IT.length-1;i>=0;i--)if(NO.has(IT[i].id))IT.splice(i,1);{const lt=BY.loot;if(lt){lt.n='Probar descifrado de holocarta';lt.d='Ve la animación de Holocartas como la ve un jugador (no gasta ni guarda nada).';lt.k='probar holocarta descifrar animacion nucleo'}}{const fj=BY.forja,it2={id:'fondos',cat:fj?fj.cat:'herr',ic:'🌄',n:'Forja de fondos',d:'Arma fondos animados por capas (cielo, siluetas, portal, aurora…) y ponlos en el sitio.',k:'fondo escena forja capas parallax',t:'nav',v:'',nw:1};IT.splice(IT.indexOf(fj)+1,0,it2);BY.fondos=it2}{const k=IT.findIndex(x=>x.id==='cosm'),it={id:'articulos',cat:'economia',ic:'🧰',n:'Forja de artículos',d:'Todos los marcos, colores, fondos, efectos y piezas del robot en un solo lugar: decide cuáles son de la tienda y cuáles de recompensas.',k:'articulos catalogo tienda recompensas marcos colores fondos efectos piezas robot forja',t:'nav',v:'',nw:1};IT.splice(k<0?0:k,0,it);BY.articulos=it}{const k=IT.findIndex(x=>x.id==='cosm'),it={id:'sorpresa',cat:'economia',ic:'🎴',n:'Recompensas sorpresa',d:'Las recompensas de logros y eventos se ven como una holocarta de su rareza hasta que la descifren.',k:'sorpresa holocarta oculta recompensa spoiler',t:'list',v:''};IT.splice(k<0?IT.length:k+1,0,it);BY.sorpresa=it}
  // ---------- estado real ----------
  const ev0=()=>(DD().events||[]).find(e=>e.cc)||(DD().events||[])[0];
  const tog=()=>{const D=DD();TOG.retoson=!D.retosOff;TOG.trnon=!!(D.trn&&D.trn.on);TOG.shopon=!!(D.shop&&D.shop.on);const e=ev0();TOG.evento=!!(e&&e.cc);TOG.musicaon=!!D.music};
@@ -166,6 +166,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,Wn=W.win;
   if(id==='loot'){location.href='holocartas.html?demo=1';return}
   if(id==='cosm'){ccOpen();return}
   if(id==='fondos'){location.href='fondos.html';return}
+  if(id==='articulos'){location.href='articulos.html';return}
   if(TGA[id]){const e=ev0();return run(TGA[id],id==='evento'&&e?{id:e.id}:{})}
   if(ACT[id]){if(id==='ronda'&&!confirm('¿Pasar a la siguiente ronda de retos?'))return;return run(ACT[id])}
   if(LIS[id]){OPEN=id;const c=CATS.find(k=>k[0]===x.cat);drawer(`${c[1]} ${c[2]}`,`${x.ic} ${esc(x.n)}`,esc(x.d),L[LIS[id]]());if(id==='tema'){THIMG=null;THP=null;thVis()}return}
