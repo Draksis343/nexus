@@ -1359,7 +1359,8 @@
     "desc": "",
     "v": "pixel",
     "c": "",
-    "img": ""
+    "img": "",
+    "aid": "artmxb63csnenp4"
    },
    "egg": false,
    "secret": false,
@@ -1505,7 +1506,8 @@
     "v": "brujula",
     "a": "",
     "c": "",
-    "img": ""
+    "img": "",
+    "aid": "artmxb63csn529v"
    }
   }
  ],
@@ -2022,178 +2024,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795452663434,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452665882,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452682154,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452709749,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452712485,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452714554,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452720313,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452726257,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452731873,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452746437,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452748805,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452753753,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452757884,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452765313,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452772689,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452780542,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795452793568,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795452880231,
-   "t": "Editó «Margen Nevado» en la tienda"
-  },
-  {
-   "at": 1795453262995,
-   "t": "Editó «Margen Luces navideñas» en la tienda"
-  },
-  {
-   "at": 1795453280894,
-   "t": "Editó «Margen Guirnalda» en la tienda"
-  },
-  {
-   "at": 1795453295103,
-   "t": "Editó «Margen Papel de regalo» en la tienda"
-  },
-  {
-   "at": 1795453310098,
-   "t": "Editó «Margen Aurora navideña» en la tienda"
-  },
-  {
-   "at": 1795453319755,
-   "t": "Editó «Margen Galleta glaseada» en la tienda"
-  },
-  {
-   "at": 1795453334057,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795453344104,
-   "t": "Editó «Copos de nieve» en la tienda"
-  },
-  {
-   "at": 1795453360498,
-   "t": "Editó «Luces navideñas» en la tienda"
-  },
-  {
-   "at": 1795453380567,
-   "t": "Editó «Bastones de caramelo» en la tienda"
-  },
-  {
-   "at": 1795453392958,
-   "t": "Editó «Trineo de Santa» en la tienda"
-  },
-  {
-   "at": 1795453411143,
-   "t": "Editó «Nombre hielo» en la tienda"
-  },
-  {
-   "at": 1795453419237,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795453438076,
-   "t": "Editó «Nombre nieve» en la tienda"
-  },
-  {
-   "at": 1795453445009,
-   "t": "Quitó un artículo de la tienda"
-  },
-  {
-   "at": 1795453466990,
-   "t": "Editó «Fondo aurora» en la tienda"
-  },
-  {
-   "at": 1795453489794,
-   "t": "Editó «Marco Astas de reno» en la tienda"
-  },
-  {
-   "at": 1795453509166,
-   "t": "Editó «Marco Luces navideñas» en la tienda"
-  },
-  {
-   "at": 1795453523814,
-   "t": "Editó «Marco Acebo» en la tienda"
-  },
-  {
-   "at": 1795453536975,
-   "t": "Editó «Marco Gorro de Santa» en la tienda"
-  },
-  {
-   "at": 1795453552043,
-   "t": "Editó «Marco Regalo con moño» en la tienda"
-  },
-  {
-   "at": 1795453562546,
-   "t": "Editó «Marco Esfera navideña» en la tienda"
-  },
-  {
-   "at": 1795453574946,
-   "t": "Editó «Marco Galleta de jengibre» en la tienda"
-  },
-  {
-   "at": 1795453584814,
-   "t": "Editó «Marco Campanas» en la tienda"
-  },
-  {
-   "at": 1795453602318,
-   "t": "Editó «Chaqueta · Chaleco de elfo» en la tienda"
-  },
-  {
-   "at": 1795453614794,
-   "t": "Editó «Chaqueta · Abrigo de invierno» en la tienda"
-  },
   {
    "at": 1795453627183,
    "t": "Editó «Accesorio · Bufanda navideña» en la tienda"
@@ -3621,6 +3451,178 @@
   {
    "at": 1796457830299,
    "t": "Publicó cambios"
+  },
+  {
+   "at": 1796520789386,
+   "t": "Importó 194 artículos al catálogo"
+  },
+  {
+   "at": 1796520809225,
+   "t": "Editó el artículo «Llamas»"
+  },
+  {
+   "at": 1796520813794,
+   "t": "Quitó «Llamas» de Tienda · 100 💎"
+  },
+  {
+   "at": 1796520819582,
+   "t": "Quitó «Ojos · Regalos» de Tienda · 50 💎"
+  },
+  {
+   "at": 1796520826414,
+   "t": "Quitó «Fondo · Luces parpadeantes» de Tienda · 100 💎"
+  },
+  {
+   "at": 1796520829942,
+   "t": "Quitó «Nombre fuego» de Tienda · 100 💎"
+  },
+  {
+   "at": 1796520832582,
+   "t": "Quitó «Marco Pixel 8-bits» de Tienda · 60 💎"
+  },
+  {
+   "at": 1796520885174,
+   "t": "Quitó «Monedas 8-bit» de Tienda · 60 💎"
+  },
+  {
+   "at": 1796520888785,
+   "t": "Editó el artículo «Monedas 8-bit»"
+  },
+  {
+   "at": 1796520895113,
+   "t": "Quitó «Píxeles 8-bit» de Tienda · 60 💎"
+  },
+  {
+   "at": 1796520896629,
+   "t": "Editó el artículo «Píxeles 8-bit»"
+  },
+  {
+   "at": 1796520928214,
+   "t": "Editó el artículo «Nombre arcade 3d»"
+  },
+  {
+   "at": 1796520930958,
+   "t": "Quitó «Nombre arcade 3d» de Tienda · 100 💎"
+  },
+  {
+   "at": 1796520932599,
+   "t": "Editó el artículo «Nombre arcade 3d»"
+  },
+  {
+   "at": 1796520945430,
+   "t": "Quitó «Nombre oro brillante» de Tienda · 100 💎"
+  },
+  {
+   "at": 1796520947175,
+   "t": "Editó el artículo «Nombre oro brillante»"
+  },
+  {
+   "at": 1796520951136,
+   "t": "Editó el artículo «Nombre fuego»"
+  },
+  {
+   "at": 1796520963366,
+   "t": "Quitó «Nombre game boy» de Tienda · 60 💎"
+  },
+  {
+   "at": 1796520965374,
+   "t": "Editó el artículo «Nombre game boy»"
+  },
+  {
+   "at": 1796520992424,
+   "t": "Quitó «Marco Fénix» de Tienda · 180 💎"
+  },
+  {
+   "at": 1796520995236,
+   "t": "Editó el artículo «Marco Fénix»"
+  },
+  {
+   "at": 1796520999903,
+   "t": "Quitó «Marco Leyenda eterna» de Tienda · 180 💎"
+  },
+  {
+   "at": 1796521002016,
+   "t": "Editó el artículo «Marco Leyenda eterna»"
+  },
+  {
+   "at": 1796521006929,
+   "t": "Quitó «Marco Alas doradas» de Tienda · 180 💎"
+  },
+  {
+   "at": 1796521010225,
+   "t": "Editó el artículo «Marco Alas doradas»"
+  },
+  {
+   "at": 1796521015607,
+   "t": "Quitó «Marco Gloria» de Tienda · 180 💎"
+  },
+  {
+   "at": 1796521018067,
+   "t": "Editó el artículo «Marco Gloria»"
+  },
+  {
+   "at": 1796521023040,
+   "t": "Quitó «Marco Corona real» de Tienda · 180 💎"
+  },
+  {
+   "at": 1796521025125,
+   "t": "Editó el artículo «Marco Corona real»"
+  },
+  {
+   "at": 1796521030341,
+   "t": "Quitó «Marco Invasor espacial» de Tienda · 60 💎"
+  },
+  {
+   "at": 1796521032812,
+   "t": "Editó el artículo «Marco Invasor espacial»"
+  },
+  {
+   "at": 1796521038181,
+   "t": "Quitó «Marco Galaxia suprema» de Tienda · 180 💎"
+  },
+  {
+   "at": 1796521040630,
+   "t": "Editó el artículo «Marco Galaxia suprema»"
+  },
+  {
+   "at": 1796521044470,
+   "t": "Editó el artículo «Marco Galaxia suprema»"
+  },
+  {
+   "at": 1796521049011,
+   "t": "Quitó «Marco Portal cósmico» de Tienda · 180 💎"
+  },
+  {
+   "at": 1796521051206,
+   "t": "Editó el artículo «Marco Portal cósmico»"
+  },
+  {
+   "at": 1796521057094,
+   "t": "Quitó «Marco Moneda 8-bit» de Tienda · 60 💎"
+  },
+  {
+   "at": 1796521059173,
+   "t": "Editó el artículo «Marco Moneda 8-bit»"
+  },
+  {
+   "at": 1796521063946,
+   "t": "Quitó «Marco Marquesina arcade» de Tienda · 100 💎"
+  },
+  {
+   "at": 1796521065982,
+   "t": "Editó el artículo «Marco Marquesina arcade»"
+  },
+  {
+   "at": 1796521070394,
+   "t": "Quitó «Marco Fuego 8-bit» de Tienda · 60 💎"
+  },
+  {
+   "at": 1796521072779,
+   "t": "Editó el artículo «Marco Fuego 8-bit»"
+  },
+  {
+   "at": 1796521120211,
+   "t": "Publicó cambios"
   }
  ],
  "events": [
@@ -3647,7 +3649,8 @@
      "rar": "Épica",
      "v": "nevado",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnvwjq"
     },
     {
      "id": "zmwtgv89fyj0",
@@ -3657,7 +3660,8 @@
      "rar": "Épica",
      "v": "estrellasnav",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn9a9r"
     },
     {
      "id": "zmwvuvwhn6aj",
@@ -3667,7 +3671,8 @@
      "rar": "Épica",
      "v": "🎄",
      "a": "brillo",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnkbo6"
     }
    ],
    "done": [],
@@ -3832,7 +3837,8 @@
       "rar": "Épica",
       "v": "baston",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csn0yc5"
      },
      "2": {
       "id": "amwtgfg7ngjo",
@@ -3852,7 +3858,8 @@
       "rar": "Épica",
       "v": "baston",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csn8b74"
      },
      "4": {
       "id": "amwtgfg7n3pg",
@@ -3872,7 +3879,8 @@
       "rar": "Épica",
       "v": "eyes:21",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnuzq9"
      },
      "6": {
       "id": "zmwtg36jl7zv",
@@ -3882,7 +3890,8 @@
       "rar": "Épica",
       "v": "jacket:12",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnf2nf"
      },
      "7": {
       "id": "zmwtfo1hptk4",
@@ -3892,7 +3901,8 @@
       "rar": "Épica",
       "v": "regalos",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnpzr5"
      },
      "8": {
       "id": "amwtgfg7nvn2",
@@ -3912,7 +3922,8 @@
       "rar": "Épica",
       "v": "fx:navidad",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csni6kr"
      },
      "10": {
       "id": "amwtgfg7nkee",
@@ -3932,7 +3943,8 @@
       "rar": "Épica",
       "v": "fx:galleta",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnv6ub"
      },
      "12": {
       "id": "zmwtg2gpmprr",
@@ -3942,7 +3954,8 @@
       "rar": "Épica",
       "v": "head:18",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csn5bgk"
      },
      "13": {
       "id": "zmwtflm8q7ww",
@@ -3952,7 +3965,8 @@
       "rar": "Épica",
       "v": "eyes:18",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnisff"
      },
      "14": {
       "id": "amwtgfg7ncsn",
@@ -3972,7 +3986,8 @@
       "rar": "Épica",
       "v": "snow",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnh87x"
      },
      "16": {
       "id": "zmwtm69tcm2g",
@@ -3983,7 +3998,8 @@
       "v": "",
       "a": "",
       "c": "",
-      "img": "img/evrw-1795459408176.jpg"
+      "img": "img/evrw-1795459408176.jpg",
+      "aid": "artmxb63csneequ"
      },
      "17": {
       "id": "zmwtfzw2ktsl",
@@ -3993,7 +4009,8 @@
       "rar": "Épica",
       "v": "❄️",
       "a": "flotar",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnppxn"
      },
      "18": {
       "id": "zmwtgf6rzyfr",
@@ -4003,7 +4020,8 @@
       "rar": "Épica",
       "v": "fx:escarcha",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnpbcv"
      },
      "19": {
       "id": "zmx2xvo0ls3n",
@@ -4013,7 +4031,8 @@
       "rar": "Épica",
       "v": "gorro",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnkeax"
      },
      "20": {
       "id": "amwtgfg7nfkk",
@@ -4033,7 +4052,8 @@
       "rar": "Épica",
       "v": "regalos",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnp6pk"
      },
      "22": {
       "id": "amwtgfg7ncoh",
@@ -4053,7 +4073,8 @@
       "rar": "Épica",
       "v": "top:19",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnbcjh"
      },
      "24": {
       "id": "zmwtg7lr7rey",
@@ -4063,7 +4084,8 @@
       "rar": "Épica",
       "v": "navidad",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnsbos"
      },
      "25": {
       "id": "zmwtf68lafk3",
@@ -4073,7 +4095,8 @@
       "rar": "Épica",
       "v": "estrellanav",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csn53ud"
      },
      "26": {
       "id": "amwtgfg7nhzf",
@@ -4093,7 +4116,8 @@
       "rar": "Épica",
       "v": "fuego",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csn6c94"
      },
      "28": {
       "id": "amwtgfg7nr2z",
@@ -4113,7 +4137,8 @@
       "rar": "Épica",
       "v": "🕹️",
       "a": "balanceo",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnzprg"
      },
      "30": {
       "id": "zmwth14k09lq",
@@ -4123,7 +4148,8 @@
       "rar": "Épica",
       "v": "fuegos",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnmxd7"
      },
      "31": {
       "id": "zmwtgebxxwrj",
@@ -4133,7 +4159,8 @@
       "rar": "Nexus",
       "v": "ano2027",
       "a": "",
-      "c": ""
+      "c": "",
+      "aid": "artmxb63csnrlcq"
      }
     }
    },
@@ -4258,7 +4285,8 @@
     "v": "bg:14",
     "a": "",
     "rar": "Épica",
-    "c": ""
+    "c": "",
+    "aid": "artmxb63csn2e1b"
    },
    {
     "id": "prmx2ukc3362p",
@@ -4271,7 +4299,8 @@
     "v": "rubi",
     "a": "",
     "rar": "Rara",
-    "c": ""
+    "c": "",
+    "aid": "artmxb63csnjdhv"
    },
    {
     "id": "prmx2ulamxfjj",
@@ -4284,7 +4313,8 @@
     "v": "neon",
     "a": "",
     "rar": "Rara",
-    "c": ""
+    "c": "",
+    "aid": "artmxb63csnn1uc"
    },
    {
     "id": "prmx2uloankri",
@@ -4309,8 +4339,9 @@
     "desc": "",
     "v": "fuego",
     "a": "",
-    "rar": "Rara",
-    "c": ""
+    "rar": "Épica",
+    "c": "",
+    "aid": "artmxb63csn8o15"
    },
    {
     "id": "prmx2un56ezso",
@@ -4318,12 +4349,13 @@
     "hid": false,
     "type": "color",
     "lv": 6,
-    "name": "Fuego",
+    "name": "Nombre fuego",
     "desc": "",
-    "v": "fx:fuego",
+    "v": "#ffc266",
     "a": "",
-    "rar": "Rara",
-    "c": ""
+    "rar": "Épica",
+    "c": "",
+    "aid": "artmxb63csnip8i"
    },
    {
     "id": "prmx2uon1njaf",
@@ -4337,7 +4369,8 @@
     "a": "",
     "rar": "Nexus",
     "c": "",
-    "img": "img/pase-1796017896087.png"
+    "img": "img/pase-1796017896087.png",
+    "aid": "artmxb63csnx4u3"
    },
    {
     "id": "prmx2uw3139ms",
@@ -4350,7 +4383,8 @@
     "v": "chimenea",
     "a": "",
     "rar": "Rara",
-    "c": ""
+    "c": "",
+    "aid": "artmxb63csn6yox"
    },
    {
     "id": "prmx2uwh9nhux",
@@ -4363,7 +4397,8 @@
     "v": "nieve",
     "a": "",
     "rar": "Rara",
-    "c": ""
+    "c": "",
+    "aid": "artmxb63csnvvfl"
    },
    {
     "id": "prmx2ux24l9zf",
@@ -4376,7 +4411,8 @@
     "v": "head:19",
     "a": "",
     "rar": "Rara",
-    "c": ""
+    "c": "",
+    "aid": "artmxb63csnj4vs"
    },
    {
     "id": "prmx2uxl4grky",
@@ -4389,7 +4425,8 @@
     "v": "regalos",
     "a": "",
     "rar": "Rara",
-    "c": ""
+    "c": "",
+    "aid": "artmxb63csnynsg"
    }
   ]
  },
@@ -4685,7 +4722,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnio2t"
     },
     "price": 100,
     "sync": 0,
@@ -4704,7 +4742,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn8zfj"
     },
     "price": 30,
     "sync": 0,
@@ -4723,7 +4762,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn9big"
     },
     "price": 30,
     "sync": 0,
@@ -4742,7 +4782,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnw63c"
     },
     "price": 60,
     "sync": 0,
@@ -4761,7 +4802,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnj1qk"
     },
     "price": 60,
     "sync": 0,
@@ -4780,7 +4822,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnw9eo"
     },
     "price": 60,
     "sync": 0,
@@ -4799,7 +4842,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnkbhr"
     },
     "price": 60,
     "sync": 0,
@@ -4818,7 +4862,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csncnfv"
     },
     "price": 60,
     "sync": 0,
@@ -4837,7 +4882,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnybef"
     },
     "price": 60,
     "sync": 0,
@@ -4856,7 +4902,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn7pjr"
     },
     "price": 100,
     "sync": 0,
@@ -4875,7 +4922,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnj9j9"
     },
     "price": 100,
     "sync": 0,
@@ -4894,7 +4942,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnkeqf"
     },
     "price": 100,
     "sync": 0,
@@ -4913,7 +4962,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnrl9b"
     },
     "price": 100,
     "sync": 0,
@@ -4932,28 +4982,10 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnv9h4"
     },
     "price": 100,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2derem117",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2der2qd17",
-     "type": "marco",
-     "v": "pixel",
-     "name": "Marco Pixel 8-bits",
-     "desc": "",
-     "rar": "Rara",
-     "a": "",
-     "c": ""
-    },
-    "price": 60,
     "sync": 0,
     "stock": 0,
     "until": 0,
@@ -4970,142 +5002,10 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnlbli"
     },
     "price": 60,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2der7a020",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2derfbf20",
-     "type": "marco",
-     "v": "corona",
-     "name": "Marco Corona real",
-     "desc": "",
-     "rar": "Nexus",
-     "a": "",
-     "c": ""
-    },
-    "price": 180,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2derw0b21",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2dera9g21",
-     "type": "marco",
-     "v": "gloria",
-     "name": "Marco Gloria",
-     "desc": "",
-     "rar": "Nexus",
-     "a": "",
-     "c": ""
-    },
-    "price": 180,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2der9qq22",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2dern2322",
-     "type": "marco",
-     "v": "alas",
-     "name": "Marco Alas doradas",
-     "desc": "",
-     "rar": "Nexus",
-     "a": "",
-     "c": ""
-    },
-    "price": 180,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2derzku23",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2der7ku23",
-     "type": "marco",
-     "v": "leyenda",
-     "name": "Marco Leyenda eterna",
-     "desc": "",
-     "rar": "Nexus",
-     "a": "",
-     "c": ""
-    },
-    "price": 180,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2deracd24",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2derxtv24",
-     "type": "marco",
-     "v": "fenix",
-     "name": "Marco Fénix",
-     "desc": "",
-     "rar": "Nexus",
-     "a": "",
-     "c": ""
-    },
-    "price": 180,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2dernf925",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2dergwh25",
-     "type": "marco",
-     "v": "portal",
-     "name": "Marco Portal cósmico",
-     "desc": "",
-     "rar": "Nexus",
-     "a": "",
-     "c": ""
-    },
-    "price": 180,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2derexo26",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2der6g726",
-     "type": "marco",
-     "v": "galaxia",
-     "name": "Marco Galaxia suprema",
-     "desc": "",
-     "rar": "Nexus",
-     "a": "",
-     "c": ""
-    },
-    "price": 180,
     "sync": 0,
     "stock": 0,
     "until": 0,
@@ -5122,7 +5022,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnmwx3"
     },
     "price": 100,
     "sync": 0,
@@ -5141,7 +5042,8 @@
      "desc": "",
      "rar": "Nexus",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnlf8j"
     },
     "price": 180,
     "sync": 0,
@@ -5160,7 +5062,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn9hue"
     },
     "price": 100,
     "sync": 0,
@@ -5179,45 +5082,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
-    },
-    "price": 60,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2derlvx31",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2derhl731",
-     "type": "marco",
-     "v": "marquesina",
-     "name": "Marco Marquesina arcade",
-     "desc": "",
-     "rar": "Épica",
-     "a": "",
-     "c": ""
-    },
-    "price": 100,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2derhm232",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2dere8332",
-     "type": "marco",
-     "v": "fuego8",
-     "name": "Marco Fuego 8-bit",
-     "desc": "",
-     "rar": "Rara",
-     "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn76ho"
     },
     "price": 60,
     "sync": 0,
@@ -5236,7 +5102,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn1bmi"
     },
     "price": 60,
     "sync": 0,
@@ -5255,47 +5122,10 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn4klq"
     },
     "price": 100,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2derd3r35",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2der11q35",
-     "type": "marco",
-     "v": "invasor",
-     "name": "Marco Invasor espacial",
-     "desc": "",
-     "rar": "Rara",
-     "a": "",
-     "c": ""
-    },
-    "price": 60,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2derrhz36",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2der0s536",
-     "type": "marco",
-     "v": "moneda",
-     "name": "Marco Moneda 8-bit",
-     "desc": "",
-     "rar": "Rara",
-     "a": "",
-     "c": ""
-    },
-    "price": 60,
     "sync": 0,
     "stock": 0,
     "until": 0,
@@ -5312,7 +5142,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csntrtp"
     },
     "price": 60,
     "sync": 0,
@@ -5331,7 +5162,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csngaho"
     },
     "price": 60,
     "sync": 0,
@@ -5351,7 +5183,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn597t"
     },
     "price": 60,
     "sync": 0,
@@ -5371,7 +5204,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnno6b"
     },
     "price": 60,
     "sync": 0,
@@ -5391,7 +5225,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn9a9i"
     },
     "price": 60,
     "sync": 0,
@@ -5411,7 +5246,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnl60p"
     },
     "price": 60,
     "sync": 0,
@@ -5431,7 +5267,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn2wll"
     },
     "price": 60,
     "sync": 0,
@@ -5451,7 +5288,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnl204"
     },
     "price": 100,
     "sync": 0,
@@ -5470,7 +5308,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnnsqr"
     },
     "price": 30,
     "sync": 0,
@@ -5489,7 +5328,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn5nnk"
     },
     "price": 30,
     "sync": 0,
@@ -5508,7 +5348,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn6f31"
     },
     "price": 30,
     "sync": 0,
@@ -5527,7 +5368,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn7lit"
     },
     "price": 60,
     "sync": 0,
@@ -5546,7 +5388,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn5mdc"
     },
     "price": 60,
     "sync": 0,
@@ -5565,7 +5408,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnfdn1"
     },
     "price": 60,
     "sync": 0,
@@ -5584,7 +5428,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnreh3"
     },
     "price": 100,
     "sync": 0,
@@ -5603,7 +5448,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnqclg"
     },
     "price": 100,
     "sync": 0,
@@ -5622,7 +5468,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnaxdu"
     },
     "price": 100,
     "sync": 0,
@@ -5641,7 +5488,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnecnh"
     },
     "price": 100,
     "sync": 0,
@@ -5660,7 +5508,8 @@
      "desc": "",
      "rar": "Nexus",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnaexe"
     },
     "price": 180,
     "sync": 0,
@@ -5679,7 +5528,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnunep"
     },
     "price": 100,
     "sync": 0,
@@ -5698,7 +5548,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn0tvm"
     },
     "price": 100,
     "sync": 0,
@@ -5717,7 +5568,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn1g6i"
     },
     "price": 60,
     "sync": 0,
@@ -5736,7 +5588,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnxyze"
     },
     "price": 60,
     "sync": 0,
@@ -5755,7 +5608,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csntbi1"
     },
     "price": 60,
     "sync": 0,
@@ -5774,7 +5628,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnykr1"
     },
     "price": 100,
     "sync": 0,
@@ -5793,7 +5648,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csntwnb"
     },
     "price": 60,
     "sync": 0,
@@ -5813,7 +5669,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csniyzx"
     },
     "price": 60,
     "sync": 0,
@@ -5833,7 +5690,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn2ipj"
     },
     "price": 60,
     "sync": 0,
@@ -5853,7 +5711,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn38xf"
     },
     "price": 60,
     "sync": 0,
@@ -5873,7 +5732,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnvkdo"
     },
     "price": 60,
     "sync": 0,
@@ -5893,7 +5753,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnd6ee"
     },
     "price": 60,
     "sync": 0,
@@ -5913,7 +5774,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnahrm"
     },
     "price": 30,
     "sync": 0,
@@ -5932,28 +5794,10 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnvapr"
     },
     "price": 30,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2desk1z83",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2desx8b83",
-     "type": "efecto",
-     "v": "fuego",
-     "name": "Llamas",
-     "desc": "",
-     "rar": "Épica",
-     "a": "",
-     "c": ""
-    },
-    "price": 100,
     "sync": 0,
     "stock": 0,
     "until": 0,
@@ -5970,7 +5814,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnou2i"
     },
     "price": 30,
     "sync": 0,
@@ -5989,7 +5834,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn1nzr"
     },
     "price": 30,
     "sync": 0,
@@ -6008,7 +5854,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnfxk0"
     },
     "price": 60,
     "sync": 0,
@@ -6027,7 +5874,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnmzij"
     },
     "price": 60,
     "sync": 0,
@@ -6046,7 +5894,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnlho4"
     },
     "price": 100,
     "sync": 0,
@@ -6065,7 +5914,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnohs5"
     },
     "price": 100,
     "sync": 0,
@@ -6084,7 +5934,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnwmbg"
     },
     "price": 60,
     "sync": 0,
@@ -6103,7 +5954,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn2gt8"
     },
     "price": 60,
     "sync": 0,
@@ -6122,7 +5974,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnc1vn"
     },
     "price": 100,
     "sync": 0,
@@ -6141,7 +5994,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnwvyr"
     },
     "price": 100,
     "sync": 0,
@@ -6160,7 +6014,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csne89x"
     },
     "price": 100,
     "sync": 0,
@@ -6179,7 +6034,8 @@
      "desc": "",
      "rar": "Nexus",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnqiyd"
     },
     "price": 180,
     "sync": 0,
@@ -6198,7 +6054,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn6on6"
     },
     "price": 60,
     "sync": 0,
@@ -6218,7 +6075,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn6nek"
     },
     "price": 60,
     "sync": 0,
@@ -6238,7 +6096,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnsc33"
     },
     "price": 100,
     "sync": 0,
@@ -6257,45 +6116,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
-    },
-    "price": 60,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2des7wm101",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2desahm101",
-     "type": "efecto",
-     "v": "monedas",
-     "name": "Monedas 8-bit",
-     "desc": "",
-     "rar": "Rara",
-     "a": "",
-     "c": ""
-    },
-    "price": 60,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2desrmt102",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2desj13102",
-     "type": "efecto",
-     "v": "pix8",
-     "name": "Píxeles 8-bit",
-     "desc": "",
-     "rar": "Rara",
-     "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn8l2z"
     },
     "price": 60,
     "sync": 0,
@@ -6314,7 +6136,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnlqrj"
     },
     "price": 60,
     "sync": 0,
@@ -6334,7 +6157,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn70jo"
     },
     "price": 100,
     "sync": 0,
@@ -6354,7 +6178,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnfm9f"
     },
     "price": 30,
     "sync": 0,
@@ -6373,7 +6198,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csndeqs"
     },
     "price": 30,
     "sync": 0,
@@ -6392,7 +6218,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csne212"
     },
     "price": 30,
     "sync": 0,
@@ -6411,7 +6238,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnypt8"
     },
     "price": 30,
     "sync": 0,
@@ -6430,7 +6258,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn2242"
     },
     "price": 30,
     "sync": 0,
@@ -6449,7 +6278,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn67w4"
     },
     "price": 60,
     "sync": 0,
@@ -6468,47 +6298,10 @@
      "desc": "",
      "rar": "Nexus",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnbduh"
     },
     "price": 180,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2des5wz115",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2desw1i115",
-     "type": "color",
-     "v": "fx:oro",
-     "name": "Nombre oro brillante",
-     "desc": "",
-     "rar": "Épica",
-     "a": "",
-     "c": ""
-    },
-    "price": 100,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2desrd1116",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2des3ij116",
-     "type": "color",
-     "v": "fx:fuego",
-     "name": "Nombre fuego",
-     "desc": "",
-     "rar": "Épica",
-     "a": "",
-     "c": ""
-    },
-    "price": 100,
     "sync": 0,
     "stock": 0,
     "until": 0,
@@ -6525,7 +6318,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnnydz"
     },
     "price": 100,
     "sync": 0,
@@ -6545,7 +6339,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn27tl"
     },
     "price": 100,
     "sync": 0,
@@ -6564,7 +6359,8 @@
      "desc": "",
      "rar": "Nexus",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csns8n9"
     },
     "price": 180,
     "sync": 0,
@@ -6583,7 +6379,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn1e0o"
     },
     "price": 100,
     "sync": 0,
@@ -6602,7 +6399,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnxhmx"
     },
     "price": 60,
     "sync": 0,
@@ -6621,7 +6419,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn53nj"
     },
     "price": 60,
     "sync": 0,
@@ -6641,7 +6440,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnsnbp"
     },
     "price": 60,
     "sync": 0,
@@ -6660,7 +6460,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnn2jn"
     },
     "price": 60,
     "sync": 0,
@@ -6679,7 +6480,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn5mfj"
     },
     "price": 60,
     "sync": 0,
@@ -6698,45 +6500,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
-    },
-    "price": 100,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2desfuk130",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2desfay130",
-     "type": "color",
-     "v": "fx:gameboy",
-     "name": "Nombre game boy",
-     "desc": "",
-     "rar": "Rara",
-     "a": "",
-     "c": ""
-    },
-    "price": 60,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2dessyk131",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2desbf1131",
-     "type": "color",
-     "v": "fx:arcade",
-     "name": "Nombre arcade 3d",
-     "desc": "",
-     "rar": "Épica",
-     "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csndfph"
     },
     "price": 100,
     "sync": 0,
@@ -6755,7 +6520,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn8ypk"
     },
     "price": 30,
     "sync": 0,
@@ -6774,7 +6540,8 @@
      "desc": "",
      "rar": "Común",
      "a": "latido",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn7skf"
     },
     "price": 30,
     "sync": 0,
@@ -6793,7 +6560,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csna4v3"
     },
     "price": 30,
     "sync": 0,
@@ -6812,7 +6580,8 @@
      "desc": "",
      "rar": "Común",
      "a": "brillo",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csni4r3"
     },
     "price": 30,
     "sync": 0,
@@ -6831,7 +6600,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "brillo",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csneyjm"
     },
     "price": 100,
     "sync": 0,
@@ -6851,7 +6621,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn4wz6"
     },
     "price": 30,
     "sync": 0,
@@ -6870,7 +6641,8 @@
      "desc": "",
      "rar": "Común",
      "a": "flotar",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn49tq"
     },
     "price": 30,
     "sync": 0,
@@ -6889,7 +6661,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnjstc"
     },
     "price": 60,
     "sync": 0,
@@ -6908,7 +6681,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "latido",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnbrkn"
     },
     "price": 60,
     "sync": 0,
@@ -6927,7 +6701,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "giro",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn92sb"
     },
     "price": 60,
     "sync": 0,
@@ -6946,7 +6721,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn01p3"
     },
     "price": 60,
     "sync": 0,
@@ -6965,7 +6741,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn5j7m"
     },
     "price": 60,
     "sync": 0,
@@ -6984,7 +6761,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "flotar",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnjnwl"
     },
     "price": 60,
     "sync": 0,
@@ -7003,7 +6781,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnruzi"
     },
     "price": 60,
     "sync": 0,
@@ -7022,7 +6801,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "flotar",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csns8x1"
     },
     "price": 100,
     "sync": 0,
@@ -7042,7 +6822,8 @@
      "desc": "",
      "rar": "Nexus",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn08ds"
     },
     "price": 180,
     "sync": 0,
@@ -7061,7 +6842,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn459d"
     },
     "price": 100,
     "sync": 0,
@@ -7081,7 +6863,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnvko9"
     },
     "price": 100,
     "sync": 0,
@@ -7100,7 +6883,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn6ckh"
     },
     "price": 100,
     "sync": 0,
@@ -7119,7 +6903,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn0vhn"
     },
     "price": 100,
     "sync": 0,
@@ -7138,7 +6923,8 @@
      "desc": "",
      "rar": "Común",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csndurg"
     },
     "price": 30,
     "sync": 0,
@@ -7157,7 +6943,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn4wf0"
     },
     "price": 60,
     "sync": 0,
@@ -7176,7 +6963,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn84e5"
     },
     "price": 100,
     "sync": 0,
@@ -7195,7 +6983,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnxw7l"
     },
     "price": 60,
     "sync": 0,
@@ -7214,7 +7003,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csntus8"
     },
     "price": 100,
     "sync": 0,
@@ -7233,7 +7023,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn2yzf"
     },
     "price": 60,
     "sync": 0,
@@ -7252,7 +7043,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnftt8"
     },
     "price": 60,
     "sync": 0,
@@ -7272,7 +7064,8 @@
      "desc": "",
      "rar": "Nexus",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn4ips"
     },
     "price": 180,
     "sync": 0,
@@ -7291,32 +7084,13 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnu5kt"
     },
     "price": 50,
     "sync": 0,
     "stock": 0,
     "until": 1798743540000,
-    "feat": false,
-    "old": 0
-   },
-   {
-    "id": "smwti2desmuu177",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2desx5t177",
-     "type": "avatar",
-     "v": "eyes:21",
-     "name": "Ojos · Regalos",
-     "desc": "",
-     "rar": "Rara",
-     "a": "",
-     "c": ""
-    },
-    "price": 50,
-    "sync": 0,
-    "stock": 0,
-    "until": 1798742940000,
     "feat": false,
     "old": 0
    },
@@ -7331,7 +7105,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnvpv3"
     },
     "price": 100,
     "sync": 0,
@@ -7351,7 +7126,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnc1gz"
     },
     "price": 100,
     "sync": 0,
@@ -7371,7 +7147,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnjy2e"
     },
     "price": 100,
     "sync": 0,
@@ -7391,7 +7168,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn9ke8"
     },
     "price": 50,
     "sync": 0,
@@ -7411,7 +7189,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnv8s0"
     },
     "price": 100,
     "sync": 0,
@@ -7431,7 +7210,8 @@
      "desc": "",
      "rar": "Rara",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnnhbf"
     },
     "price": 50,
     "sync": 0,
@@ -7451,7 +7231,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn63bu"
     },
     "price": 100,
     "sync": 0,
@@ -7471,7 +7252,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnqd05"
     },
     "price": 100,
     "sync": 0,
@@ -7491,7 +7273,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnqar7"
     },
     "price": 100,
     "sync": 0,
@@ -7511,7 +7294,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csncrfh"
     },
     "price": 100,
     "sync": 0,
@@ -7531,7 +7315,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnagca"
     },
     "price": 100,
     "sync": 0,
@@ -7551,7 +7336,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csndwgp"
     },
     "price": 100,
     "sync": 0,
@@ -7571,7 +7357,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnvm5u"
     },
     "price": 100,
     "sync": 0,
@@ -7591,7 +7378,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn25gy"
     },
     "price": 100,
     "sync": 0,
@@ -7611,7 +7399,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnor3r"
     },
     "price": 100,
     "sync": 0,
@@ -7631,7 +7420,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnh005"
     },
     "price": 100,
     "sync": 0,
@@ -7651,7 +7441,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnzdsd"
     },
     "price": 100,
     "sync": 0,
@@ -7671,7 +7462,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csncqqg"
     },
     "price": 100,
     "sync": 0,
@@ -7691,7 +7483,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csncok0"
     },
     "price": 100,
     "sync": 0,
@@ -7711,7 +7504,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnrmad"
     },
     "price": 100,
     "sync": 0,
@@ -7731,7 +7525,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn7nsy"
     },
     "price": 100,
     "sync": 0,
@@ -7751,26 +7546,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
-    },
-    "price": 100,
-    "sync": 0,
-    "stock": 0,
-    "until": 0,
-    "feat": false
-   },
-   {
-    "id": "smwti2desqo9204",
-    "at": 1794761307747,
-    "rw": {
-     "id": "zmwti2des62u204",
-     "type": "avatar",
-     "v": "bg:14",
-     "name": "Fondo · Luces parpadeantes",
-     "desc": "",
-     "rar": "Épica",
-     "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csnut5x"
     },
     "price": 100,
     "sync": 0,
@@ -7789,7 +7566,8 @@
      "desc": "",
      "rar": "Épica",
      "a": "",
-     "c": ""
+     "c": "",
+     "aid": "artmxb63csn32a7"
     },
     "price": 100,
     "sync": 0,
@@ -9029,6 +8807,2142 @@
     "legacy": false,
     "desc": "Completa actividades de la temporada: ¿Invierno o infierno?"
    }
+  }
+ ],
+ "arts": [
+  {
+   "id": "artmxb63csnio2t",
+   "type": "marco",
+   "name": "Marco Solar",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "solar",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn8zfj",
+   "type": "marco",
+   "name": "Marco Amatista",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "amatista",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn9big",
+   "type": "marco",
+   "name": "Marco Esmeralda",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "esmeralda",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnw63c",
+   "type": "marco",
+   "name": "Marco Zafiro",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "zafiro",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnj1qk",
+   "type": "marco",
+   "name": "Marco Cristal",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "cristal",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnw9eo",
+   "type": "marco",
+   "name": "Marco Sombra",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "sombra",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnkbhr",
+   "type": "marco",
+   "name": "Marco Doble ámbar y cian",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "doble",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csncnfv",
+   "type": "marco",
+   "name": "Marco Pulso",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "pulso",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnybef",
+   "type": "marco",
+   "name": "Marco Eléctrico",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "electrico",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn7pjr",
+   "type": "marco",
+   "name": "Marco Fuego",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "fuego",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnj9j9",
+   "type": "marco",
+   "name": "Marco Arcoíris",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "arcoiris",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnkeqf",
+   "type": "marco",
+   "name": "Marco Plasma giratorio",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "plasma",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnrl9b",
+   "type": "marco",
+   "name": "Marco Órbita giratoria",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "orbita",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnv9h4",
+   "type": "marco",
+   "name": "Marco Nexus Strike",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "strike",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnenp4",
+   "type": "marco",
+   "name": "Marco Pixel 8-bits",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "",
+   "v": "pixel",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnlbli",
+   "type": "marco",
+   "name": "Marco Escarcha",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "escarcha",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnfn9d",
+   "type": "marco",
+   "name": "Marco Corona real",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "recompensa",
+   "v": "corona",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn3b7d",
+   "type": "marco",
+   "name": "Marco Gloria",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "recompensa",
+   "v": "gloria",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn93f8",
+   "type": "marco",
+   "name": "Marco Alas doradas",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "recompensa",
+   "v": "alas",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnjyhn",
+   "type": "marco",
+   "name": "Marco Leyenda eterna",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "recompensa",
+   "v": "leyenda",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnakx2",
+   "type": "marco",
+   "name": "Marco Fénix",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "recompensa",
+   "v": "fenix",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnrluc",
+   "type": "marco",
+   "name": "Marco Portal cósmico",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "recompensa",
+   "v": "portal",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn55er",
+   "type": "marco",
+   "name": "Marco Galaxia suprema",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "recompensa",
+   "v": "galaxia",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnmwx3",
+   "type": "marco",
+   "name": "Marco Tormenta eléctrica",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "tormenta",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnlf8j",
+   "type": "marco",
+   "name": "Marco Tormenta de plasma",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "tienda",
+   "v": "tplasma",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn9hue",
+   "type": "marco",
+   "name": "Marco Prisma holográfico",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "prisma",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn76ho",
+   "type": "marco",
+   "name": "Marco Plata",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "plata",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnxih9",
+   "type": "marco",
+   "name": "Marco Marquesina arcade",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "marquesina",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn0k64",
+   "type": "marco",
+   "name": "Marco Fuego 8-bit",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "recompensa",
+   "v": "fuego8",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn1bmi",
+   "type": "marco",
+   "name": "Marco Game Boy",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "gameboy",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn4klq",
+   "type": "marco",
+   "name": "Marco Glitch",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "glitch",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnhdlx",
+   "type": "marco",
+   "name": "Marco Invasor espacial",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "recompensa",
+   "v": "invasor",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnx7nn",
+   "type": "marco",
+   "name": "Marco Moneda 8-bit",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "recompensa",
+   "v": "moneda",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csntrtp",
+   "type": "marco",
+   "name": "Marco Neón arcade",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "arcade",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csngaho",
+   "type": "marco",
+   "name": "Marco Luces navideñas",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "luces",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn597t",
+   "type": "marco",
+   "name": "Marco Acebo",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "acebo",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnno6b",
+   "type": "marco",
+   "name": "Marco Regalo con moño",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "regalo",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn9a9i",
+   "type": "marco",
+   "name": "Marco Esfera navideña",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "esfera",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnl60p",
+   "type": "marco",
+   "name": "Marco Galleta de jengibre",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "galleta",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn2wll",
+   "type": "marco",
+   "name": "Marco Campanas",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "campanas",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnl204",
+   "type": "borde",
+   "name": "Margen Solar",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "solar",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnnsqr",
+   "type": "borde",
+   "name": "Margen Rubí",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "rubi",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn5nnk",
+   "type": "borde",
+   "name": "Margen Amatista",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "amatista",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn6f31",
+   "type": "borde",
+   "name": "Margen Esmeralda",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "esmeralda",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn7lit",
+   "type": "borde",
+   "name": "Margen Cristal",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "cristal",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn5mdc",
+   "type": "borde",
+   "name": "Margen Sombra",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "sombra",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnfdn1",
+   "type": "borde",
+   "name": "Margen Pulso",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "pulso",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnreh3",
+   "type": "borde",
+   "name": "Margen Arcoíris animado",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "arcoiris",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnqclg",
+   "type": "borde",
+   "name": "Margen Plasma animado",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "plasma",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnaxdu",
+   "type": "borde",
+   "name": "Margen Energía en movimiento",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "energia",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnecnh",
+   "type": "borde",
+   "name": "Margen Marquesina arcade",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "marquesina",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnaexe",
+   "type": "borde",
+   "name": "Margen Galaxia",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "tienda",
+   "v": "galaxia",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnunep",
+   "type": "borde",
+   "name": "Margen Tormenta eléctrica",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "tormenta",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn0tvm",
+   "type": "borde",
+   "name": "Margen Holográfico",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "holo",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn1g6i",
+   "type": "borde",
+   "name": "Margen Neón arcade",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "neonarcade",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnxyze",
+   "type": "borde",
+   "name": "Margen Pixel 8-bit",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "pixel8",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csntbi1",
+   "type": "borde",
+   "name": "Margen Game Boy",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "gameboy",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnykr1",
+   "type": "borde",
+   "name": "Margen Glitch",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "glitch",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csntwnb",
+   "type": "borde",
+   "name": "Margen Nevado",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "nevado",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csniyzx",
+   "type": "borde",
+   "name": "Margen Luces navideñas",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "luces",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn2ipj",
+   "type": "borde",
+   "name": "Margen Guirnalda",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "guirnalda",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn38xf",
+   "type": "borde",
+   "name": "Margen Papel de regalo",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "envoltura",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnvkdo",
+   "type": "borde",
+   "name": "Margen Galleta glaseada",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "galleta",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnd6ee",
+   "type": "borde",
+   "name": "Margen Aurora navideña",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "auroranav",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnahrm",
+   "type": "efecto",
+   "name": "Destellos",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "brillos",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnvapr",
+   "type": "efecto",
+   "name": "Chispas",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "chispas",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn8o15",
+   "type": "efecto",
+   "name": "Llamas",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "fuego",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnou2i",
+   "type": "efecto",
+   "name": "Luciérnagas",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "luciernagas",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn1nzr",
+   "type": "efecto",
+   "name": "Burbujas",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "burbujas",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnfxk0",
+   "type": "efecto",
+   "name": "Cielo estrellado",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "estrellas",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnmzij",
+   "type": "efecto",
+   "name": "Polvo estelar",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "polvo",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnlho4",
+   "type": "efecto",
+   "name": "Aurora",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "aurora",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnohs5",
+   "type": "efecto",
+   "name": "Rayos eléctricos",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "rayos",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnwmbg",
+   "type": "efecto",
+   "name": "Humo",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "humo",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn2gt8",
+   "type": "efecto",
+   "name": "Pétalos",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "petalos",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnc1vn",
+   "type": "efecto",
+   "name": "Confeti",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "confeti",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnwvyr",
+   "type": "efecto",
+   "name": "Orbes en órbita",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "orbes",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csne89x",
+   "type": "efecto",
+   "name": "Ondas de energía",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "ondas",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnqiyd",
+   "type": "efecto",
+   "name": "Vórtice",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "tienda",
+   "v": "vortice",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn6on6",
+   "type": "efecto",
+   "name": "Copos de nieve",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "copos",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn6nek",
+   "type": "efecto",
+   "name": "Luces navideñas",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "luces",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnsc33",
+   "type": "efecto",
+   "name": "Lluvia digital",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "matrix",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn8l2z",
+   "type": "efecto",
+   "name": "Invasores 8-bit",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "invasores",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn9e7f",
+   "type": "efecto",
+   "name": "Monedas 8-bit",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "recompensa",
+   "v": "monedas",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnvim7",
+   "type": "efecto",
+   "name": "Píxeles 8-bit",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "recompensa",
+   "v": "pix8",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnlqrj",
+   "type": "efecto",
+   "name": "Bastones de caramelo",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "caramelos",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn70jo",
+   "type": "efecto",
+   "name": "Trineo de Santa",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "trineo",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnfm9f",
+   "type": "color",
+   "name": "Nombre rojo",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "#ff7772",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csndeqs",
+   "type": "color",
+   "name": "Nombre cian",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "#73dbe4",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csne212",
+   "type": "color",
+   "name": "Nombre morado",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "#b57bff",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnypt8",
+   "type": "color",
+   "name": "Nombre verde",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "#86e3a6",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn2242",
+   "type": "color",
+   "name": "Nombre rosa",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "#ff9ad5",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn67w4",
+   "type": "color",
+   "name": "Nombre degradado del tema",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "degradado",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnbduh",
+   "type": "color",
+   "name": "Nombre arcoíris animado",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "tienda",
+   "v": "fx:arcoiris",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnhyao",
+   "type": "color",
+   "name": "Nombre oro brillante",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "#ffc266",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnip8i",
+   "type": "color",
+   "name": "Nombre fuego",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "#ffc266",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnnydz",
+   "type": "color",
+   "name": "Nombre hielo",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "fx:hielo",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn27tl",
+   "type": "color",
+   "name": "Nombre plasma",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "fx:plasma",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csns8n9",
+   "type": "color",
+   "name": "Nombre galaxia",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "tienda",
+   "v": "fx:galaxia",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn1e0o",
+   "type": "color",
+   "name": "Nombre holográfico",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "fx:holo",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnxhmx",
+   "type": "color",
+   "name": "Nombre neón pulso",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "fx:neon",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn53nj",
+   "type": "color",
+   "name": "Nombre nieve",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "fx:nieve",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnsnbp",
+   "type": "color",
+   "name": "Nombre acebo",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "fx:acebo",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnn2jn",
+   "type": "color",
+   "name": "Nombre rojo y oro",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "fx:dorado",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn5mfj",
+   "type": "color",
+   "name": "Nombre luces que parpadean",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "fx:luces",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csndfph",
+   "type": "color",
+   "name": "Nombre glitch",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "fx:glitch",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnltyj",
+   "type": "color",
+   "name": "Nombre game boy",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "recompensa",
+   "v": "#ffc266",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnw232",
+   "type": "color",
+   "name": "Nombre arcade 3d",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "#ffc266",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn8ypk",
+   "type": "emblema",
+   "name": "Emblema Rayo",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "⚡",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn7skf",
+   "type": "emblema",
+   "name": "Emblema Flama",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "🔥",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csna4v3",
+   "type": "emblema",
+   "name": "Emblema Luna",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "🌙",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csni4r3",
+   "type": "emblema",
+   "name": "Emblema Estrella",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "⭐",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csneyjm",
+   "type": "emblema",
+   "name": "Emblema Corona",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "👑",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn4wz6",
+   "type": "emblema",
+   "name": "Emblema Control",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "🎮",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn49tq",
+   "type": "emblema",
+   "name": "Emblema Dragón",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "🐉",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnjstc",
+   "type": "emblema",
+   "name": "Emblema Zorro",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "🦊",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnbrkn",
+   "type": "emblema",
+   "name": "Emblema Calavera",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "💀",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn92sb",
+   "type": "emblema",
+   "name": "Emblema Trébol",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "🍀",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn01p3",
+   "type": "emblema",
+   "name": "Emblema Diana",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "🎯",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn5j7m",
+   "type": "emblema",
+   "name": "Emblema Escudo",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "🛡",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnjnwl",
+   "type": "emblema",
+   "name": "Emblema Cometa",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "☄",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnruzi",
+   "type": "emblema",
+   "name": "Emblema Arcade",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "🕹",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csns8x1",
+   "type": "emblema",
+   "name": "Emblema Invasor",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "👾",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn08ds",
+   "type": "fondo",
+   "name": "Fondo galaxia",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "tienda",
+   "v": "galaxia",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn459d",
+   "type": "fondo",
+   "name": "Fondo aurora",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "aurora",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnvko9",
+   "type": "fondo",
+   "name": "Fondo plasma",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "plasma",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn6ckh",
+   "type": "fondo",
+   "name": "Fondo fuego",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "fuego",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn0vhn",
+   "type": "fondo",
+   "name": "Fondo holográfico",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "holo",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csndurg",
+   "type": "fondo",
+   "name": "Fondo rayos dorados",
+   "desc": "",
+   "rar": "Común",
+   "dest": "tienda",
+   "v": "oro",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn4wf0",
+   "type": "fondo",
+   "name": "Fondo circuito",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "circuito",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn84e5",
+   "type": "fondo",
+   "name": "Fondo synthwave",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "synth",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnxw7l",
+   "type": "fondo",
+   "name": "Fondo cielo 8-bit",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "pixel",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csntus8",
+   "type": "fondo",
+   "name": "Fondo lluvia digital",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "matrix",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn2yzf",
+   "type": "fondo",
+   "name": "Fondo game boy",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "gameboy",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnftt8",
+   "type": "fondo",
+   "name": "Fondo bosque nevado",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "pinos",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn4ips",
+   "type": "fondo",
+   "name": "Fondo aurora boreal",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "tienda",
+   "v": "aurorab",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnu5kt",
+   "type": "avatar",
+   "name": "Ojos · Bastones",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "eyes:20",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnuzq9",
+   "type": "avatar",
+   "name": "Ojos · Regalos",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "",
+   "v": "eyes:21",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnvpv3",
+   "type": "avatar",
+   "name": "Ojos · Esferas",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "eyes:22",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnc1gz",
+   "type": "avatar",
+   "name": "Boca · Bigote navideño",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "mouth:16",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnjy2e",
+   "type": "avatar",
+   "name": "Boca · Carbones",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "mouth:17",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn9ke8",
+   "type": "avatar",
+   "name": "Boca · Glaseado",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "mouth:18",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnv8s0",
+   "type": "avatar",
+   "name": "Módulos · Cuernos de reno",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "top:17",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnnhbf",
+   "type": "avatar",
+   "name": "Módulos · Antena de copo",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "tienda",
+   "v": "top:18",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn63bu",
+   "type": "avatar",
+   "name": "Módulos · Orejas de elfo",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "top:20",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnqd05",
+   "type": "avatar",
+   "name": "Cabeza · Gorro de elfo",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "head:20",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnqar7",
+   "type": "avatar",
+   "name": "Cabeza · Corona de acebo",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "head:21",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csncrfh",
+   "type": "avatar",
+   "name": "Cabeza · Orejeras",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "head:22",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnagca",
+   "type": "avatar",
+   "name": "Camisa · Suéter navideño",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "shirt:10",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csndwgp",
+   "type": "avatar",
+   "name": "Camisa · Pijama a cuadros",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "shirt:11",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnvm5u",
+   "type": "avatar",
+   "name": "Chaqueta · Chaleco de elfo",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "jacket:13",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn25gy",
+   "type": "avatar",
+   "name": "Chaqueta · Abrigo de invierno",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "jacket:14",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnor3r",
+   "type": "avatar",
+   "name": "Accesorio · Bufanda navideña",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "chest:12",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnh005",
+   "type": "avatar",
+   "name": "Accesorio · Luces",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "chest:13",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnzdsd",
+   "type": "avatar",
+   "name": "Accesorio · Cascabel",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "chest:14",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csncqqg",
+   "type": "avatar",
+   "name": "Accesorio · Moño de regalo",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "chest:15",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csncok0",
+   "type": "avatar",
+   "name": "Fondo · Bastones de caramelo",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "bg:10",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnrmad",
+   "type": "avatar",
+   "name": "Fondo · Papel de regalo",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "bg:11",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn7nsy",
+   "type": "avatar",
+   "name": "Fondo · Bosque nevado",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "bg:12",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnut5x",
+   "type": "avatar",
+   "name": "Fondo · Nevada",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "bg:13",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn2e1b",
+   "type": "avatar",
+   "name": "Fondo · Luces parpadeantes",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "",
+   "v": "bg:14",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn32a7",
+   "type": "avatar",
+   "name": "Fondo · Aurora navideña",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "tienda",
+   "v": "bg:15",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnjdhv",
+   "type": "marco",
+   "name": "Rubí",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "recompensa",
+   "v": "rubi",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnn1uc",
+   "type": "borde",
+   "name": "Neón Cian",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "recompensa",
+   "v": "neon",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnx4u3",
+   "type": "trofeo",
+   "name": "¿Invierno o infierno?",
+   "desc": "",
+   "rar": "Nexus",
+   "dest": "recompensa",
+   "v": "",
+   "c": "",
+   "img": "img/pase-1796017896087.png"
+  },
+  {
+   "id": "artmxb63csn6yox",
+   "type": "fondo",
+   "name": "Chimena",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "recompensa",
+   "v": "chimenea",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnvvfl",
+   "type": "fondo",
+   "name": "Nevada",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "recompensa",
+   "v": "nieve",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnj4vs",
+   "type": "avatar",
+   "name": "Diadema de reno",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "recompensa",
+   "v": "head:19",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnynsg",
+   "type": "efecto",
+   "name": "Lluvia de regalos",
+   "desc": "",
+   "rar": "Rara",
+   "dest": "recompensa",
+   "v": "regalos",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn529v",
+   "type": "marco",
+   "name": "Brújula Dorada",
+   "desc": "Fue difícil pero lo conseguiste",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "brujula",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnvwjq",
+   "type": "marco",
+   "name": "Cala hasta los huesos",
+   "desc": "Un bonito marco que te helara el alma",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "nevado",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn9a9r",
+   "type": "efecto",
+   "name": "Que boneto",
+   "desc": "Si.",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "estrellasnav",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnkbo6",
+   "type": "emblema",
+   "name": "Hollydays",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "🎄",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn0yc5",
+   "type": "marco",
+   "name": "Bastón de caramelo",
+   "desc": "Cuidado, es demasiado dulce 🥴",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "baston",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn8b74",
+   "type": "borde",
+   "name": "Super caramelo",
+   "desc": "Super dulce",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "baston",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnf2nf",
+   "type": "avatar",
+   "name": "Abrigado",
+   "desc": "¿Te portaste bien este año?",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "jacket:12",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnpzr5",
+   "type": "fondo",
+   "name": "Envuelto",
+   "desc": "¿Para quien es? 👀",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "regalos",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csni6kr",
+   "type": "color",
+   "name": "Mas dulce?",
+   "desc": "Rico",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "fx:navidad",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnv6ub",
+   "type": "color",
+   "name": "Jengibre",
+   "desc": "De lo único que serás rey será del reino de los estúpidos",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "fx:galleta",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn5bgk",
+   "type": "avatar",
+   "name": "El gorro del gordo",
+   "desc": "Santa Claus le dio un beso a mamá",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "head:18",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnisff",
+   "type": "avatar",
+   "name": "Copito",
+   "desc": "Chupas... digo frioooo 🥶",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "eyes:18",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnh87x",
+   "type": "efecto",
+   "name": "Nevado",
+   "desc": "Hace frío aquí 🥶",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "snow",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csneequ",
+   "type": "fondo",
+   "name": "Doomsday",
+   "desc": "El fin se acerca...",
+   "rar": "Nexus",
+   "dest": "recompensa",
+   "v": "",
+   "c": "",
+   "img": "img/evrw-1795459408176.jpg"
+  },
+  {
+   "id": "artmxb63csnppxn",
+   "type": "emblema",
+   "name": "Helado",
+   "desc": "No siento mis dedos",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "❄️",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnpbcv",
+   "type": "color",
+   "name": "Frio al tacro",
+   "desc": "Que frio eres we",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "fx:escarcha",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnkeax",
+   "type": "marco",
+   "name": "Gorro de santa",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "gorro",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnp6pk",
+   "type": "fondo",
+   "name": "Papel de regalo",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "regalos",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnbcjh",
+   "type": "avatar",
+   "name": "Arbolito",
+   "desc": "Lleva el espíritu navideño a todos lados",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "top:19",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnsbos",
+   "type": "fondo",
+   "name": "Jingunbels",
+   "desc": "Si si que así no se escribe, ríete del chiste o vete al diablo.",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "navidad",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn53ud",
+   "type": "marco",
+   "name": "Navideño",
+   "desc": "Feliz navidad!!",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "estrellanav",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csn6c94",
+   "type": "borde",
+   "name": "Fuego",
+   "desc": "",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "fuego",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnzprg",
+   "type": "emblema",
+   "name": "Retro",
+   "desc": "¿Qué hace esto aquí?",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "🕹️",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnmxd7",
+   "type": "fondo",
+   "name": "Año viejo",
+   "desc": "¡A festejar!",
+   "rar": "Épica",
+   "dest": "recompensa",
+   "v": "fuegos",
+   "c": "",
+   "img": ""
+  },
+  {
+   "id": "artmxb63csnrlcq",
+   "type": "marco",
+   "name": "Feliz Año Nuevo",
+   "desc": "Que este año 2027 sea especial",
+   "rar": "Nexus",
+   "dest": "recompensa",
+   "v": "ano2027",
+   "c": "",
+   "img": ""
   }
  ]
 }
