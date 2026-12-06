@@ -454,7 +454,7 @@
    "difficulty": "Difícil",
    "bonus": "20",
    "slots": 5,
-   "status": "Disponible",
+   "status": "Finalizado",
    "round": "1",
    "end": 1796536740000,
    "desc": "<b><font color=\"#f9bd62\">Biome Spiral Parkour</font></b> te lleva a un increíble recorrido de parkour a través de todos los biomas de Minecraft. ¿Podrás llegar a la cima de la Torre Espiral superando los desafíos de parkour y derrotar al Dragón del End al final? ¡Ven a descubrirlo y pon a prueba tus habilidades de parkour!<br><br>Versión de Minecraft 26.40",
@@ -1591,6 +1591,11 @@
    "p": "mwhd448ih4p",
    "a": "mwciwzeiee8",
    "at": 1795926107778
+  },
+  {
+   "p": "mwicujdshcq",
+   "a": "mwciwzeiee8",
+   "at": 1796545634393
   }
  ],
  "videos": [
@@ -2024,14 +2029,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795453627183,
-   "t": "Editó «Accesorio · Bufanda navideña» en la tienda"
-  },
-  {
-   "at": 1795453641847,
-   "t": "Editó «Accesorio · Luces» en la tienda"
-  },
   {
    "at": 1795453654690,
    "t": "Editó «Accesorio · Cascabel» en la tienda"
@@ -3622,6 +3619,14 @@
   },
   {
    "at": 1796521120211,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796545634395,
+   "t": "Cambio (grantt)"
+  },
+  {
+   "at": 1796545669753,
    "t": "Publicó cambios"
   }
  ],
