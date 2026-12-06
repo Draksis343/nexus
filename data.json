@@ -1491,7 +1491,7 @@
    "name": "El rey de los piratas",
    "desc": "Encuentra el Token de Fornite >:V",
    "rar": "Reliquia",
-   "max": 5,
+   "max": 3,
    "title": "El rey de los piratas",
    "trar": "Reliquia",
    "icon": "img/ach-1794533617203.png",
@@ -1506,8 +1506,7 @@
     "v": "brujula",
     "a": "",
     "c": "",
-    "img": "",
-    "aid": "artmxb63csn529v"
+    "img": ""
    }
   }
  ],
@@ -1591,11 +1590,6 @@
    "p": "mwhd448ih4p",
    "a": "mwciwzeiee8",
    "at": 1795926107778
-  },
-  {
-   "p": "mwicujdshcq",
-   "a": "mwciwzeiee8",
-   "at": 1796545634393
   }
  ],
  "videos": [
@@ -1786,8 +1780,8 @@
   "cur": 0
  },
  "music": {
-  "src": "music/1796059722104-Freezeezy_Peak_-_Banjo_Kazooie.mp3",
-  "name": "Freezeezy Peak - Banjo Kazooie.mp3"
+  "src": "music/1796547228443-NA_invierno.mp3",
+  "name": "NA invierno.mp3"
  },
  "slogan": "JUEGA. SUPERA. TRASCIENDE.",
  "news": [
@@ -2029,10 +2023,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795453654690,
-   "t": "Editó «Accesorio · Cascabel» en la tienda"
-  },
   {
    "at": 1795453664569,
    "t": "Editó «Accesorio · Moño de regalo» en la tienda"
@@ -3622,11 +3612,15 @@
    "t": "Publicó cambios"
   },
   {
-   "at": 1796545634395,
-   "t": "Cambio (grantt)"
+   "at": 1796545699305,
+   "t": "Cambio (edita)"
   },
   {
-   "at": 1796545669753,
+   "at": 1796547231343,
+   "t": "Cambió la música: general"
+  },
+  {
+   "at": 1796547249205,
    "t": "Publicó cambios"
   }
  ],
