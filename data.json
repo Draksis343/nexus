@@ -1780,8 +1780,8 @@
   "cur": 0
  },
  "music": {
-  "src": "music/1796547228443-NA_invierno.mp3",
-  "name": "NA invierno.mp3"
+  "src": "music/1796547565367-NAI.mp3",
+  "name": "NAI.mp3"
  },
  "slogan": "JUEGA. SUPERA. TRASCIENDE.",
  "news": [
@@ -2023,18 +2023,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795453664569,
-   "t": "Editó «Accesorio · Moño de regalo» en la tienda"
-  },
-  {
-   "at": 1795453677205,
-   "t": "Editó «Fondo · Bastones de caramelo» en la tienda"
-  },
-  {
-   "at": 1795453707582,
-   "t": "Editó «Fondo · Papel de regalo» en la tienda"
-  },
   {
    "at": 1795453718645,
    "t": "Editó «Fondo · Bosque nevado» en la tienda"
@@ -3621,6 +3609,18 @@
   },
   {
    "at": 1796547249205,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796547555228,
+   "t": "Cambió la música"
+  },
+  {
+   "at": 1796547568542,
+   "t": "Cambió la música: general"
+  },
+  {
+   "at": 1796547572458,
    "t": "Publicó cambios"
   }
  ],
