@@ -15,7 +15,10 @@ function BKP(n,o){if(!n||n.type!=='booster')return;n.v=BKT[o.vbk]?o.vbk:'pl';n.b
 function BKV(r){const b=r&&r.type==='booster';return{vbk:b&&BKT[r.v]?r.v:'pl',vbm:String(b&&r.bm||2),vbh:b&&r.bh||24}}
 // ---- inventario de boosters de un jugador ----
 const bstHash=s=>{let h=5381;for(const c of String(s))h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)};
-function bstList(p){if(!p)return[];let L=[];try{L=rwOwned(p).filter(r=>r&&r.type==='booster'&&!(typeof isSealed==='function'&&isSealed(p,r)))}catch(e){}const seen={};
+// bstList usa rwOwned, que a su vez puede pedir stats() (trofeos de temporada, eventos) → evitar recursión y repetir cálculos
+let BSTB=0;const BSTC={};
+function bstList(p){if(!p||BSTB)return[];const K=[typeof PASSC!=='undefined'?PASSC.length:0,((D.pass||{}).rewards||[]).length,D.grants.length,(D.events||[]).length,(((D.shop||{}).items)||[]).length,typeof LIBR!=='undefined'?LIBR.length:0,Math.floor(Date.now()/60000)].join('|');const c=BSTC[p.id];if(c&&c.K===K)return c.L.map(x=>({...x}));BSTB++;try{const L=bstList0(p);BSTC[p.id]={K,L};return L.map(x=>({...x}))}finally{BSTB--}}
+function bstList0(p){let L=[];try{L=rwOwned(p).filter(r=>r&&r.type==='booster'&&!(typeof isSealed==='function'&&isSealed(p,r)))}catch(e){}const seen={};
  return L.map(r=>{const base=String(r.id||r.name||'b'),n=seen[base]=(seen[base]||0)+1,key=bstHash(base+'#'+n),c=(typeof PASSC!=='undefined'?PASSC:[]).find(x=>x.p===p.id&&x.r==='bst:'+key),k=BKT[r.v]?r.v:'pl',h=+r.bh||BKD[k]||24,act=c?(+c.at||0):0;
   return{...r,key,k,m:k==='pl'?Math.max(2,+r.bm||2):1,h,act,end:act?act+h*36e5:0,got:+r.at||0}})}
 function bstState(b,now=Date.now()){if(b.k==='congelar')return b.used?'usado':'listo';if(!b.act)return'disponible';return now<b.end?'activo':'usado'}
