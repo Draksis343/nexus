@@ -1317,6 +1317,17 @@
    "s": "Temporada 0 - PROTOCOLO ZERO",
    "cat": "",
    "d": "mwsbf3k9r72"
+  },
+  {
+   "p": "mwen9cex36h",
+   "c": "mwb5nw6ht13",
+   "m": "platino",
+   "at": 1796627791916,
+   "s": "¿Invierno o infierno?",
+   "ms": [
+    "bronce",
+    "platino"
+   ]
   }
  ],
  "duels": [],
@@ -2031,14 +2042,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795453769254,
-   "t": "Editó «Cabeza · Orejeras» en la tienda"
-  },
-  {
-   "at": 1795453782014,
-   "t": "Editó «Camisa · Suéter navideño» en la tienda"
-  },
   {
    "at": 1795453791549,
    "t": "Editó «Camisa · Pijama a cuadros» en la tienda"
@@ -3629,6 +3632,14 @@
   },
   {
    "at": 1796627573941,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796627791918,
+   "t": "Registró el resultado de Draksis en «Guerra sin cuartel»"
+  },
+  {
+   "at": 1796628204542,
    "t": "Publicó cambios"
   }
  ],
