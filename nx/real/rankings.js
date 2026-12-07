@@ -23,3 +23,23 @@ NXD.then(X=>{if(!X)return;const D=X.D;
  if(rec){const R=[['Más medallas','medals',v=>v+' medallas'],['Más logros','ach',v=>v+' logros'],['Mayor racha','streak',v=>'🔥 '+v],['Más XP','xp',v=>v+' XP']];
   rec.innerHTML=R.map(([t,k,f])=>{const b=best(k);return`<div class="rec"><span>${t}</span><b>${b&&b[k]?esc(b.name):'—'}<small>${b&&b[k]?f(b[k]):'Aún nadie'}</small></b></div>`}).join('')}
  draw()});
+// 🏆 Trofeos: ventana con los trofeos de la temporada actual y los ya entregados
+NXD.then(X=>{if(!X)return;const D=X.D,b=[...document.querySelectorAll('.tb.alt')].find(x=>/Trofeos/.test(x.textContent));if(!b)return;
+ const TP={1:['🥇','1.er lugar','#ffc266'],2:['🥈','2.º lugar','#c6d2da'],3:['🥉','3.er lugar','#ca9066']};
+ const im=t=>t&&t.img&&/^img\/[\w.\-\/]+$/.test(t.img)?`<img src="${esc(t.img)}" alt="">`:`<i>🏆</i>`;
+ const has=(tr,k)=>!!(tr&&tr[k]&&(tr[k].img||tr[k].name));
+ const card=(tr,k,who,def)=>`<div class="trk${k===1?' p1':''}" style="--tc:${TP[k][2]}">${im(tr[k])}<b>${esc((tr[k]||{}).name||def)}</b><small>${TP[k][0]} ${TP[k][1]}${who?' · <em>'+esc(who)+'</em>':''}</small></div>`;
+ const sec=(t,tr,rows,nm)=>{const K=[2,1,3].filter(k=>has(tr,k));if(!K.length)return'';return`<h4>${t}</h4><div class="trl">${K.map(k=>card(tr,k,rows&&rows[k-1]&&rows[k-1].name,(k===1?'Campeón de ':k===2?'Subcampeón de ':'Tercer lugar de ')+nm)).join('')}</div>`};
+ const css=document.createElement('style');css.textContent=`#trov{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:#05070acc;backdrop-filter:blur(4px)}#trov.on{display:grid}
+ #trov .bx{width:min(760px,94vw);max-height:86vh;overflow:auto;background:#11161af5;border:1px solid #f5d27a55;box-shadow:0 0 40px #ffc26622;padding:18px 20px;font-family:'Fira Sans',sans-serif;color:#e6ecef}
+ #trov .hd{display:flex;justify-content:space-between;align-items:center;font:700 14px 'Space Mono',monospace;text-transform:uppercase;color:#f5d27a;letter-spacing:.08em}#trov .hd button{background:none;border:1px solid #343c43;color:#cfd6da;font-size:16px;cursor:pointer;width:32px;height:32px}
+ #trov h4{margin:16px 0 8px;font:700 12px 'Space Mono',monospace;text-transform:uppercase;color:#a3adb5;letter-spacing:.1em}
+ .trl{display:flex;justify-content:center;align-items:flex-end;gap:14px;flex-wrap:wrap}.trk{width:150px;text-align:center;padding:12px 8px;border:1px solid color-mix(in srgb,var(--tc) 45%,#343c43);background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--tc) 18%,transparent),transparent 70%),#151b20}
+ .trk.p1{width:180px;box-shadow:0 0 24px color-mix(in srgb,var(--tc) 30%,transparent)}.trk img{width:84px;height:84px;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 6px 14px #000a)}.trk.p1 img{width:112px;height:112px}.trk i{display:block;font-style:normal;font-size:54px}
+ .trk b{display:block;font-size:13px;margin-top:6px}.trk small{display:block;color:#a3adb5;font-size:11.5px;margin-top:3px}.trk em{color:var(--tc);font-style:normal;font-weight:700}#trov .nada{color:#a3adb5;text-align:center;padding:24px 0}`;document.head.appendChild(css);
+ const ov=document.createElement('div');ov.id='trov';document.body.appendChild(ov);
+ const close=()=>ov.classList.remove('on');ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-x]'))close()};
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on')){e.preventDefault();e.stopImmediatePropagation();close()}},true);
+ b.onclick=()=>{try{SND.open()}catch(e){}const rows=sn=>[...(sn.rows||[])].sort((a,b)=>b.pl-a.pl||(b.medals||0)-(a.medals||0));
+  const h=sec('En juego · '+(X.season.name||D.season||'Temporada actual'),D.sTr||{},null,X.season.name||D.season||'')+[...(D.seasons||[])].reverse().map(sn=>sec('Entregados · '+sn.name,sn.tr||{},rows(sn),sn.name)).join('');
+  ov.innerHTML=`<div class="bx"><div class="hd">🏆 Trofeos de temporada<button data-x>✕</button></div>${h||'<p class="nada">Todavía no hay trofeos configurados.</p>'}</div>`;ov.classList.add('on')}});
