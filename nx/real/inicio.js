@@ -37,3 +37,10 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,now=Date.now(),esc=s=>String(s??'').
  if(!(X.D.tri||[]).length)document.querySelectorAll('.mi,.mt').forEach(b=>{if(/Triunfos/.test(b.textContent)&&!b.querySelector('.nxpr'))b.insertAdjacentHTML('beforeend',' <span class="tag nxpr" style="background:#343c43;color:#cfd6da">PRONTO</span>')});
 });
 NXD.then(X=>{if(!X)return;window.NXADMX=()=>(X.W.D.news||[]).slice().sort((a,b)=>b.at-a.at).slice(0,6).map(n=>['✏️ '+n.title,'editn',{id:n.id}])});
+// ---- barra del jefe de la comunidad en el Command Center (si la mecánica está prendida) ----
+NXD.then(X=>{if(!X||!window.NXBOSS)return;const W=X.W,T=(f,d)=>{try{return f()}catch(e){return d}};
+ const draw=()=>{const old=document.getElementById('nxbossi');if(!T(()=>W.mOn('jefe'),false)){if(old)old.remove();return}const now=Date.now(),B=T(()=>W.bossOf(W.mWeek(now)),null);if(!B)return;
+  const B2=Object.assign({},B,{img:B.img?(X.url?X.url(B.img):B.img):''}),hrs=Math.max(0,Math.floor((B.end-now)/36e5)),note=B.dead?'':'Huye en '+(hrs>=24?Math.floor(hrs/24)+' d '+(hrs%24)+' h':hrs+' h');
+  if(old&&old.dataset.k===B.name+'|'+B.hp+'|'+(B.img||'')){const el=old.querySelector('.nxbb');NXBOSS.set(el,B);const s=old.querySelector('.hpn small');if(s)s.textContent=note;return}
+  if(old)old.remove();const m=document.getElementById('menu');if(!m)return;m.insertAdjacentHTML('afterbegin',`<a id="nxbossi" href="desafios.html" data-k="${(B.name+'|'+B.hp+'|'+(B.img||'')).replace(/"/g,'')}" style="display:block;margin:0 0 26px 22px;max-width:620px;text-decoration:none;color:inherit" title="Jefe de la comunidad · ver en Desafíos">${NXBOSS.html(B2,{note})}</a>`);NXBOSS.mount(document)};
+ draw();if(window.NXON)NXON(draw);setInterval(draw,60000)});
