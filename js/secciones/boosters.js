@@ -46,3 +46,20 @@ function dStreak(p){const K=p.id+'|'+D.season+'|'+(typeof LIBR!=='undefined'?LIB
  R.ms.forEach(m=>{s.plAll+=m.pl;if(m.day>=d0)s.pl+=m.pl})}catch(e){}return s}}
 // ---- escudo: no se aplican penalizaciones a quien lo tiene activo ----
 {const pa0=penApply;penApply=function(L){const keep=[],blocked=[];(L||[]).forEach(x=>(bstOn(x.p,'escudo')?blocked:keep).push(x));blocked.forEach(x=>{(D.pens=D.pens||[]).push({k:x.k,p:x.p,v:0,why:x.why+' · 🛡 Bloqueado por un Escudo',at:Date.now()})});return pa0(keep)+blocked.length}}
+// ---- revisión de PL (panel de admin): de dónde sale cada punto ----
+function plAudit(p){const cur=x=>(x.s||D.season)===D.season,ch=id=>(D.challenges.find(c=>c.id===id)||(D.chArch||[]).find(c=>c.id===id)||{}).title||'desafío',out=[];
+ const add=(at,k,t,v,c)=>{if(v)out.push({at:+at||0,k,t,v:Math.round(v*100)/100,cur:c})};
+ const res=(L,k,lb)=>L.filter(x=>x.p===p.id&&MED[x.m]).forEach(x=>{const ks=mset(x);add(x.at,k,lb(x)+' · '+ks.map(m=>MED[m].n).join(' + ')+(nxb(x)?' · bono Nexus':''),ks.reduce((q,m)=>q+MED[m].pl,0)+nxb(x),cur(x))});
+ res(D.results,'Desafíos',x=>'«'+ch(x.c)+'»');res(duelRes(),'Retos',x=>'Reto'+(x.t?' · '+x.t:''));res(raRes(),'Desafíos RA',x=>'«'+(x.t||ch(x.c))+'»');
+ allCg().filter(x=>x.p===p.id).forEach(x=>add(x.at,'Objetivos',x.t||'Objetivo de desafío',+x.pl||0,cur(x)));
+ evFeed().filter(x=>x.p===p.id).forEach(x=>add(x.at,'Eventos',x.t||'Evento',+x.pl||0,cur(x)));
+ (typeof tFeed==='function'?tFeed():[]).filter(x=>x.p===p.id).forEach(x=>add(x.at,'Torneos',x.t||'Torneo',+x.pl||0,cur(x)));
+ (typeof libFeed==='function'?libFeed():[]).filter(x=>x.p===p.id).forEach(x=>add(x.at,'Biblioteca',String(x.t||'Logro').replace(/^Biblioteca · /,'')+(x.bt?' · '+x.bt:'')+(x.cut?' · recortado por el tope semanal':''),+x.pl||0,cur(x)));
+ allSyncs().filter(x=>x.p===p.id).forEach(x=>add(x.at,'Sincronías','Sincronía · «'+(x.t||ch(x.c))+'»',+x.pl||0,cur(x)));
+ const s0=typeof triSS==='function'?triSS():0;
+ (D.pens||[]).filter(x=>x.p===p.id).forEach(x=>out.push({at:+x.at||0,k:'Penalizaciones',t:x.why||'Penalización',v:-(+x.v||0),cur:(+x.at||0)>=s0,info:1}));
+ const st=stats(p),R=dStreak(p);R.ms.forEach(m=>add(m.day*864e5,'Racha diaria','Racha de '+m.n+' días',m.pl,m.day>=(s0?dayN(s0):0)));
+ if(st.bst)add(Date.now(),'Boosters','Multiplicador de PL (extra ganado)',st.bst,true);
+ const known=out.filter(x=>x.cur&&!x.info).reduce((q,x)=>q+x.v,0),adj=Math.round((st.pl-known)*100)/100;
+ if(adj)out.push({at:0,k:'Ajustes',t:'Ajustes manuales y penalizaciones aplicadas (bono del jugador)',v:adj,cur:true});
+ return{pl:st.pl,plAll:st.plAll,items:out.sort((a,b)=>b.at-a.at)}}
