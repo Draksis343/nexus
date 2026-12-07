@@ -2043,22 +2043,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795453791549,
-   "t": "Editó «Camisa · Pijama a cuadros» en la tienda"
-  },
-  {
-   "at": 1795453810294,
-   "t": "Editó «Módulos · Cuernos de reno» en la tienda"
-  },
-  {
-   "at": 1795453818955,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795455988705,
-   "t": "Cambio (advdel)"
-  },
-  {
    "at": 1795456022818,
    "t": "Cambio (advopen)"
   },
@@ -3640,6 +3624,22 @@
   },
   {
    "at": 1796628204542,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796669467110,
+   "t": "Cambió la imagen del jefe"
+  },
+  {
+   "at": 1796669479039,
+   "t": "Activó el jefe de la comunidad"
+  },
+  {
+   "at": 1796669480405,
+   "t": "Ajustó las mecánicas extra"
+  },
+  {
+   "at": 1796669487806,
    "t": "Publicó cambios"
   }
  ],
@@ -10962,5 +10962,16 @@
    "c": "",
    "img": ""
   }
- ]
+ ],
+ "mech": {
+  "jefe": {
+   "img": "img/jefes/jefe-mxdmlz47.jpg",
+   "on": true,
+   "since": 1796669479035,
+   "off": 0,
+   "hp": 400,
+   "rq": 80,
+   "name": ""
+  }
+ }
 }
