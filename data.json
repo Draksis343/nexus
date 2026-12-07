@@ -1648,6 +1648,14 @@
    "url": "https://youtu.be/b0VzKVcq5xk",
    "title": "Reto: Geometry Dash · Shadoms reta a Itzy0w0",
    "src": "d:mwsbf3k97my"
+  },
+  {
+   "id": "mxcxdvbsqcu",
+   "p": "mwen9cex36h",
+   "s": "¿Invierno o infierno?",
+   "url": "https://youtu.be/0uylI9w05ko",
+   "title": "Desafío: Guerra sin cuartel · Bronce",
+   "src": "c:f3895c99-e9e1-46b9-b3af-d8acde74e936"
   }
  ],
  "seasons": [
@@ -2023,14 +2031,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795453744970,
-   "t": "Editó «Cabeza · Gorro de elfo» en la tienda"
-  },
-  {
-   "at": 1795453755882,
-   "t": "Editó «Cabeza · Corona de acebo» en la tienda"
-  },
   {
    "at": 1795453769254,
    "t": "Editó «Cabeza · Orejeras» en la tienda"
@@ -3621,6 +3621,14 @@
   },
   {
    "at": 1796626662696,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796627095770,
+   "t": "Publicó videos de desafío en el perfil"
+  },
+  {
+   "at": 1796627573941,
    "t": "Publicó cambios"
   }
  ],
