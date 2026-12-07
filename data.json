@@ -537,8 +537,8 @@
      "ti": "/Images/016013.png",
      "ig": "/Images/131457.png",
      "bx": "/Images/021974.png",
-     "np": 4864,
-     "nph": 4864
+     "np": 4922,
+     "nph": 4922
     },
     "L": [
      {
@@ -547,8 +547,8 @@
       "d": "Complete Mission 1 without taking any side paths on Level-3 difficulty",
       "p": 4,
       "b": "69839",
-      "n": 3415,
-      "nh": 980
+      "n": 3466,
+      "nh": 997
      },
      {
       "id": 64756,
@@ -556,8 +556,8 @@
       "d": "Complete Mission 1 via the Ocean Depths path on Level-3 difficulty",
       "p": 5,
       "b": "69840",
-      "n": 1626,
-      "nh": 554
+      "n": 1642,
+      "nh": 561
      },
      {
       "id": 64759,
@@ -565,8 +565,8 @@
       "d": "Complete Mission 2 via the Cave of Ice path on Level-3 difficulty",
       "p": 5,
       "b": "69843",
-      "n": 1004,
-      "nh": 439
+      "n": 1018,
+      "nh": 443
      },
      {
       "id": 64761,
@@ -574,8 +574,8 @@
       "d": "Complete Mission 3 via the Underground Channel path on Level-3 difficulty",
       "p": 5,
       "b": "69845",
-      "n": 1013,
-      "nh": 420
+      "n": 1022,
+      "nh": 425
      },
      {
       "id": 64764,
@@ -583,8 +583,8 @@
       "d": "Complete Mission 4 via the Ex-Military Hideout path on Level-3 difficulty",
       "p": 5,
       "b": "69848",
-      "n": 822,
-      "nh": 331
+      "n": 832,
+      "nh": 335
      },
      {
       "id": 64766,
@@ -592,17 +592,8 @@
       "d": "Complete Mission 4 via the Pyramid path on Level-3 difficulty",
       "p": 5,
       "b": "69850",
-      "n": 523,
-      "nh": 255
-     },
-     {
-      "id": 64767,
-      "t": "First Contact",
-      "d": "Complete the Final Mission on Level-3 difficulty",
-      "p": 10,
-      "b": "69851",
-      "n": 1592,
-      "nh": 711
+      "n": 529,
+      "nh": 258
      },
      {
       "id": 64796,
@@ -610,8 +601,17 @@
       "d": "Rescue 22 prisoners in Mission 1 without taking any side paths on Level-3 difficulty",
       "p": 10,
       "b": "69806",
-      "n": 223,
-      "nh": 105
+      "n": 230,
+      "nh": 108
+     },
+     {
+      "id": 66425,
+      "t": "Stick to Your Gut",
+      "d": "Complete Mission 1 on Level-3 difficulty and a timer of 60 while fat",
+      "p": 3,
+      "b": "69890",
+      "n": 1321,
+      "nh": 484
      }
     ],
     "as": {
@@ -621,8 +621,8 @@
      "64761": "goal",
      "64764": "goal",
      "64766": "plata",
-     "64767": "platino",
-     "64796": "oro"
+     "64796": "oro",
+     "66425": "platino"
     },
     "need": {
      "bronce": 1,
@@ -2023,14 +2023,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795453718645,
-   "t": "Editó «Fondo · Bosque nevado» en la tienda"
-  },
-  {
-   "at": 1795453732075,
-   "t": "Editó «Cabeza · Diadema de reno» en la tienda"
-  },
   {
    "at": 1795453744970,
    "t": "Editó «Cabeza · Gorro de elfo» en la tienda"
@@ -3621,6 +3613,14 @@
   },
   {
    "at": 1796547572458,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796626622222,
+   "t": "Editó el desafío «Guerra sin cuartel»"
+  },
+  {
+   "at": 1796626662696,
    "t": "Publicó cambios"
   }
  ],
