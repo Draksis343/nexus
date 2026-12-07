@@ -2043,26 +2043,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795458084565,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795458319276,
-   "t": "Editó misiones del pase"
-  },
-  {
-   "at": 1795458329158,
-   "t": "Editó misiones del pase"
-  },
-  {
-   "at": 1795458340522,
-   "t": "Editó misiones del pase"
-  },
-  {
-   "at": 1795458351902,
-   "t": "Editó misiones del pase"
-  },
-  {
    "at": 1795458362486,
    "t": "Editó misiones del pase"
   },
@@ -3640,6 +3620,26 @@
   },
   {
    "at": 1796676140285,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796677624857,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796677680450,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796677689620,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796677727722,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796677735866,
    "t": "Publicó cambios"
   }
  ],
@@ -8751,15 +8751,49 @@
  },
  "forja": [
   {
-   "id": 15,
-   "name": "Quema al tacto",
+   "id": 17,
+   "name": "Es algo calida",
    "kind": "trofeo",
-   "uses": [
-    "Triunfo · Yo estuve ahí cuando fueron escritas"
-   ],
+   "uses": [],
    "img": "",
    "c": {
-    "name": "Quema al tacto",
+    "name": "Es algo calida",
+    "kind": "trofeo",
+    "rar": "Épica",
+    "shape": "sello",
+    "pal": "bronce",
+    "pal2": "nexus",
+    "c1": "#ff9a3c",
+    "c2": "#3ca0ff",
+    "inner": "color",
+    "mode": "icon",
+    "txt": "0",
+    "icon": "punto",
+    "emoji": "🏆",
+    "img": null,
+    "wings": 0,
+    "crown": false,
+    "ribbon": "none",
+    "spikes": false,
+    "glow": 8,
+    "rays": false,
+    "spark": true,
+    "shine": true,
+    "plaque": "3er Lugar",
+    "tmodel": "llama",
+    "tint": true,
+    "legacy": false,
+    "desc": "Quedaste en el 3er lugar en la temporada 1: ¿Invierno o infierno?"
+   }
+  },
+  {
+   "id": 16,
+   "name": "Quema al tacto (copia)",
+   "kind": "trofeo",
+   "uses": [],
+   "img": "",
+   "c": {
+    "name": "Quema al tacto (copia)",
     "kind": "trofeo",
     "rar": "Legendaria",
     "shape": "sello",
@@ -8786,6 +8820,44 @@
     "tint": true,
     "legacy": false,
     "desc": "Ganaste el 1er lugar en la temporada 1: ¿Invierno o infierno?"
+   }
+  },
+  {
+   "id": 15,
+   "name": "Frio pero no tanto",
+   "kind": "trofeo",
+   "uses": [
+    "Triunfo · Yo estuve ahí cuando fueron escritas"
+   ],
+   "img": "",
+   "c": {
+    "name": "Frio pero no tanto",
+    "kind": "trofeo",
+    "rar": "Épica",
+    "shape": "sello",
+    "pal": "plata",
+    "pal2": "nexus",
+    "c1": "#ff9a3c",
+    "c2": "#3ca0ff",
+    "inner": "color",
+    "mode": "icon",
+    "txt": "0",
+    "icon": "copo",
+    "emoji": "🏆",
+    "img": null,
+    "wings": 0,
+    "crown": false,
+    "ribbon": "none",
+    "spikes": false,
+    "glow": 8,
+    "rays": false,
+    "spark": true,
+    "shine": true,
+    "plaque": "2do Lugar",
+    "tmodel": "llama",
+    "tint": true,
+    "legacy": false,
+    "desc": "Quedaste en el 2do lugar en la temporada 1: ¿Invierno o infierno?"
    }
   },
   {
