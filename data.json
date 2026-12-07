@@ -2043,14 +2043,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795457892327,
-   "t": "Cambió la fecha límite de la ronda"
-  },
-  {
-   "at": 1795458021608,
-   "t": "Publicó cambios"
-  },
-  {
    "at": 1795458069300,
    "t": "Aplicó 1 penalización(es)"
   },
@@ -3640,6 +3632,14 @@
   },
   {
    "at": 1796669818136,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796676003513,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796676031594,
    "t": "Publicó cambios"
   }
  ],
@@ -8752,25 +8752,25 @@
  "forja": [
   {
    "id": 15,
-   "name": "Yo estuve ahí cuando fueron escritas",
-   "kind": "insignia",
+   "name": "Quema al tacto",
+   "kind": "trofeo",
    "uses": [
     "Triunfo · Yo estuve ahí cuando fueron escritas"
    ],
    "img": "",
    "c": {
-    "name": "Yo estuve ahí cuando fueron escritas",
-    "kind": "insignia",
+    "name": "Quema al tacto",
+    "kind": "trofeo",
     "rar": "Legendaria",
     "shape": "sello",
-    "pal": "plata",
-    "pal2": "amatista",
+    "pal": "oro",
+    "pal2": "nexus",
     "c1": "#ff9a3c",
     "c2": "#3ca0ff",
     "inner": "color",
-    "mode": "num",
+    "mode": "icon",
     "txt": "0",
-    "icon": "estrella",
+    "icon": "llama",
     "emoji": "🏆",
     "img": null,
     "wings": 0,
@@ -8779,13 +8779,13 @@
     "spikes": false,
     "glow": 8,
     "rays": false,
-    "spark": false,
+    "spark": true,
     "shine": true,
-    "plaque": "",
+    "plaque": "1er Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Estuviste desde Protocolo Zero"
+    "desc": "Ganaste el 1er lugar en la temporada 1: ¿Invierno o infierno?"
    }
   },
   {
