@@ -53,7 +53,7 @@
   if(+r.vig)L.push(`<i data-d="0"><b style="inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,#000000${Math.round(Math.min(1,+r.vig)*230).toString(16).padStart(2,'0')} 100%)"></b></i>`);
   return`<div class="nxs" data-par="${+r.par||0}">${L.join('')}</div>`}
  // movimiento con el cursor: las capas cercanas se mueven más
- let bound=false;const par=()=>{if(bound)return;bound=true;let raf=0,mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;document.querySelectorAll('.nxs').forEach(s=>{const k=+s.dataset.par||0;s.querySelectorAll(':scope>i[data-d]').forEach(l=>{const d=+l.dataset.d*k;l.style.transform=d?`translate(${(-mx*d*28).toFixed(1)}px,${(-my*d*16).toFixed(1)}px)`:''})})})},{passive:true})};
+ let bound=false;const par=()=>{if(bound||(window.NXPERF&&NXPERF.on()))return;bound=true;let raf=0,mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;document.querySelectorAll('.nxs').forEach(s=>{const k=+s.dataset.par||0;s.querySelectorAll(':scope>i[data-d]').forEach(l=>{const d=+l.dataset.d*k;l.style.transform=d?`translate(${(-mx*d*28).toFixed(1)}px,${(-my*d*16).toFixed(1)}px)`:''})})})},{passive:true})};
  function render(el,r){if(!el)return;st();el.innerHTML=html(r);par()}
  const presets={
   'Nexus (torres)':{},
