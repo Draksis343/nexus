@@ -5,7 +5,8 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,now=Date.now();
  const fd=t=>t?new Date(+t).toLocaleDateString('es-MX',{day:'numeric',month:'short'}):'—';
  const MK=['bronce','plata','oro','platino'];
  const live=(D.challenges||[]).filter(c=>c.rarity!=='Atemporal'&&c.status!=='Finalizado');
- const mine=c=>(D.results||[]).filter(r=>r.c===c.id&&r.p===X.me.id);
+ const mine=c=>[...(D.results||[]),...(()=>{try{return W.raRes()}catch(e){return[]}})()].filter(r=>r.c===c.id&&r.p===X.me.id);
+ const mySet=c=>{const S=new Set();mine(c).forEach(r=>(Array.isArray(r.ms)&&r.ms.length?r.ms:[r.m]).forEach(k=>{const i=MK.indexOf(k);if(i>=0)S.add(i)}));return[...S]};
  const medIdx=r=>{const ms=(Array.isArray(r.ms)&&r.ms.length?r.ms:[r.m]);return Math.max(-1,...ms.map(k=>MK.indexOf(k)))};
  const realIdx={};
  live.forEach(c=>{const key='R_'+c.id;CON[key]=[RC[c.rarity]||'#ffc266',c.game||c.rarity];
@@ -14,7 +15,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,now=Date.now();
   const id=LIB.length;realIdx[id]=c;
   LIB.push({id,t:c.title,c:key,ach:goals.length?goals:[{n:'Objetivo del desafío',d:X.strip(c.ob_bronce||c.desc).slice(0,90),t:0,win:true,got:false}],players:Object.entries(pls).map(([p,pl])=>({p,pl})),pts:1,hard:({Fácil:.1,Normal:.3,Difícil:.6,Extrema:.9}[c.difficulty]||.3),
    g:(c.img||(c.ra&&c.ra.im))?`linear-gradient(180deg,transparent 40%,#0b0d10cc),url('${X.url(c.img||c.ra.im)}') center/cover`:`linear-gradient(135deg,${RC[c.rarity]||'#ffc266'}55,#0b0d10 70%),#11161a`,real:c})});
- const PR={Nexus:'nexus',Reliquia:'anom'};FEAT.length=0;live.forEach((c,i)=>{const id=+Object.keys(realIdx).find(k=>realIdx[k]===c);const best=Math.max(-1,...mine(c).map(medIdx)),cup=+c.slots||+c.limit||+c.cupos||0,used=(D.results||[]).filter(r=>r.c===c.id).length;FEAT.push({g:id,end:fd(c.end),my:best+1,dif:c.difficulty||'Normal',pro:PR[c.rarity],cup:[Math.max(0,cup-used),cup||'?']})});FEAT.sort((a,b)=>(b.pro==='nexus')-(a.pro==='nexus'));
+ const PR={Nexus:'nexus',Reliquia:'anom'};FEAT.length=0;live.forEach((c,i)=>{const id=+Object.keys(realIdx).find(k=>realIdx[k]===c);const best=Math.max(-1,...mine(c).map(medIdx)),cup=+c.slots||+c.limit||+c.cupos||0,used=(D.results||[]).filter(r=>r.c===c.id).length;FEAT.push({g:id,end:fd(c.end),my:best+1,mys:mySet(c),dif:c.difficulty||'Normal',pro:PR[c.rarity],cup:[Math.max(0,cup-used),cup||'?']})});FEAT.sort((a,b)=>(b.pro==='nexus')-(a.pro==='nexus'));
  const MIS=c=>`<section class="pnl"><h3>Misión <small>${esc(c.mode||'')} · ${esc(c.category||'')}</small></h3><div style="color:#cfd6da;font-size:13px;line-height:1.5">${X.strip(c.desc)}</div>${c.rules?`<p style="color:var(--muted);font-size:12px;margin:10px 0 0"><b>Reglas:</b> ${esc(X.strip(c.rules))}</p>`:''}</section>`;
  // detalle de un desafío real: misión, objetivos por medalla y quién lo ha hecho
  const og=openGame;window.openGame=function(id,feat){const g=LIB[id];og(id,feat||!!g.real);if(!g.real)return;const c=g.real;$('det').querySelectorAll('.ach .win').forEach(e=>e.remove());

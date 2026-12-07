@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1796652407"><script src="nx/perf.js?v=1796652407"></script><script src="nx/datos.js?v=1796652407"></script><script src="nx/logros.js?v=1796652407"></script><script src="nx/tema.js?v=1796652407"></script><script src="nx/cosr.js?v=1796652407"></script><script src="nx/trn.js?v=1796652407"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1796652595"><script src="nx/perf.js?v=1796652595"></script><script src="nx/datos.js?v=1796652595"></script><script src="nx/logros.js?v=1796652595"></script><script src="nx/tema.js?v=1796652595"></script><script src="nx/cosr.js?v=1796652595"></script><script src="nx/trn.js?v=1796652595"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Desafíos + Biblioteca RetroAchievements</title>
@@ -604,7 +604,7 @@ const cover=(g,cls='')=>`<div class="cv cvg ${cls}" style="--g:${g.g}"><span>${e
 // ---------------- DESTACADOS ----------------
 function drawFeat(){$('fz').innerHTML=FEAT.map((f,i)=>{const g=LIB[f.g];return `<button class="fs" data-g="${g.id}" data-f="1" data-i="${i}">${cover(g)}<div class="tint"></div>
  <div class="lbl"><div class="tg2">${proTag(f.pro)}${difTag(f.dif)}</div><div class="tt">${esc(g.t)}</div><div class="gm">${CON[g.c][1]} · ${g.ach.length} logros</div>
- <div class="md">${MED.map((m,k)=>`<u style="--mc:${m[1]}" class="${k<f.my?'on':''}"></u>`).join('')}</div><div class="tl">${f.pro==='anom'?`Quedan ${f.cup[0]} de ${f.cup[1]} cupos · `:f.pro==='nexus'?'Toda la temporada · ':''}Termina el ${f.end}</div></div></button>`}).join('');
+ <div class="md">${MED.map((m,k)=>`<u style="--mc:${m[1]}" class="${(f.mys?f.mys.includes(k):k<f.my)?'on':''}"></u>`).join('')}</div><div class="tl">${f.pro==='anom'?`Quedan ${f.cup[0]} de ${f.cup[1]} cupos · `:f.pro==='nexus'?'Toda la temporada · ':''}Termina el ${f.end}</div></div></button>`}).join('');
  bindOpen($('fz'))}
 
 // ---------------- BIBLIOTECA ----------------
@@ -705,7 +705,7 @@ const SND=(()=>{let ctx,master,NB;
  SND.hover=()=>play('k');SND.tick=()=>play('k');SND.open=()=>play('c');SND.close=()=>{};})();
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/desafios.js?v=1796652407"></script>
+<script src="nx/real/desafios.js?v=1796652595"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
