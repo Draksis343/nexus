@@ -2043,34 +2043,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795458362486,
-   "t": "Editó misiones del pase"
-  },
-  {
-   "at": 1795458366777,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795459390790,
-   "t": "Cambio (advdel)"
-  },
-  {
-   "at": 1795459414248,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795459419292,
-   "t": "Cambio (advdel)"
-  },
-  {
-   "at": 1795459439887,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795459447031,
-   "t": "Cambio (advday)"
-  },
-  {
    "at": 1795459451422,
    "t": "Cambio (advday)"
   },
@@ -3640,6 +3612,34 @@
   },
   {
    "at": 1796677735866,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796678245234,
+   "t": "Puso «Quema al tacto (copia)» como trofeo de temporada"
+  },
+  {
+   "at": 1796678245271,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796678253440,
+   "t": "Puso «Frio pero no tanto» como trofeo de temporada"
+  },
+  {
+   "at": 1796678253469,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796678262239,
+   "t": "Puso «Es algo calida» como trofeo de temporada"
+  },
+  {
+   "at": 1796678262281,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796678262941,
    "t": "Publicó cambios"
   }
  ],
@@ -8754,7 +8754,9 @@
    "id": 17,
    "name": "Es algo calida",
    "kind": "trofeo",
-   "uses": [],
+   "uses": [
+    "Temporada · 🥉 3.er lugar · ¿Invierno o infierno?"
+   ],
    "img": "",
    "c": {
     "name": "Es algo calida",
@@ -8790,7 +8792,9 @@
    "id": 16,
    "name": "Quema al tacto (copia)",
    "kind": "trofeo",
-   "uses": [],
+   "uses": [
+    "Temporada · 🥇 1.er lugar · ¿Invierno o infierno?"
+   ],
    "img": "",
    "c": {
     "name": "Quema al tacto (copia)",
@@ -8827,7 +8831,8 @@
    "name": "Frio pero no tanto",
    "kind": "trofeo",
    "uses": [
-    "Triunfo · Yo estuve ahí cuando fueron escritas"
+    "Triunfo · Yo estuve ahí cuando fueron escritas",
+    "Temporada · 🥈 2.º lugar · ¿Invierno o infierno?"
    ],
    "img": "",
    "c": {
@@ -11048,8 +11053,16 @@
  },
  "sTr": {
   "1": {
-   "img": "img/trofeo-1796676133229-1.png",
-   "name": "Quema al tacto"
+   "img": "img/forja/quema-al-tacto-copia-16.svg",
+   "name": "Quema al tacto (copia)"
+  },
+  "2": {
+   "img": "img/forja/frio-pero-no-tanto-15.svg",
+   "name": "Frio pero no tanto"
+  },
+  "3": {
+   "img": "img/forja/es-algo-calida-17.svg",
+   "name": "Es algo calida"
   }
  }
 }
