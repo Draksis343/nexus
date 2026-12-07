@@ -16,7 +16,7 @@ function seasonRw(p) {
     const L = []; (D.seasons || []).forEach(sn => { const k = stPlace(sn, p); if (!k || !stHas(sn.tr, k)) return; L.push({ id: 'st:' + sn.name + ':' + k, type: 'trofeo', name: stTrName(sn, k), img: sn.tr[k].img || '', desc: TRP[k].n + ' de la temporada', season: sn.name, at: sn.at, rar: k === 1 ? 'Reliquia' : k === 2 ? 'Nexus' : 'Épica', from: 'Temporada' }) });
     return L;
 }
-const stImg = (t, cls = '') => t && t.img && /^img\/[\w.\-]+$/.test(t.img) ? `<img class="${cls}" src="${esc(t.img)}" alt="">` : `<span class="${cls} stemo">🏆</span>`;
+const stImg = (t, cls = '') => t && t.img && /^img\/([\w\-]+\/)?[\w.\-]+$/.test(t.img) ? `<img class="${cls}" src="${esc(t.img)}" alt="">` : `<span class="${cls} stemo">🏆</span>`;
 // tarjeta para Rankings: trofeos en juego (temporada actual) o entregados (cerrada)
 function stPanel(sn) {
     const cur = !sn, tr = cur ? D.sTr : sn.tr; if (![1, 2, 3].some(k => stHas(tr, k))) return A && cur ? `<section class="panel pad mt stp"><span class="eyebrow">TROFEOS DE TEMPORADA</span><p class="muted">Aún no hay trofeos para esta temporada. <a href="#" data-a="trcfg">Configurarlos</a></p></section>` : '';
@@ -47,7 +47,7 @@ Object.assign(act, {
         if (e && e.preventDefault) e.preventDefault();
         const opts = [['', D.sPaused ? 'Próxima temporada (aún no empieza)' : D.season + ' (actual)'], ...[...(D.seasons || [])].reverse().map(s => [s.name, s.name + ' (cerrada)'])];
         const pick = (sname) => { const sn = sname ? (D.seasons || []).find(s => s.name === sname) : null, tr = sn ? (sn.tr || {}) : (D.sTr || {});
-            openForm('Trofeos de temporada', [['sn', 'Temporada', 'select', opts], ['note', 'Sube una imagen PNG sin fondo para cada lugar (solo el 1.º es obligatorio). El nombre es opcional; si lo dejas vacío se llama «Campeón de …».', 'note'], ...[1, 2, 3].flatMap(k => [['', TRP[k].ic + ' ' + TRP[k].n, 'sec'], ['n' + k, 'Nombre del trofeo'], ['i' + k, 'Imagen', 'file', { max: 700 }], ...(tr[k] && tr[k].img ? [['r' + k, 'Imagen actual', 'select', [['0', 'Conservar'], ['1', 'Quitar']]]] : [])])],
+            openForm('Trofeos de temporada', [['sn', 'Temporada', 'select', opts], ['note', 'Sube una imagen PNG sin fondo para cada lugar (solo el 1.º es obligatorio). El nombre es opcional; si lo dejas vacío se llama «Campeón de …». ¿Lo diseñaste en la Forja? Ahí usa «Asignar a… → Trofeo de temporada» y aparecerá aquí como imagen actual.', 'note'], ...[1, 2, 3].flatMap(k => [['', TRP[k].ic + ' ' + TRP[k].n, 'sec'], ['n' + k, 'Nombre del trofeo'], ['i' + k, 'Imagen', 'file', { max: 700 }], ...(tr[k] && tr[k].img ? [['r' + k, 'Imagen actual', 'select', [['0', 'Conservar'], ['1', 'Quitar']]]] : [])])],
                 { sn: sname || '', n1: (tr[1] || {}).name || '', n2: (tr[2] || {}).name || '', n3: (tr[3] || {}).name || '', r1: '0', r2: '0', r3: '0' }, async o => {
                     if ((o.sn || '') !== (sname || '')) { closeM(); return setTimeout(() => pick(o.sn), 60) }
                     const T = {}; for (const k of [1, 2, 3]) { const old = tr[k] || {}, u = (o._ups || {})['i' + k]; let img = old.img || ''; try { if (u) { const path = 'img/trofeo-' + Date.now() + '-' + k + (u.gif ? '.gif' : u.png ? '.png' : '.jpg'); await repoPut(path, u.b64, 'Trofeo de temporada'); img = path } else if (o['r' + k] === '1') img = '' } catch (x) { toast('No se pudo subir la imagen (' + x.message + ').') } const name = (o['n' + k] || '').trim(); if (img || name) T[k] = { img, name } }
