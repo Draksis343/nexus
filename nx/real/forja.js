@@ -14,11 +14,31 @@ NXD.then(X=>{const W=X&&X.W;const T=(f,d)=>{try{return f()}catch(e){return d}};
  // a dónde se puede asignar: los logros reales del sitio
  Object.keys(TGT).forEach(k=>delete TGT[k]);TGT['Logro']=(D().achs||[]).map(a=>a.name).filter(Boolean);if(!TGT['Logro'].length)TGT['Logro']=['(no hay logros todavía)'];
  TGT['Triunfo (sello)']=(D().tri||[]).map(t=>t.n).filter(Boolean);if(!TGT['Triunfo (sello)'].length)TGT['Triunfo (sello)']=['(crea primero el sello en Triunfos)'];
+ // más destinos: pase, torneos, eventos, adviento y tienda (se crea la recompensa con la imagen del emblema)
+ const REF={};const tg=(k,key,L,empty)=>{TGT[k]=L.length?L.map(x=>x[0]):[empty];REF[key]={};L.forEach(x=>{REF[key][x[0]]=x[1]})};
+ const KEY={'Logro':'Logro','Triunfo (sello)':'Triunfo','Pase de temporada':'Pase','Torneo · premio del campeón':'Campeón','Torneo · premio por participar':'Participación','Evento · núcleo de holocartas':'Núcleo','Calendario de adviento':'Adviento','Tienda (a la venta)':'Tienda'};
+ const mkT=()=>{const d=D(),N=+((d.pass||{}).levels)||30,TL=((d.trn||{}).L)||[],EV=d.events||[];
+  tg('Pase de temporada','Pase',Array.from({length:N},(_,i)=>['Nivel '+(i+1),i+1]),'(no hay pase)');
+  tg('Torneo · premio del campeón','Campeón',TL.map(t=>[t.title||'Torneo',t.id]),'(no hay torneos)');
+  tg('Torneo · premio por participar','Participación',TL.map(t=>[t.title||'Torneo',t.id]),'(no hay torneos)');
+  tg('Evento · núcleo de holocartas','Núcleo',EV.map(e=>[e.title||'Evento',e.id]),'(no hay eventos)');
+  tg('Calendario de adviento','Adviento',EV.filter(e=>e.adv).flatMap(e=>Array.from({length:+e.adv.n||31},(_,i)=>[(e.title||'Evento')+' · día '+(i+1),[e.id,i+1]])),'(ningún evento tiene adviento)');
+  tg('Tienda (a la venta)','Tienda',[['A la venta por 100 💎',100],['A la venta por 250 💎',250],['A la venta por 500 💎',500],['A la venta por 1000 💎',1000]],'')};mkT();
+ document.addEventListener('click',e=>{if(!e.target.closest('#buse'))return;e.stopImmediatePropagation();e.preventDefault();{const v=document.getElementById('use').value;if(!v){NXTOAST('Elige dónde usarlo');return}const w=document.getElementById('use2').value;if(/^\(/.test(w)){NXTOAST('No hay a dónde asignarlo todavía.');return}const n=(KEY[v]||v.split(' ')[0])+' · '+w;if(!ED.uses.includes(n))ED.uses.push(n);save(true);NXTOAST('Asignado: '+n)}},true);
  const persist=async(newUses)=>{
   // emblemas asignados a un sello de Triunfos: el sello usa este diseño
   for(const [id,u] of newUses.filter(x=>/^Triunfo · /.test(x[1]))){const it=LIB.find(x=>+x.id===+id),tn=u.replace(/^Triunfo · /,''),t=(D().tri||[]).find(x=>x.n===tn);if(!it||!t)continue;
    if(it.kind==='trofeo'){NXTOAST('Los trofeos no se pueden usar como sello. Usa una insignia, medalla o sello.');continue}
    const c=clone(it);delete c.id;delete c.uses;W.NXG(`(()=>{const t=(D.tri||[]).find(x=>x.id===${JSON.stringify(t.id)});if(t){t.fxid=${+id};t.fxc=${JSON.stringify(c).replace(/</g,'\\u003c')}}})()`);NXTOAST('Listo: «'+it.name+'» es el diseño del sello «'+tn+'».')}const out=LIB.map(x=>{const c=clone(x);delete c.id;delete c.uses;const old=(D().forja||[]).find(y=>+y.id===+x.id)||{};return{id:+x.id,name:x.name,kind:x.kind,uses:x.uses.slice(),img:old.img||'',c}});
+  // emblemas asignados al pase, torneos, eventos, adviento o tienda: subir el SVG y crear la recompensa (y su artículo del catálogo)
+  for(const [id,u] of newUses.filter(x=>/^(Pase|Campeón|Participación|Núcleo|Adviento|Tienda) · /.test(x[1]))){const it=LIB.find(x=>+x.id===+id);if(!it)continue;const k=u.split(' · ')[0],w=u.slice(k.length+3),ref=(REF[k]||{})[w];if(ref==null)continue;
+   const slug=(it.name||'emblema').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'emblema',path='img/forja/'+slug+'-'+id+'.svg';
+   try{NXTOAST('Subiendo el emblema…');await W.repoPut(path,btoa(unescape(encodeURIComponent(svgOf(it,{anim:false})))),'Emblema de la forja: '+it.name)}catch(e){NXTOAST('No se pudo subir el emblema. Revisa tu sesión de admin.');continue}
+   const ty=it.kind==='trofeo'?'trofeo':'emblema',dest=k==='Tienda'?'tienda':'recompensa',R={type:ty,name:it.name||'Emblema',rar:it.rar||'Épica',img:path,desc:'',a:''},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+   const add=k==='Pase'?`D.pass.rewards=(D.pass.rewards||[]).concat([{...R,id:'pr${uid()}',lv:${+ref},hid:false,season:D.season}])`:k==='Campeón'?`{const t=(D.trn.L||[]).find(x=>x.id===${JSON.stringify(ref)});if(t)t.rwc={...R,id:'z${uid()}'}}`:k==='Participación'?`{const t=(D.trn.L||[]).find(x=>x.id===${JSON.stringify(ref)});if(t)t.rwp={...R,id:'z${uid()}'}}`
+    :k==='Núcleo'?`{const e=(D.events||[]).find(x=>x.id===${JSON.stringify(ref)});if(e)e.core=(e.core||[]).concat([{...R,id:'z${uid()}'}])}`:k==='Adviento'?`{const e=(D.events||[]).find(x=>x.id===${JSON.stringify(ref[0])});if(e){e.adv=e.adv||{};e.adv.rw=e.adv.rw||{};e.adv.rw[${+ref[1]}]={...R,id:'a${uid()}'}}}`
+    :`D.shop=D.shop||{on:true,items:[]};D.shop.items=(D.shop.items||[]).concat([{id:'s${uid()}',at:Date.now(),rw:{...R,id:'z${uid()}'},price:${+ref},sync:0,stock:0,until:0,feat:false}])`;
+   try{const rr=W.NXG(`(()=>{pre=JSON.stringify(D);const R0=${JSON.stringify(R).replace(/</g,'\\u003c')};let A=(D.arts||[]).find(a=>a.type===R0.type&&a.img===R0.img);if(A&&A.dest&&A.dest!==${JSON.stringify(dest)})return 'X'+A.dest;if(!A){A={id:'art${uid()}',type:R0.type,name:R0.name,desc:'',rar:R0.rar,dest:${JSON.stringify(dest)},v:'',c:'',img:R0.img};D.arts=(D.arts||[]).concat([A])}const R={...R0,aid:A.id};${add};window.__artok=1;pend=${JSON.stringify('Asignó «'+(it.name||'')+'» a '+u)};touch();window.__artok=0})()`);if(typeof rr==='string'&&rr[0]==='X'){NXTOAST('«'+it.name+'» ya está en '+(rr==='Xtienda'?'la tienda':'las recompensas')+'. Cada artículo va en un solo lugar; cámbialo en la Forja de artículos.');const o=LIB.find(x=>+x.id===+id);if(o){o.uses=o.uses.filter(x=>x!==u);if(ED.id===o.id)ED.uses=ED.uses.filter(x=>x!==u)}continue}NXTOAST('Listo: «'+it.name+'» quedó en '+u+'.')}catch(e){NXTOAST('No se pudo asignar.')}}
   // emblemas recién asignados a un logro: subir el SVG y ponerlo de icono
   for(const [id,u] of newUses.filter(x=>/^Logro · /.test(x[1]))){const it=LIB.find(x=>+x.id===+id),o=out.find(x=>+x.id===+id);if(!it||!o)continue;const an=u.replace(/^Logro · /,''),a=(D().achs||[]).find(x=>x.name===an);if(!a)continue;
    const slug=(it.name||'emblema').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'emblema',path='img/forja/'+slug+'-'+id+'.svg';
@@ -27,7 +47,7 @@ NXD.then(X=>{const W=X&&X.W;const T=(f,d)=>{try{return f()}catch(e){return d}};
   try{W.NXG(`(()=>{pre=JSON.stringify(D);D.forja=${JSON.stringify(out).replace(/</g,'\\u003c')};pend='Guardó emblemas en la forja';touch()})()`)}catch(e){NXTOAST('No se pudo guardar.')}};
  let prevUses=JSON.stringify(LIB.map(x=>[x.id,x.uses]));
  const save0=save;save=function(q){save0(q);const now=LIB.map(x=>[x.id,x.uses]),old=JSON.parse(prevUses),add=[];
-  now.forEach(([id,us])=>{const o=(old.find(y=>y[0]===id)||[0,[]])[1];us.forEach(u=>{if(!o.includes(u)&&/^(Logro|Triunfo) · /.test(u))add.push([id,u])})});prevUses=JSON.stringify(now);persist(add)};
+  now.forEach(([id,us])=>{const o=(old.find(y=>y[0]===id)||[0,[]])[1];us.forEach(u=>{if(!o.includes(u)&&/^(Logro|Triunfo|Pase|Campeón|Participación|Núcleo|Adviento|Tienda) · /.test(u))add.push([id,u])})});prevUses=JSON.stringify(now);persist(add)};
  // borrar o duplicar también se guarda
  document.addEventListener('click',e=>{const b=e.target.closest('#bdel,#bdup,#bser,[data-un]');if(b)setTimeout(()=>{prevUses=JSON.stringify(LIB.map(x=>[x.id,x.uses]));persist([])},50)},true);
  // aviso de cambios sin publicar

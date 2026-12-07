@@ -53,3 +53,8 @@ function betPay(b){const m=mkt(b.k,b.id);if(!m)return b.amt;if(m.void)return b.a
 function betNet(p){return betsAll().filter(b=>b.p===p.id).reduce((q,b)=>q-b.amt+betPay(b),0)}
 // ---- reliquias: contratos + jefe + resultado de apuestas ----
 {const r0=rqOf;rqOf=function(p){let n=r0(p);try{n+=ctRq(p)+bossRq(p)+betNet(p)}catch(e){}return Math.max(0,n)}}
+// ---- premios de torneo (los pone la forja: t.rwc = premio del campeón, t.rwp = premio por participar) ----
+function tRw(p){const out=[];try{TRN().L.forEach(t=>{if(t.status!=='Finalizado'||(!t.rwc&&!t.rwp))return;const pl=tPlace(t),at=+t.fin||+t.end||+t.at||0,ents=t.R&&t.R[0]?[...new Set(t.R[0].flatMap(m=>[m.a,m.b]).filter(Boolean))]:[],has=e=>(tWho(t,e)||[]).includes(p.id);
+ if(t.rwc&&pl&&pl.c&&pl.c.some(has))out.push({...t.rwc,id:'trc-'+t.id,at,src:'Campeón · '+(t.title||'Torneo'),from:'Torneo «'+(t.title||'')+'»'});
+ if(t.rwp&&ents.some(has))out.push({...t.rwp,id:'trp-'+t.id,at,src:'Participación · '+(t.title||'Torneo'),from:'Torneo «'+(t.title||'')+'»'})})}catch(e){}return out}
+document.addEventListener('DOMContentLoaded',()=>{if(typeof seasonRw!=='function')return;const s0=seasonRw;seasonRw=function(p){let L=[];try{L=s0(p)}catch(e){}return[...L,...tRw(p)]}});

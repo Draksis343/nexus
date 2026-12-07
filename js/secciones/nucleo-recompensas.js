@@ -119,7 +119,7 @@ function lootPlay(items,p){return new Promise(async done=>{if(!items||!items.len
 
 function visSet(p){const L=String((EQ[p.id]||{}).visto||'').split(',').filter(Boolean);try{L.push(...JSON.parse(localStorage.getItem('nx_vis_'+p.id)||'[]'))}catch(e){}return new Set(L)}
 const SEALCUT=Date.parse('2026-12-05T06:00:00Z');
-function isSealed(p,r){if(!p||!r)return false;const id=String(r.id||'');if(!(/^(ach|hall|ev)-/.test(id)||(/^(adv-|pr)/.test(id)&&(+r.at||0)>=SEALCUT)))return false;const e=EQ[p.id]||{};if(Object.values(e).includes(r.id))return false;return!visSet(p).has(r.id)}
+function isSealed(p,r){if(!p||!r)return false;const id=String(r.id||'');if(!(/^(ach|hall|ev)-/.test(id)||(/^(adv-|pr|trc-|trp-)/.test(id)&&(+r.at||0)>=SEALCUT)))return false;const e=EQ[p.id]||{};if(Object.values(e).includes(r.id))return false;return!visSet(p).has(r.id)}
 const sealedOf=p=>p?rwOwned(p).filter(r=>isSealed(p,r)):[];
 function rwRar(r){if(r&&r.rar&&RAR[r.rar])return r.rar;const N=Math.max(1,+PS().levels||30),f=(rlv(r)||0)/N;return f>=.9?'Nexus':f>=.6?'Épica':f>=.3?'Rara':'Común'}
 async function markSeen(p,ids){const s=visSet(p);ids.forEach(i=>s.add(i));const L=[...s];while(L.join(',').length>4000)L.shift();try{localStorage.setItem('nx_vis_'+p.id,JSON.stringify(L))}catch(e){}

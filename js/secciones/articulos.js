@@ -13,6 +13,7 @@ function artUses(DD){DD=DD||D;const L=[],add=(r,where,lbl,ref)=>{if(r&&ARTT.incl
  (((DD.shop||{}).items)||[]).forEach(i=>add(i.rw,'tienda','Tienda · '+(+i.price||0)+' 💎',{k:'shop',id:i.id}));
  (((DD.pass||{}).rewards)||[]).forEach(r=>add(r,'recompensa','Pase · nivel '+r.lv,{k:'pass',id:r.id}));
  (DD.achs||[]).forEach(a=>{if(a.rw)add(a.rw,'recompensa','Logro «'+(a.name||'')+'»',{k:'ach',id:a.id})});
+ (((DD.trn||{}).L)||[]).forEach(t=>{if(t.rwc)add(t.rwc,'recompensa','Torneo «'+(t.title||'')+'» · campeón',{k:'trc',id:t.id});if(t.rwp)add(t.rwp,'recompensa','Torneo «'+(t.title||'')+'» · participación',{k:'trp',id:t.id})});
  (DD.events||[]).forEach(e=>{(e.core||[]).forEach(r=>add(r,'recompensa','Evento «'+(e.title||'')+'» · Núcleo',{k:'core',ev:e.id,id:r.id}));const R=(e.adv||{}).rw||{};Object.keys(R).forEach(d=>add(R[d],'recompensa','Evento «'+(e.title||'')+'» · Adviento día '+d,{k:'adv',ev:e.id,d}))});
  return L}
 function artOf(r,DD){DD=DD||D;const A=DD.arts||[];if(!r)return null;return(r.aid&&A.find(a=>a.id===r.aid))||A.find(a=>artK(a)===artK(r))||null}
