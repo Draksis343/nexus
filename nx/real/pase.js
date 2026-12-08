@@ -3,7 +3,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,P=W.PS?W.PS():D.pass;if(!P||!(P.rewa
  const N=Math.max(1,+P.levels||10),per=Math.max(1,+P.per||150),k=PER/per;
  const RT={reliquias:'Reliquia',titulo:'Título'},GT={emblema:'insignia',titulo:'titulo',insignia:'insignia',trofeo:'insignia'};
  const byLv={};(P.rewards||[]).forEach(r=>{const lv=W.rlv?W.rlv(r):+r.lv;(byLv[lv]=byLv[lv]||[]).push(r)});
- const tro=(byLv[N]||[]).find(r=>r.type==='trofeo');
+ const tro=(byLv[N]||[]).filter(r=>r.img&&/^img\/forja\//.test(r.img)).pop()||(byLv[N]||[]).find(r=>r.type==='trofeo');
  LV.length=0;for(let lv=1;lv<=N;lv++){const L=(byLv[lv]||[]).filter(r=>!(lv===N&&r===tro));const r=lv===N&&tro?tro:L[0];
   if(!r){LV.push({t:'insignia',n:'—',r:'Común',d:'Sin recompensa en este nivel.',ids:[]});continue}
   const extra=lv===N&&tro?L:L.slice(1);

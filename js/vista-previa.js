@@ -103,3 +103,16 @@ function rwPicker(f) {
   };
   f.addEventListener('change', upd); f.addEventListener('input', upd); upd();
 }
+
+// ---- «O usa un diseño de la forja»: galería bajo la imagen de cada formulario de recompensa ----
+function fxDesigns(){const L=[],seen=new Set(),add=(img,name)=>{if(!img||seen.has(img)||!/^img\/forja\/[\w.\-]+\.svg$/.test(img))return;seen.add(img);L.push({img,name:name||''})};
+ (D.forja||[]).forEach(x=>add(x.img,x.name));(D.arts||[]).forEach(a=>add(a.img,a.name));return L}
+function fxPickInit(f){const i=f&&f.querySelector('[data-imgf=img]');if(!i||f.querySelector('.fxpk'))return;const L=fxDesigns();if(!L.length)return;
+ const box=document.createElement('div');box.className='fxpk';box.style.cssText='margin-top:8px';
+ box.innerHTML=`<small style="display:block;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:6px">O usa un diseño de la forja</small><div style="display:flex;flex-wrap:wrap;gap:6px">${L.map(x=>`<button type="button" data-fx="${esc(x.img)}" data-n="${esc(x.name)}" title="${esc(x.name)}" style="width:74px;padding:4px;border:1px solid #343c43;background:#0d1114;cursor:pointer;color:#cfd6da;font:600 10px Fira Sans,sans-serif"><img src="${esc(x.img)}" alt="" style="width:64px;height:64px;object-fit:contain;display:block"><span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.name)}</span></button>`).join('')}</div>`;
+ (i.closest('label')||i.parentElement).appendChild(box);
+ box.addEventListener('click',ev=>{const b=ev.target.closest('[data-fx]');if(!b)return;ev.preventDefault();const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d'),r=Math.min(512/(im.naturalWidth||512),512/(im.naturalHeight||512));const w=(im.naturalWidth||512)*r,h=(im.naturalHeight||512)*r;g.drawImage(im,(512-w)/2,(512-h)/2,w,h);const u=c.toDataURL('image/png');
+   f.ups=f.ups||{};f.ups.img={url:u,b64:u.split(',')[1],png:1};i.value='';const pv=i.parentElement.nextElementSibling;if(pv)pv.innerHTML=`<img src="${u}" alt="" style="max-width:120px;max-height:120px">`;
+   box.querySelectorAll('[data-fx]').forEach(x=>x.style.borderColor=x===b?'#ffc266':'#343c43');const nm=f.querySelector('[name=name],[name=rwname]');if(nm&&!nm.value.trim()&&b.dataset.n)nm.value=b.dataset.n;
+   const ty=f.querySelector('[name=type]:checked,[name=rwt]');if(ty&&ty.value==='emblema'){const e=f.querySelector('[name=vemb]');if(e)e.value=''}toast('Listo: se usará «'+(b.dataset.n||'el diseño')+'» como imagen.')}catch(e){toast('No se pudo usar ese diseño.')}};im.onerror=()=>toast('Ese diseño todavía no está publicado. Publica desde la forja y vuelve a intentar.');im.src=b.dataset.fx+'?v='+Date.now()})}
+{const rp0=rwPicker;rwPicker=function(f){rp0(f);try{fxPickInit(f||$('#mform'))}catch(e){}}}

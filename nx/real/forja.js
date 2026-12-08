@@ -30,7 +30,7 @@ NXD.then(X=>{const W=X&&X.W;const T=(f,d)=>{try{return f()}catch(e){return d}};
   // emblemas asignados a un sello de Triunfos: el sello usa este diseño
   for(const [id,u] of newUses.filter(x=>/^Triunfo · /.test(x[1]))){const it=LIB.find(x=>+x.id===+id),tn=u.replace(/^Triunfo · /,''),t=(D().tri||[]).find(x=>x.n===tn);if(!it||!t)continue;
    if(it.kind==='trofeo'){NXTOAST('Los trofeos no se pueden usar como sello. Usa una insignia, medalla o sello.');continue}
-   const c=clone(it);delete c.id;delete c.uses;W.NXG(`(()=>{const t=(D.tri||[]).find(x=>x.id===${JSON.stringify(t.id)});if(t){t.fxid=${+id};t.fxc=${JSON.stringify(c).replace(/</g,'\\u003c')}}})()`);NXTOAST('Listo: «'+it.name+'» es el diseño del sello «'+tn+'».')}const out=LIB.map(x=>{const c=clone(x);delete c.id;delete c.uses;const old=(D().forja||[]).find(y=>+y.id===+x.id)||{};return{id:+x.id,name:x.name,kind:x.kind,uses:x.uses.slice(),img:old.img||'',c}});
+   const c=clone(it);delete c.id;delete c.uses;W.NXG(`(()=>{const t=(D.tri||[]).find(x=>x.id===${JSON.stringify(t.id)});if(t){t.fxid=${+id};t.fxc=${JSON.stringify(c).replace(/</g,'\\u003c')}}})()`);NXTOAST('Listo: «'+it.name+'» es el diseño del sello «'+tn+'».')}const out=LIB.map(x=>{const c=clone(x);delete c.id;delete c.uses;const old=(D().forja||[]).find(y=>+y.id===+x.id)||{};return{id:+x.id,name:x.name,kind:x.kind,uses:x.uses.slice(),img:old.img||'',h:old.h||'',c}});
   // emblemas asignados al pase, torneos, eventos, adviento o tienda: subir el SVG y crear la recompensa (y su artículo del catálogo)
   for(const [id,u] of newUses.filter(x=>/^(Pase|Campeón|Participación|Núcleo|Adviento|Tienda|Temporada) · /.test(x[1]))){const it=LIB.find(x=>+x.id===+id);if(!it)continue;const k=u.split(' · ')[0],w=u.slice(k.length+3),ref=(REF[k]||{})[w];if(ref==null)continue;
    const slug=(it.name||'emblema').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'emblema',path='img/forja/'+slug+'-'+id+'.svg';
@@ -55,6 +55,13 @@ NXD.then(X=>{const W=X&&X.W;const T=(f,d)=>{try{return f()}catch(e){return d}};
  // aviso de cambios sin publicar
  const pub=document.createElement('div');pub.style.cssText='position:fixed;right:16px;bottom:16px;max-width:420px;z-index:60;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#11161af2;border:1px solid #343c43;font:700 12px Fira Sans,sans-serif;color:#cfd6da';
  pub.innerHTML='<span id="fgpn">Los cambios se guardan en el sitio. Publica para que los vean todos.</span><button class="fg-b pri" id="fgpub">Publicar</button>';document.body.appendChild(pub);
- document.getElementById('fgpub').onclick=()=>{NXACT('publish')};
+ document.getElementById('fgpub').onclick=async()=>{
+  // sube la imagen de cada diseño nuevo o cambiado, para poder elegirlo en cualquier recompensa
+  const F=D().forja||[],hs=x=>{const c=clone(x);delete c.id;delete c.uses;const t=JSON.stringify(c);let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h.toString(36)},ch=[];
+  for(const it of LIB){const o=F.find(y=>+y.id===+it.id);if(!o)continue;const h=hs(it);if(o.img&&o.h===h)continue;
+   const slug=(it.name||'emblema').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'emblema',path='img/forja/'+slug+'-'+it.id+'.svg';
+   try{NXTOAST('Subiendo «'+it.name+'»…');await W.repoPut(path,btoa(unescape(encodeURIComponent(svgOf(it,{anim:false})))),'Emblema de la forja: '+it.name);ch.push([+it.id,path,h])}catch(e){}}
+  if(ch.length)try{W.NXG(`(()=>{const C=${JSON.stringify(ch)};C.forEach(([id,img,h])=>{const o=(D.forja||[]).find(x=>+x.id===id);if(o){o.img=img;o.h=h}});window.__artok=1;pend='Subió las imágenes de la forja';touch();window.__artok=0})()`)}catch(e){}
+  NXACT('publish')};
  try{rail();upd(true,true);DIRTY=false}catch(e){}try{right()}catch(e){}
 });
