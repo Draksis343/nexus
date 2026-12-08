@@ -2043,22 +2043,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795459451422,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795459454648,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795459459721,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795459463547,
-   "t": "Cambio (advday)"
-  },
-  {
    "at": 1795459467908,
    "t": "Cambio (advday)"
   },
@@ -3641,6 +3625,22 @@
   {
    "at": 1796678262941,
    "t": "Publicó cambios"
+  },
+  {
+   "at": 1796743865406,
+   "t": "Asignó «Cual cubo de hielo» a Pase · Nivel 10"
+  },
+  {
+   "at": 1796743865448,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796743873227,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796743876408,
+   "t": "Publicó cambios"
   }
  ],
  "events": [
@@ -4445,6 +4445,19 @@
     "rar": "Rara",
     "c": "",
     "aid": "artmxb63csnynsg"
+   },
+   {
+    "type": "emblema",
+    "name": "Cual cubo de hielo",
+    "rar": "Legendaria",
+    "img": "img/forja/cual-cubo-de-hielo-17.svg",
+    "desc": "",
+    "a": "",
+    "aid": "artmxeuwncsle99",
+    "id": "prmxeuwncsbzxi",
+    "lv": 10,
+    "hid": false,
+    "season": "¿Invierno o infierno?"
    }
   ]
  },
@@ -8752,30 +8765,31 @@
  "forja": [
   {
    "id": 17,
-   "name": "Es algo calida",
-   "kind": "trofeo",
+   "name": "Cual cubo de hielo",
+   "kind": "insignia",
    "uses": [
-    "Temporada · 🥉 3.er lugar · ¿Invierno o infierno?"
+    "Temporada · 🥉 3.er lugar · ¿Invierno o infierno?",
+    "Pase · Nivel 10"
    ],
    "img": "",
    "c": {
-    "name": "Es algo calida",
-    "kind": "trofeo",
-    "rar": "Épica",
-    "shape": "sello",
-    "pal": "bronce",
+    "name": "Cual cubo de hielo",
+    "kind": "insignia",
+    "rar": "Legendaria",
+    "shape": "hex",
+    "pal": "zafiro",
     "pal2": "nexus",
     "c1": "#ff9a3c",
     "c2": "#3ca0ff",
     "inner": "color",
     "mode": "icon",
     "txt": "0",
-    "icon": "punto",
+    "icon": "copo",
     "emoji": "🏆",
     "img": null,
     "wings": 0,
     "crown": false,
-    "ribbon": "none",
+    "ribbon": "banda",
     "spikes": false,
     "glow": 8,
     "rays": false,
@@ -8785,19 +8799,19 @@
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Quedaste en el 3er lugar en la temporada 1: ¿Invierno o infierno?"
+    "desc": "Una insignia que de muestra tu aptitud por coleccionar."
    }
   },
   {
    "id": 16,
-   "name": "Quema al tacto (copia)",
+   "name": "Quema al tacto",
    "kind": "trofeo",
    "uses": [
     "Temporada · 🥇 1.er lugar · ¿Invierno o infierno?"
    ],
    "img": "",
    "c": {
-    "name": "Quema al tacto (copia)",
+    "name": "Quema al tacto",
     "kind": "trofeo",
     "rar": "Legendaria",
     "shape": "sello",
@@ -11038,6 +11052,17 @@
    "v": "ano2027",
    "c": "",
    "img": ""
+  },
+  {
+   "id": "artmxeuwncsle99",
+   "type": "emblema",
+   "name": "Cual cubo de hielo",
+   "desc": "",
+   "rar": "Legendaria",
+   "dest": "recompensa",
+   "v": "",
+   "c": "",
+   "img": "img/forja/cual-cubo-de-hielo-17.svg"
   }
  ],
  "mech": {
