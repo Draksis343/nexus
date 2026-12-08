@@ -3,6 +3,7 @@
 // Se puede forzar desde el engrane ⚙ → «Modo rendimiento» (Automático / Activado / Desactivado). Se guarda en este navegador.
 // Además, en cualquier modo, las animaciones se pausan cuando la pestaña no está a la vista.
 (()=>{if(window.NXPERF)return;
+ {const st=document.createElement('style');st.textContent='@media (max-width:820px){html,body{overflow-x:clip}}';(document.head||document.documentElement).appendChild(st)}
  const get=()=>{try{return localStorage.getItem('nx_perf')||'auto'}catch(e){return'auto'}};
  const auto=()=>{try{const touch=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900,low=(navigator.deviceMemory||8)<=3;return touch||low}catch(e){return false}};
  const on=()=>{const v=get();return v==='1'||(v==='auto'&&auto())};

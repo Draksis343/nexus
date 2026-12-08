@@ -32,7 +32,7 @@
    let bal=0;try{bal=W.rqBal(p)}catch(e){bal=+s.rp||0}
    return{id:p.id,name:p.name,bal,pos:i+1,title:p.title&&p.title.name||'',titleRar:p.title&&p.title.rar||'',titleCol:RARC[p.title&&p.title.rar]||'#a3adb5',
     rank:s.rank||'Recluta',pl:+s.pl||0,plAll:+s.plAll||0,xp:+s.xp||0,medals:+s.medals||0,ach:+x.g||0,rp:+s.rp||0,lvl:+s.lvl||0,prest:+s.prest||0,
-    streak:+s.streak||0,next:s.next,from:s.from,max:s.max,n:s.n||{},sync:+(s.sync&&s.sync.length||s.sync)||0,paused:!!p.paused,color:col,svg,photo,raw:p,s}});
+    streak:+s.streak||0,dstreak:+s.dstreak||0,next:s.next,from:s.from,max:s.max,n:s.n||{},sync:+(s.sync&&s.sync.length||s.sync)||0,paused:!!p.paused,color:col,svg,photo,raw:p,s}});
   const byId=Object.fromEntries(players.map(p=>[p.id,p]));
   const pname=id=>(byId[id]||{}).name||'—';
   const left=D.sEnd?Math.max(0,Math.ceil((D.sEnd-now)/864e5)):null;

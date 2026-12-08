@@ -20,7 +20,7 @@ NXD.then(X=>{if(!X)return;const D=X.D;
  const L=X.players,me=X.me,i=L.indexOf(me),top=L[0];const mp=document.querySelector('.me2');
  if(mp&&me){mp.querySelector('.big').innerHTML=`<b>#${i+1}</b><span>${esc(me.name)}</span>`;mp.querySelector('.up').textContent=me.rank+' · Nv '+me.lvl;mp.querySelector('p').innerHTML=i===0?'¡Vas en primer lugar! Defiende tu puesto.':`Te faltan <b>${Math.max(1,top.pl-me.pl+1)} PL</b> para alcanzar a <b>${esc(top.name)}</b> (#1).`}
  const best=(k)=>L.slice().sort((a,b)=>b[k]-a[k])[0];const rec=document.querySelector('.recs');
- if(rec){const R=[['Más medallas','medals',v=>v+' medallas'],['Más logros','ach',v=>v+' logros'],['Mayor racha','streak',v=>'🔥 '+v],['Más XP','xp',v=>v+' XP']];
+ if(rec){const R=[['Más medallas','medals',v=>v+' medallas'],['Más logros','ach',v=>v+' logros'],['Racha diaria','dstreak',v=>'🔥 '+v+(v===1?' día':' días')],['Más XP','xp',v=>v+' XP']];
   rec.innerHTML=R.map(([t,k,f])=>{const b=best(k);return`<div class="rec"><span>${t}</span><b>${b&&b[k]?esc(b.name):'—'}<small>${b&&b[k]?f(b[k]):'Aún nadie'}</small></b></div>`}).join('')}
  draw()});
 // 🏆 Trofeos: ventana con los trofeos de la temporada actual y los ya entregados

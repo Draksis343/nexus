@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1796744660"><script src="nx/perf.js?v=1796744660"></script><script src="nx/bossbar.js?v=1796744660"></script><script src="nx/datos.js?v=1796744660"></script><script src="nx/logros.js?v=1796744660"></script><script src="nx/tema.js?v=1796744660"></script><script src="nx/cosr.js?v=1796744660"></script><script src="nx/trn.js?v=1796744660"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1796768036"><script src="nx/perf.js?v=1796768036"></script><script src="nx/bossbar.js?v=1796768036"></script><script src="nx/datos.js?v=1796768036"></script><script src="nx/logros.js?v=1796768036"></script><script src="nx/tema.js?v=1796768036"></script><script src="nx/cosr.js?v=1796768036"></script><script src="nx/trn.js?v=1796768036"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Triunfos y Sellos</title>
@@ -448,7 +448,7 @@ body.list .left,body.list .right{display:none}body:not(.list) .lst{display:none}
 
 <main class="ui2">
  <header class="hd">
-  <button class="back"><kbd>ESC</kbd><span>Desafíos</span></button>
+  <button class="back"><kbd>ESC</kbd><span>Inicio</span></button>
   <div class="ttl"><small>Desafíos · Colecciones</small><h1>Triunfos</h1></div>
   <div class="ssel"><small>Títulos obtenidos</small><b id="scnt"></b><small style="margin-left:8px">Legado</small><b id="lcnt" style="color:#c9d1d8"></b></div>
   <div class="top"><div class="chip"><div class="av">D</div><div><b>Draksis <i>#2</i></b><small id="chipt">Recluta · <em>💎 155</em></small></div></div><button class="icon" title="Ajustes">⚙</button></div>
@@ -656,7 +656,7 @@ function draw(){const s=SEALS.find(x=>x.id===CUR),d=done(s),c=cnt(s),N=s.t.lengt
 function pop(el,t,s){const ok=t[2]>=t[3],r=el.getBoundingClientRect(),p=$('pop');
  p.innerHTML=`<h4>${esc(t[0])}</h4><div class="k">Triunfo · ${esc(s.n)}</div><div class="d">${esc(t[1])}</div><div class="pr"><span>Se cuenta solo desde: ${esc(t[4])}</span><b>${Math.min(t[2],t[3])} / ${t[3]}</b></div><div class="st${ok?' ok':''}"><i>${ok?'✔':''}</i>${ok?'Completado':'Incompleto'}</div><div class="rw">Cuenta para el sello «${esc(s.n)}»</div>`;
  let x=r.left+r.width*.35,y=r.top+r.height*.7;if(x+340>innerWidth)x=innerWidth-350;if(y+230>innerHeight)y=r.top-230;p.style.left=x+'px';p.style.top=y+'px';p.classList.add('on')}
-function celebrate(s){O();$('ov').innerHTML=`<div class="ovb"><span class="sm">Sello obtenido</span><div class="em"><span class="ring"></span>${crop(svgOf({...sealOf(s,1),glow:0,shine:true},{anim:true}))}</div><h2>${esc(s.n)}</h2><span class="tt">Nuevo título · «${esc(s.title)}»</span><p>Completaste los ${s.t.length} triunfos. El sello ya está en tu Vitrina.</p><div class="bts"><button class="bt y" id="oe">Equipar título</button><button class="bt" id="oc">Cerrar</button></div></div>`;
+function celebrate(s){O();$('ov').innerHTML=`<div class="ovb"><span class="sm">Sello obtenido</span><div class="em"><span class="ring"></span>${crop(svgOf({...sealOf(s,1),glow:0,shine:true},{anim:true}))}</div><h2>${esc(s.n)}</h2><span class="tt">Nuevo título · «${esc(s.title)}»</span><p>${s.t.length===1?'Completaste el triunfo':'Completaste los '+s.t.length+' triunfos'}. El sello ya está en tu Vitrina.</p><div class="bts"><button class="bt y" id="oe">Equipar título</button><button class="bt" id="oc">Cerrar</button></div></div>`;
  $('ov').classList.add('on');$('oc').onclick=()=>{$('ov').classList.remove('on')};$('oe').onclick=()=>{$('ov').classList.remove('on');toast('Así se vería: «'+s.title+'» junto a tu nombre')}}
 let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)}
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('ov').classList.contains('on'))$('ov').classList.remove('on');else if(!document.body.classList.contains('list')){document.body.classList.add('list');list()}}});
@@ -711,7 +711,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/triunfos.js?v=1796744660"></script>
+<script src="nx/real/triunfos.js?v=1796768036"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
