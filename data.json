@@ -2043,22 +2043,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795459467908,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795459473868,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795459479067,
-   "t": "Cambio (advday)"
-  },
-  {
-   "at": 1795459482691,
-   "t": "Cambio (advday)"
-  },
-  {
    "at": 1795459488163,
    "t": "Cambio (advday)"
   },
@@ -3640,6 +3624,22 @@
   },
   {
    "at": 1796743876408,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796744256301,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796744259236,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796744268315,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1796744273400,
    "t": "Publicó cambios"
   }
  ],
@@ -8768,7 +8768,6 @@
    "name": "Cual cubo de hielo",
    "kind": "insignia",
    "uses": [
-    "Temporada · 🥉 3.er lugar · ¿Invierno o infierno?",
     "Pase · Nivel 10"
    ],
    "img": "",
