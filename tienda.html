@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1796768036"><script src="nx/perf.js?v=1796768036"></script><script src="nx/bossbar.js?v=1796768036"></script><script src="nx/datos.js?v=1796768036"></script><script src="nx/logros.js?v=1796768036"></script><script src="nx/tema.js?v=1796768036"></script><script src="nx/cosr.js?v=1796768036"></script><script src="nx/trn.js?v=1796768036"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1796828421"><script src="nx/perf.js?v=1796828421"></script><script src="nx/bossbar.js?v=1796828421"></script><script src="nx/datos.js?v=1796828421"></script><script src="nx/logros.js?v=1796828421"></script><script src="nx/tema.js?v=1796828421"></script><script src="nx/cosr.js?v=1796828421"></script><script src="nx/trn.js?v=1796828421"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Tienda</title>
@@ -840,7 +840,7 @@ function card(x,o={}){const c=colOf(x),own=OWN.has(x.id),eq=EQ[x.t]===x.id;
  <div class="art r${x.r}">${x.t==='fondo'?`<div class="bgv" style="background:${bgOf(x)}"></div>`:''}<span class="rr">${x.r}</span>${x.nw?'<span class="nw">NUEVO</span>':''}
   <span class="hr${WISH.has(x.id)?' on':''}" data-w="${x.id}" title="Lista de deseos">${WISH.has(x.id)?'★':'☆'}</span>
   <div class="stage">${render1(x)}</div>${o.tm?`<span class="tmr">⏱ <b class="cdx">--:--:--</b></span>`:''}</div>
- <div class="inf"><b>${esc(x.n)}</b><small>${TN[x.t]}</small><div class="irow">${own?`<span class="own">${eq?'✓ Equipado':'✓ Tuyo'}</span>`:`<span class="price${priceOk(x)?'':' no'}">💎 ${x.p}</span>`}${x.sync?`<span class="syn">⬡ ${x.sync} Sincronía</span>`:''}</div></div></button>`}
+ <div class="inf"><b>${esc(x.n)}</b><small>${TN[x.t]}</small><div class="irow">${own?`<span class="own">${eq?'✓ Equipado':'✓ Tuyo'}</span>`:`<span class="price${priceOk(x)?'':' no'}">💎 ${x.p}${x.o>x.p?` <s style="opacity:.55;font-weight:500">${x.o}</s>`:''}</span>`}${x.sync?`<span class="syn">⬡ ${x.sync} Sincronía</span>`:''}</div></div></button>`}
 // ================= barra lateral =================
 function side(){const cnt=t=>t==='all'?ITEMS.length:ITEMS.filter(x=>x.t===t).length;
  const w=[...WISH].map(i=>ITEMS.find(x=>x.id===i)).filter(x=>x&&!OWN.has(x.id))[0];
@@ -864,7 +864,7 @@ function mainv(){const L=filtered(),F=ITEMS.find(x=>x.id===FEAT)||ITEMS[0],D=DAI
   <button class="promo big" data-i="${F.id}" style="--k1:color-mix(in srgb,${colOf(F)} 70%,#1a1206);--k2:#0b0d10"><small>★ Destacado de la semana</small><h3>${esc(F.n)}</h3><p>${TN[F.t]} · ${F.r}</p><div class="pa" style="${F.t==='fondo'?`background:${bgOf(F)}`:''}">${render1(F)}</div><span class="pp">💎 ${F.p}</span></button>
   ${nw.length?`<button class="promo" data-c="new" style="--k1:#ff5c8a;--k2:#5b1a3a"><small>🎄 Nuevo de invierno</small><h3>${nw.length} ${nw.length===1?'objeto nuevo':'objetos nuevos'}</h3><p>Lo último que llegó a la tienda.</p><div class="pa">${render1(P2)}</div></button>`:`<button class="promo" data-c="cheap" style="--k1:#ff5c8a;--k2:#5b1a3a"><small>💎 Para empezar</small><h3>Desde ${Math.min(...ITEMS.map(x=>x.p))} Reliquias</h3><p>Los objetos más accesibles de la tienda.</p><div class="pa">${render1([...ITEMS].sort((a,b)=>a.p-b.p)[0])}</div></button>`}
   <button class="promo" data-c="sync" style="--k1:#2a8fa0;--k2:#0b2b33"><small>⬡ Exclusivos</small><h3>Con Sincronía</h3><p>Necesitan medallas de Sincronía (no se gastan).</p><div class="pa">${render1(P3)}</div></button></div>
- <div class="sec"><div class="shd"><h3>Rotación diaria</h3><span class="tm">⏱ <b class="cdx">--:--:--</b></span><small>Cambia cada día a medianoche</small></div><div class="grid rot">${D.map((x,i)=>card(x,{tm:1,d:i})).join('')}</div></div>`:''}
+ <div class="sec"><div class="shd"><h3>Rotación diaria</h3><span class="tm">⏱ <b class="cdx">--:--:--</b></span><small>Cambia cada día a medianoche${typeof ROTPCT!=='undefined'&&ROTPCT?` · <b style="color:var(--amber)">−${ROTPCT}% de descuento</b>`:''}</small></div><div class="grid rot">${D.map((x,i)=>card(x,{tm:1,d:i})).join('')}</div></div>`:''}
  <div class="sec"><div class="shd"><h3>${CAT==='all'?'Catálogo':TYPES.find(t=>t[0]===CAT)[1]}</h3><small>${L.length} objetos</small><div class="r"><select class="sel" id="so">${[['rar','Por rareza'],['pa','Precio: menor a mayor'],['pd','Precio: mayor a menor'],['new','Nuevos primero'],['name','A → Z']].map(([k,n])=>`<option value="${k}"${SORT===k?' selected':''}>${n}</option>`).join('')}</select></div></div>
  ${L.length?`<div class="grid">${L.slice(0,SHOWN).map((x,i)=>card(x,{d:i%18})).join('')}</div>${L.length>SHOWN?`<button class="lmore" id="lm">Cargar más (${L.length-SHOWN})</button>`:''}`:'<p class="empty">Ningún objeto coincide con los filtros.</p>'}</div>`;
  $('main').querySelectorAll('.itm').forEach(b=>{b.onclick=e=>{const w=e.target.closest('[data-w]');if(w){e.stopPropagation();const k=+w.dataset.w;WISH.has(k)?WISH.delete(k):WISH.add(k);side();mainv();return}pick(+b.dataset.i)};b.onmouseenter=()=>{SND.hover();if(SEL===null){TRY={[ITEMS.find(x=>x.id===+b.dataset.i).t]:+b.dataset.i};tryv()}};b.onmouseleave=()=>{if(SEL===null){TRY={};tryv()}}});
@@ -946,7 +946,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/tienda.js?v=1796768036"></script>
+<script src="nx/real/tienda.js?v=1796828421"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';

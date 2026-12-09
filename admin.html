@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1796768036"><script src="nx/perf.js?v=1796768036"></script><script src="nx/bossbar.js?v=1796768036"></script><script src="nx/datos.js?v=1796768036"></script><script src="nx/logros.js?v=1796768036"></script><script src="nx/tema.js?v=1796768036"></script><script src="nx/cosr.js?v=1796768036"></script><script src="nx/trn.js?v=1796768036"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1796828421"><script src="nx/perf.js?v=1796828421"></script><script src="nx/bossbar.js?v=1796828421"></script><script src="nx/datos.js?v=1796828421"></script><script src="nx/logros.js?v=1796828421"></script><script src="nx/tema.js?v=1796828421"></script><script src="nx/cosr.js?v=1796828421"></script><script src="nx/trn.js?v=1796828421"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Panel de admin</title>
@@ -517,7 +517,7 @@ const CATS=[
  ['eventos','🎉','Eventos y misiones','Contenido','Eventos de temporada, adviento y misiones diarias.'],
  ['comunicacion','📰','Noticias y avisos','Contenido','Noticias del inicio, encuestas, avisos al celular y videos.'],
  ['economia','💎','Tienda y pase','Economía','Tienda, pase de temporada, cosméticos y Reliquias.'],
- ['herramientas','⚒️','Herramientas','Creación','Forja de emblemas, creador de personajes e integraciones.'],
+ ['herramientas','⚒️','Herramientas','Creación','Forja de emblemas, de artículos e integraciones.'],
  ['apariencia','🎨','Apariencia y sonido','Creación','Colores, fondo, logo, música y sonidos.'],
  ['buzon','📬','Buzón','Revisión','Evidencias, recomendaciones y registro de cambios.'],
  ['publicacion','☁️','Publicación y respaldos','Revisión','Publicar, deshacer y volver a versiones anteriores.'],
@@ -542,7 +542,7 @@ const IT=[
  ['listad','desafios','📋','Desafíos activos','Edita o elimina los desafíos publicados.','editar eliminar desafios','list','5 activos'],
  ['biblio','desafios','📚','Biblioteca RetroAchievements','Elige los juegos destacados (dan PL doble y medallas).','retroachievements biblioteca destacados juegos','form','3 destacados',1],
  ['tope','desafios','📈','PL por logro y tope semanal','Cuántos PL da cada logro según su dificultad y el máximo por semana.','pl tope semana dificultad puntos','form','100 PL / semana',1],
- ['sinc','desafios','◈','Sincronías y rachas','Días seguidos para ganar una medalla de Sincronía.','sincronia racha dias','form','7 días',1],
+ ['sinc','desafios','◈','Sincronías y rachas','Premios por días seguidos de racha diaria.','sincronia racha dias premio','form','',1],
  ['montos','desafios','💰','Montos de PL por medalla','PL de bronce, plata, oro y platino.','montos pl medalla bronce plata oro','form','25 / 50 / 80 / 120'],
  ['penal','desafios','⚖️','Aplicar penalizaciones','Resta PL por evidencia falsa o reglas rotas.','penalizacion castigo restar','form',''],
  ['nuevol','desafios','🏅','Nuevo logro','Crea un logro con su rareza, emblema de la Forja y recompensa.','nuevo logro emblema','form',''],
@@ -553,31 +553,30 @@ const IT=[
  ['nuevor','retos','➕','Nuevo reto','Crea un reto entre dos jugadores.','nuevo reto duelo','form',''],
  ['calif','retos','✅','Calificar retos','Revisa la evidencia y marca Cumplido / No cumplido.','calificar retos evidencia','list','2 por calificar'],
  ['plazo','retos','⏳','Plazo para retar','Cuántos días tiene el retado para aceptar.','plazo dias retar','form','3 días'],
- ['reglas','retos','📜','Reglas para retar','La ventanita de reglas: sesión única, sin 100%, etc.','reglas retar','form','',1],
+ ['reglas','retos','📜','Reglas para retar','La ventanita de reglas que ven antes de retar.','reglas retar','form','',1],
  ['random','retos','🎲','Generar retos aleatorios','Arma parejas al azar para la ronda.','aleatorio generar parejas','run',''],
  // torneos
  ['trnon','torneos','👁️','Mostrar la sección Torneos','Visible para todos o solo para ti.','mostrar ocultar torneos','toggle',true],
  ['nuevot','torneos','➕','Nuevo torneo','Individual o por equipos, Bo1/Bo3, llaves y fechas.','nuevo torneo equipos llaves','form',''],
- ['equipos','torneos','🛡️','Equipos y capitanes','Nombres, colores, logos y capitán elegido por votación.','equipos capitan logo color','list','4 equipos'],
- ['premios','torneos','🎁','Premios de torneo','Cosméticos, Reliquias o premios reales.','premios recompensa torneo','form',''],
- ['pago','torneos','💳','Inscripción de pago (PayPal)','Desactivada por ahora: se conecta al hacer el primer torneo de pago.','paypal pago inscripcion','form','Sin conectar'],
+ ['equipos','torneos','🛡️','Equipos y capitanes','Equipos fijos: nombre, color, logo y capitán por votación.','equipos capitan logo color','list','',1],
+ ['premios','torneos','🎁','Premios de torneo','PL, XP y Reliquias base, y premios de cada torneo.','premios recompensa torneo','form','',1],
+ ['pago','torneos','💳','Inscripción de pago (PayPal)','Cobra la entrada de un torneo con tu PayPal.me.','paypal pago inscripcion','form',''],
  ['obs','torneos','📺','Marcador para OBS','Enlace del marcador en vivo para la transmisión.','obs marcador stream','run',''],
  // eventos
  ['nuevoe','eventos','➕','Nuevo evento de temporada','Desafíos, logros y recompensas del evento (ej. WinterFest).','evento winterfest','form',''],
  ['nucleo','eventos','🎁','Recompensas del Núcleo','Qué puede salir al abrir un núcleo.','nucleo recompensas loot','list','14 premios'],
  ['adviento','eventos','📅','Calendario de adviento','Las 31 recompensas diarias de diciembre.','adviento calendario diciembre','list','31 días'],
- ['misiones','eventos','🎯','Misiones diarias','3 misiones al día con RetroAchievements y Steam, por semana.','misiones diarias racha dia perfecto','toggle',false,1],
- ['misprog','eventos','🗓️','Programar misiones','Arma las misiones de cada día de la semana.','programar misiones semana','list','Semana 1',1],
+ ['misiones','eventos','🎯','Misiones diarias','3 misiones al día con RetroAchievements y Steam.','misiones diarias racha dia perfecto','form','',1],
+ ['misprog','eventos','🗓️','Programar misiones','Arma las misiones de cada día de la semana.','programar misiones semana','list','',1],
  // comunicación
  ['noticias','comunicacion','📰','Noticias y avisos del inicio','Lo que aparece en Novedades al entrar.','noticias novedades avisos inicio','list','3 publicadas'],
  ['encuestas','comunicacion','🗳️','Encuestas','Preguntas con votación para la liga.','encuesta votacion','list','1 activa'],
  ['push','comunicacion','📣','Enviar aviso al celular','Notificación para todos los que instalaron el sitio.','push notificacion celular aviso','form',''],
  ['videos','comunicacion','🎬','Videos','Comparte videos a mano y ponles etiqueta (desafío, reto, torneo, evento…).','videos youtube etiqueta compartir','list','12 videos'],
- ['hist','comunicacion','📜','Historial de actividad','Lo que pasó en la liga, en orden.','historial actividad','list',''],
  // economía
  ['shopon','economia','👁️','Abrir la tienda','Mientras esté cerrada solo tú la ves.','tienda abrir cerrar','toggle',false],
  ['arts','economia','🛒','Artículos de la tienda','Marcos, fondos, insignias, colores de nombre y paquetes.','articulos tienda precio','list','25 artículos'],
- ['rota','economia','🔁','Rotación diaria y ofertas','Qué sale en la rotación y con cuánto descuento.','rotacion oferta descuento destacado','form','4 al día',1],
+ ['rota','economia','🔁','Rotación diaria y ofertas','Cuántos salen en la rotación, de dónde y con cuánto descuento.','rotacion oferta descuento destacado','form','',1],
  ['pase','economia','🎟️','Pase de temporada','Niveles, XP por nivel, recompensas y misiones del pase.','pase niveles recompensas xp','list','10 niveles'],
  ['xp','economia','✨','XP por actividad','Cuánta XP da cada medalla, reto y logro.','xp experiencia','form',''],
  ['rel','economia','💎','Reliquias por actividad','Cuántas Reliquias da cada cosa.','reliquias moneda','form','5 por defecto'],
@@ -585,9 +584,8 @@ const IT=[
  ['loot','economia','🎁','Probar apertura de núcleo','Ve la animación como la ve un jugador.','probar nucleo animacion','run',''],
  // herramientas
  ['forja','herramientas','⚒️','Forja de emblemas','Crea insignias, medallas y trofeos para usarlos en todo el sitio.','forja insignia medalla trofeo emblema','nav','9 en biblioteca',1],
- ['creador','herramientas','🧍','Piezas del creador de personajes','Peinados, ropa, accesorios y poses disponibles.','creador personaje piezas ps1 3d','list','42 piezas',1],
  ['ra','herramientas','🕹️','RetroAchievements y Steam','Conexión con las cuentas (la clave vive en el script de Google).','retroachievements steam conexion','form','Conectado'],
- ['mc','herramientas','⛏️','Servidor de Minecraft (Nexus Link)','Misiones de FTB Quests y la Caldera para los eventos.','minecraft servidor nexus link ftb','form','Conectado'],
+ ['mc','herramientas','⛏️','Servidor de Minecraft (Nexus Link)','Estado de la conexión, misiones de FTB Quests y jugadores vinculados.','minecraft servidor nexus link ftb','form',''],
  ['arcade','herramientas','🕹','Reiniciar tabla del juego secreto','Borra todas las puntuaciones del juego secreto.','juego secreto arcade reiniciar','danger',''],
  // apariencia
  ['tema','apariencia','🎨','Tema y colores','Colores de la interfaz por temporada (el logo no cambia).','tema colores','form','Invierno'],
@@ -785,7 +783,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/admin.js?v=1796768036"></script>
+<script src="nx/real/admin.js?v=1796828421"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';

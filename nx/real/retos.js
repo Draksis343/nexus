@@ -41,3 +41,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,esc=s=>String(s??'').replace(/[&<>"]
 });
 // admin: calificar los retos de la ronda
 NXD.then(X=>{if(!X)return;window.NXADMX=()=>(X.W.D.duels||[]).map(d=>['⚔ '+X.pname(d.a)+' vs '+X.pname(d.b),'editd',{id:d.id}])});
+// reglas para retar: las que se editan en el panel (Reglas para retar)
+NXD.then(X=>{if(!X)return;const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const R=(()=>{try{return X.W.rrules()}catch(e){return null}})();if(!R)return;const ol=document.querySelector('#rules .rlist');
+ if(ol)ol.innerHTML=R.L.map((r,i)=>`<li><u><span>${i+1}</span></u><div><b>${esc(r.t||'')}</b>${r.d?`<p>${esc(r.d)}</p>`:''}</div></li>`).join('');
+ const tp=document.querySelector('#rules .rtip');if(tp){tp.style.display=R.tip?'':'none';tp.innerHTML=`💡 <b>Recomendado:</b> ${esc(R.tip||'')}`}});

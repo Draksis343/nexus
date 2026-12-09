@@ -25,12 +25,12 @@ function bstState(b,now=Date.now()){if(b.k==='congelar')return b.used?'usado':'l
 function bstOn(pid,k,t=Date.now()){const p=D.players.find(x=>x.id===pid);if(!p)return false;return bstList(p).some(b=>b.k===k&&b.act&&t>=b.act&&t<b.end)}
 // ---- racha diaria ----
 const dayN=t=>advNum(advYmd(t));
-function dStreak(p){const K=p.id+'|'+D.season+'|'+(typeof LIBR!=='undefined'?LIBR.length:0)+'|'+D.grants.length+'|'+(typeof PASSC!=='undefined'?PASSC.length:0)+'|'+dayN(Date.now());dStreak.c=dStreak.c||{};if(dStreak.c[p.id]&&dStreak.c[p.id].K===K)return dStreak.c[p.id];
+function dStreak(p){const K=p.id+'|'+D.season+'|'+(typeof LIBR!=='undefined'?LIBR.length:0)+'|'+D.grants.length+'|'+(typeof PASSC!=='undefined'?PASSC.length:0)+'|'+dayN(Date.now())+'|'+JSON.stringify(D.dsk||0);dStreak.c=dStreak.c||{};if(dStreak.c[p.id]&&dStreak.c[p.id].K===K)return dStreak.c[p.id];
  const S=new Set();try{(typeof LIBR!=='undefined'?LIBR:[]).forEach(r=>{if(r[0]===p.id&&+r[3])S.add(dayN(+r[3]*1000))})}catch(e){}
  try{[...D.grants,...raGrants()].forEach(g=>{if(g.p===p.id&&+g.at)S.add(dayN(+g.at))})}catch(e){}
  const T=dayN(Date.now()),fr=bstList(p).filter(b=>b.k==='congelar').sort((a,b)=>a.got-b.got),out={K,cur:0,best:0,frozen:[],ms:[],free:0,today:S.has(T)};
- if(S.size){let run=0,d=Math.min(...S);const MS=[[7,10],[14,15],[30,30]];
-  for(;d<=T;d++){if(S.has(d)){run++;const m=MS.find(x=>x[0]===run)||(run>30&&run%30===0?[run,30]:null);if(m)out.ms.push({day:d,n:m[0],pl:m[1]})}
+ if(S.size){let run=0,d=Math.min(...S);
+  for(;d<=T;d++){if(S.has(d)){run++;const m=typeof dskAt==='function'?dskAt(run):null;if(m)out.ms.push({day:d,n:m[0],pl:m[1]})}
    else if(d===T){}else if(run>0){const f=fr.find(b=>!b.used&&dayN(b.got||0)<=d);if(f){f.used=d;out.frozen.push(d)}else run=0}
    out.best=Math.max(out.best,run)}
   out.cur=run}
@@ -58,7 +58,7 @@ function plAudit(p){const cur=x=>(x.s||D.season)===D.season,ch=id=>(D.challenges
  allSyncs().filter(x=>x.p===p.id).forEach(x=>add(x.at,'Sincronías','Sincronía · «'+(x.t||ch(x.c))+'»',+x.pl||0,cur(x)));
  const s0=typeof triSS==='function'?triSS():0;
  (D.pens||[]).filter(x=>x.p===p.id).forEach(x=>out.push({at:+x.at||0,k:'Penalizaciones',t:x.why||'Penalización',v:-(+x.v||0),cur:(+x.at||0)>=s0,info:1}));
- const st=stats(p),R=dStreak(p);R.ms.forEach(m=>add(m.day*864e5,'Racha diaria','Racha de '+m.n+' días',m.pl,m.day>=(s0?dayN(s0):0)));
+ const st=stats(p),R=dStreak(p);R.ms.forEach(m=>add(m.day*864e5,'Racha diaria','Racha de '+m.n+' días',m.pl,m.day>=(s0?dayN(s0):0)));try{if(typeof dmSum==='function'&&(D.dmis||{}).since){const c=dmCfg(),d1=s0?dayN(s0):0;dmSum(p).days.forEach(x=>add(x.d*864e5,'Misiones diarias',x.done+(x.done===1?' misión':' misiones')+(x.perfect?' · día perfecto':''),x.done*c.rw.pl+(x.perfect?c.pf.pl:0),x.d>=d1))}}catch(e){}
  if(st.bst)add(Date.now(),'Boosters','Multiplicador de PL (extra ganado)',st.bst,true);
  const known=out.filter(x=>x.cur&&!x.info).reduce((q,x)=>q+x.v,0),adj=Math.round((st.pl-known)*100)/100;
  if(adj)out.push({at:0,k:'Ajustes',t:'Ajustes manuales y penalizaciones aplicadas (bono del jugador)',v:adj,cur:true});

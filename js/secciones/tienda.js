@@ -44,7 +44,7 @@ function shopState(it, p) {
   if (!p) return ['login', 'Inicia sesión para comprar'];
   const sy = syncOf(p), need = Math.max(0, +it.sync || 0);
   if (sy < need) return ['lock', `Necesitas ${need} ✦ (tienes ${sy})`];
-  const bal = rqBal(p), pr = Math.max(0, +it.price || 0);
+  const bal = rqBal(p), pr = typeof shopPr === 'function' ? shopPr(it) : Math.max(0, +it.price || 0);
   if (bal < pr) return ['lock', `Te faltan ${pr - bal} 💎`];
   return ['buy', 'Comprar'];
 }
@@ -184,7 +184,7 @@ Object.assign(act, {
   async shopbuy(e) {
     const it = SHOP().items.find(x => x.id === e.id), p = myP(); if (!it || !p || !U || U.pid !== p.id) return toast('Inicia sesión con tu cuenta para comprar.');
     const [st, lb] = shopState(it, p); if (st !== 'buy') return toast(lb);
-    const pr = Math.max(0, +it.price || 0), nm = it.rw.name || PT[it.rw.type][0];
+    const pr = typeof shopPr === 'function' ? shopPr(it) : Math.max(0, +it.price || 0), nm = it.rw.name || PT[it.rw.type][0];
     if (!confirm(`¿Comprar «${nm}» por ${pr} Reliquias?\n\nTe quedarán ${rqBal(p) - pr}.`)) return;
     const rid = 'shop:' + it.id + ':' + pr, now = Date.now();
     PEND++; PASSC.push({ p: p.id, r: rid, at: now }); try { closeM(false) } catch (x) {} sfx('accept'); render();
