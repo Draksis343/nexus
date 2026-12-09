@@ -2043,22 +2043,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795461617469,
-   "t": "Cambio (evedit)"
-  },
-  {
-   "at": 1795461772304,
-   "t": "Cambio (evedit)"
-  },
-  {
-   "at": 1795461796045,
-   "t": "Cambio (evedit)"
-  },
-  {
-   "at": 1795461803344,
-   "t": "Publicó cambios"
-  },
-  {
    "at": 1795462544911,
    "t": "Cambio (evedit)"
   },
@@ -3640,6 +3624,22 @@
   },
   {
    "at": 1796848878212,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796850148672,
+   "t": "Programó las misiones diarias"
+  },
+  {
+   "at": 1796850154234,
+   "t": "Activó las misiones diarias"
+  },
+  {
+   "at": 1796850157141,
+   "t": "Cambió los premios de las misiones diarias"
+  },
+  {
+   "at": 1796850161672,
    "t": "Publicó cambios"
   }
  ],
@@ -11461,6 +11461,21 @@
   "3": {
    "img": "img/forja/es-algo-calida-17.svg",
    "name": "Es algo calida"
+  }
+ },
+ "dmis": {
+  "week": {},
+  "on": true,
+  "since": 1796850154232,
+  "off": 0,
+  "rw": {
+   "pl": 5,
+   "xp": 40,
+   "rq": 10
+  },
+  "pf": {
+   "pl": 10,
+   "rq": 25
   }
  }
 }
