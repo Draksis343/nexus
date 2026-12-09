@@ -290,16 +290,16 @@ NXD.then(X=>{if(!X)return;const W=X.W,Wn=W.win;
     +(T0.length?T0.map((t,i)=>{const P=(t.P||[]),paid=t.paid||[];return box('🏆 '+esc(t.title),g2(fl('Inscripción ('+c.cur+'; 0 = gratis)',`<input type="number" min="0" data-fee="${esc(t.id)}" value="${+t.fee||0}">`)+`<div style="align-self:end">${btn('Guardar monto','__xfee',{id:t.id})}</div>`)
       +(+t.fee&&P.length?`<div style="margin-top:8px;display:flex;flex-direction:column;gap:4px">${P.map(id=>`<div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="flex:1">${esc(pn(id))}</span><span style="color:${paid.includes(id)?'#4fd6b8':'#ff9f8f'}">${paid.includes(id)?'✔ Pagó':'Pendiente'}</span>${btn(paid.includes(id)?'Quitar':'Marcar pagado','__xpaid',{id:t.id,p:id})}</div>`).join('')}</div>`:+t.fee?'<small style="color:#8a959c">Aún no hay inscritos.</small>':''),'')}).join(''):'<p class="ad-lead">No hay torneos abiertos.</p>')};
   // 4
-  L.misiones=()=>{const c=EG('dmCfg')?EG('dmCfg')():{on:false,rw:{pl:5,xp:40,rq:10},pf:{pl:10,rq:25}},d=X1(()=>G('dayN')(Date.now()),0),hoy=X1(()=>G('dmOf')(d),[]);
-   return`<p class="ad-lead">Cada día salen <b>3 misiones</b> iguales para todos (con logros de RetroAchievements, Steam, medallas, retos…). Se cumplen solas y cambian a medianoche. Si un día no lo programas en «Programar misiones», salen al azar.</p>`
+  L.misiones=()=>{const c=EG('dmCfg')?EG('dmCfg')():{on:false,rw:{pl:5,xp:40,rq:10},pf:{pl:10,rq:25}},d=X1(()=>G('dayN')(Date.now()),0),hoy=X1(()=>G('dmOf')(d,X1(()=>G('U').pid,'')),[]);
+   return`<p class="ad-lead">Cada día salen <b>3 misiones</b> de juegos: logros de RetroAchievements y Steam, y logros de juegos de la biblioteca de cada jugador (el sitio elige solo el juego, por eso a cada quien le pueden tocar juegos distintos). Se cumplen solas y cambian a medianoche. Si un día no lo programas, salen al azar.</p>`
     +box(`🎯 Misiones diarias ${sw(c.on)}`,`<div style="display:flex;gap:6px">${btn(c.on?'Apagar':'Activar','__xdmon',{},c.on?'':'y')}</div>`,c.on?'Encendidas: aparecen en el Command Center y en Desafíos.':'Apagadas: no se ven ni cuentan. Lo ya ganado se conserva.')
     +box('Premio por misión cumplida',g3(fl('PL',num('dm_pl',c.rw.pl))+fl('XP',num('dm_xp',c.rw.xp))+fl('Reliquias 💎',num('dm_rq',c.rw.rq))),'')
     +box('Bono por día perfecto (las 3)',g2(fl('PL',num('dm_ppl',c.pf.pl))+fl('Reliquias 💎',num('dm_prq',c.pf.rq))),'')+SV('misiones')
-    +box('Hoy',hoy.map(m=>`<div style="font-size:13px;padding:3px 0">• ${esc(m.t)}</div>`).join(''),'')};
+    +box('Hoy (las tuyas)',hoy.map(m=>`<div style="font-size:13px;padding:3px 0">• ${esc(m.t)}</div>`).join(''),'')};
   // 5
-  const DOW=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],DMO=()=>Object.entries(X1(()=>G('DMK'),{})).map(([k,v])=>[k,v[0].replace('{n}','N')]);
+  const DOW=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],DMO=()=>Object.entries(X1(()=>G('DMKN'),{}));
   L.misprog=()=>{const W=((DD().dmis||{}).week)||{},O=DMO();
-   return`<p class="ad-lead">Arma las 3 misiones de cada día de la semana. «N» es la cantidad. Deja un día en «Al azar» para que el sitio las elija solo.</p>`
+   return`<p class="ad-lead">Arma las 3 misiones de cada día de la semana. «N» es la cantidad. Las de «se elige solo» toman un juego de la biblioteca de cada jugador. Deja un día en «Al azar» y el sitio las elige todas.</p>`
     +DOW.map((n,dw)=>{const L0=(W[dw]||[]).concat([{},{},{}]).slice(0,3);return box(n,L0.map((m,i)=>`<div style="display:grid;grid-template-columns:1fr 70px;gap:8px;margin-bottom:6px"><select data-mp="${dw}:${i}"><option value="">${i?'—':'Al azar'}</option>${O.map(([k,t])=>`<option value="${k}"${m.k===k?' selected':''}>${esc(t)}</option>`).join('')}</select><input type="number" min="1" data-mpn="${dw}:${i}" value="${+m.n||1}" title="Cantidad (N)"></div>`).join(''),'')}).join('')+SV('misprog')};
   // 7
   L.rota=()=>{const R=EG('shopRot')?EG('shopRot')():{n:4,pct:0,pin:[],feat:''},IT=((DD().shop||{}).items)||[],nmI=i=>(i.rw&&i.rw.name)||'Artículo',SD=X1(()=>G('shopDaily')(),{daily:[],feat:null});
