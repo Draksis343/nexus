@@ -44,11 +44,22 @@ NXD.then(X=>{if(!X||!window.NXBOSS)return;const W=X.W,T=(f,d)=>{try{return f()}c
   if(old&&old.dataset.k===B.name+'|'+B.hp+'|'+(B.img||'')){const el=old.querySelector('.nxbb');NXBOSS.set(el,B);const s=old.querySelector('.hpn small');if(s)s.textContent=note;return}
   if(old)old.remove();const m=document.getElementById('menu');if(!m)return;m.insertAdjacentHTML('afterbegin',`<a id="nxbossi" href="desafios.html" data-k="${(B.name+'|'+B.hp+'|'+(B.img||'')).replace(/"/g,'')}" style="display:block;margin:0 0 26px 22px;max-width:620px;text-decoration:none;color:inherit" title="Jefe de la comunidad · ver en Desafíos">${NXBOSS.html(B2,{note})}</a>`);NXBOSS.mount(document)};
  draw();if(window.NXON)NXON(draw);setInterval(draw,60000)});
-// ===== misiones diarias: resumen en el Command Center =====
+// ===== misiones diarias: lista debajo del menú del Command Center =====
 NXD.then(X=>{if(!X||!X.me)return;const W=X.W,T=(f,d)=>{try{return f()}catch(e){return d}},esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const draw=()=>{const old=document.getElementById('nxdmi');if(old)old.remove();const C=T(()=>W.dmCfg(),null);if(!C||!C.on)return;const x=T(()=>W.dmDay(X.me.raw,W.dayN(Date.now())),null);if(!x)return;const m=document.getElementById('menu');if(!m)return;
-  const a=`<a id="nxdmi" href="desafios.html" style="display:block;margin:0 0 22px 22px;max-width:620px;text-decoration:none;color:inherit;border:1px solid #73dbe455;background:linear-gradient(90deg,#73dbe414,transparent);padding:10px 14px" title="Misiones diarias · ver en Desafíos">
-   <div style="display:flex;align-items:center;gap:10px;font:700 12px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#73dbe4"><span>🎯 Misiones de hoy</span><span style="margin-left:auto;color:${x.perfect?'#4fd6b8':'#ffc266'}">${x.perfect?'Día perfecto ✓':x.done+' / '+x.M.length}</span></div>
-   <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${x.M.map(q=>`<span style="font:600 12px 'Fira Sans',sans-serif;padding:4px 8px;border:1px solid ${q.ok?'#4fd6b8':'#343c43'};color:${q.ok?'#4fd6b8':'#cfd6da'}">${q.ok?'✓ ':''}${esc(q.t)} <b style="font-family:'Space Mono',monospace;color:#a3adb5">${q.v}/${q.n}</b></span>`).join('')}</div></a>`;
-  const bo=document.getElementById('nxbossi');if(bo)bo.insertAdjacentHTML('afterend',a);else m.insertAdjacentHTML('afterbegin',a)};
+ if(!document.getElementById('nxdmcss')){const st=document.createElement('style');st.id='nxdmcss';st.textContent=`
+  #nxdmi{display:block;margin:0 0 0 18px;max-width:440px;text-decoration:none;color:inherit}
+  #nxdmi .dh{display:flex;align-items:baseline;gap:10px;font:700 11px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#8a959c;padding-bottom:6px;border-bottom:1px solid #ffffff1a}
+  #nxdmi .dh b{color:#73dbe4;font-weight:700}#nxdmi .dh span{margin-left:auto;color:#ffc266}#nxdmi .dh span.pf{color:#4fd6b8}
+  #nxdmi ul{list-style:none;margin:0;padding:0}
+  #nxdmi li{display:grid;grid-template-columns:16px 1fr auto;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #ffffff0d}
+  #nxdmi li i{width:14px;height:14px;border:1px solid #5b656d;display:grid;place-items:center;font-style:normal;font-size:10px;line-height:1}
+  #nxdmi li.ok i{background:#4fd6b8;border-color:#4fd6b8;color:#05231c}
+  #nxdmi li em{font:500 14px 'Fira Sans',sans-serif;font-style:normal;color:#e6ecef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #nxdmi li.ok em{color:#8a959c;text-decoration:line-through}
+  #nxdmi li small{font:700 12px 'Space Mono',monospace;color:#a3adb5}#nxdmi li.ok small{color:#4fd6b8}
+  #nxdmi:hover .dh b{text-decoration:underline}`;document.head.appendChild(st)}
+ const draw=()=>{const old=document.getElementById('nxdmi');if(old)old.remove();const C=T(()=>W.dmCfg(),null);if(!C||!C.on)return;const x=T(()=>W.dmDay(X.me.raw,W.dayN(Date.now())),null);if(!x||!x.M.length)return;const m=document.getElementById('menu');if(!m)return;
+  const a=`<a id="nxdmi" href="desafios.html" title="Ver las misiones en Desafíos"><div class="dh"><b>🎯 Misiones de hoy</b><span class="${x.perfect?'pf':''}">${x.perfect?'Día perfecto ✓':x.done+' / '+x.M.length}</span></div>
+   <ul>${x.M.map(q=>`<li class="${q.ok?'ok':''}"><i>${q.ok?'✓':''}</i><em title="${esc(q.t)}">${esc(q.t)}</em><small>${q.v}/${q.n}</small></li>`).join('')}</ul></a>`;
+  const h=m.querySelector('#hint');if(h)h.insertAdjacentHTML('afterend',a);else m.insertAdjacentHTML('beforeend',a)};
  draw();NXON(draw);setInterval(draw,60000)});
