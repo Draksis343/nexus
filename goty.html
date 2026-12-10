@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lotería GOTY 2026 · NEXUS ARENA</title>
+<meta name="description" content="Apuesta quién gana cada categoría de The Game Awards 2026. Sin cuenta.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090b;--pan:#0f1418;--ln:#2a3238;--tx:#e8edf0;--mu:#8d989f;--gold:#ffc266;--gold2:#ffdf9e;--red:#ff5d4d;--teal:#4fd6b8;--cy:#73dbe4}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Fira Sans',system-ui,sans-serif}
+body{background:radial-gradient(ellipse 90% 60% at 50% -10%,#ffc26622,transparent 60%),radial-gradient(ellipse 60% 50% at 100% 100%,#ff5d4d14,transparent 60%),var(--bg);min-height:100vh;overflow-x:clip}
+a{color:var(--cy)}button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 80px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font:700 11px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);text-decoration:none}.brand b{color:var(--gold)}
+.top .sp{flex:1}
+.hero{margin:26px 0 18px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+.hero small{font:700 11px 'Space Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.hero h1{margin:6px 0 4px;font:900 clamp(38px,7vw,78px)/.92 'Fira Sans',sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 span{color:var(--gold);text-shadow:0 0 30px #ffc26655}
+.hero p{margin:8px 0 0;color:#b9c3c8;max-width:640px;line-height:1.45}
+.cd{border:1px solid #ffc26655;background:#ffc2660d;padding:12px 16px;text-align:center;min-width:250px}
+.cd i{display:block;font:700 10px 'Space Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);font-style:normal}
+.cd b{display:block;font:700 26px 'Space Mono',monospace;color:var(--gold);margin-top:4px}
+.cd.closed b{color:var(--red)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin:18px 0 18px;flex-wrap:wrap}
+.tabs button{background:none;border:0;color:var(--mu);font:800 13px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:12px 16px;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--tx);border-color:var(--gold)}
+.tabs button em{font-style:normal;color:var(--gold);margin-left:6px;font-family:'Space Mono',monospace}
+.who{display:flex;gap:10px;flex-wrap:wrap;align-items:end;background:var(--pan);border:1px solid var(--ln);padding:14px 16px;margin-bottom:16px}
+.who label{display:flex;flex-direction:column;gap:5px;font:700 10px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.who input{background:#07090b;border:1px solid #3a444b;color:var(--tx);padding:10px 12px;font:600 15px 'Fira Sans',sans-serif;min-width:180px}
+.who input:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.who .pin{min-width:90px;width:110px;letter-spacing:.3em}
+.who p{flex-basis:100%;margin:0;color:var(--mu);font-size:13px}
+.bt{background:var(--gold);color:#1b1205;border:0;padding:11px 18px;font:800 13px 'Fira Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%)}
+.bt:disabled{opacity:.5;cursor:default}.bt.gh{background:none;color:var(--tx);border:1px solid #3a444b;clip-path:none}
+.prog{font:700 12px 'Space Mono',monospace;color:var(--mu);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.cat{background:var(--pan);border:1px solid var(--ln);padding:12px 12px 10px;position:relative}
+.cat.big{grid-column:1/-1;border-color:#ffc26677;background:linear-gradient(180deg,#ffc26612,transparent 60%),var(--pan)}
+.cat h3{margin:0 0 8px;font:800 13px 'Fira Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.cat h3 small{margin-left:auto;font:700 10px 'Space Mono',monospace;color:var(--gold);letter-spacing:.1em}
+.ops{display:flex;flex-direction:column;gap:4px}.cat.big .ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.op{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid #232b31;background:#0a0d10;color:var(--tx);text-align:left;font:500 14px 'Fira Sans',sans-serif}
+.op i{width:16px;height:16px;border:1px solid #4a545b;border-radius:50%;flex:none;font-style:normal;display:grid;place-items:center;font-size:10px}
+.op:hover{border-color:#4a545b}
+.op.sel{border-color:var(--gold);background:#ffc26614}.op.sel i{background:var(--gold);border-color:var(--gold);color:#1b1205}
+.op.win{border-color:var(--teal);background:#4fd6b814}.op.win::after{content:'🏆 GANADOR';margin-left:auto;font:700 10px 'Space Mono',monospace;color:var(--teal)}
+.op:disabled{cursor:default}
+.lock{display:none;margin-bottom:14px;padding:10px 14px;border:1px solid #ff5d4d66;background:#ff5d4d12;color:#ffb3aa;font-size:14px}
+.lock.on{display:block}
+/* tabla */
+.lb{width:100%;border-collapse:collapse;margin-bottom:22px}
+.lb th{font:700 10px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln)}
+.lb td{padding:10px;border-bottom:1px solid #1c2328;font-size:15px}
+.lb td.n{font:700 14px 'Space Mono',monospace;color:var(--mu);width:46px}
+.lb tr.p1 td{background:#ffc26610}.lb tr.p1 td.n{color:var(--gold)}
+.lb b.pts{font:700 18px 'Space Mono',monospace;color:var(--gold)}
+.lb .bar{height:4px;background:#1c2328;margin-top:5px;max-width:240px}.lb .bar u{display:block;height:100%;background:var(--teal)}
+.lot{display:inline-block;margin-left:8px;padding:2px 8px;background:var(--red);color:#fff;font:900 11px 'Fira Sans',sans-serif;letter-spacing:.12em;animation:blink 1s infinite alternate}
+@keyframes blink{to{filter:brightness(1.5)}}
+/* cartones */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.carton{background:#f2e6c9;color:#2a1b0c;padding:10px;border:4px solid #2a1b0c;box-shadow:0 10px 30px #000a;position:relative}
+.carton .ch{display:flex;align-items:center;justify-content:space-between;font:900 18px 'Fira Sans',sans-serif;text-transform:uppercase;padding:2px 4px 8px;letter-spacing:.02em}
+.carton .ch small{font:700 12px 'Space Mono',monospace}
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.cell{aspect-ratio:3/4;background:#fffaf0;border:2px solid #2a1b0c;padding:3px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cell .cn{font:800 7.5px/1.1 'Fira Sans',sans-serif;text-transform:uppercase;color:#8a5a1c;letter-spacing:.02em}
+.cell .pk{font:700 9.5px/1.12 'Fira Sans',sans-serif;color:#2a1b0c;word-break:break-word}
+.cell .nu{font:700 9px 'Space Mono',monospace;color:#b07a2e;align-self:flex-end}
+.cell.none .pk{color:#b8a888}
+.cell.go{background:#ffe3a0}
+.cell.ok::after{content:'';position:absolute;width:38%;aspect-ratio:1;right:6%;bottom:6%;opacity:.92;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a0642a,#5a3210 70%);box-shadow:inset -2px -3px 4px #0006,0 2px 3px #0005}
+.cell.no{opacity:.45}.cell.no::after{content:'✕';position:absolute;inset:0;display:grid;place-items:center;font:900 30px 'Fira Sans',sans-serif;color:#c0392b88}
+.carton .ft{display:flex;justify-content:space-between;font:700 12px 'Space Mono',monospace;padding:8px 4px 0}
+.carton.win{border-color:#c0392b}.carton.win .ch::after{content:'¡LOTERÍA!';background:#c0392b;color:#fff;padding:2px 8px;font-size:13px}
+.empty{color:var(--mu);padding:30px;text-align:center;border:1px dashed var(--ln)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#11161a;border:1px solid var(--gold);color:var(--tx);padding:12px 18px;font-size:14px;opacity:0;transition:.25s;z-index:50;max-width:92vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.adm{display:none;border:1px dashed #73dbe466;padding:12px 14px;margin-bottom:16px;background:#73dbe40a;font-size:14px}
+.adm.on{display:block}.adm b{color:var(--cy)}
+.adm select{background:#07090b;color:var(--tx);border:1px solid #3a444b;padding:6px;font:500 13px 'Fira Sans',sans-serif;max-width:100%}
+.adm .row{display:grid;grid-template-columns:220px 1fr;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #ffffff0d}
+.foot{margin-top:40px;color:var(--mu);font-size:12px;text-align:center}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.cd{min-width:0}.grid{grid-template-columns:1fr}.adm .row{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.cell .pk{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="brand" href="./"><b>◆ NEXUS</b> ARENA</a><span class="sp"></span><span class="brand" id="live">The Game Awards · 10 dic</span></div>
+ <header class="hero">
+  <div><small>Evento temporal · sin cuenta</small><h1>Lotería <span>GOTY</span> 2026</h1>
+   <p>Elige quién crees que gana cada categoría de <b>The Game Awards 2026</b>. Durante la gala se van marcando los ganadores en tu cartón. Cada acierto vale 1 punto y <b>Juego del Año vale 3</b>. Si atinas a todo… <b>¡Lotería!</b></p></div>
+  <div class="cd" id="cd"><i>Las apuestas cierran en</i><b id="cdt">—</b><i id="cdh"></i></div>
+ </header>
+ <nav class="tabs"><button data-tab="apuesta" class="on">🃏 Mi cartón</button><button data-tab="tabla">🏆 Tabla <em id="ntab"></em></button><button data-tab="cartones">🎴 Cartones</button></nav>
+
+ <section id="t-apuesta">
+  <div class="lock" id="lock">🔒 Las apuestas ya cerraron. Revisa la <b>Tabla</b> y los <b>Cartones</b> para ver cómo vas.</div>
+  <div class="adm" id="adm"></div>
+  <div class="who">
+   <label>Tu nombre<input id="nm" maxlength="24" placeholder="Ej. Draksis" autocomplete="nickname"></label>
+   <label>PIN (4 números)<input id="pin" class="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"></label>
+   <button class="bt" id="save">Guardar mi cartón</button><button class="bt gh" id="load">Cargar el mío</button>
+   <span class="prog" id="prog"></span>
+   <p>El PIN es para que nadie más cambie tu cartón. Puedes cambiar tus respuestas las veces que quieras hasta que empiece la gala.</p>
+  </div>
+  <div class="grid" id="cats"></div>
+ </section>
+ <section id="t-tabla" hidden><table class="lb" id="lb"></table></section>
+ <section id="t-cartones" hidden><div class="cards" id="cards"></div></section>
+ <p class="foot">Nominados oficiales de The Game Awards 2026. NEXUS ARENA no está afiliado a The Game Awards.</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const CATS=[
+ ['goty','Juego del Año',['007 First Light','CONTROL Resonant','Grand Theft Auto VI','The Legend of Zelda: Ocarina of Time','Phantom Blade Zero','Resident Evil Requiem'],3],
+ ['dir','Mejor dirección',['CONTROL Resonant','Grand Theft Auto VI','Phantom Blade Zero','PRAGMATA','Resident Evil Requiem']],
+ ['nar','Mejor narrativa',['007 First Light','The Blood of Dawnwalker','CONTROL Resonant','Grand Theft Auto VI','Resident Evil Requiem']],
+ ['art','Mejor dirección de arte',['CONTROL Resonant','Grand Theft Auto VI','MOUSE: P.I. for Hire','The Legend of Zelda: Ocarina of Time','Phantom Blade Zero']],
+ ['mus','Mejor banda sonora',['Ace Combat 8: Wings of Theve','Grand Theft Auto VI','Mixtape','The Legend of Zelda: Ocarina of Time','Phantom Blade Zero']],
+ ['aud','Mejor diseño de audio',['Ace Combat 8: Wings of Theve','CONTROL Resonant','Grand Theft Auto VI','Resident Evil Requiem','Star Wars: Galactic Racer']],
+ ['perf','Mejor actuación',["Angela Sant'albo (Resident Evil Requiem)","Liam McIntyre (Marvel's Wolverine)",'Manni L. Perez (Grand Theft Auto VI)','Patrick Gibson (007 First Light)','Rahul Kohli (Saros)']],
+ ['acc','Innovación en accesibilidad',['Assassin\'s Creed Black Flag Resynced','Forza Horizon 6','Gears of War: E-Day',"Marvel's Wolverine",'Rhythm Heaven Groove']],
+ ['imp','Juegos con impacto',['Big Walk','Cairn','Forever Ago','Life is Strange: Reunion',"Lily's World XD",'Mixtape']],
+ ['ong','Mejor juego en curso',['ARC Raiders','Final Fantasy XIV','Fortnite',"No Man's Sky",'The Witcher 3: Wild Hunt']],
+ ['com','Mejor apoyo a la comunidad',['Crimson Desert','Helldivers II',"No Man's Sky",'The Witcher 3: Wild Hunt','Warframe']],
+ ['ind','Mejor juego independiente',['Big Walk','Cairn','Denshattack!','Mewgenics!','Mina the Hollower']],
+ ['deb','Mejor debut indie',['Dressmaker','Esoteric Ebb','Orbitals','REPLACED','Silver Pines']],
+ ['mob','Mejor juego móvil',['Arknights: Endfield','Monster Hunter Outlanders','Neverness to Everness','Pokémon Champions','Where Winds Meet']],
+ ['vr','Mejor VR / AR',['Forefront','Into the Radius 2','Little Nightmares VR: Altered Echoes','Teenage Mutant Ninja Turtles: Empire City','Thief VR: Legacy of Shadow']],
+ ['act','Mejor juego de acción',['Ace Combat 8: Wings of Theve','Gears of War: E-Day','Onimusha: Way of the Sword','Phantom Blade Zero','Saros']],
+ ['aa','Mejor acción / aventura',['007 First Light','CONTROL Resonant','Grand Theft Auto VI','PRAGMATA','Resident Evil Requiem','The Legend of Zelda: Ocarina of Time']],
+ ['rpg','Mejor RPG',['The Blood of Dawnwalker','Final Fantasy Resonance',"Fire Emblem: Fortune's Weave",'Monster Hunter Stories 3: Twisted Reflection','Trails in the Sky 2nd Chapter']],
+ ['fig','Mejor juego de pelea',['2XKO','Avatar Legends: The Fighting Game','Invincible VS','MARVEL Tokon: Fighting Souls',"My Hero Academia: All's Justice"]],
+ ['fam','Mejor juego familiar',['Big Walk','LEGO Batman: Legacy of the Dark Knight','Nintendo Switch Sports Resort','Pokémon Pokopia','Yoshi and the Mysterious Book']],
+ ['sim','Mejor simulación / estrategia',['Mewgenics!','Planet Zoo 2','Pokémon Pokopia','Slay the Spire 2','Star Wars Zero Company']],
+ ['spo','Mejor deportes / carreras',['EA Sports FC 27','Forza Horizon 6','Nintendo Switch Sports Resort','Screamer','Star Wars: Galactic Racer']],
+ ['mul','Mejor multijugador',['Big Walk','Call of Duty: Modern Warfare 4','Gears of War: E-Day','Marathon','Meccha Chameleon','Orbitals']],
+ ['ada','Mejor adaptación',['Cyberpunk: Edgerunners 2','Fallout (temporada 2)','Mortal Kombat II','Resident Evil','The Super Mario Galaxy Movie']],
+ ['ugc','Mejor creación de usuarios',['A Dream of Silence: Revamped','Create Aeronautics','Nopixel V','Star Wars Droid Tycoon','TTK']],
+ ['cre','Creador de contenido del año',['CDawg','Cellbit','iShowSpeed','LilSimsie','OhnePixel']],
+ ['esa','Mejor atleta de eSports',['Chovy','Donk','Erde','Yatoro','ZywOo']],
+ ['esg','Mejor juego de eSports',['Counter-Strike 2','Dota 2','League of Legends','Mobile Legends: Bang Bang','VALORANT']],
+ ['est','Mejor equipo de eSports',['Gen.G (League of Legends)','LOUD (VALORANT)','Team Falcons (Counter-Strike 2)','Team Falcons (Rocket League)','Team Spirit (Dota 2)','Team Vitality (Counter-Strike 2)']],
+ ['ant','Juego más esperado',['Fable','Final Fantasy VII Revelation','God of War Laufey','Resident Evil Veronica','The Witcher IV']]
+];
+const PTS=c=>c[3]||1,MAX=CATS.reduce((s,c)=>s+PTS(c),0),CIERRE0=Date.UTC(2026,11,11,0,30);
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let URL0='',CFG={},L=[],MY={},NOW0=Date.now(),OFF=0;
+const KEY=(()=>{try{return localStorage.getItem('nx_fbkey')||''}catch(e){return''}})();
+try{MY=JSON.parse(localStorage.getItem('goty26')||'{}')}catch(e){MY={}}
+const picks=()=>MY.p||(MY.p={}),keep=()=>{try{localStorage.setItem('goty26',JSON.stringify(MY))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3200)};
+const now=()=>Date.now()+OFF,cierre=()=>CFG.cierre===undefined||CFG.cierre===null?CIERRE0:+CFG.cierre,closed=()=>cierre()&&now()>=cierre(),WIN=()=>CFG.win||{};
+async function api(o){if(!URL0)return{ok:false,error:'Sin conexión con el servidor.'};try{const r=await fetch(URL0,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});return JSON.parse(await r.text())}catch(e){return{ok:false,error:'No se pudo conectar. Intenta de nuevo.'}}}
+function score(p){const W=WIN();let pts=0,hit=0,dec=0;CATS.forEach(c=>{if(W[c[0]]==null)return;dec++;if(p[c[0]]===W[c[0]]){hit++;pts+=PTS(c)}});return{pts,hit,dec}}
+function drawCats(){const P=picks(),W=WIN(),lk=closed();$('#lock').classList.toggle('on',lk);$('#save').disabled=lk;
+ $('#cats').innerHTML=CATS.map((c,ci)=>`<div class="cat${ci===0?' big':''}"><h3>${esc(c[1])}<small>${PTS(c)>1?PTS(c)+' PTS':'1 PT'}</small></h3><div class="ops">${c[2].map((o,i)=>`<button class="op${P[c[0]]===i?' sel':''}${W[c[0]]===i?' win':''}" data-c="${c[0]}" data-i="${i}"${lk?' disabled':''}><i>${P[c[0]]===i?'✓':''}</i>${esc(o)}</button>`).join('')}</div></div>`).join('');
+ const n=Object.keys(P).filter(k=>CATS.some(c=>c[0]===k)).length;$('#prog').textContent=n+' / '+CATS.length+' categorías';}
+function drawTabla(){const R=L.map(x=>({...x,...score(x.p||{})})).sort((a,b)=>b.pts-a.pts||b.hit-a.hit||a.at-b.at),dec=Object.keys(WIN()).length;$('#ntab').textContent=L.length||'';
+ if(!R.length){$('#lb').innerHTML='<tr><td class="empty">Todavía nadie ha llenado su cartón. ¡Sé el primero!</td></tr>';return}
+ $('#lb').innerHTML=`<tr><th>#</th><th>Jugador</th><th>Aciertos</th><th>Puntos</th></tr>`+R.map((r,i)=>{const full=dec===CATS.length&&r.hit===CATS.length;return`<tr class="${i===0&&r.pts?'p1':''}"><td class="n">${i+1}</td><td><b>${esc(r.n)}</b>${full?'<span class="lot">¡LOTERÍA!</span>':''}<div class="bar"><u style="width:${dec?Math.round(100*r.hit/dec):0}%"></u></div></td><td>${r.hit} / ${dec}</td><td><b class="pts">${r.pts}</b> <small style="color:var(--mu)">/ ${MAX}</small></td></tr>`}).join('')
+  +(dec?'':`<tr><td colspan="4" style="color:var(--mu);font-size:13px">Los puntos aparecen cuando se anuncien los ganadores (${closed()?'en cualquier momento':'empieza a las '+new Date(cierre()).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})}).</td></tr>`)}
+function drawCards(){const W=WIN(),dec=Object.keys(W).length;
+ if(!L.length){$('#cards').innerHTML='<div class="empty">Aún no hay cartones.</div>';return}
+ const R=L.map(x=>({...x,...score(x.p||{})})).sort((a,b)=>b.pts-a.pts||a.at-b.at);
+ $('#cards').innerHTML=R.map(x=>{const P=x.p||{},full=dec===CATS.length&&x.hit===CATS.length;return`<div class="carton${full?' win':''}"><div class="ch">${esc(x.n)}<small>${x.pts} pts</small></div><div class="cells">${CATS.map((c,ci)=>{const pk=P[c[0]],w=W[c[0]],st=pk==null?'none':w==null?'':pk===w?'ok':'no';return`<div class="cell ${st}${ci===0?' go':''}" title="${esc(c[1])}: ${esc(pk==null?'(sin elegir)':c[2][pk])}${w!=null?' · Ganó: '+esc(c[2][w]):''}"><span class="cn">${esc(c[1])}</span><span class="pk">${esc(pk==null?'—':c[2][pk])}</span><span class="nu">${ci+1}</span></div>`}).join('')}</div><div class="ft"><span>${x.hit} aciertos</span><span>${Object.keys(P).length}/${CATS.length}</span></div></div>`}).join('')}
+function drawAdm(){const a=$('#adm');if(!KEY){a.classList.remove('on');return}a.classList.add('on');const W=WIN();
+ const op=a.querySelector('details')&&a.querySelector('details').open;a.innerHTML=`<details${op?' open':''}><summary style="cursor:pointer"><b>🔧 Modo admin</b> (solo tú lo ves) · marcar ganadores (${Object.keys(W).length}/${CATS.length})</summary><p style="margin:8px 0">Marca los ganadores conforme los anuncien: se actualiza para todos en segundos.</p><div style="margin:8px 0">Cierre de apuestas: <input type="datetime-local" id="acierre" value="${new Date(cierre()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16)}" style="background:#07090b;color:#e8edf0;border:1px solid #3a444b;padding:5px"> <button class="bt gh" id="acs" style="padding:6px 10px">Guardar cierre</button></div>`
+  +CATS.map(c=>`<div class="row"><span>${esc(c[1])}</span><select data-w="${c[0]}"><option value="">— sin anunciar —</option>${c[2].map((o,i)=>`<option value="${i}"${W[c[0]]===i?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`).join('')+'</details>'}
+function drawAll(){drawCats();drawTabla();drawCards();if(!document.activeElement||!document.activeElement.closest||!document.activeElement.closest('#adm'))drawAdm()}
+function tick(){const c=cierre(),d=c-now(),el=$('#cd');if(d>0){const h=Math.floor(d/36e5),m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;$('#cdt').textContent=(h?h+'h ':'')+String(m).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s';el.classList.remove('closed');$('#cdh').textContent=new Date(c).toLocaleString('es-MX',{weekday:'short',hour:'2-digit',minute:'2-digit'})+' (tu hora)';$('#live').textContent='The Game Awards · 10 dic'}
+ else{$('#cdt').textContent='¡CERRADAS!';el.classList.add('closed');$('#cdh').textContent=Object.keys(WIN()).length?Object.keys(WIN()).length+' de '+CATS.length+' anunciadas':'La gala ya empezó';$('#live').innerHTML='<span style="color:var(--red)">● EN VIVO</span>';if(!tick.was){tick.was=1;drawCats()}}}
+async function refresh(){const j=await api({action:'gotyget'});if(j&&j.ok){CFG=j.cfg||{};L=j.L||[];if(j.now)OFF=j.now-Date.now();drawAll()}}
+document.addEventListener('click',async e=>{
+ const tb=e.target.closest('[data-tab]');if(tb){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b===tb));['apuesta','tabla','cartones'].forEach(t=>$('#t-'+t).hidden=t!==tb.dataset.tab);return}
+ const op=e.target.closest('.op');if(op&&!closed()){const P=picks(),c=op.dataset.c,i=+op.dataset.i;if(P[c]===i)delete P[c];else P[c]=i;keep();drawCats();return}
+ if(e.target.id==='save'){const n=$('#nm').value.trim(),pin=$('#pin').value.trim();if(n.length<2)return toast('Escribe tu nombre.');if(!/^\d{4}$/.test(pin))return toast('El PIN debe ser de 4 números.');if(!Object.keys(picks()).length)return toast('Elige al menos una categoría.');
+  e.target.disabled=true;e.target.textContent='Guardando…';const j=await api({action:'gotyput',n,pin,p:picks()});e.target.disabled=false;e.target.textContent='Guardar mi cartón';
+  if(j&&j.ok){MY.n=n;MY.pin=pin;keep();toast(j.upd?'✔ Cartón actualizado.':'✔ ¡Cartón guardado! Suerte.');refresh()}else toast((j&&j.error)||'No se pudo guardar.');return}
+ if(e.target.id==='load'){const n=$('#nm').value.trim().toLowerCase(),x=L.find(y=>y.n.toLowerCase()===n);if(!x)return toast('No encontré un cartón con ese nombre.');MY.p={...x.p};keep();drawCats();toast('Cartón cargado. Para cambiarlo, escribe tu PIN y guarda.');return}
+ if(e.target.id==='acs'){const v=$('#acierre').value;if(!v)return;const j=await api({action:'gotycfg',key:KEY,cierre:new Date(v).getTime()});toast(j&&j.ok?'Cierre guardado.':(j&&j.error)==='clave'?'Tu clave de admin no es válida.':'No se pudo guardar.');if(j&&j.ok){CFG=j.cfg;drawAll()}}});
+document.addEventListener('change',async e=>{const s=e.target.closest('[data-w]');if(!s)return;const w={};w[s.dataset.w]=s.value===''?null:+s.value;s.disabled=true;const j=await api({action:'gotycfg',key:KEY,win:w});s.disabled=false;
+ if(j&&j.ok){CFG=j.cfg;drawCats();drawTabla();drawCards();toast(s.value===''?'Ganador quitado.':'🏆 Ganador marcado.')}else toast((j&&j.error)==='clave'?'Tu clave de admin no es válida.':'No se pudo guardar.')});
+(async()=>{if(MY.n)$('#nm').value=MY.n;if(MY.pin)$('#pin').value=MY.pin;drawAll();tick();setInterval(tick,1000);
+ try{const d=await (await fetch('data.json?t='+Date.now())).json();URL0=(d.fb&&d.fb.url)||''}catch(e){}
+ await refresh();setInterval(()=>{if(!document.hidden)refresh()},20000)})();
+</script>
+</body>
+</html>

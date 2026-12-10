@@ -63,3 +63,5 @@ NXD.then(X=>{if(!X||!X.me)return;const W=X.W,T=(f,d)=>{try{return f()}catch(e){r
    <ul>${x.M.map(q=>`<li class="${q.ok?'ok':''}"><i>${q.ok?'✓':''}</i><em title="${esc(q.t)}">${esc(q.t)}</em><small>${q.v}/${q.n}</small></li>`).join('')}</ul></a>`;
   const h=m.querySelector('#hint');if(h)h.insertAdjacentHTML('afterend',a);else m.insertAdjacentHTML('beforeend',a)};
  draw();NXON(draw);setInterval(draw,60000)});
+// ===== temporal: Lotería GOTY (hasta el 13 de diciembre de 2026) =====
+if(Date.now()<Date.UTC(2026,11,13,6)){const sb=document.querySelector('#menu .sub');if(sb&&!document.getElementById('nxgoty')){const b=document.createElement('button');b.id='nxgoty';b.innerHTML='🏆 Lotería GOTY';b.style.color='#ffc266';b.onclick=e=>{e.stopPropagation();window.top.location.href='goty.html'};sb.appendChild(b)}}
