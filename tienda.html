@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1796971012"><script src="nx/perf.js?v=1796971012"></script><script src="nx/bossbar.js?v=1796971012"></script><script src="nx/datos.js?v=1796971012"></script><script src="nx/logros.js?v=1796971012"></script><script src="nx/tema.js?v=1796971012"></script><script src="nx/cosr.js?v=1796971012"></script><script src="nx/trn.js?v=1796971012"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1797023294"><script src="nx/perf.js?v=1797023294"></script><script src="nx/bossbar.js?v=1797023294"></script><script src="nx/datos.js?v=1797023294"></script><script src="nx/logros.js?v=1797023294"></script><script src="nx/tema.js?v=1797023294"></script><script src="nx/cosr.js?v=1797023294"></script><script src="nx/trn.js?v=1797023294"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Tienda</title>
@@ -308,7 +308,7 @@ body{overflow:hidden}
 @keyframes cin{from{opacity:0;transform:translateY(14px)}}
 .itm:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--k) 70%,transparent);box-shadow:0 16px 30px #0009,0 0 24px color-mix(in srgb,var(--k) 25%,transparent)}
 .itm.on{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 0 26px #ffc26644}
-.art{position:relative;aspect-ratio:1/1.02;overflow:hidden;display:grid;place-items:center;
+.art{position:relative;width:100%;align-self:stretch;flex:none;aspect-ratio:1/1.02;overflow:hidden;display:grid;place-items:center;
  background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--k) 60%,transparent) 0,transparent 58%),linear-gradient(165deg,color-mix(in srgb,var(--k) 42%,#151a20),#0b0d10 85%)}
 .art::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5}
 .art.rRara::before{background:repeating-linear-gradient(135deg,#ffffff10 0 2px,transparent 2px 14px)}
@@ -946,7 +946,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/tienda.js?v=1796971012"></script>
+<script src="nx/real/tienda.js?v=1797023294"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
