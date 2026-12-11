@@ -2043,14 +2043,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795462544911,
-   "t": "Cambio (evedit)"
-  },
-  {
-   "at": 1795462548150,
-   "t": "Publicó cambios"
-  },
-  {
    "at": 1795462841822,
    "t": "Cambio (evcc)"
   },
@@ -3640,6 +3632,14 @@
   },
   {
    "at": 1796850161672,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1796971663694,
+   "t": "Apagó el jefe de la comunidad"
+  },
+  {
+   "at": 1796971667142,
    "t": "Publicó cambios"
   }
  ],
@@ -11441,9 +11441,9 @@
  "mech": {
   "jefe": {
    "img": "img/jefes/jefe-mxdmlz47.jpg",
-   "on": true,
+   "on": false,
    "since": 1796669479035,
-   "off": 0,
+   "off": 1796971663692,
    "hp": 400,
    "rq": 80,
    "name": "Satartas"
