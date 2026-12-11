@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiniela · NEXUS ARENA</title>
+<meta name="description" content="Quinielas de NEXUS ARENA. Sin cuenta.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090b;--pan:#0f1418;--ln:#2a3238;--tx:#e8edf0;--mu:#8d989f;--gold:#ffc266;--gold2:#ffdf9e;--red:#ff5d4d;--teal:#4fd6b8;--cy:#73dbe4}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Fira Sans',system-ui,sans-serif}
+body{background:radial-gradient(ellipse 90% 60% at 50% -10%,#ffc26622,transparent 60%),radial-gradient(ellipse 60% 50% at 100% 100%,#ff5d4d14,transparent 60%),var(--bg);min-height:100vh;overflow-x:clip}
+a{color:var(--cy)}button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 80px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font:700 11px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);text-decoration:none}.brand b{color:var(--gold)}
+.top .sp{flex:1}
+.hero{margin:26px 0 18px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+.hero small{font:700 11px 'Space Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.hero h1{margin:6px 0 4px;font:900 clamp(38px,7vw,78px)/.92 'Fira Sans',sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 span{color:var(--gold);text-shadow:0 0 30px #ffc26655}
+.hero p{margin:8px 0 0;color:#b9c3c8;max-width:640px;line-height:1.45}
+.cd{border:1px solid #ffc26655;background:#ffc2660d;padding:12px 16px;text-align:center;min-width:250px}
+.cd i{display:block;font:700 10px 'Space Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);font-style:normal}
+.cd b{display:block;font:700 26px 'Space Mono',monospace;color:var(--gold);margin-top:4px}
+.cd.closed b{color:var(--red)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin:18px 0 18px;flex-wrap:wrap}
+.tabs button{background:none;border:0;color:var(--mu);font:800 13px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:12px 16px;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--tx);border-color:var(--gold)}
+.tabs button em{font-style:normal;color:var(--gold);margin-left:6px;font-family:'Space Mono',monospace}
+.who{display:flex;gap:10px;flex-wrap:wrap;align-items:end;background:var(--pan);border:1px solid var(--ln);padding:14px 16px;margin-bottom:16px}
+.who label{display:flex;flex-direction:column;gap:5px;font:700 10px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.who input{background:#07090b;border:1px solid #3a444b;color:var(--tx);padding:10px 12px;font:600 15px 'Fira Sans',sans-serif;min-width:180px}
+.who input:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.who .pin{min-width:90px;width:110px;letter-spacing:.3em}
+.who p{flex-basis:100%;margin:0;color:var(--mu);font-size:13px}
+.bt{background:var(--gold);color:#1b1205;border:0;padding:11px 18px;font:800 13px 'Fira Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%)}
+.bt:disabled{opacity:.5;cursor:default}.bt.gh{background:none;color:var(--tx);border:1px solid #3a444b;clip-path:none}
+.prog{font:700 12px 'Space Mono',monospace;color:var(--mu);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.cat{background:var(--pan);border:1px solid var(--ln);padding:12px 12px 10px;position:relative}
+.cat.big{grid-column:1/-1;border-color:#ffc26677;background:linear-gradient(180deg,#ffc26612,transparent 60%),var(--pan)}
+.cat h3{margin:0 0 8px;font:800 13px 'Fira Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.cat h3 small{margin-left:auto;font:700 10px 'Space Mono',monospace;color:var(--gold);letter-spacing:.1em}
+.ops{display:flex;flex-direction:column;gap:4px}.cat.big .ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.op{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid #232b31;background:#0a0d10;color:var(--tx);text-align:left;font:500 14px 'Fira Sans',sans-serif}
+.op i{width:16px;height:16px;border:1px solid #4a545b;border-radius:50%;flex:none;font-style:normal;display:grid;place-items:center;font-size:10px}
+.op:hover{border-color:#4a545b}
+.op.sel{border-color:var(--gold);background:#ffc26614}.op.sel i{background:var(--gold);border-color:var(--gold);color:#1b1205}
+.op.win{border-color:var(--teal);background:#4fd6b814}.op.win::after{content:'🏆 GANADOR';margin-left:auto;font:700 10px 'Space Mono',monospace;color:var(--teal)}
+.op:disabled{cursor:default}
+.lock{display:none;margin-bottom:14px;padding:10px 14px;border:1px solid #ff5d4d66;background:#ff5d4d12;color:#ffb3aa;font-size:14px}
+.lock.on{display:block}
+/* tabla */
+.lb{width:100%;border-collapse:collapse;margin-bottom:22px}
+.lb th{font:700 10px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln)}
+.lb td{padding:10px;border-bottom:1px solid #1c2328;font-size:15px}
+.lb td.n{font:700 14px 'Space Mono',monospace;color:var(--mu);width:46px}
+.lb tr.p1 td{background:#ffc26610}.lb tr.p1 td.n{color:var(--gold)}
+.lb b.pts{font:700 18px 'Space Mono',monospace;color:var(--gold)}
+.lb .bar{height:4px;background:#1c2328;margin-top:5px;max-width:240px}.lb .bar u{display:block;height:100%;background:var(--teal)}
+.lot{display:inline-block;margin-left:8px;padding:2px 8px;background:var(--red);color:#fff;font:900 11px 'Fira Sans',sans-serif;letter-spacing:.12em;animation:blink 1s infinite alternate}
+@keyframes blink{to{filter:brightness(1.5)}}
+/* cartones */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.carton{background:#f2e6c9;color:#2a1b0c;padding:10px;border:4px solid #2a1b0c;box-shadow:0 10px 30px #000a;position:relative}
+.carton .ch{display:flex;align-items:center;justify-content:space-between;font:900 18px 'Fira Sans',sans-serif;text-transform:uppercase;padding:2px 4px 8px;letter-spacing:.02em}
+.carton .ch small{font:700 12px 'Space Mono',monospace}
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.cell{aspect-ratio:3/4;background:#fffaf0;border:2px solid #2a1b0c;padding:3px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cell .cn{font:800 7.5px/1.1 'Fira Sans',sans-serif;text-transform:uppercase;color:#8a5a1c;letter-spacing:.02em}
+.cell .pk{font:700 9.5px/1.12 'Fira Sans',sans-serif;color:#2a1b0c;word-break:break-word}
+.cell .nu{font:700 9px 'Space Mono',monospace;color:#b07a2e;align-self:flex-end}
+.cell.none .pk{color:#b8a888}
+.cell.go{background:#ffe3a0}
+.cell.ok::after{content:'';position:absolute;width:38%;aspect-ratio:1;right:6%;bottom:6%;opacity:.92;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a0642a,#5a3210 70%);box-shadow:inset -2px -3px 4px #0006,0 2px 3px #0005}
+.cell.no{opacity:.45}.cell.no::after{content:'✕';position:absolute;inset:0;display:grid;place-items:center;font:900 30px 'Fira Sans',sans-serif;color:#c0392b88}
+.carton .ft{display:flex;justify-content:space-between;font:700 12px 'Space Mono',monospace;padding:8px 4px 0}
+.carton.win{border-color:#c0392b}.carton.win .ch::after{content:'¡LOTERÍA!';background:#c0392b;color:#fff;padding:2px 8px;font-size:13px}
+.empty{color:var(--mu);padding:30px;text-align:center;border:1px dashed var(--ln)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#11161a;border:1px solid var(--gold);color:var(--tx);padding:12px 18px;font-size:14px;opacity:0;transition:.25s;z-index:50;max-width:92vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.adm{display:none;border:1px dashed #73dbe466;padding:12px 14px;margin-bottom:16px;background:#73dbe40a;font-size:14px}
+.adm.on{display:block}.adm b{color:var(--cy)}
+.adm select{background:#07090b;color:var(--tx);border:1px solid #3a444b;padding:6px;font:500 13px 'Fira Sans',sans-serif;max-width:100%}
+.adm .row{display:grid;grid-template-columns:220px 1fr;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #ffffff0d}
+.anb{background:var(--pan);border:1px solid #73dbe455;padding:14px 16px;margin-top:14px}.anb h3{margin:0 0 4px;font:800 13px 'Fira Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase}.anb p{margin:0 0 10px;color:var(--mu);font-size:13px}
+.anb .ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}.anb input{background:#07090b;border:1px solid #3a444b;color:var(--tx);padding:9px 11px;font:500 14px 'Fira Sans',sans-serif}.anb input:focus{outline:1px solid var(--cy)}
+.carton .an{margin-top:8px;padding:6px 4px 0;border-top:2px dashed #2a1b0c55;font:600 11px 'Fira Sans',sans-serif}.carton .an span{display:inline-block;margin:2px 4px 0 0;padding:1px 6px;border:1px solid #2a1b0c66}.carton .an span.ok{background:#2a1b0c;color:#ffe3a0}
+.foot{margin-top:40px;color:var(--mu);font-size:12px;text-align:center}
+#t-tabla{overflow-x:auto}@media (max-width:640px){.lb td,.lb th{padding:8px 6px;font-size:13px}.lb b.pts{font-size:20px}.hero{grid-template-columns:1fr}.cd{min-width:0}.grid{grid-template-columns:1fr}.adm .row{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.cell .pk{font-size:9px}}
+
+/* ===== estilo «gala»: azul petróleo, durazno y cristales ===== */
+:root{--bg:#06121a;--pan:#0b1c26cc;--ln:#21414f;--tx:#f6ebe0;--mu:#8fb0bb;--gold:#f6b48e;--gold2:#ffd7bd;--red:#ff8a6b;--teal:#7fe3ec;--cy:#7fe3ec;--cream:#f8ecdd;
+ --hd:'Anton','Impact',sans-serif;--lb:'Barlow Condensed','Arial Narrow',sans-serif;--bd:'Inter',system-ui,sans-serif}
+html,body{font-family:var(--bd)}
+body{background:radial-gradient(ellipse 70% 55% at 82% 8%,#1aa6b866,transparent 60%),radial-gradient(ellipse 60% 50% at 8% 40%,#e0866a2e,transparent 62%),radial-gradient(ellipse 80% 60% at 50% 110%,#0d4a5a88,transparent 60%),linear-gradient(180deg,#071722,#06121a 45%,#081a24)}
+.glass{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.glass i{position:absolute;display:block;background:linear-gradient(135deg,#9df3fa55,#1fb3c422 40%,#0b3c4a11 70%,#9df3fa33);border:1px solid #9df3fa33;box-shadow:inset 0 0 40px #7fe3ec22,0 0 60px #1aa6b822;backdrop-filter:blur(2px)}
+.glass i:nth-child(1){width:46vw;height:70vh;right:-8vw;top:-6vh;clip-path:polygon(18% 0,100% 0,100% 72%,54% 100%,0 38%);transform:rotate(6deg)}
+.glass i:nth-child(2){width:30vw;height:46vh;right:22vw;top:6vh;clip-path:polygon(40% 0,100% 30%,70% 100%,0 72%);opacity:.55}
+.glass i:nth-child(3){width:34vw;height:60vh;left:-10vw;top:30vh;clip-path:polygon(0 12%,62% 0,100% 58%,30% 100%);background:linear-gradient(160deg,#f6b48e33,#e0866a14 50%,#7fe3ec18);border-color:#f6b48e33;opacity:.7}
+.glass i:nth-child(4){width:22vw;height:34vh;right:4vw;bottom:-8vh;clip-path:polygon(30% 0,100% 20%,80% 100%,0 70%);opacity:.6}
+.glass i:nth-child(5){width:16vw;height:22vh;left:38vw;top:-6vh;clip-path:polygon(0 0,100% 30%,60% 100%);opacity:.4}
+.glass b{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 120px,#7fe3ec06 120px 121px)}
+.wrap{position:relative;z-index:1}
+.brand{font:600 14px var(--lb);letter-spacing:.14em;color:var(--gold)}.brand b{color:var(--cream)}
+#live{color:var(--gold)}
+.hero small{font:700 15px var(--lb);letter-spacing:.24em;color:var(--teal)}
+.hero h1{font:400 clamp(52px,9vw,112px)/.9 var(--hd);letter-spacing:.01em;color:var(--cream);text-shadow:0 4px 40px #0008}
+.hero h1 span{background:linear-gradient(180deg,#ffe2cf,#f6b48e 55%,#d9826a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 24px #f6b48e55)}
+.hero p{color:#cfe0e6;font-size:15px}.hero p b{color:var(--cream)}
+.yr{display:block;font:700 20px var(--lb);letter-spacing:.6em;color:var(--teal);margin-top:6px}
+.cd{border:1px solid #7fe3ec44;background:linear-gradient(160deg,#7fe3ec1c,#0b1c26aa);backdrop-filter:blur(10px);border-radius:2px;box-shadow:0 10px 40px #0007,inset 0 1px 0 #ffffff1a}
+.cd i{font:700 13px var(--lb);letter-spacing:.2em;color:var(--teal)}
+.cd b{font:400 40px var(--hd);letter-spacing:.02em;background:linear-gradient(180deg,#ffe2cf,#f6b48e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cd.closed b{background:none;color:var(--red)}
+.tabs{border-color:#21414f}
+.tabs button{font:700 16px var(--lb);letter-spacing:.16em;color:var(--mu)}
+.tabs button.on{color:var(--cream);border-color:var(--gold)}.tabs button em{color:var(--teal)}
+.who,.cat,.anb,.adm{background:linear-gradient(160deg,#10303c99,#0a1a22cc);border:1px solid #2a5260;backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 #ffffff12,0 12px 30px #0005}
+.who label{font:700 12px var(--lb);letter-spacing:.18em;color:var(--teal)}
+.who input,.anb input{background:#06121acc;border-color:#2a5260;font-family:var(--bd)}
+.who input:focus,.anb input:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.bt{background:linear-gradient(180deg,#ffd7bd,#f6b48e 60%,#e0927a);color:#2a1206;font:800 15px var(--lb);letter-spacing:.16em}
+.bt.gh{background:#06121a66;color:var(--cream);border-color:#2a5260}
+.prog{font:700 14px var(--lb);letter-spacing:.1em;color:var(--teal)}
+.cat.big{border-color:#f6b48e66;background:linear-gradient(160deg,#f6b48e22,#10303c99 45%,#0a1a22cc)}
+.cat h3{font:700 17px var(--lb);letter-spacing:.14em;color:var(--cream)}
+.cat h3 small{font:700 12px var(--lb);color:var(--gold);letter-spacing:.14em}
+.cat.big h3{font:400 30px var(--hd);letter-spacing:.03em}
+.op{background:#06121a99;border-color:#1f3c48;font:500 14px var(--bd)}
+.op:hover{border-color:#3f6d7c}
+.op.sel{border-color:var(--gold);background:linear-gradient(90deg,#f6b48e24,#06121a99)}.op.sel i{background:var(--gold);border-color:var(--gold);color:#2a1206}
+.op.win{border-color:var(--teal);background:linear-gradient(90deg,#7fe3ec24,#06121a99)}.op.win::after{font:700 12px var(--lb);letter-spacing:.1em;color:var(--teal)}
+.anb h3{font:700 17px var(--lb);letter-spacing:.14em;color:var(--cream)}
+.lb th{font:700 13px var(--lb);letter-spacing:.18em;color:var(--teal);border-color:#2a5260}
+.lb td{border-color:#173540}.lb td.n{font:400 22px var(--hd);color:var(--mu)}
+.lb tr.p1 td{background:linear-gradient(90deg,#f6b48e1c,transparent)}.lb tr.p1 td.n{color:var(--gold)}
+.lb b.pts{font:400 26px var(--hd);background:linear-gradient(180deg,#ffe2cf,#f6b48e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lb .bar{background:#173540}.lb .bar u{background:linear-gradient(90deg,#7fe3ec,#f6b48e)}
+.carton{background:linear-gradient(170deg,#fbf1e5,#f3dccb);border-color:#0b2530;box-shadow:0 14px 40px #000a,0 0 0 1px #7fe3ec33}
+.carton .ch{font:400 24px var(--hd);letter-spacing:.03em;color:#0b2530}.carton .ch small{font:700 15px var(--lb);color:#b0583c}
+.cell{border-color:#0b2530;background:#fffaf4}.cell .cn{font:700 9px/1.05 var(--lb);letter-spacing:.06em;color:#1a7f8c}.cell .pk{font:600 9.5px/1.12 var(--bd);color:#0b2530}.cell .nu{font:400 11px var(--hd);color:#d98a6c}
+.cell.go{background:#ffe2cf}
+.carton .ft{font:700 13px var(--lb);letter-spacing:.08em;color:#0b2530}
+.carton .an span{border-color:#0b253066}.carton .an span.ok{background:#0b2530;color:#7fe3ec}
+.toast{background:#0b1c26f0;border-color:var(--gold);backdrop-filter:blur(8px)}
+.adm b{color:var(--teal)}.foot{color:#6f8f9a}
+</style>
+</head>
+<body>
+<div class="glass" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+<div class="wrap">
+ <div class="top"><a class="brand" href="./"><b>◆ NEXUS</b> ARENA</a><span class="sp"></span><span class="brand" id="live"></span></div>
+ <header class="hero">
+  <div><small id="qtag">Quiniela · sin cuenta</small><h1 id="qh1">Quiniela</h1><span class="yr" id="qsub"></span>
+   <p id="qdesc"></p><div id="qsel" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"></div></div>
+  <div class="cd" id="cd"><i>Las apuestas cierran en</i><b id="cdt">—</b><i id="cdh"></i></div>
+ </header>
+ <nav class="tabs"><button data-tab="apuesta" class="on">🃏 Mi cartón</button><button data-tab="tabla">🏆 Tabla <em id="ntab"></em></button><button data-tab="cartones">🎴 Cartones</button></nav>
+
+ <div class="empty" id="qnone" hidden>No hay ninguna quiniela abierta por ahora. ¡Vuelve pronto!</div>
+ <section id="t-apuesta">
+  <div class="lock" id="lock">🔒 Las apuestas ya cerraron. Revisa la <b>Tabla</b> y los <b>Cartones</b> para ver cómo vas.</div>
+  <div class="adm" id="adm"></div>
+  <div class="who">
+   <label>Tu nombre<input id="nm" maxlength="24" placeholder="Ej. Draksis" autocomplete="nickname"></label>
+   <label>PIN (4 números)<input id="pin" class="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"></label>
+   <button class="bt" id="save">Guardar mi cartón</button><button class="bt gh" id="load">Cargar el mío</button>
+   <span class="prog" id="prog"></span>
+   <p>El PIN es para que nadie más cambie tu cartón. Puedes cambiar tus respuestas las veces que quieras hasta que cierren las apuestas.</p>
+  </div>
+  <div class="grid" id="cats"></div>
+  <div class="anb" id="anbox"><h3 id="anh">🎯 Predicciones extra</h3><p id="anp"></p><div class="ins" id="ans"></div><datalist id="ansug"></datalist></div>
+ </section>
+ <section id="t-tabla" hidden><div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="bt" data-exp="tabla">📷 Descargar tabla</button></div><table class="lb" id="lb"></table></section>
+ <section id="t-cartones" hidden><div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="bt" data-exp="todos">📷 Descargar todos los cartones</button></div><div class="cards" id="cards"></div></section>
+ <p class="foot" id="qfoot">NEXUS ARENA · Quinielas</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let CATS=[],Q=null,QL=[];
+const PTS=c=>c[3]||1,MAXF=()=>CATS.reduce((s,c)=>s+PTS(c),0),FP=()=>Math.max(0,+((Q&&Q.free&&Q.free.pts)??1)),FN=()=>Math.max(1,Math.min(10,+((Q&&Q.free&&Q.free.max)||5))),FON=()=>!!(Q&&Q.free&&Q.free.on);
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let URL0='',CFG={},L=[],MY={},NOW0=Date.now(),OFF=0;
+const KEY=(()=>{try{return localStorage.getItem('nx_fbkey')||''}catch(e){return''}})();
+const ANK=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,''),myAn=()=>MY.an||(MY.an=[]),picks=()=>MY.p||(MY.p={}),keep=()=>{try{localStorage.setItem('quin_'+(Q&&Q.id),JSON.stringify(MY))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3200)};
+const now=()=>Date.now()+OFF,cierre=()=>CFG.cierre?+CFG.cierre:+((Q&&Q.cierre)||0),closed=()=>cierre()&&now()>=cierre(),WIN=()=>CFG.win||{};
+async function api(o){if(!URL0)return{ok:false,error:'Sin conexión con el servidor.'};try{const r=await fetch(URL0,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});return JSON.parse(await r.text())}catch(e){return{ok:false,error:'No se pudo conectar. Intenta de nuevo.'}}}
+function score(p){const W=WIN(),A=CFG.an||[];let pts=0,hit=0,dec=0;CATS.forEach(c=>{if(W[c[0]]==null)return;dec++;if(p[c[0]]===W[c[0]]){hit++;pts+=PTS(c)}});const anh=(p._an||[]).filter(x=>A.includes(ANK(x))).length;return{pts:pts+anh*FP(),hit,dec,anh}}
+function drawCats(){const P=picks(),W=WIN(),lk=closed();$('#lock').classList.toggle('on',lk);$('#save').disabled=lk;
+ $('#cats').innerHTML=CATS.map((c,ci)=>`<div class="cat${PTS(c)>1&&ci===0?' big':''}"><h3>${esc(c[1])}<small>${PTS(c)>1?PTS(c)+' PTS':'1 PT'}</small></h3><div class="ops">${c[2].map((o,i)=>`<button class="op${P[c[0]]===i?' sel':''}${W[c[0]]===i?' win':''}" data-c="${c[0]}" data-i="${i}"${lk?' disabled':''}><i>${P[c[0]]===i?'✓':''}</i>${esc(o)}</button>`).join('')}</div></div>`).join('');
+ const n=Object.keys(P).filter(k=>CATS.some(c=>c[0]===k)).length;$('#prog').textContent=n+' / '+CATS.length+' categorías';
+ const AN=myAn(),A=CFG.an||[];if(!document.activeElement||!document.activeElement.closest||!document.activeElement.closest('#ans'))$('#ans').innerHTML=Array.from({length:FN()},(_,i)=>i).map(i=>`<input data-an="${i}" list="ansug" maxlength="60" placeholder="${esc((Q&&Q.free&&Q.free.ph)||'Predicción')} ${i+1}" value="${esc(AN[i]||'')}"${lk?' disabled':''}${AN[i]&&A.includes(ANK(AN[i]))?' style="border-color:var(--teal);color:var(--teal)" title="¡Se anunció!"':''}>`).join('');
+ const sg=[...new Set(L.flatMap(x=>(x.p&&x.p._an)||[]))].slice(0,80);$('#ansug').innerHTML=sg.map(x=>`<option value="${esc(x)}">`).join('')}
+function drawTabla(){const R=L.map(x=>({...x,...score(x.p||{})})).sort((a,b)=>b.pts-a.pts||b.hit-a.hit||a.at-b.at),dec=Object.keys(WIN()).length;$('#ntab').textContent=L.length||'';
+ if(!R.length){$('#lb').innerHTML='<tr><td class="empty">Todavía nadie ha llenado su cartón. ¡Sé el primero!</td></tr>';return}
+ $('#lb').innerHTML=`<tr><th>#</th><th>Jugador</th><th>Aciertos</th>${FON()?'<th>'+esc((Q.free.col)||'Extra')+'</th>':''}<th>Puntos</th></tr>`+R.map((r,i)=>{const full=dec===CATS.length&&r.hit===CATS.length;return`<tr class="${i===0&&r.pts?'p1':''}"><td class="n">${i+1}</td><td><b>${esc(r.n)}</b>${full?'<span class="lot">¡LOTERÍA!</span>':''}<div class="bar"><u style="width:${dec?Math.round(100*r.hit/dec):0}%"></u></div></td><td>${r.hit} / ${dec}</td>${FON()?`<td>${(r.p&&r.p._an||[]).length?r.anh+' / '+r.p._an.length:'—'}</td>`:''}<td><b class="pts">${r.pts}</b> <small style="color:var(--mu)">/ ${MAXF()}</small></td></tr>`}).join('')
+  +(dec?'':`<tr><td colspan="${FON()?5:4}" style="color:var(--mu);font-size:13px">Los puntos aparecen cuando se anuncien los ganadores (${closed()?'en cualquier momento':'empieza a las '+new Date(cierre()).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})}).</td></tr>`)}
+function drawCards(){const W=WIN(),dec=Object.keys(W).length;
+ if(!L.length){$('#cards').innerHTML='<div class="empty">Aún no hay cartones.</div>';return}
+ const R=L.map(x=>({...x,...score(x.p||{})})).sort((a,b)=>b.pts-a.pts||a.at-b.at);
+ $('#cards').innerHTML=R.map(x=>{const P=x.p||{},full=dec===CATS.length&&x.hit===CATS.length;return`<div class="carton${full?' win':''}"><div class="ch">${esc(x.n)}<small>${x.pts} pts</small></div><div class="cells">${CATS.map((c,ci)=>{const pk=P[c[0]],w=W[c[0]],st=pk==null?'none':w==null?'':pk===w?'ok':'no';return`<div class="cell ${st}${ci===0&&PTS(c)>1?' go':''}" title="${esc(c[1])}: ${esc(pk==null?'(sin elegir)':c[2][pk])}${w!=null?' · Ganó: '+esc(c[2][w]):''}"><span class="cn">${esc(c[1])}</span><span class="pk">${esc(pk==null?'—':c[2][pk])}</span><span class="nu">${ci+1}</span></div>`}).join('')}</div><button class="bt gh" data-exp="carton" data-n="${esc(x.n)}" style="position:absolute;top:-14px;right:8px;padding:5px 10px;font-size:12px;background:#0b1c26;color:#f8ecdd">📷 Descargar</button><div class="ft"><span>${x.hit} aciertos${x.anh?' · +'+x.anh*FP()+' extra':''}</span><span>${Object.keys(P).filter(k=>k!=='_an').length}/${CATS.length}</span></div>${(P._an||[]).length?`<div class="an">🎯 ${P._an.map(a=>`<span class="${(CFG.an||[]).includes(ANK(a))?'ok':''}">${(CFG.an||[]).includes(ANK(a))?'✓ ':''}${esc(a)}</span>`).join('')}</div>`:''}</div>`}).join('')}
+function drawAdm(){const a=$('#adm');if(!KEY){a.classList.remove('on');return}a.classList.add('on');const W=WIN();
+ const op=a.querySelector('details')&&a.querySelector('details').open;a.innerHTML=`<details${op?' open':''}><summary style="cursor:pointer"><b>🔧 Modo admin</b> (solo tú lo ves) · marcar ganadores (${Object.keys(W).length}/${CATS.length})</summary><p style="margin:8px 0">Marca los ganadores conforme los anuncien: se actualiza para todos en segundos.</p><div style="margin:8px 0">Cierre de apuestas: <input type="datetime-local" id="acierre" value="${new Date(cierre()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16)}" style="background:#07090b;color:#e8edf0;border:1px solid #3a444b;padding:5px"> <button class="bt gh" id="acs" style="padding:6px 10px">Guardar cierre</button></div>`
+  +(!FON()?'':(()=>{const U={};L.forEach(x=>((x.p&&x.p._an)||[]).forEach(a=>{const k=ANK(a);if(k&&!U[k])U[k]=a}));const A=CFG.an||[],ks=Object.keys(U).sort();return`<div style="margin:10px 0;padding:8px 0;border-top:1px solid #ffffff1a"><b>🎯 ${esc((Q.free&&Q.free.col)||'Extra')}</b> · marca las predicciones que se cumplieron:<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px;margin-top:6px">${ks.map(k=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-ank="${k}"${A.includes(k)?' checked':''}>${esc(U[k])}</label>`).join('')||'<small>Nadie ha escrito predicciones todavía.</small>'}</div></div>`})())
+  +CATS.map(c=>`<div class="row"><span>${esc(c[1])}</span><select data-w="${c[0]}"><option value="">— sin anunciar —</option>${c[2].map((o,i)=>`<option value="${i}"${W[c[0]]===i?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`).join('')+'</details>'}
+function drawAll(){drawCats();drawTabla();drawCards();if(!document.activeElement||!document.activeElement.closest||!document.activeElement.closest('#adm'))drawAdm()}
+function tick(){if(!Q)return;const c=cierre(),d=c-now(),el=$('#cd');if(d>0){const h=Math.floor(d/36e5),m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;$('#cdt').textContent=(h?h+'h ':'')+String(m).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s';el.classList.remove('closed');$('#cdh').textContent=new Date(c).toLocaleString('es-MX',{weekday:'short',hour:'2-digit',minute:'2-digit'})+' (tu hora)';$('#live').textContent=(Q&&Q.place)||''}
+ else{$('#cdt').textContent='¡CERRADAS!';el.classList.add('closed');$('#cdh').textContent=Object.keys(WIN()).length?Object.keys(WIN()).length+' de '+CATS.length+' anunciadas':'Apuestas cerradas';$('#live').innerHTML='<span style="color:var(--red)">● EN VIVO</span>';if(!tick.was){tick.was=1;drawCats()}}}
+async function refresh(){const j=await api({action:'qget',q:Q.id});if(j&&j.ok){CFG=j.cfg||{};L=j.L||[];if(j.now)OFF=j.now-Date.now();drawAll()}}
+document.addEventListener('click',async e=>{
+ const tb=e.target.closest('[data-tab]');if(tb){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b===tb));['apuesta','tabla','cartones'].forEach(t=>$('#t-'+t).hidden=t!==tb.dataset.tab);return}
+ const op=e.target.closest('.op');if(op&&!closed()){const P=picks(),c=op.dataset.c,i=+op.dataset.i;if(P[c]===i)delete P[c];else P[c]=i;keep();drawCats();return}
+ if(e.target.id==='save'){const n=$('#nm').value.trim(),pin=$('#pin').value.trim();if(n.length<2)return toast('Escribe tu nombre.');if(!/^\d{4}$/.test(pin))return toast('El PIN debe ser de 4 números.');if(!Object.keys(picks()).length&&!myAn().filter(Boolean).length)return toast('Elige al menos una opción.');
+  e.target.disabled=true;e.target.textContent='Guardando…';const j=await api({action:'qput',q:Q.id,n,pin,p:picks(),an:myAn().filter(Boolean)});e.target.disabled=false;e.target.textContent='Guardar mi cartón';
+  if(j&&j.ok){MY.n=n;MY.pin=pin;keep();toast(j.upd?'✔ Cartón actualizado.':'✔ ¡Cartón guardado! Suerte.');refresh()}else toast((j&&j.error)||'No se pudo guardar.');return}
+ if(e.target.id==='load'){const n=$('#nm').value.trim().toLowerCase(),x=L.find(y=>y.n.toLowerCase()===n);if(!x)return toast('No encontré un cartón con ese nombre.');MY.p={...x.p};MY.an=(x.p._an||[]).slice();delete MY.p._an;keep();drawCats();toast('Cartón cargado. Para cambiarlo, escribe tu PIN y guarda.');return}
+ if(e.target.id==='acs'){const v=$('#acierre').value;if(!v)return;const j=await api({action:'qcfg',q:Q.id,key:KEY,cierre:new Date(v).getTime()});toast(j&&j.ok?'Cierre guardado.':(j&&j.error)==='clave'?'Tu clave de admin no es válida.':'No se pudo guardar.');if(j&&j.ok){CFG=j.cfg;drawAll()}}});
+document.addEventListener('input',e=>{const i=e.target.closest('[data-an]');if(!i)return;const A=myAn();A[+i.dataset.an]=i.value.trim();keep()});
+document.addEventListener('change',async e=>{const ck=e.target.closest('[data-ank]');if(ck){const A=new Set(CFG.an||[]);if(ck.checked)A.add(ck.dataset.ank);else A.delete(ck.dataset.ank);const j=await api({action:'qcfg',q:Q.id,key:KEY,an:[...A]});if(j&&j.ok){CFG=j.cfg;drawTabla();drawCards();toast(ck.checked?'🎬 Marcado como anunciado.':'Quitado.')}else{ck.checked=!ck.checked;toast('No se pudo guardar.')}return}
+ const s=e.target.closest('[data-w]');if(!s)return;const w={};w[s.dataset.w]=s.value===''?null:+s.value;s.disabled=true;const j=await api({action:'qcfg',q:Q.id,key:KEY,win:w});s.disabled=false;
+ if(j&&j.ok){CFG=j.cfg;drawCats();drawTabla();drawCards();toast(s.value===''?'Ganador quitado.':'🏆 Ganador marcado.')}else toast((j&&j.error)==='clave'?'Tu clave de admin no es válida.':'No se pudo guardar.')});
+
+// ===== exportar imágenes (tabla y cartones) =====
+const EF={hd:"'Anton', Impact, sans-serif",lb:"'Barlow Condensed', 'Arial Narrow', sans-serif",bd:"'Inter', Arial, sans-serif"};
+function bgPaint(g,W,H){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#071722');gr.addColorStop(.5,'#06121a');gr.addColorStop(1,'#081a24');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ const rg=(x,y,r,c)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,'transparent');g.fillStyle=q;g.fillRect(0,0,W,H)};rg(W*.85,H*.05,W*.6,'#1aa6b855');rg(W*.05,H*.45,W*.5,'#e0866a26');rg(W*.5,H*1.05,W*.7,'#0d4a5a77');
+ const shard=(pts,c1,c2,a)=>{g.save();g.globalAlpha=a;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x*W,y*H):g.moveTo(x*W,y*H));g.closePath();const l=g.createLinearGradient(pts[0][0]*W,pts[0][1]*H,pts[2][0]*W,pts[2][1]*H);l.addColorStop(0,c1);l.addColorStop(1,c2);g.fillStyle=l;g.fill();g.strokeStyle='#9df3fa55';g.lineWidth=1.5;g.stroke();g.restore()};
+ shard([[.62,0],[1,0],[1,.38],[.8,.52],[.56,.2]],'#9df3fa44','#0b3c4a10',.9);shard([[.46,.02],[.66,.14],[.58,.4],[.4,.28]],'#9df3fa33','#1fb3c410',.6);shard([[0,.55],[.22,.48],[.34,.78],[.1,.95]],'#f6b48e33','#7fe3ec10',.7);shard([[.82,.8],[1,.86],[.96,1],[.76,1]],'#9df3fa33','#0b3c4a10',.6)}
+function txt(g,t,x,y,font,col,al){g.font=font;g.fillStyle=col;g.textAlign=al||'left';g.fillText(t,x,y)}
+function peach(g,x0,y0,y1){const l=g.createLinearGradient(0,y0,0,y1);l.addColorStop(0,'#ffe2cf');l.addColorStop(.55,'#f6b48e');l.addColorStop(1,'#d9826a');return l}
+function wrapL(g,t,w,max){const W0=String(t).split(' '),L=[];let c='';W0.forEach(w0=>{const tt=c?c+' '+w0:w0;if(g.measureText(tt).width>w&&c){L.push(c);c=w0}else c=tt});if(c)L.push(c);if(L.length>max){L.length=max;L[max-1]=L[max-1].replace(/.{2}$/,'…')}return L}
+function header(g,W,sub){txt(g,'◆ NEXUS ARENA',60,70,`600 26px ${EF.lb}`,'#f6b48e');txt(g,String((Q&&Q.place)||'').toUpperCase(),W-60,70,`600 22px ${EF.lb}`,'#7fe3ec','right');
+ g.font=`400 120px ${EF.hd}`;g.textAlign='left';const tt=String(Q.title||'Quiniela').toUpperCase().split(' '),t2=tt.length>1?tt.pop():'',t1=tt.join(' ');let fs=120;g.font=`400 ${fs}px ${EF.hd}`;while(g.measureText(t1+' '+t2).width>W-120&&fs>50){fs-=6;g.font=`400 ${fs}px ${EF.hd}`}g.fillStyle='#f8ecdd';g.fillText(t1,60,200);const w=g.measureText(t1+' ').width;g.fillStyle=peach(g,0,100,200);g.fillText(t2,60+w,200);
+ txt(g,String(Q.sub||'').toUpperCase().split('').join(' '),64,244,`700 30px ${EF.lb}`,'#7fe3ec');if(sub)txt(g,sub,W-60,236,`700 30px ${EF.lb}`,'#f8ecdd','right')}
+function saveCv(cv,name){cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)},'image/png')}
+function cartonCanvas(x){const P=x.p||{},Wn=WIN(),S=score(P),dec=Object.keys(Wn).length,full=dec===CATS.length&&S.hit===CATS.length,an=P._an||[];
+ const W=1600,cw=(W-120-4*14)/5,ch=cw*0.72,top=300,H=top+150+Math.ceil(CATS.length/5)*(ch+14)+(an.length?150:40)+70,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');bgPaint(g,W,H);header(g,W,'');
+ // tarjeta
+ const X0=40,Y0=top-20,CW=W-80,CH=H-top-30;g.save();g.shadowColor='#000a';g.shadowBlur=40;g.shadowOffsetY=14;const pg=g.createLinearGradient(0,Y0,0,Y0+CH);pg.addColorStop(0,'#fbf1e5');pg.addColorStop(1,'#f3dccb');g.fillStyle=pg;g.fillRect(X0,Y0,CW,CH);g.restore();g.strokeStyle=full?'#c0392b':'#0b2530';g.lineWidth=8;g.strokeRect(X0+4,Y0+4,CW-8,CH-8);
+ txt(g,x.n.toUpperCase(),60,Y0+78,`400 64px ${EF.hd}`,'#0b2530');txt(g,S.pts+' PTS',W-60,Y0+78,`400 64px ${EF.hd}`,'#b0583c','right');
+ txt(g,`${S.hit} de ${dec} aciertos${S.anh?' · +'+S.anh*FP()+' por '+String((Q.free&&Q.free.col)||'predicciones').toLowerCase():''}`,60,Y0+118,`700 30px ${EF.lb}`,'#1a7f8c');if(full){g.fillStyle='#c0392b';g.fillRect(W-360,Y0+92,300,38);txt(g,'¡LOTERÍA!',W-210,Y0+122,`400 30px ${EF.hd}`,'#fff','center')}
+ const gy=Y0+150;CATS.forEach((c,i)=>{const cx=60+(i%5)*(cw+14),cy=gy+Math.floor(i/5)*(ch+14),pk=P[c[0]],w=Wn[c[0]],st=pk==null?'none':w==null?'':pk===w?'ok':'no';
+  g.fillStyle=i===0?'#ffe2cf':'#fffaf4';g.fillRect(cx,cy,cw,ch);g.strokeStyle='#0b2530';g.lineWidth=3;g.strokeRect(cx,cy,cw,ch);g.globalAlpha=st==='no'?.45:1;
+  g.font=`700 20px ${EF.lb}`;g.fillStyle='#1a7f8c';g.textAlign='left';wrapL(g,c[1].toUpperCase(),cw-20,2).forEach((l,k)=>g.fillText(l,cx+10,cy+28+k*21));
+  g.font=`600 24px ${EF.bd}`;g.fillStyle=pk==null?'#b8a888':'#0b2530';wrapL(g,pk==null?'—':c[2][pk],cw-20,3).forEach((l,k)=>g.fillText(l,cx+10,cy+86+k*28));
+  txt(g,String(i+1),cx+cw-10,cy+ch-10,`400 24px ${EF.hd}`,'#d98a6c','right');g.globalAlpha=1;
+  if(st==='ok'){const r=Math.min(cw,ch)*.17,bx=cx+cw-r-48,by=cy+ch-r-12;const bg=g.createRadialGradient(bx-r*.3,by-r*.35,r*.1,bx,by,r);bg.addColorStop(0,'#b0743a');bg.addColorStop(1,'#5a3210');g.fillStyle=bg;g.beginPath();g.ellipse(bx,by,r,r*.82,-.4,0,7);g.fill()}
+  if(st==='no')txt(g,'✕',cx+cw/2,cy+ch/2+30,`900 90px ${EF.bd}`,'#c0392b88','center');
+  if(w!=null&&st==='no'){g.font=`600 17px ${EF.bd}`;g.fillStyle='#1a7f8c';g.textAlign='left';g.fillText('Ganó: '+wrapL(g,c[2][w],cw-90,1)[0],cx+10,cy+ch-12)}});
+ if(an.length){const ay=gy+Math.ceil(CATS.length/5)*(ch+14)+20;txt(g,'🎯 '+String((Q.free&&Q.free.col)||'Predicciones').toUpperCase(),60,ay+30,`700 28px ${EF.lb}`,'#0b2530');let ax=60;g.font=`600 24px ${EF.bd}`;an.forEach(a=>{const ok=(CFG.an||[]).includes(ANK(a)),t=(ok?'✓ ':'')+a,w0=g.measureText(t).width+28;if(ax+w0>W-60)return;g.fillStyle=ok?'#0b2530':'transparent';g.fillRect(ax,ay+48,w0,42);g.strokeStyle='#0b253088';g.lineWidth=2;g.strokeRect(ax,ay+48,w0,42);g.fillStyle=ok?'#7fe3ec':'#0b2530';g.textAlign='left';g.fillText(t,ax+14,ay+77);ax+=w0+10})}
+ txt(g,'draksis343.github.io/nexus/quiniela.html',W/2,H-28,`600 22px ${EF.lb}`,'#8fb0bb','center');return cv}
+function tablaCanvas(){const R=L.map(x=>({...x,...score(x.p||{})})).sort((a,b)=>b.pts-a.pts||b.hit-a.hit||a.at-b.at),dec=Object.keys(WIN()).length,W=1600,rh=86,H=330+R.length*rh+90,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');bgPaint(g,W,H);header(g,W,'RESULTADOS');
+ const y0=290;['#','JUGADOR','ACIERTOS','ANUNCIOS','PUNTOS'].forEach((h,i)=>txt(g,h,[70,160,900,1120,W-70][i],y0,`700 24px ${EF.lb}`,'#7fe3ec',i===4?'right':'left'));g.fillStyle='#2a5260';g.fillRect(60,y0+14,W-120,2);
+ R.forEach((r,i)=>{const y=y0+30+i*rh;if(i===0){const l=g.createLinearGradient(60,0,W,0);l.addColorStop(0,'#f6b48e30');l.addColorStop(1,'transparent');g.fillStyle=l;g.fillRect(60,y,W-120,rh-8)}else{g.fillStyle='#10303c88';g.fillRect(60,y,W-120,rh-8)}
+  txt(g,String(i+1),74,y+56,`400 44px ${EF.hd}`,i===0?'#f6b48e':i<3?'#f8ecdd':'#8fb0bb');txt(g,r.n,160,y+48,`700 34px ${EF.bd}`,'#f8ecdd');
+  const bw=600,pr=dec?r.hit/dec:0;g.fillStyle='#173540';g.fillRect(160,y+60,bw,6);const bl=g.createLinearGradient(160,0,160+bw,0);bl.addColorStop(0,'#7fe3ec');bl.addColorStop(1,'#f6b48e');g.fillStyle=bl;g.fillRect(160,y+60,bw*pr,6);
+  txt(g,r.hit+' / '+dec,900,y+52,`700 34px ${EF.lb}`,'#f8ecdd');txt(g,(r.p&&r.p._an||[]).length?r.anh+' / '+r.p._an.length:'—',1120,y+52,`700 34px ${EF.lb}`,'#f8ecdd');
+  g.font=`400 52px ${EF.hd}`;g.textAlign='right';g.fillStyle=peach(g,0,y+10,y+60);g.fillText(String(r.pts),W-70,y+58)});
+ txt(g,ptsTxt(),W/2,H-34,`600 24px ${EF.lb}`,'#8fb0bb','center');return cv}
+async function expImg(k,n){try{await document.fonts.ready}catch(e){}const slug=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ if(k==='tabla'){saveCv(tablaCanvas(),(Q.id)+'-resultados.png');return}
+ if(k==='carton'){const x=L.find(y=>y.n===n);if(x)saveCv(cartonCanvas(x),(Q.id)+'-carton-'+slug(x.n)+'.png');return}
+ if(k==='todos'){const R=L.map(x=>({...x,...score(x.p||{})})).sort((a,b)=>b.pts-a.pts);for(const x of R){saveCv(cartonCanvas(x),(Q.id)+'-carton-'+slug(x.n)+'.png');await new Promise(r=>setTimeout(r,450))}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;e.preventDefault();e.stopPropagation();toast('Preparando imagen…');expImg(b.dataset.exp,b.dataset.n)},true);
+function ptsTxt(){const b=CATS.filter(c=>PTS(c)>1);return 'Cada acierto 1 pt'+(b.length?' · '+b.slice(0,2).map(c=>c[1]+' '+PTS(c)+' pts').join(' · '):'')+(FON()?' · cada predicción cumplida +'+FP():'')}
+function setQ(q){Q=q;CATS=(q.cats||[]).filter(c=>c&&c.n&&(c.o||[]).length).map(c=>[c.id,c.n,c.o,Math.max(1,+c.pts||1)]);try{MY=JSON.parse(localStorage.getItem('quin_'+q.id)||'{}')}catch(e){MY={}}CFG={};L=[];
+ const tt=String(q.title||'Quiniela').split(' '),last=tt.length>1?tt.pop():'';$('#qh1').innerHTML=esc(tt.join(' '))+(last?' <span>'+esc(last)+'</span>':'');$('#qsub').textContent=String(q.sub||'').split('').join(' ');$('#qtag').textContent=(q.tag||'Quiniela')+' · sin cuenta';document.title=(q.title||'Quiniela')+' · NEXUS ARENA';
+ $('#qdesc').innerHTML=esc(q.desc||'Elige quién crees que gana cada categoría. Se van marcando los ganadores en tu cartón.')+' '+esc(ptsTxt())+'. Si atinas a todo… <b>¡Lotería!</b>';$('#live').textContent=q.place||'';$('#qfoot').textContent=q.foot||'NEXUS ARENA · Quinielas';
+ $('#anbox').hidden=!FON();if(FON()){$('#anh').textContent='🎯 '+(q.free.label||'Predicciones extra');$('#anp').innerHTML=esc(q.free.desc||'')+' Cada una que se cumpla te da <b>+'+FP()+' punto'+(FP()===1?'':'s')+' extra</b>.'}
+ if(MY.n)$('#nm').value=MY.n;if(MY.pin)$('#pin').value=MY.pin;$('#qsel').innerHTML=QL.length>1?QL.map(x=>`<a class="bt ${x.id===q.id?'':'gh'}" style="text-decoration:none;padding:6px 12px;font-size:13px" href="?q=${encodeURIComponent(x.id)}">${esc(x.title)}</a>`).join(''):'';drawAll()}
+(async()=>{tick();setInterval(()=>{if(Q)tick()},1000);
+ let d={};try{d=await (await fetch('data.json?t='+Date.now())).json()}catch(e){}URL0=(d.fb&&d.fb.url)||'';const QQ=d.quin||{};QL=(QQ.on?(QQ.L||[]):[]).filter(x=>x&&x.on&&x.id&&(x.cats||[]).length);
+ const want=new URLSearchParams(location.search).get('q'),q=QL.find(x=>x.id===want)||QL[0];
+ if(!q){$('#qnone').hidden=false;['t-apuesta','t-tabla','t-cartones'].forEach(t=>$('#'+t).hidden=true);document.querySelector('.tabs').hidden=true;$('#cd').hidden=true;$('#qh1').innerHTML='Quinielas';$('#qdesc').textContent='';return}
+ setQ(q);await refresh();setInterval(()=>{if(!document.hidden)refresh()},20000)})();
+</script>
+</body>
+</html>

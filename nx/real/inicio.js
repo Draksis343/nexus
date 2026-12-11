@@ -63,5 +63,7 @@ NXD.then(X=>{if(!X||!X.me)return;const W=X.W,T=(f,d)=>{try{return f()}catch(e){r
    <ul>${x.M.map(q=>`<li class="${q.ok?'ok':''}"><i>${q.ok?'✓':''}</i><em title="${esc(q.t)}">${esc(q.t)}</em><small>${q.v}/${q.n}</small></li>`).join('')}</ul></a>`;
   const h=m.querySelector('#hint');if(h)h.insertAdjacentHTML('afterend',a);else m.insertAdjacentHTML('beforeend',a)};
  draw();NXON(draw);setInterval(draw,60000)});
-// ===== temporal: Lotería GOTY (hasta el 13 de diciembre de 2026) =====
-if(Date.now()<Date.UTC(2026,11,13,6)){const sb=document.querySelector('#menu .sub');if(sb&&!document.getElementById('nxgoty')){const b=document.createElement('button');b.id='nxgoty';b.innerHTML='🏆 Lotería GOTY';b.style.color='#ffc266';b.onclick=e=>{e.stopPropagation();window.top.location.href='goty.html'};sb.appendChild(b)}}
+// ===== quinielas: acceso en el menú cuando hay alguna activa (y la Lotería GOTY hasta el 13 de dic) =====
+NXD.then(X=>{const sb=document.querySelector('#menu .sub');if(!sb)return;const add=(id,t,u)=>{if(document.getElementById(id))return;const b=document.createElement('button');b.id=id;b.innerHTML=t;b.style.color='#ffc266';b.onclick=e=>{e.stopPropagation();window.top.location.href=u};sb.appendChild(b)};
+ try{const Q=(X&&X.D&&X.D.quin)||{},act=Q.on?(Q.L||[]).filter(q=>q&&q.on&&(q.cats||[]).length):[];if(act.length)add('nxquin','🎲 '+(act.length===1?String(act[0].title||'Quiniela'):'Quinielas'),'quiniela.html'+(act.length===1?'?q='+encodeURIComponent(act[0].id):''))}catch(e){}
+ if(Date.now()<Date.UTC(2026,11,13,6))add('nxgoty','🏆 Lotería GOTY','goty.html')});

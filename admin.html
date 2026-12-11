@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1796923037"><script src="nx/perf.js?v=1796923037"></script><script src="nx/bossbar.js?v=1796923037"></script><script src="nx/datos.js?v=1796923037"></script><script src="nx/logros.js?v=1796923037"></script><script src="nx/tema.js?v=1796923037"></script><script src="nx/cosr.js?v=1796923037"></script><script src="nx/trn.js?v=1796923037"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1796971012"><script src="nx/perf.js?v=1796971012"></script><script src="nx/bossbar.js?v=1796971012"></script><script src="nx/datos.js?v=1796971012"></script><script src="nx/logros.js?v=1796971012"></script><script src="nx/tema.js?v=1796971012"></script><script src="nx/cosr.js?v=1796971012"></script><script src="nx/trn.js?v=1796971012"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Panel de admin</title>
@@ -566,6 +566,7 @@ const IT=[
  ['nuevoe','eventos','➕','Nuevo evento de temporada','Desafíos, logros y recompensas del evento (ej. WinterFest).','evento winterfest','form',''],
  ['nucleo','eventos','🎁','Recompensas del Núcleo','Qué puede salir al abrir un núcleo.','nucleo recompensas loot','list','14 premios'],
  ['adviento','eventos','📅','Calendario de adviento','Las 31 recompensas diarias de diciembre.','adviento calendario diciembre','list','31 días'],
+ ['quinielas','eventos','🎲','Quinielas','Quinielas tipo lotería sin cuenta: crea, edita y actívalas cuando se necesiten.','quiniela loteria apuestas goty premios','list','',1],
  ['misiones','eventos','🎯','Misiones diarias','3 misiones al día con RetroAchievements y Steam.','misiones diarias racha dia perfecto','form','',1],
  ['misprog','eventos','🗓️','Programar misiones','Arma las misiones de cada día de la semana.','programar misiones semana','list','',1],
  // comunicación
@@ -783,7 +784,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/admin.js?v=1796923037"></script>
+<script src="nx/real/admin.js?v=1796971012"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
