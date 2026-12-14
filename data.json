@@ -668,14 +668,15 @@
    "status": "Disponible",
    "round": "",
    "link": "",
-   "desc": "<p>Las Tierras Intermedias aguardan a un nuevo Sinluz. En un mundo devastado por la guerra, donde semidioses y criaturas ancestrales luchan por el poder, comienza tu travesía con prácticamente nada más que un garrote.</p><p>Explora, combate y desafía a los seres más poderosos de este mundo. No necesitas un arma legendaria para convertirte en el Señor del Círculo... solamente la determinación para demostrarlo.</p>",
-   "rules": "Completa la historia principal de Elden Ring utilizando exclusivamente el Garrote (Club) como arma durante toda la partida.<br><br><p>Para evitar interpretaciones o controversias entre jugadores, establecería estas condiciones:</p><ul><li><p>Puedes mejorar el Garrote todo lo que quieras.</p></li><li><p>Puedes subir cualquier atributo y utilizar cualquier armadura, escudo o talismán.</p></li><li><p>Puedes desarrollar una configuración de tanque, fuerza o resistencia.</p></li><li><p>No puedes equipar ni utilizar otras armas para causar daño.</p></li><li><p>Puedes utilizar objetos consumibles y herramientas defensivas.</p></li></ul><p><strong><font color=\"#fbbf65\">Importante:</font></strong> No prohibiría las invocaciones ni las cenizas de espíritu, salvo que quieras convertirlo en un reto todavía más extremo. Lo importante es que el daño ofensivo del jugador provenga exclusivamente del Garrote.</p>",
+   "desc": "<p><span>Completa la historia principal de Elden Ring utilizando exclusivamente el Garrote (Club) como arma durante toda la partida.</span></p>",
+   "rules": "<p>Para evitar interpretaciones o controversias entre jugadores, establecería estas condiciones:</p><ul><li><p>Puedes mejorar el Garrote todo lo que quieras.</p></li><li><p>Puedes subir cualquier atributo y utilizar cualquier armadura, escudo o talismán.</p></li><li><p>Puedes desarrollar una configuración de tanque, fuerza o resistencia.</p></li><li><p>No puedes equipar ni utilizar otras armas para causar daño.</p></li><li><p>Puedes utilizar objetos consumibles y herramientas defensivas.</p></li></ul><p><strong><font color=\"#fbbf65\">Importante:</font></strong> No prohibiría las invocaciones ni las cenizas de espíritu, salvo que quieras convertirlo en un reto todavía más extremo. Lo importante es que el daño ofensivo del jugador provenga exclusivamente del Garrote.</p>",
    "end": 0,
    "ob_bronce": "",
    "ob_plata": "",
    "ob_oro": "",
-   "ob_platino": "",
-   "rq": 100
+   "ob_platino": "COMPLETA EL JUEGO",
+   "rq": 100,
+   "syncrq": 0
   },
   {
    "id": "mwx97wqloy7",
@@ -2047,14 +2048,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795540846703,
-   "t": "Editó «Emblema Invasor» en la tienda"
-  },
-  {
-   "at": 1795540871706,
-   "t": "Editó «Emblema Corona» en la tienda"
-  },
   {
    "at": 1795540920226,
    "t": "Editó «Fondo papel de regalo» en la tienda"
@@ -3645,6 +3638,14 @@
   },
   {
    "at": 1797261712004,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1797262897624,
+   "t": "Editó el desafío «EL PODER DEL GARROTE»"
+  },
+  {
+   "at": 1797262914298,
    "t": "Publicó cambios"
   }
  ],
