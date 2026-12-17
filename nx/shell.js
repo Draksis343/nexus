@@ -5,8 +5,10 @@
  // ---- enlaces viejos ----
  const q=location.search,h0=decodeURIComponent((location.hash||'').replace(/^#\/?/,''));
  if(/[?&]obs=/.test(q)){const p=new URLSearchParams(q);location.replace('obs.html?t='+encodeURIComponent(p.get('obs'))+'&v='+encodeURIComponent(p.get('v')||'llave'));return}
- const LEG={desafios:'desafios.html',retos:'retos.html',rankings:'rankings.html',cuenta:'players.html?p=me',pase:'pase.html',tienda:'tienda.html',torneos:'torneos.html',videos:'videos.html',evento:'eventos.html',tiempo:'linea-tiempo.html',guia:'guia.html',recomendaciones:'recomendaciones.html',logros:'desafios.html',panel:'admin.html',registro:'admin.html',accs:'admin.html',historial:'admin.html'};
- const route=()=>{const h=decodeURIComponent((location.hash||'').replace(/^#\/?/,''));if(!h)return'inicio.html';if(/^[a-z0-9-]+\.html/i.test(h))return h;const[k,id]=h.split('/');if(k==='jugadores')return'players.html'+(id?'?p='+encodeURIComponent(id):'');return LEG[k]||'inicio.html'};
+ const LEG={desafios:'desafios.html',retos:'retos.html',rankings:'rankings.html',cuenta:'players.html?p=me',pase:'pase.html',tienda:'tienda.html',torneos:'torneos.html',videos:'videos.html',evento:'eventos.html',tiempo:'linea-tiempo.html',guia:'guia.html',recomendaciones:'recomendaciones.html',muro:'muro.html',logros:'desafios.html',panel:'admin.html',registro:'admin.html',accs:'admin.html',historial:'admin.html'};
+ // celular: versión tipo red social (muro, videos, ranking y perfil); lo pesado queda para PC
+ const MOB=matchMedia('(max-width:900px)').matches,MOK=['muro.html','videos.html','rankings.html','players.html','login.html','retos.html','goty.html','quiniela.html','obs.html'];
+ const route=()=>{const h=decodeURIComponent((location.hash||'').replace(/^#\/?/,''));if(!h)return MOB?'muro.html':'inicio.html';if(/^[a-z0-9-]+\.html/i.test(h))return h;const[k,id]=h.split('/');if(k==='jugadores')return'players.html'+(id?'?p='+encodeURIComponent(id):'');return LEG[k]||'inicio.html'};
  const pg=document.getElementById('pg');
  // ---- motor (un solo motor para todo el sitio) ----
  const eng=document.createElement('iframe');eng.id='eng';eng.title='NEXUS';eng.setAttribute('aria-hidden','true');eng.tabIndex=-1;eng.src='nx/motor.html?v='+V;
@@ -43,8 +45,24 @@
  pg.addEventListener('load',()=>{let w=null,path='';try{w=pg.contentWindow;path=w.location.pathname.split('/').pop()+w.location.search}catch(e){}
   if(path){history.replaceState(null,'','#/'+path);try{document.title=w.document.title||'NEXUS ARENA'}catch(e){}}
   const pgn=path.split('?')[0];M.page=pgn;document.body.dataset.pg=pgn.replace('.html','');
+  if(MOB&&pgn&&!MOK.includes(pgn)){try{pg.contentWindow.location.replace(pgn==='inicio.html'?'muro.html':'muro.html?pc='+encodeURIComponent(pgn))}catch(e){}return}
+  if(MOB)mobPage(pgn,path);
   if(!['login.html','admin.html','forja.html','fondos.html','articulos.html'].includes(pgn))ready.then(()=>play(pick(pgn)));else if(pgn==='login.html')play(null);
   tl.hidden=pgn!=='inicio.html'});
+ // ---- barra inferior del celular (red social) ----
+ let mnav=null;
+ function mobPage(pgn,path){
+  try{const d=pg.contentDocument;if(d&&!d.getElementById('nxmobcss')){const st=d.createElement('style');st.id='nxmobcss';st.textContent='nav.dock,.dock,#nxmore,.more{display:none!important}body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}';(d.head||d.documentElement).appendChild(st)}}catch(e){}
+  if(!mnav){const st=document.createElement('style');st.textContent=`#nxmnav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#0b0d10f2;border-top:1px solid #ffffff14;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#nxmnav[hidden]{display:none}#nxmnav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#9aa5ad;font:700 10px 'Fira Sans',sans-serif;letter-spacing:.04em;cursor:pointer;padding:2px 0}
+#nxmnav button i{font-style:normal;font-size:21px;line-height:1;filter:grayscale(1) brightness(1.4);opacity:.75}#nxmnav button.on{color:#eef0ec}#nxmnav button.on i{filter:none;opacity:1}
+#nxmnav .pl i{width:48px;height:48px;margin-top:-24px;border-radius:15px;display:grid;place-items:center;background:#ffc266;color:#0b0d10;font:800 26px 'Fira Sans',sans-serif;filter:none;opacity:1;box-shadow:0 8px 20px #ffc26655,0 0 0 4px #0b0d10;transform:rotate(45deg)}#nxmnav .pl i b{transform:rotate(-45deg)}`;document.head.appendChild(st);
+   mnav=document.createElement('nav');mnav.id='nxmnav';mnav.innerHTML='<button data-u="muro.html"><i>🏠</i>Muro</button><button data-u="videos.html"><i>🎬</i>Videos</button><button class="pl" data-u="+" aria-label="Publicar"><i><b>+</b></i></button><button data-u="rankings.html"><i>🏆</i>Ranking</button><button data-u="players.html?p=me"><i>👤</i>Perfil</button>';document.body.appendChild(mnav);
+   mnav.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;const u=b.dataset.u;SFX('open');let cur='';try{cur=pg.contentWindow.location.pathname.split('/').pop()}catch(x){}
+    if(u==='+'){if(cur==='muro.html'){try{pg.contentWindow.NXNEW()}catch(x){}}else pg.contentWindow.location.href='muro.html?new=1';return}
+    pg.contentWindow.location.href=u})}
+  mnav.hidden=pgn==='login.html'||pgn==='obs.html';
+  const meP=pgn==='players.html'&&/p=me/.test(path);mnav.querySelectorAll('[data-u]').forEach(b=>{const u=b.dataset.u;b.classList.toggle('on',u===pgn||(u==='players.html?p=me'&&meP))})}
  // ---- API para las secciones ----
  window.NXSHELL={ready,V,
   async resess(){const g=await ready;if(!g)return;try{await g.sessLoad();await g.syncAll();g.ovlApply()}catch(e){}},
