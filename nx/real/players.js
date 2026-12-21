@@ -155,11 +155,12 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
 // ===== Fase 2: perfil limpio (avatar pixel provisional, racha junto a contadores, boosters en un botón, logros recientes, mascota) =====
 NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d:v}catch(e){return d}};
  PL.forEach(p=>{const raw=X.byId[p.id]&&X.byId[p.id].raw;if(!raw)return;p.raw=raw;const R=T(()=>W.dStreak(raw),null);p.racha=R?R.cur:0;
+  p.pets=T(()=>W.petOwned(raw),[]);p.pet=T(()=>W.petEq(raw),null);p.petImg=x=>T(()=>NXPX.png('pet',x.v||x.id),'');
   const now=Date.now();p.bstN=T(()=>W.bstList(raw).filter(b=>b.k!=='congelar'&&(!b.act||now<b.end)).length,0);
   const seen=new Set();p.achR=(p.posts||[]).filter(x=>x.k==='logro').map(x=>p.achs.find(a=>a.n===x.t)).filter(a=>a&&!seen.has(a.n)&&seen.add(a.n));p.achs.slice().reverse().forEach(a=>{if(!seen.has(a.n)){seen.add(a.n);p.achR.push(a)}})});
  const px=seed=>T(()=>NXPX.png('avatar',seed),'');
  const deco=()=>{document.querySelectorAll('.mrm').forEach(m=>{if(m.dataset.px)return;const p=P();if(!p)return;m.dataset.px=1;m.innerHTML=`<span><img src="${px(p.id)}" alt="" style="width:100%;height:100%;image-rendering:pixelated"></span>`});
-  document.querySelectorAll('.nxpxp').forEach(e=>{if(e.dataset.on)return;e.dataset.on=1;T(()=>NXPX.pet(e,{seed:e.dataset.seed,size:72}))});
+  document.querySelectorAll('.nxpxp').forEach(e=>{if(e.dataset.on)return;e.dataset.on=1;T(()=>NXPX.pet(e,{seed:e.dataset.seed,size:e.clientWidth||72}))});const gp=document.getElementById('gpet');if(gp&&!gp.dataset.on){gp.dataset.on=1;gp.onclick=()=>{try{sessionStorage.setItem('nx_arc','m')}catch(e){}location.href='pase.html'}}
   const bb=document.getElementById('bbst');if(bb&&!bb.dataset.on){bb.dataset.on=1;bb.onclick=()=>{const p=P(),h=T(()=>NXBBOX(p),'');drw('⚡ Boosters',h.replace(/^<div class="wbox"><h4>[^<]*<\/h4>/,'').replace(/<\/div>$/,'')||'<p class="empty">Aún no tienes boosters.</p>')}}};
  const ov=window.view;window.view=function(){ov.apply(this,arguments);deco()};
  const oh=window.hero;window.hero=function(){oh.apply(this,arguments);deco()};

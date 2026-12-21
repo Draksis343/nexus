@@ -19,7 +19,7 @@ function misCount(m,p){const inR=at=>(!m.from||(at||0)>=m.from)&&(!m.to||(at||0)
 const misAuto=m=>m.kind&&m.kind!=='manual',misDone=(m,p)=>(((PS().done||{})[m.id]||[]).includes(p.id))||(misAuto(m)&&misCount(m,p)>=Math.max(1,+m.n||1));
 const rlv=r=>Math.min(Math.max(1,+(PS().levels)||30),Math.max(1,+r.lv||1));
 const PS=()=>D.pass||passDemo(),pm=()=>{if(!D.pass)D.pass=JSON.parse(JSON.stringify(passDemo()));['done','used','adj'].forEach(k=>D.pass[k]=D.pass[k]||{});D.pass.rewards=D.pass.rewards||[];D.pass.missions=D.pass.missions||[];return D.pass};
-const passAll=()=>[...(PS().rewards||[]),...(D.passArc||[])],passRw=id=>passAll().find(r=>r.id===id);
+const passAll=()=>[...(PS().rewards||[]),...(D.passArc||[]),...(typeof petCfg==='function'?petCfg().rewards:[])],passRw=id=>passAll().find(r=>r.id===id);
 const passMine=pid=>PASSC.filter(c=>c.p===pid).map(c=>({...passRw(c.r),at:c.at})).filter(r=>r.id);
 const passHas=(pid,rid)=>PASSC.some(c=>c.p===pid&&c.r===rid);
 const RWT=['marco','borde','color','emblema','fondo','efecto','avatar','objeto','descarga','tarjeta'];
