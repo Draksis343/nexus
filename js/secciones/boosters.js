@@ -4,8 +4,8 @@
 // El Protector de racha no se activa: se gasta solo el día que fallas la racha diaria.
 // Racha diaria: días (hora de Ciudad de México) con al menos un logro (Biblioteca de RetroAchievements o logros del sitio).
 // Se carga en orden desde index.html; comparte variables globales con los demás archivos.
-const BKT={pl:['Multiplicador de PL','⚡','Durante el tiempo activo, todo el PL que ganes se multiplica.'],escudo:['Escudo anti-penalización','🛡️','Mientras está activo, no te pueden quitar PL por penalizaciones.'],congelar:['Protector de racha','🧊','Si un día no consigues ningún logro, salva tu racha diaria. Se usa solo.'],tope:['Biblioteca sin tope','📚','Mientras está activo, tus logros de la Biblioteca no cuentan para el tope semanal de PL.']};
-const BKD={pl:24,escudo:72,congelar:0,tope:48};
+const BKT={pl:['Multiplicador de PL','⚡','Durante el tiempo activo, todo el PL que ganes se multiplica.'],escudo:['Escudo anti-penalización','🛡️','Mientras está activo, no te pueden quitar PL por penalizaciones.'],congelar:['Protector de racha','🧊','Si un día no consigues ningún logro, salva tu racha diaria. Se usa solo.']};
+const BKD={pl:24,escudo:72,congelar:0};
 PT.booster=['Booster','⚡','#ffc266','Ventaja que el jugador activa desde su perfil (multiplicador de PL, escudo, protector de racha…)'];
 if(!RWT.includes('booster'))RWT.push('booster');
 // ---- formularios de recompensas ----

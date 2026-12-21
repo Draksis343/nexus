@@ -1,12 +1,12 @@
 // NEXUS ARENA · Sección: biblioteca
 // Biblioteca de RetroAchievements abierta: cualquier juego que jueguen cuenta (desde D.lib.start). El servidor guarda cada logro con su rareza.
 // Cada logro que consigas en Hardcore suma PL según su rareza (común 1, rara 2, épica 4, legendaria 8).
-// Los juegos destacados valen el doble, no cuentan para el tope semanal y dan medallas por % del juego.
+// Los juegos destacados valen el doble y dan medallas por % del juego. (Desde v31 no hay tope semanal.)
 // Se carga en orden desde index.html; comparte variables globales con los demás archivos.
 let RATES=[];
 const LIBT=[['Común','#a3adb5',1,'Lo desbloquea mucha gente'],['Rara','#5aa9ff',2,'Requiere habilidad'],['Épica','#b57bff',4,'Muy pocos lo tienen'],['Legendaria','#ffc266',8,'Casi imposible']];
 const LIBM=[['bronce','Bronce','Pasarte el juego',10],['plata','Plata','40% de los puntos del juego',20],['oro','Oro','75% de los puntos del juego',35],['platino','Platino','Maestría: el 100%',50]];
-// Reliquias por logro de la Biblioteca (se pueden cambiar en D.lib.rq / D.lib.rqm). Un Destacado da ×2; lo que pasa del tope semanal no da PL ni Reliquias.
+// Reliquias por logro de la Biblioteca (se pueden cambiar en D.lib.rq / D.lib.rqm). Un Destacado da ×2.
 const LIBRQ0=[5,10,20,40],LIBRQM0={bronce:25,plata:50,oro:80,platino:120};
 const libRqT=()=>{const r=(D.lib||{}).rq;return Array.isArray(r)&&r.length===4?r.map(Number):LIBRQ0},libRqM=()=>Object.assign({},LIBRQM0,(D.lib||{}).rqm||{});
 function libRq(x){if(!x||!(+x.pl>0))return 0;if(x.med)return Math.max(0,+libRqM()[x.med]||0);return Math.max(0,+libRqT()[+x.tr||0]||0)*(x.f?2:1)}
@@ -15,7 +15,8 @@ let LIBR=[],LIBGM=[],RAP=[];
 function raProg(pid){return RAP.find(x=>x.p===pid)||{p:pid,n:null,h:[]}}
 const libCfg=()=>D.lib||{};
 const libStart=()=>libCfg().all===false?0:+libCfg().start||0;
-const libCap=()=>{const c=libCfg().cap;return c!=null&&c!==''&&isFinite(+c)&&+c>=0?+c:100};
+// v31: ya no hay tope semanal de PL en la Biblioteca
+const libCap=()=>Infinity;
 // destacados que elige el admin (valen ×2, sin tope y con medallas)
 const libFeat=()=>(libCfg().games||[]).filter(g=>g&&g.ft&&!g.off);
 // semana que empieza el lunes 00:00 (hora local)
