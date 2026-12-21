@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1797960000"><script src="nx/perf.js?v=1797960000"></script><script src="nx/bossbar.js?v=1797960000"></script><script src="nx/datos.js?v=1797960000"></script><script src="nx/logros.js?v=1797960000"></script><script src="nx/tema.js?v=1797960000"></script><script src="nx/cosr.js?v=1797960000"></script><script src="nx/trn.js?v=1797960000"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1797970000"><script src="nx/perf.js?v=1797970000"></script><script src="nx/bossbar.js?v=1797970000"></script><script src="nx/nx-pixel.js?v=1797970000"></script><script src="nx/datos.js?v=1797970000"></script><script src="nx/logros.js?v=1797970000"></script><script src="nx/tema.js?v=1797970000"></script><script src="nx/cosr.js?v=1797970000"></script><script src="nx/trn.js?v=1797970000"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Archivos</title>
@@ -584,13 +584,13 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/nx-pixel.js?v=1797960000"></script>
-<script src="nx/real/archivos.js?v=1797960000"></script>
+<script src="nx/nx-pixel.js?v=1797970000"></script>
+<script src="nx/real/archivos.js?v=1797970000"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
  const N=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
- const MAP=[['pase de temporada','pase.html'],['archivos','pase.html'],['desafios','desafios.html'],['retos','retos.html'],['torneos','torneos.html'],['rankings','rankings.html'],['videos','videos.html'],['jugadores','players.html'],['players','players.html'],['triunfos','triunfos.html'],['recomendaciones','recomendaciones.html'],['eventos','eventos.html'],['ver evento','eventos.html'],['guia','guia.html'],['tienda','tienda.html'],['pase','pase.html'],['holocartas','holocartas.html'],['linea de tiempo','linea-tiempo.html'],['inicio','inicio.html'],['sitio','inicio.html'],['panel','admin.html'],['ajustes','#ajustes']];
+ const MAP=[['pase de temporada','pase.html'],['archivos','pase.html'],['desafios','desafios.html'],['retos','retos.html'],['torneos','torneos.html'],['rankings','rankings.html'],['videos','videos.html'],['jugadores','players.html'],['players','players.html'],['triunfos','triunfos.html'],['recomendaciones','recomendaciones.html'],['feedback','recomendaciones.html'],['eventos','eventos.html'],['ver evento','eventos.html'],['guia','guia.html'],['tienda','tienda.html'],['pase','pase.html'],['holocartas','holocartas.html'],['linea de tiempo','linea-tiempo.html'],['inicio','inicio.html'],['sitio','inicio.html'],['panel','admin.html'],['ajustes','#ajustes']];
  const dest=t=>{t=N(t);for(const[k,u]of MAP)if(t===k||t.endsWith(' '+k)||t.startsWith(k+' '))return u;return null};
  const go=u=>{if(!u||u===here)return false;if(u==='#ajustes'){try{NXACT('accedit')}catch(_){}return true}try{SND.open()}catch(_){}setTimeout(()=>location.href=u,140);return true};
  document.addEventListener('click',e=>{let el,u=null;
@@ -599,7 +599,7 @@ addEventListener('pointerdown',()=>SND.unlock(),{once:true});
   else if(el=e.target.closest('[data-rn]')){u=el.dataset.rn==='Panel'?'admin.html':null}
   if(u&&go(u)){e.preventDefault();e.stopPropagation()}},true);
  // ---- barra inferior del celular: igual en todas las pantallas y con destinos fijos ----
- const SEC=[['inicio.html','⌂','Inicio'],['retos.html','📜','Contratos'],['torneos.html','🏟️','Torneos'],['eventos.html','🎉','Eventos'],['players.html?p=me','🪪','Mi perfil'],['players.html','👥','Players'],['tienda.html','🛒','Tienda'],['holocartas.html','🎴','Holocartas'],['videos.html','🎬','Videos'],['triunfos.html','🛡️','Triunfos'],['linea-tiempo.html','🕒','Línea de tiempo'],['guia.html','📖','Guía'],['recomendaciones.html','⭐','Recomendaciones'],['#ajustes','⚙','Ajustes de cuenta']];
+ const SEC=[['inicio.html','⌂','Inicio'],['retos.html','📜','Contratos'],['torneos.html','🏟️','Torneos'],['eventos.html','🎉','Eventos'],['players.html?p=me','🪪','Mi perfil'],['players.html','👥','Players'],['tienda.html','🛒','Tienda'],['holocartas.html','🎴','Holocartas'],['videos.html','🎬','Videos'],['triunfos.html','🛡️','Triunfos'],['linea-tiempo.html','🕒','Línea de tiempo'],['guia.html','📖','Guía'],['recomendaciones.html','💬','Feedback'],['#ajustes','⚙','Ajustes de cuenta']];
  const MAIN=['inicio.html','rankings.html','desafios.html','pase.html'];
  const dockFix=()=>{const d=document.querySelector('nav.dock');if(!d||d.dataset.nx)return;d.dataset.nx=1;const cur=here,isMain=MAIN.includes(cur);
   d.innerHTML=`<button class="db${cur==='inicio.html'?' on':''}" data-u="inicio.html"><i>⌂</i>Inicio</button><button class="db${cur==='rankings.html'?' on':''}" data-u="rankings.html"><i>🏆</i>Rankings</button><button class="db main${cur==='desafios.html'?' on':''}" data-u="desafios.html"><div class="gemb"></div><span>Desafíos</span></button><button class="db${cur==='pase.html'?' on':''}" data-u="pase.html"><i>🗂️</i>Archivos</button><button class="db${isMain?'':' on'}" data-u="#mas"><i>☰</i>Más</button>`;

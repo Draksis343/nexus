@@ -27,7 +27,7 @@
  function build(W){const D=W.D,now=Date.now();
   const R=(()=>{try{return W.ranking()}catch(e){return D.players.map(p=>({p,s:W.stats(p),g:0}))}})();
   const players=R.map((x,i)=>{const p=x.p,s=x.s;let svg='',col=PALS[i%PALS.length];
-   try{svg=W.RB.svg(W.avSt(p),{thumb:true});const m=svg.match(/data-c="(#[0-9a-fA-F]{3,8})"/);if(m)col=m[1]}catch(e){}
+   try{svg=W.RB.svg(W.avSt(p),{thumb:true});const m=svg.match(/data-c="(#[0-9a-fA-F]{3,8})"/);if(m)col=m[1]}catch(e){}if(window.NXPX){try{svg=NXPX.html('avatar',p.id)}catch(e){}}
    const photo=p.img&&/^data:image\//.test(p.img)?p.img:'';
    let bal=0;try{bal=W.rqBal(p)}catch(e){bal=+s.rp||0}
    return{id:p.id,name:p.name,bal,pos:i+1,title:p.title&&p.title.name||'',titleRar:p.title&&p.title.rar||'',titleCol:RARC[p.title&&p.title.rar]||'#a3adb5',
@@ -80,7 +80,7 @@
   if(r.type==='reliquias')return'<div class="nxrq" style="font-size:54px;display:grid;place-items:center">💎</div>';
   if(r.type==='titulo')return`<div class="nxcos"><span style="font:800 12px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border:1px solid #ffc266;color:#ffc266;text-align:center">${E(r.name||'Título')}</span></div>`;
   if(r.type==='avatar'){const[k,i]=String(r.v||'').split(':');if(k&&X&&X.me){const a={...W.avSt(X.me.raw),[k]:+i};return`<div style="width:78%;aspect-ratio:1;margin:auto;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#0b0d10;overflow:hidden">${W.RB.svg(a,{thumb:true})}</div>`}return''}
-  if(['marco','borde','color','fondo','emblema','efecto'].includes(r.type)&&window.NXCOS){let svg='';try{svg=W.RB.svg(W.avSt(X.me.raw),{thumb:true})}catch(e){}return`<div style="display:grid;place-items:center;width:100%;height:100%">${NXCOS.thumb(r,svg,{size:90,name:X.me?X.me.name:'Aa'})}</div>`}
+  if(['marco','borde','color','fondo','emblema','efecto'].includes(r.type)&&window.NXCOS){let svg='';try{svg=window.NXPX?NXPX.html('avatar',X.me.id):W.RB.svg(W.avSt(X.me.raw),{thumb:true})}catch(e){}return`<div style="display:grid;place-items:center;width:100%;height:100%">${NXCOS.thumb(r,svg,{size:90,name:X.me?X.me.name:'Aa'})}</div>`}
   return''}catch(e){return''}};
  // ---- acceso rápido a tus Holocartas por descifrar ----
  function holoBadge(){if(!X||!X.me||here==='holocartas.html')return;let n=0;try{n=W.sealedOf(X.me.raw).length}catch(e){}const old=document.getElementById('nxholo');if(old)old.remove();

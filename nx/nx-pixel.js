@@ -114,6 +114,7 @@
       const seq = t => { const k = t % 2400; return k < 120 ? 1 : k < 360 ? 2 : k < 480 ? 1 : (t % 3700 < 130 ? 3 : 0); };
       paint(cv, frames[0]); el && el.appendChild(cv); if (o.anim !== false) animate({ cv, frames, seq, off: off(o.seed), last: 0 }); return cv;
     },
+    html(kind, seed) { return '<img src="' + this.png(kind, seed) + '" alt="" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;display:block">'; },
     png(kind, seed) { const cv = kind === 'pet' ? canvas(24, 24, 24) : canvas(32, 32, 32); paint(cv, kind === 'pet' ? petFrame(petSpec(seed), 0) : avatarFrame(avatarSpec(seed), 0)); return cv.toDataURL(); }
   };
   G.NXPX = NXPX;

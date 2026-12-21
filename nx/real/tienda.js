@@ -34,11 +34,11 @@ NXD.then(X=>{if(!X)return;window.NXADMX=()=>{const x=SEL!=null?ITEMS.find(y=>y.i
 // cosméticos en rombo: tarjetas y probador con el dibujo nuevo
 NXD.then(X=>{if(!X||!window.NXCOS)return;
  const rw=x=>x?{type:x.t,v:x.v,name:x.n,rar:x.r}:null;
- const o1=window.render1;window.render1=function(x,av){if(['marco','borde','efecto','fondo','color','emblema'].includes(x.t))return`<div style="width:100%;height:100%;display:grid;place-items:center">${NXCOS.thumb(rw(x),RB.svg(av||ME.av,{thumb:1}),{size:140,name:ME.name})}</div>`;return o1.apply(this,arguments)};
+ const o1=window.render1;window.render1=function(x,av){if(['marco','borde','efecto','fondo','color','emblema'].includes(x.t))return`<div style="width:100%;height:100%;display:grid;place-items:center">${NXCOS.thumb(rw(x),(window.NXPX&&X.me?NXPX.html('avatar',X.me.id):RB.svg(av||ME.av,{thumb:1})),{size:140,name:ME.name})}</div>`;return o1.apply(this,arguments)};
  const ot=window.tryv;window.tryv=function(){ot.apply(this,arguments);const g=k=>{const v=k in TRY?TRY[k]:EQ[k];return v==null?null:ITEMS.find(x=>x.id===v)},tav=document.querySelector('#tryc .tav');if(!tav)return;
   const av=(()=>{const a=g('avatar');if(!a)return ME.av;const[k,i]=String(a.v).split(':');return{...ME.av,[k]:+i}})();
   const mk=g('marco'),bk=g('borde'),fx=g('efecto'),bg=g('fondo'),cl=g('color'),em=g('emblema');
-  tav.innerHTML=NXCOS.avatar({svg:RB.svg(av,{thumb:1}),marco:rw(mk),efecto:rw(fx),size:Math.round(tav.offsetWidth||180)});
+  tav.innerHTML=NXCOS.avatar({svg:(window.NXPX&&X.me?NXPX.html('avatar',X.me.id):RB.svg(av,{thumb:1})),marco:rw(mk),efecto:rw(fx),size:Math.round(tav.offsetWidth||180)});
   const bgv=document.querySelector('#tryc .bgv');if(bgv){bgv.remove()}const stg=document.querySelector('#tryc .tstage');if(stg&&bg){stg.style.position='relative';stg.insertAdjacentHTML('afterbegin',NXCOS.bgEl(rw(bg)));const tv=stg.querySelector('.tav');if(tv){tv.style.position='relative';tv.style.zIndex=1}}
   const nm=document.querySelector('#tryc .tname b');if(nm){nm.removeAttribute('style');nm.innerHTML=NXCOS.name(ME.name,rw(cl))+NXCOS.emblem(rw(em))}const e2=document.querySelector('#tryc .tname em');if(e2)e2.remove()};
  if(typeof boot==='function')boot();
