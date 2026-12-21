@@ -16,11 +16,10 @@ NXD.then(X=>{if(!X)return;const D=X.D;
  const hc=document.querySelectorAll('.hc');
  if(hc[0])hc[0].innerHTML=`<div class="cup">🏆</div><div><small>${esc(X.season.name)} · en curso</small><b>${esc(cur[0]?cur[0][0]+' va primero':'¿Quién será?')}</b><p>${X.season.left!=null?'Quedan '+X.season.left+' días':''}</p></div>`;
  const last=hist[hist.length-1];if(hc[1]&&last&&last.rows[0]){const w=last.rows.slice().sort((a,b)=>b[5]-a[5])[0];hc[1].innerHTML=`<div class="cup">🏆</div><div><small>${esc(last.name)}</small><b>${esc(w[0])}</b><p>${esc(w[4])} · ${w[5]} PL</p></div>`}
- // tu posición y récords
- const L=X.players,me=X.me,i=L.indexOf(me),top=L[0];const mp=document.querySelector('.me2');
- if(mp&&me){mp.querySelector('.big').innerHTML=`<b>#${i+1}</b><span>${esc(me.name)}</span>`;mp.querySelector('.up').textContent=me.rank+' · Nv '+me.lvl;mp.querySelector('p').innerHTML=i===0?'¡Vas en primer lugar! Defiende tu puesto.':`Te faltan <b>${Math.max(1,top.pl-me.pl+1)} PL</b> para alcanzar a <b>${esc(top.name)}</b> (#1).`}
+ // récords (ya no hay tarjeta «Tu posición»)
+ const L=X.players;
  const best=(k)=>L.slice().sort((a,b)=>b[k]-a[k])[0];const rec=document.querySelector('.recs');
- if(rec){const R=[['Más medallas','medals',v=>v+' medallas'],['Más logros','ach',v=>v+' logros'],['Racha diaria','dstreak',v=>'🔥 '+v+(v===1?' día':' días')],['Más XP','xp',v=>v+' XP']];
+ if(rec){const R=[['Más medallas','medals',v=>v+' medallas'],['Más logros','ach',v=>v+' logros'],['Racha diaria','dstreak',v=>'🔥 '+v+(v===1?' día':' días')],['Más PL','pl',v=>v+' PL']];
   rec.innerHTML=R.map(([t,k,f])=>{const b=best(k);return`<div class="rec"><span>${t}</span><b>${b&&b[k]?esc(b.name):'—'}<small>${b&&b[k]?f(b[k]):'Aún nadie'}</small></b></div>`}).join('')}
  draw()});
 // 🏆 Trofeos: ventana con los trofeos de la temporada actual y los ya entregados
@@ -43,3 +42,31 @@ NXD.then(X=>{if(!X)return;const D=X.D,b=[...document.querySelectorAll('.tb.alt')
  b.onclick=()=>{try{SND.open()}catch(e){}const rows=sn=>[...(sn.rows||[])].sort((a,b)=>b.pl-a.pl||(b.medals||0)-(a.medals||0));
   const h=sec('En juego · '+(X.season.name||D.season||'Temporada actual'),D.sTr||{},null,X.season.name||D.season||'')+[...(D.seasons||[])].reverse().map(sn=>sec('Entregados · '+sn.name,sn.tr||{},rows(sn),sn.name)).join('');
   ov.innerHTML=`<div class="bx"><div class="hd">🏆 Trofeos de temporada<button data-x>✕</button></div>${h||'<p class="nada">Todavía no hay trofeos configurados.</p>'}</div>`;ov.classList.add('on')}});
+
+// 📤 Compartir ranking: genera una imagen (PNG) con el top de la temporada
+NXD.then(X=>{if(!X)return;const b=document.querySelector('.share');if(!b)return;
+ const ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
+ async function img(){const L=X.players.slice().sort((a,b)=>b.pl-a.pl).slice(0,10),W=1080,H=260+L.length*92+120,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  try{await document.fonts.ready}catch(e){}
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#1a0f14');bg.addColorStop(.5,'#0d1216');bg.addColorStop(1,'#140d0b');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.strokeStyle='#ffc26655';g.lineWidth=3;g.strokeRect(24,24,W-48,H-48);
+  g.fillStyle='#ff7772';g.font="700 26px 'Space Mono',monospace";g.fillText('NEXUS ARENA · RANKING',64,96);
+  g.fillStyle='#eef0ec';g.font="800 58px 'Fira Sans',sans-serif";g.fillText(String(X.season.name||'Temporada').slice(0,30),64,170);
+  g.fillStyle='#a3adb5';g.font="500 24px 'Fira Sans',sans-serif";g.fillText(new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})+(X.season.left!=null?' · quedan '+X.season.left+' días':''),64,212);
+  const med=['#ffc266','#c6d2da','#ca9066'];
+  for(let i=0;i<L.length;i++){const p=L[i],y=260+i*92;g.fillStyle=i%2?'#ffffff06':'#ffffff0c';g.fillRect(48,y,W-96,80);g.fillStyle=p.color||'#a3adb5';g.fillRect(48,y,6,80);
+   g.fillStyle=med[i]||'#8f9aa3';g.font="800 40px 'Space Mono',monospace";g.textAlign='center';g.fillText(String(i+1),112,y+54);g.textAlign='left';
+   let ok=false;if(p.svg){const im=await ld('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(p.svg));if(im){try{g.drawImage(im,160,y+8,64,64);ok=true}catch(e){}}}
+   if(!ok){g.fillStyle=p.color||'#555';g.fillRect(160,y+8,64,64);g.fillStyle='#0d1216';g.font="800 26px 'Fira Sans',sans-serif";g.textAlign='center';g.fillText(String(p.name).slice(0,2).toUpperCase(),192,y+50);g.textAlign='left'}
+   g.fillStyle='#eef0ec';g.font="700 32px 'Fira Sans',sans-serif";g.fillText(String(p.name).slice(0,20),248,y+44);
+   g.fillStyle='#a3adb5';g.font="500 20px 'Fira Sans',sans-serif";g.fillText(p.rank+' · '+p.medals+(p.medals===1?' medalla':' medallas')+' · '+p.ach+(p.ach===1?' logro':' logros'),248,y+70);
+   g.fillStyle=med[i]||'#ffc266';g.font="800 38px 'Space Mono',monospace";g.textAlign='right';g.fillText(p.pl+' PL',W-80,y+54);g.textAlign='left'}
+  g.fillStyle='#73dbe4';g.font="600 22px 'Space Mono',monospace";g.fillText('draksis343.github.io/nexus',64,H-64);
+  return new Promise(r=>c.toBlob(r,'image/png'))}
+ b.onclick=async()=>{try{SND.open()}catch(e){}b.disabled=true;const t=b.textContent;b.textContent='Generando imagen…';
+  try{const bl=await img(),fn='ranking-nexus-arena.png',fl=new File([bl],fn,{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl],title:'Ranking NEXUS ARENA'})}catch(e){}}
+   else{let copied=false;try{await navigator.clipboard.write([new ClipboardItem({'image/png':bl})]);copied=true}catch(e){}
+    const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    NXTOAST(copied?'Imagen copiada y descargada: pégala donde quieras.':'Imagen descargada.')}}
+  catch(e){NXTOAST('No se pudo generar la imagen.')}b.disabled=false;b.textContent=t}});

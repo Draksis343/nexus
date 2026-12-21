@@ -271,7 +271,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 .pd.p2 .base{height:115px}.pd.p3{--c:var(--g3)}.pd.p3 .base{height:90px}
 /* tabla */
 .tbl{display:grid;gap:6px;padding-bottom:20px}
-.th2,.rw{display:grid;grid-template-columns:56px minmax(180px,1.6fr) 110px repeat(4,minmax(64px,.6fr)) 80px;align-items:center;gap:8px;padding:0 16px}
+.th2,.rw{display:grid;grid-template-columns:56px minmax(180px,1.6fr) 110px repeat(3,minmax(64px,.6fr)) 80px;align-items:center;gap:8px;padding:0 16px}
 .th2{font:800 9px 'Fira Sans',sans-serif;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;padding-bottom:4px}
 .th2 span.on{color:var(--amber)}
 .rw{position:relative;height:58px;border:1px solid var(--line);background:linear-gradient(90deg,#1c2228d9,#11161ad9);cursor:pointer;transition:.2s}
@@ -421,8 +421,6 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
  <nav class="tabs2">
   <button class="tb on" data-k="pl">General · PL</button>
   <button class="tb" data-k="hist">Histórico</button>
-  <button class="tb" data-k="col">Coleccionistas</button>
-  <button class="tb" data-k="xp">Experiencia</button>
   <span class="sp"></span>
   <button class="tb alt">🏆 Trofeos</button>
  </nav>
@@ -431,7 +429,6 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
   <div class="tbl" id="tbl"></div>
  </section>
  <aside class="rcol">
-  <section class="box me2"><div class="r"><span>Tu posición</span><span class="up">▲ 1 esta semana</span></div><div class="big"><b>#2</b><span>Draksis</span></div><p>Te faltan <b>35 PL</b> para alcanzar a <b>DarkPlayer</b> (#1).</p></section>
   <section class="box"><div class="bh"><span>Salón de la fama</span><small>CAMPEONES</small></div><div class="hof">
    <div class="hc empty"><div class="cup">🏆</div><div><small>Temporada 1 · en curso</small><b>¿Quién será?</b><p>Quedan 31 días</p></div></div>
    <div class="hc"><div class="cup">🏆</div><div><small>Temporada 0 · Protocolo Zero</small><b>DarkPlayer</b><p>Rival (Nivel 2) · 210 PL</p></div></div>
@@ -469,9 +466,9 @@ let key='pl';
 function draw(){const k=K[key][0],L=P.slice().sort((a,b)=>b[k]-a[k]),max=L[0][k]||1,ini=n=>esc(n.slice(0,2).toUpperCase());
  const pd=(x,i)=>`<button class="pd p${i+1}" style="--c:${['var(--g1)','var(--g2)','var(--g3)'][i]}">${i===0?'<span class="crown">👑</span>':''}<div class="av"><span>${ini(x[0])}</span></div><b>${esc(x[0])}</b>${x[2]?`<span class="tt">${esc(x[2])}</span>`:''}<div class="base"><div class="n">${i+1}</div><div class="pl">${x[k]} <small>${K[key][1]}</small></div></div></button>`;
  $('pod').innerHTML=[1,0,2].map(i=>L[i]?pd(L[i],i):'').join('');
- $('tbl').innerHTML=`<div class="th2"><span>Pos.</span><span>Jugador</span><span>Rango</span><span class="${key==='pl'||key==='hist'?'on':''}" style="text-align:right">${key==='hist'?'PL tot.':'PL'}</span><span style="text-align:right">Medallas</span><span class="${key==='col'?'on':''}" style="text-align:right">Logros</span><span class="${key==='xp'?'on':''}" style="text-align:right">XP</span><span style="text-align:right">Semana</span></div>`+
+ $('tbl').innerHTML=`<div class="th2"><span>Pos.</span><span>Jugador</span><span>Rango</span><span class="${key==='pl'||key==='hist'?'on':''}" style="text-align:right">${key==='hist'?'PL tot.':'PL'}</span><span style="text-align:right">Medallas</span><span style="text-align:right">Logros</span><span style="text-align:right">Semana</span></div>`+
  L.map((x,i)=>`<div class="rw${x[0]==='Draksis'?' me':''}" style="--c:${x[1]}"><div class="pos"><small>#</small>${i+1}</div><div class="who"><div class="mav"><span>${ini(x[0])}</span></div><b>${esc(x[0])}</b>${x[2]?`<em style="--k:${x[3]}">${esc(x[2])}</em>`:''}</div><div class="rank"><i></i>${x[4]}</div>
-  <div class="v ${key==='pl'||key==='hist'?'main':'x'}">${key==='hist'?x[9]:x[5]}</div><div class="v x">${x[6]}</div><div class="v ${key==='col'?'main':'x'}">${x[7]}</div><div class="v ${key==='xp'?'main':'x'}">${x[8]}</div>
+  <div class="v ${key==='pl'||key==='hist'?'main':'x'}">${key==='hist'?x[9]:x[5]}</div><div class="v x">${x[6]}</div><div class="v x">${x[7]}</div>
   <div class="trend ${x[10]>0?'up':x[10]<0?'dn':'eq'}">${x[10]>0?'▲ '+x[10]:x[10]<0?'▼ '+(-x[10]):'—'}</div><i class="bar" style="width:${100*x[k]/max}%"></i></div>`).join('');
  document.querySelectorAll('.rw,.pd').forEach(b=>{b.onmouseenter=()=>SND.hover();b.onclick=()=>SND.open()})}
 draw();
@@ -527,7 +524,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/rankings.js?v=1797900000"></script>
+<script src="nx/real/rankings.js?v=1797910000"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
