@@ -83,9 +83,9 @@
   if(['marco','borde','color','fondo','emblema','efecto'].includes(r.type)&&window.NXCOS){let svg='';try{svg=W.RB.svg(W.avSt(X.me.raw),{thumb:true})}catch(e){}return`<div style="display:grid;place-items:center;width:100%;height:100%">${NXCOS.thumb(r,svg,{size:90,name:X.me?X.me.name:'Aa'})}</div>`}
   return''}catch(e){return''}};
  // ---- acceso rápido a tus Holocartas por descifrar ----
- function holoBadge(){if(!X||!X.me||here==='holocartas.html')return;let n=0;try{n=W.sealedOf(X.me.raw).length}catch(e){}const old=document.getElementById('nxholo');if(old)old.remove();if(!n)return;
-  const t=document.querySelector('.top');if(!t)return;const b=document.createElement('a');b.id='nxholo';b.href='holocartas.html';b.title='Holocartas por descifrar';b.innerHTML=`🎴<b>${n}</b>`;
-  b.style.cssText="display:inline-flex;align-items:center;gap:6px;margin-right:8px;padding:0 12px;height:44px;border:1px solid #73dbe4;background:#0b0d10cc;color:#73dbe4;font:700 14px 'Space Mono',monospace;text-decoration:none;box-shadow:0 0 16px #73dbe444;animation:nxhb 2s ease-in-out infinite";
+ function holoBadge(){if(!X||!X.me||here==='holocartas.html')return;let n=0;try{n=W.sealedOf(X.me.raw).length}catch(e){}const old=document.getElementById('nxholo');if(old)old.remove();
+  const t=document.querySelector('.top');if(!t)return;const b=document.createElement('a');b.id='nxholo';b.href='holocartas.html';b.title=n?'Holocartas por descifrar':'Holocartas';b.innerHTML=`🎴<b>${n}</b>`;
+  b.style.cssText="display:inline-flex;align-items:center;gap:6px;margin-right:8px;padding:0 12px;height:44px;border:1px solid #73dbe4;background:#0b0d10cc;color:#73dbe4;font:700 14px 'Space Mono',monospace;text-decoration:none;box-shadow:0 0 16px #73dbe444;animation:nxhb 2s ease-in-out infinite";if(!n){b.style.borderColor='#343c43';b.style.color='#8a959c';b.style.boxShadow='none';b.style.animation='none'}
   if(!document.getElementById('nxhbk')){const k=document.createElement('style');k.id='nxhbk';k.textContent='@keyframes nxhb{50%{box-shadow:0 0 4px #73dbe422}}';document.head.appendChild(k)}
   t.insertBefore(b,t.firstChild)}
  NXD.then(()=>holoBadge());
