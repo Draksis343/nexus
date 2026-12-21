@@ -1,0 +1,39 @@
+# NEXUS ARENA · compila la app de escritorio para Windows y la publica en Releases.
+# Para sacar una versión nueva: sube el número en app/src-tauri/tauri.conf.json y crea una etiqueta «app-vX.Y.Z»
+# (o ejecútalo a mano desde la pestaña Actions → «App de escritorio» → Run workflow).
+name: App de escritorio
+on:
+  push:
+    tags: ['app-v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri -> target
+      - run: npm ci || npm install
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+        with:
+          projectPath: app
+          tagName: app-v__VERSION__
+          releaseName: 'NEXUS ARENA __VERSION__'
+          releaseBody: 'Descarga el instalador «NEXUS ARENA_…_x64-setup.exe», ábrelo y listo. Si Windows muestra «Windows protegió su PC», da clic en «Más información» → «Ejecutar de todos modos». Después la app se actualiza sola.'
+          releaseDraft: false
+          prerelease: false
+          includeUpdaterJson: true

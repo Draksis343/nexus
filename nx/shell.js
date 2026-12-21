@@ -1,5 +1,10 @@
 // Prueba del servidor nuevo (Supabase): ?api=supabase lo activa solo en este navegador, ?api=gas regresa al de siempre
 (()=>{try{const q=new URLSearchParams(location.search).get('api');if(q==='supabase'){localStorage.setItem('nx_api','https://gffqkagllqzlzdyiroxa.supabase.co/functions/v1/api');localStorage.removeItem('nx_tok')}else if(q==='gas'){localStorage.removeItem('nx_api');localStorage.removeItem('nx_tok')}}catch(e){}})();
+// App de escritorio (Tauri): los enlaces a otros sitios se abren en el navegador, no dentro de la app
+const NXAPP=!!(window.__TAURI__||/[?&]app=1\b/.test(location.search));window.NXAPP=NXAPP;
+function nxExterno(doc){if(!NXAPP||!doc||doc.__nxext)return;doc.__nxext=1;doc.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,doc.baseURI)}catch(x){return}
+ if(u.origin!==location.origin||a.target==='_blank'){const op=window.__TAURI__&&window.__TAURI__.opener;if(op&&/^https?:/.test(u.protocol)){e.preventDefault();op.openUrl(u.href)}}},true)}
+nxExterno(document);
 // NEXUS ARENA · contenedor del sitio.
 // Mantiene vivos el motor (datos y lógica) y la música mientras navegas: cada sección se abre dentro de #pg.
 (function(){
@@ -44,7 +49,7 @@
  // ---- acceso a la línea de tiempo ----
  const tl=document.getElementById('nxtl');tl.onclick=()=>{pg.contentWindow.location.href='linea-tiempo.html'};
  // ---- cada vez que cambia la sección ----
- pg.addEventListener('load',()=>{let w=null,path='';try{w=pg.contentWindow;path=w.location.pathname.split('/').pop()+w.location.search}catch(e){}
+ pg.addEventListener('load',()=>{let w=null,path='';try{w=pg.contentWindow;path=w.location.pathname.split('/').pop()+w.location.search;nxExterno(w.document)}catch(e){}
   if(path){history.replaceState(null,'','#/'+path);try{document.title=w.document.title||'NEXUS ARENA'}catch(e){}}
   const pgn=path.split('?')[0];M.page=pgn;document.body.dataset.pg=pgn.replace('.html','');
   if(MOB&&pgn&&!MOK.includes(pgn)){try{pg.contentWindow.location.replace(pgn==='inicio.html'?'muro.html':'muro.html?pc='+encodeURIComponent(pgn))}catch(e){}return}
