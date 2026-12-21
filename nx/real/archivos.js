@@ -1,7 +1,7 @@
 // Archivos (antes «Pase de temporada»): Archivo de la temporada, Archivo de mascotas y Archivos anteriores.
 // Diseño en columnas: número grande, nombre, rareza, tipo e imagen del objeto; a la izquierda la información del Archivo.
 NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,T=(f,d)=>{try{const v=f();return v==null?d:v}catch(e){return d}};
- const RCOL={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#ffc266','Mítica':'#ff6b4a','Reliquia':'#c9756a','Anomalía':'#c9756a','Nexus':'#ffc266'};
+ const RCOL={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#ffc266','Mítica':'#ff6b4a','Reliquia':'#ff5c8a','Anomalía':'#ff5c8a','Nexus':'#ffc266'};
  const TYP={mascota:'Mascota',reliquias:'Reliquias',booster:'Booster',titulo:'Título',trofeo:'Trofeo',emblema:'Emblema',marco:'Marco',fondo:'Fondo de perfil',color:'Color de nombre',efecto:'Efecto de perfil',avatar:'Pieza de avatar',borde:'Margen',objeto:'Objeto',descarga:'Descarga',tarjeta:'Tarjeta'};
  const me=X.me,raw=me&&me.raw;if(!raw)return;
  const pad=n=>String(n).padStart(3,'0'),fmt=n=>Number(n||0).toLocaleString('es-MX');

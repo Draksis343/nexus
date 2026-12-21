@@ -8,7 +8,7 @@
 (function(){
  const CS=document.currentScript;
  const PALS=['#73dbe4','#ffc266','#3ddc84','#5aa9ff','#ff7772','#ff8a3d','#ff6bc6','#b57bff','#4fd6b8','#d9b95b'];
- const RARC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#d9b95b','Nexus':'#d9b95b','Reliquia':'#ff5c8a','Anomalía':'#ff5c8a','Atemporal':'#4fd6b8','Mítica':'#ff6b4a','Dorado':'#ffd36b'};
+ const RARC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#ffc266','Nexus':'#ffc266','Reliquia':'#ff5c8a','Anomalía':'#ff5c8a','Atemporal':'#4fd6b8','Mítica':'#ff6b4a','Dorado':'#ffd36b'};
  const strip=h=>{const d=document.createElement('div');d.innerHTML=String(h||'').replace(/<(br|\/p|\/li|\/div|\/h\d)[^>]*>/gi,' $&');return(d.textContent||'').replace(/\s+/g,' ').trim()};
  const url=u=>!u?'':/^(data:|https?:|blob:)/.test(u)?u:String(u).replace(/^\.?\//,'');
  const here=location.pathname.split('/').pop()||'inicio.html',LOGIN=here==='login.html',ADMP=['admin.html','forja.html','fondos.html','articulos.html'].includes(here);
@@ -69,7 +69,7 @@
   NXACT(b.dataset.a,{...b.dataset},h)},true);
  // ---- vista real de una recompensa/cosmético (misma que el sitio original; necesita nx/cos.css) ----
  // recompensas sorpresa: antes de descifrarla solo se ve una holocarta del color de su rareza
- const HRC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#ffc266','Mítica':'#ff6b4a','Reliquia':'#e0675c','Nexus':'#d9b95b','Dorado':'#ffd36b'};
+ const HRC={'Común':'#a3adb5','Rara':'#5aa9ff','Épica':'#b57bff','Legendaria':'#ffc266','Mítica':'#ff6b4a','Reliquia':'#ff5c8a','_':'#e0675c','Nexus':'#ffc266','Dorado':'#ffd36b'};
  // avatares redondos en todo el sitio nuevo (los marcos originales son circulares)
  {const cs=document.createElement('style');cs.textContent=`.psw .nm .mav,.pi .mav,.mrm,.mrm span,.mvpc .mav,.stack span,.stack span i,.pl .m,.pl .m i,.top .chip .av,.top .av{clip-path:circle(50%)!important;border-radius:50%}.nxavc::before,.nxavc::after{transform:none!important;border-radius:50%!important;inset:4%!important}`;document.head.appendChild(cs)}
  window.NXMYST=()=>!!(X&&X.D&&X.D.rwMyst!==false);
@@ -156,3 +156,10 @@
 // sonidos de los botones: todos pasan por el reproductor del contenedor (lista nueva del panel)
 NXD.then(()=>{let S;try{S=SND}catch(e){return}if(!S)return;const P=k=>()=>{try{parent.NXSHELL.sfx(k)}catch(e){}};
  S.hover=P('hover');S.tick=P('tick');S.open=P('open');S.close=P('close');window.NXSFX=k=>{try{parent.NXSHELL.sfx(k)}catch(e){}}});
+// ===== Sistema de diseño v31: Q / E cambian de pestaña en cualquier sección =====
+(()=>{const SEL=['.tabs2 .tb[data-k],.tabs2 .tb[data-v],.tabs2 .tb[data-t]','.ptabs .ptab','#tabs .tb'];
+ const bar=()=>{if(document.querySelector('.ar-tabs'))return null;for(const s of SEL){const L=[...document.querySelectorAll(s)].filter(b=>b.offsetParent);if(L.length>1)return L}return null};
+ const hint=()=>{const L=bar();if(!L)return;const p=L[0].parentElement;if(!p||p.querySelector('.nxqe'))return;const q=document.createElement('span');q.className='nxqe';q.textContent='Q';const e=q.cloneNode();e.textContent='E';p.insertBefore(q,L[0]);L[L.length-1].after(e)};
+ addEventListener('keydown',ev=>{if(ev.ctrlKey||ev.metaKey||ev.altKey)return;const k=(ev.key||'').toLowerCase();if(k!=='q'&&k!=='e')return;const t=ev.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;if(document.querySelector('.modal.on,#modal:not(.hidden),.ar-ov.on'))return;
+  const L=bar();if(!L)return;let i=L.findIndex(b=>b.classList.contains('on'));if(i<0)i=0;const n=L[(i+(k==='e'?1:L.length-1))%L.length];if(n){ev.preventDefault();n.click()}});
+ if(window.NXD)NXD.then(()=>setTimeout(hint,400));else addEventListener('load',()=>setTimeout(hint,400))})();

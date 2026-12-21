@@ -4,7 +4,7 @@
 // solo cuenta lo ganado desde que se integró la mecánica (D.pets.start). La XP vieja no vale.
 // Las recompensas viven junto a las del Archivo (passAll) y se reclaman con la misma acción del servidor
 // (passclaim), así que Reliquias, boosters y cosméticos funcionan solos. La mascota equipada va en EQ[pid].mascota.
-const PETN=[['Chispa','Común'],['Copito','Común'],['Bit','Rara'],['Ember','Rara'],['Nébula','Rara'],['Glitch','Épica'],['Pixel','Épica'],['Cometa','Épica'],['Runa','Legendaria'],['Aurora','Legendaria'],['Nexo','Nexus']];
+const PETN=[['Chispa','Común'],['Copito','Común'],['Bit','Rara'],['Ember','Rara'],['Nébula','Rara'],['Glitch','Épica'],['Pixel','Épica'],['Cometa','Épica'],['Runa','Nexus'],['Aurora','Nexus'],['Nexo','Anomalía']];
 function petDefault(){const L=[];let k=0;
  for(let lv=1;lv<=100;lv++){
   if(lv===1||lv%10===0){const[n,r]=PETN[k++]||['Mascota','Rara'];L.push({id:'pet-'+lv,lv,type:'mascota',name:n,v:'pet-'+n.toLowerCase(),rar:r,desc:'Mascota pixel para tu perfil. Equípala y te acompaña en todo el sitio.',arch:'pets'});continue}

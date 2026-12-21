@@ -4,7 +4,7 @@
 // Los juegos destacados valen el doble y dan medallas por % del juego. (Desde v31 no hay tope semanal.)
 // Se carga en orden desde index.html; comparte variables globales con los demás archivos.
 let RATES=[];
-const LIBT=[['Común','#a3adb5',1,'Lo desbloquea mucha gente'],['Rara','#5aa9ff',2,'Requiere habilidad'],['Épica','#b57bff',4,'Muy pocos lo tienen'],['Legendaria','#ffc266',8,'Casi imposible']];
+const LIBT=[['Común','#a3adb5',1,'Lo desbloquea mucha gente'],['Rara','#5aa9ff',2,'Requiere habilidad'],['Épica','#b57bff',4,'Muy pocos lo tienen'],['Nexus','#ffc266',8,'Casi imposible']];
 const LIBM=[['bronce','Bronce','Pasarte el juego',10],['plata','Plata','40% de los puntos del juego',20],['oro','Oro','75% de los puntos del juego',35],['platino','Platino','Maestría: el 100%',50]];
 // Reliquias por logro de la Biblioteca (se pueden cambiar en D.lib.rq / D.lib.rqm). Un Destacado da ×2.
 const LIBRQ0=[5,10,20,40],LIBRQM0={bronce:25,plata:50,oro:80,platino:120};

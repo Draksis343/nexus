@@ -34,7 +34,8 @@
    else{f.y-=f.s*.25;f.x+=Math.sin(f.p)*.3;x.fillStyle=col;x.globalAlpha=f.o*.5;x.beginPath();x.arc(f.x,f.y,f.r*.7,0,7);x.fill()}
    if(f.y>H+10){f.y=-10;f.x=Math.random()*W}if(f.y<-10){f.y=H+10;f.x=Math.random()*W}if(f.x>W+10)f.x=-10;if(f.x<-10)f.x=W+10});x.globalAlpha=1;RAF=requestAnimationFrame(t)};
   if(N)t()}
- const FSEL='.box,.pan,.pnl,.wbox,.stp,.duel,.ps-t,.itm,.sbar,.prom,.post,.evc,.hero,.ad-pn,.mvpc,.live,.side,.nw,.ttl+.esw';
+ // v31 (sistema de diseño): la escarcha ya no va en cada caja; solo en lo del evento en vivo
+ const FSEL='.live,.evc';
  function frost(on){FON=!!on;clearTimeout(FT);if(MO){MO.disconnect();MO=null}if(!on){document.querySelectorAll('.nxfr').forEach(e=>e.remove());return}
   const put=()=>{if(!FON)return;document.querySelectorAll(FSEL).forEach(el=>{if(el.querySelector(':scope>.nxfr'))return;if(el.getBoundingClientRect().width<120)return;if(getComputedStyle(el).position==='static')el.style.position='relative';const i=document.createElement('i');i.className='nxfr';el.prepend(i)})};
   put();MO=new MutationObserver(()=>{clearTimeout(FT);FT=setTimeout(put,250)});MO.observe(document.body,{childList:true,subtree:true})}

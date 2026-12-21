@@ -104,7 +104,7 @@ NXD.then(X=>{if(!X)return;let CG=null;const og=window.openGame;window.openGame=f
 NXD.then(X=>{if(!X)return;window.NXADMX=()=>{const k=window.NXKEEP&&NXKEEP.get();const c=k&&k.c&&(X.W.D.challenges||[]).find(x=>x.id===k.c);if(!c)return[];return[['✏️ Editar «'+c.title+'»','editc',{id:c.id}],['🏅 Resultados / medallas','reg',{c:c.id}],['➕ Logro del desafío','newgoal',{c:c.id}],['🗑 Borrar desafío','delc',{id:c.id}]]}});
 // ===== Biblioteca RetroAchievements abierta: cualquier juego que juegue la liga =====
 NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me,T=(f,d)=>{try{return f()}catch(e){return d}};
- const LS=T(()=>W.libStart(),0),G=LS?T(()=>W.libGames(),[])||[]:[],LT=T(()=>W.LIBT,null)||[['Común','#a3adb5',1],['Rara','#5aa9ff',2],['Épica','#b57bff',4],['Legendaria','#ffc266',8]],LM=T(()=>W.LIBM,null)||[],cap=T(()=>W.libCap(),100);
+ const LS=T(()=>W.libStart(),0),G=LS?T(()=>W.libGames(),[])||[]:[],LT=T(()=>W.LIBT,null)||[['Común','#a3adb5',1],['Rara','#5aa9ff',2],['Épica','#b57bff',4],['Nexus','#ffc266',8]],LM=T(()=>W.LIBM,null)||[],cap=T(()=>W.libCap(),100);
  const tab=document.querySelector('.tb[data-v="lib"]'),boxes=[...document.querySelectorAll('.box')],bx=re=>boxes.find(e=>re.test(e.textContent));
  const wkBox=bx(/PL de Biblioteca/),tiBox=bx(/Cuánto PL da cada logro/);
  document.head.insertAdjacentHTML('beforeend',`<style>@media(max-width:900px){.tb[data-v]{grid-column:span 2!important;font-size:10px!important;letter-spacing:.08em!important}.tb.alt{grid-column:span 3!important}}

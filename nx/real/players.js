@@ -105,7 +105,7 @@ NXD.then(X=>{if(!X)return;const W=X.W;
 });
 // ===== RetroAchievements en el perfil: lo que está jugando y su avance (Biblioteca) =====
 NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d:v}catch(e){return d}};
- const LT=T(()=>W.LIBT,[['Común','#a3adb5',1],['Rara','#5aa9ff',2],['Épica','#b57bff',4],['Legendaria','#ffc266',8]]);
+ const LT=T(()=>W.LIBT,[['Común','#a3adb5',1],['Rara','#5aa9ff',2],['Épica','#b57bff',4],['Nexus','#ffc266',8]]);
  const ago2=t=>{const m=(Date.now()-t)/6e4;return m<60?'hace '+Math.max(1,Math.round(m))+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d'};
  const E=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
  // juegos del jugador, el más reciente primero (si retoma uno viejo, vuelve arriba)
