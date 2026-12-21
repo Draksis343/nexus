@@ -16,14 +16,14 @@
 // =====================================================================
 const SHOP = () => { D.shop = D.shop || { on: false, t: 'Tienda de Reliquias', d: '', items: [] }; D.shop.items = D.shop.items || []; return D.shop };
 const shopVis = () => !!(A || (D.shop && D.shop.on));
-const shopTypes = () => EVRWT().filter(k => k !== 'reliquias');
+const shopTypes = () => EVRWT().filter(k => !['reliquias', 'marco', 'borde', 'emblema', 'avatar'].includes(k)); // v31: la tienda vende efectos, colores, fondos y objetos
 const shopBuys = (pid, id) => PASSC.filter(c => /^shop:/.test(c.r || '') && (!pid || c.p === pid) && (!id || String(c.r).split(':')[1] === id));
 const shopSpent = pid => shopBuys(pid).reduce((n, c) => n + Math.max(0, +String(c.r).split(':')[2] || 0), 0);
 const rqBal = p => Math.max(0, rqOf(p) - shopSpent(p.id));
 const syncOf = p => allSyncs().filter(x => x.p === p.id).length;
 const shopSold = it => new Set(shopBuys('', it.id).map(c => c.p)).size;
 const shopLeft = it => +it.stock > 0 ? Math.max(0, +it.stock - shopSold(it)) : Infinity;
-const shopOpen = it => !it.until || Date.now() < it.until;
+const shopOpen = it => (!it.until || Date.now() < it.until) && (typeof dispOk !== 'function' || dispOk(it.rw, 'Tienda'));
 const shopMine = (pid, it) => !!pid && shopBuys(pid, it.id).length > 0;
 
 // Lo comprado se suma a la colección del jugador

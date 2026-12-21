@@ -58,7 +58,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,T=(f,d)=>{try{const v=f();return v==
   let q,h,side,can=[];
   if(TAB==='m'){const cfg=T(()=>W.petCfg(),{rewards:[],N:100});q=T(()=>W.petXP(raw),{xp:0,lv:0,per:150,N:100,into:0,on:false});h=cols(100,groups(cfg.rewards,r=>T(()=>W.petRlv(r),+r.lv)),q,q.on,'m');side=sideM(q);can=T(()=>W.petCanClaim(raw,q),[])}
   else if(TAB==='a'){h=arcCols();side=sideA();q=null}
-  else{q=T(()=>W.passXP(raw),{xp:0,lv:0,per:150,N:+P.levels||30,into:0});h=cols(q.N,groups(P.rewards||[],lvOf),q,P.status==='Activo','t');side=sideT(q);can=T(()=>W.passCanClaim(raw,q),[])}
+  else{q=T(()=>W.passXP(raw),{xp:0,lv:0,per:150,N:+P.levels||30,into:0});h=cols(q.N,groups((P.rewards||[]).filter(r=>T(()=>W.dispOk(r,'Archivo'),true)),lvOf),q,P.status==='Activo','t');side=sideT(q);can=T(()=>W.passCanClaim(raw,q),[])}
   $('scr').innerHTML=h;$('side').innerHTML=side;
   const ka=$('ka');ka.style.display=TAB==='a'?'none':'';ka.disabled=!can.length;ka.textContent=can.length?`Reclamar todo (${can.length})`:'Nada por reclamar';
   document.querySelectorAll('#scr [data-pet]').forEach(el=>T(()=>NXPX.pet(el,{seed:el.dataset.pet,size:el.clientWidth||92})));

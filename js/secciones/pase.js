@@ -19,7 +19,7 @@ function misCount(m,p){const inR=at=>(!m.from||(at||0)>=m.from)&&(!m.to||(at||0)
 const misAuto=m=>m.kind&&m.kind!=='manual',misDone=(m,p)=>(((PS().done||{})[m.id]||[]).includes(p.id))||(misAuto(m)&&misCount(m,p)>=Math.max(1,+m.n||1));
 const rlv=r=>Math.min(Math.max(1,+(PS().levels)||30),Math.max(1,+r.lv||1));
 const PS=()=>D.pass||passDemo(),pm=()=>{if(!D.pass)D.pass=JSON.parse(JSON.stringify(passDemo()));['done','used','adj'].forEach(k=>D.pass[k]=D.pass[k]||{});D.pass.rewards=D.pass.rewards||[];D.pass.missions=D.pass.missions||[];return D.pass};
-const passAll=()=>[...(PS().rewards||[]),...(D.passArc||[]),...(typeof petCfg==='function'?petCfg().rewards:[])],passRw=id=>passAll().find(r=>r.id===id);
+const passAll=()=>[...(PS().rewards||[]),...(D.passArc||[]),...(typeof petDefault==='function'?((D.pets&&Array.isArray(D.pets.rewards)&&D.pets.rewards.length)?D.pets.rewards:petDefault()):[])],passRw=id=>passAll().find(r=>r.id===id);
 const passMine=pid=>PASSC.filter(c=>c.p===pid).map(c=>({...passRw(c.r),at:c.at})).filter(r=>r.id);
 const passHas=(pid,rid)=>PASSC.some(c=>c.p===pid&&c.r===rid);
 const RWT=['marco','borde','color','emblema','fondo','efecto','avatar','objeto','descarga','tarjeta'];
@@ -32,7 +32,7 @@ function passXP(p){const P=PS(),X=P.xp||{},cur=x=>(x.s||D.season)===D.season,b={
  [...D.grants,...raGrants()].filter(g=>g.p===p.id&&(!D.sStart||(g.at||0)>=D.sStart)).forEach(()=>b.logro+=+X.logro||0);
  (typeof tFeed==='function'?tFeed():[]).forEach(x=>{if(x.p===p.id&&cur(x))b.torneo+=+x.xp||0});(P.missions||[]).forEach(m=>{if(misDone(m,p))b.mis+=+m.xp||0});b.adj=+((P.adj||{})[p.id])||0;
  const xp=Math.max(0,b.med+b.part+b.reto+b.logro+b.evento+b.torneo+b.mis+b.adj),per=Math.max(1,+P.per||300),N=Math.max(1,+P.levels||30),lv=Math.min(N,Math.floor(xp/per));return{xp,b,per,N,lv,into:lv>=N?per:xp-lv*per,pct:Math.min(100,xp/(N*per)*100)}}
-const passCanClaim=(p,q)=>{const P=PS();return P.status==='Activo'?(P.rewards||[]).filter(r=>rlv(r)<=q.lv&&!passHas(p.id,r.id)):[]};
+const passCanClaim=(p,q)=>{const P=PS();return P.status==='Activo'?(P.rewards||[]).filter(r=>rlv(r)<=q.lv&&!passHas(p.id,r.id)&&(typeof dispOk!=='function'||dispOk(r,'Archivo'))):[]};
 function rCard(r,p,q,mine){const got0=p&&passHas(p.id,r.id);if(r.hid&&!A&&!got0){const un=q&&q.lv>=rlv(r),can=mine&&un&&PS().status==='Activo';return`<div class="prw ${can?'can':un?'':'lock'}" style="--tc:#8d98a3"><div class="pi" style="font-size:40px">❔</div><b>???</b><small>Recompensa secreta</small><span class="subtle" style="font-size:11px">Reclámala para descubrirla.</span><div class="pact">${can?`<button class="btn small" data-a="passclaim" data-id="${esc(r.id)}">Reclamar</button>`:''}</div></div>`}const t=PT[r.type]||PT.objeto,got=got0,un=q&&q.lv>=rlv(r),can=mine&&un&&!got&&PS().status==='Activo';
  return`<div class="prw ${got?'got':can?'can':un?'':'lock'}" style="--tc:${t[2]}"><div class="pi">${rIcon(r)}</div><b>${esc(r.name)}</b><small>${esc(t[0])}${r.type==='titulo'&&r.rar?' · '+esc(r.rar):''}${A&&r.hid?' · oculta':''}</small>${r.desc?`<span class="subtle" style="font-size:11px">${esc(r.desc)}</span>`:''}<div class="pact">${can?`<button class="btn small" data-a="passclaim" data-id="${esc(r.id)}">Reclamar</button>`:''}${A?`<button class="mbtn" data-a="passrw" data-id="${esc(r.id)}" title="Editar">✎</button><button class="mbtn" data-a="passrwdel" data-id="${esc(r.id)}" title="Borrar">✕</button>`:''}</div></div>`}
 function pase(){const P=PS(),pl=D.players;if(!pl.length)return empty('Aún no hay jugadores.');

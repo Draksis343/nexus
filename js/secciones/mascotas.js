@@ -11,7 +11,7 @@ function petDefault(){const L=[];let k=0;
   if(lv%5===0){L.push(lv%20===5?{id:'pet-'+lv,lv,type:'booster',name:'Escudo anti-penalización',v:'escudo',bm:0,bh:72,rar:'Rara',arch:'pets'}:{id:'pet-'+lv,lv,type:'booster',name:'Multiplicador ×2 PL',v:'pl',bm:2,bh:24,rar:'Épica',arch:'pets'});continue}
   L.push({id:'pet-'+lv,lv,type:'reliquias',name:(lv%2?5:10)+' Reliquias',v:lv%2?5:10,rar:'Común',arch:'pets'})}
  return L}
-function petCfg(){const P=D.pets||{};return{start:+P.start||0,per:Math.max(1,+P.per||150),N:100,name:P.name||'Archivo de mascotas',rewards:Array.isArray(P.rewards)&&P.rewards.length?P.rewards:petDefault()}}
+function petCfg(){const P=D.pets||{};return{start:+P.start||0,per:Math.max(1,+P.per||150),N:100,name:P.name||'Archivo de mascotas',rewards:(Array.isArray(P.rewards)&&P.rewards.length?P.rewards:petDefault()).filter(r=>typeof dispOk!=='function'||dispOk(r,'Archivo de mascotas'))}}
 const petRlv=r=>Math.min(100,Math.max(1,+r.lv||1));
 function petXP(p){const P=petCfg(),X=(PS().xp)||{},t0=P.start,b={med:0,part:0,reto:0,logro:0,evento:0,torneo:0,lib:0};
  if(t0&&p){const ok=at=>(+at||0)>=t0;
