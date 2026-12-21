@@ -1181,7 +1181,7 @@ const REACT=[{eyes:3,mouth:4},{eyes:11,mouth:1},{eyes:9,mouth:12},{eyes:15,mouth
 function react(){const p=P(),el=$('bav');el.innerHTML=RB.svg({...p.av,...REACT[Math.floor(Math.random()*REACT.length)]});SND.open();clearTimeout(react.t);react.t=setTimeout(()=>{if($('bav'))$('bav').innerHTML=RB.svg(P().av)},1300)}
 
 // ================= pestañas =================
-function tabs(){const p=P(),T=['Muro',['Colección',p.achs.length],['Desafíos',p.chal.length],'Estadísticas',...(p.me?['Estilo']:[])];
+function tabs(){const p=P(),T=['Muro','Estadísticas'];if(!T.includes(TAB))TAB='Muro';
  $('tabs').innerHTML=T.map(t=>{const[n,c]=Array.isArray(t)?t:[t];return`<button class="ptab ${TAB===n?'on':''}" data-t="${n}">${n}${c!=null?`<em>${c}</em>`:''}</button>`}).join('');
  $('tabs').querySelectorAll('.ptab').forEach(b=>{b.onclick=()=>{TAB=b.dataset.t;render();SND.open()};b.onmouseenter=()=>SND.hover()})}
 const kp=(v,l,k)=>`<div class="kp" style="--k:${k}"><b>${v}</b><small>${l}</small></div>`;
@@ -1284,23 +1284,23 @@ function hero(){const p=P(),rk=p.rk||rankOf(p.xp),pos=posOf(p),own=p.me,nc=p.cos
  const pct=rk.next?(p.xp-rk.from)/(rk.next[0]-rk.from):1,per=4*Math.hypot(100,100);
  $('hero').innerHTML=`<div class="hban ${p.cos.fondo?'f-'+{Aurora:'aurora',Nieve:'nieve',Brasas:'brasas'}[p.cos.fondo]:''}"${p.fondoImg?` style="background:url(${p.fondoImg}) center/cover"`:''}>${p.cos.efecto?'<canvas class="snowc" id="snow"></canvas>':''}<span class="big2">${esc(p.name)}</span></div>
  <div class="hbar">
-  <div class="hst">${[[p.pl,'PL temporada','var(--amber)'],[p.medals,'Medallas','var(--cyan)'],[p.achs.length,'Logros','var(--red)']].map(([v,l,k])=>`<div style="--k:${k}"><b>${v}</b><small>${l}</small></div>`).join('')}</div>
+  <div class="hst">${[[p.pl,'PL temporada','var(--amber)'],[p.medals,'Medallas','var(--cyan)'],[p.achs.length,'Logros','var(--red)'],['🔥 '+(p.racha||0),'Racha diaria','#ff9a3d']].map(([v,l,k])=>`<div style="--k:${k}"><b>${v}</b><small>${l}</small></div>`).join('')}</div>
   <div class="hctr"><div class="rmb" id="bav" style="--k:${rk.c}" title="${own?'Editar avatar':'Tócalo'}">
-    <svg class="ring" viewBox="0 0 200 200"><polygon points="100,2 198,100 100,198 2,100" fill="none" stroke="#ffffff1a" stroke-width="4"/><polygon points="100,2 198,100 100,198 2,100" fill="none" stroke="${rk.c}" stroke-width="4" stroke-dasharray="${(pct*per).toFixed(1)} ${per.toFixed(1)}" style="filter:drop-shadow(0 0 6px ${rk.c})"/></svg>
-    <div class="fr"></div><div class="fi">${RB.svg(p.av)}</div><div class="lv" title="${rk.name}"><b>${rk.lvl+1}</b></div></div>
+    <svg class="ring" viewBox="0 0 200 200"><polygon points="100,2 198,100 100,198 2,100" fill="none" stroke="#ffffff1a" stroke-width="4"/><polygon points="100,2 198,100 100,198 2,100" fill="none" stroke="${rk.c}" stroke-width="4" style="filter:drop-shadow(0 0 6px ${rk.c})"/></svg>
+    <div class="fr"></div><div class="fi nxpxa" data-seed="${esc(p.id)}"></div></div>
    <h2 style="color:${nc}">${esc(p.name)}${p.prest?`<sup>✦ ${roman(p.prest)}</sup>`:''}</h2>
    ${tt?`<span class="htt" style="--k:${RARC[tt.rar]||'#a3adb5'}"><span>${esc(tt.n)}</span></span>`:''}</div>
-  <div class="hact">${own?`<button class="bt y" id="bedit">🤖 Editar avatar</button><button class="bt" id="bsty">🎨 Estilo</button>`:`<button class="bt" id="bcmp">⚔ Comparar</button>`}<button class="bt" id="bshr">📤</button>${ADMIN?'<button class="bt" id="badm">⚙</button>':''}</div>
+  <div class="hact">${own?`<button class="bt y" id="bbst">⚡ Boosters${p.bstN?` <em style="font-style:normal;opacity:.8">${p.bstN}</em>`:''}</button>`:`<button class="bt" id="bcmp">⚔ Comparar</button>`}<button class="bt" id="bshr">📤</button>${ADMIN?'<button class="bt" id="badm">⚙</button>':''}</div>
  </div>`;
- $('bav').onclick=()=>own?openEd():react2();
+ $('bav').onclick=()=>react2();if(window.NXPX){const fa=$('bav').querySelector('.nxpxa');if(fa)NXPX.avatar(fa,{seed:fa.dataset.seed,size:fa.clientWidth||150})}
  if($('bedit'))$('bedit').onclick=openEd;if($('bsty'))$('bsty').onclick=()=>{TAB='Estilo';render()};
  if($('bcmp'))$('bcmp').onclick=cmpOpen;$('bshr').onclick=()=>toast('Enlace del perfil copiado');if($('badm'))$('badm').onclick=admOpen;
  if(p.cos.efecto)snow()}
-function react2(){const p=P(),el=$('bav').querySelector('.fi');el.innerHTML=RB.svg({...p.av,...REACT[Math.floor(Math.random()*REACT.length)]});SND.open();clearTimeout(react2.t);react2.t=setTimeout(()=>{const f=$('bav')&&$('bav').querySelector('.fi');if(f)f.innerHTML=RB.svg(P().av)},1300)}
+function react2(){const el=$('bav').querySelector('.fi');SND.open();if(el&&el.animate)el.animate([{transform:'translateY(0)'},{transform:'translateY(-10%)'},{transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(.3,1.6,.5,1)'})}
 
 // ================= MURO (publicaciones) =================
-const PT={logro:['🏅','desbloqueó un logro','var(--red)'],desafio:['💠','completó un desafío','var(--cyan)'],reto:['⚔️','cumplió un reto','#ff7772'],video:['🎬','subió un video','#b57bff'],titulo:['🏷','obtuvo un título','#d9b95b'],trofeo:['🏆','ganó un trofeo','#ffc266'],sync:['⬡','completó un desafío al 100 %','#73dbe4'],bib:['🕹️','consiguió un logro de RetroAchievements','#5aa9ff']};
-const FMAP={Todo:null,Logros:['logro','titulo','trofeo'],Desafíos:['desafio','sync'],Biblioteca:['bib'],Retos:['reto'],Videos:['video'],Vitrina:'vit'};
+const PT={logro:['🏅','desbloqueó un logro','var(--red)'],desafio:['💠','completó un desafío','var(--cyan)'],reto:['📜','cumplió un contrato','#ff7772'],video:['🎬','subió un video','#b57bff'],titulo:['🏷','obtuvo un título','#d9b95b'],trofeo:['🏆','ganó un trofeo','#ffc266'],sync:['⬡','completó un desafío al 100 %','#73dbe4'],bib:['🕹️','consiguió un logro de RetroAchievements','#5aa9ff']};
+const FMAP={Todo:null,Logros:['logro','titulo','trofeo'],Desafíos:['desafio','sync'],Biblioteca:['bib'],Contratos:['reto'],Videos:['video'],Vitrina:'vit'};
 const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?'hoy':d===1?'ayer':d<30?'hace '+d+' días':fmt(t)};
 function postsOf(p){if(p.posts)return p.posts;const L=[];
  p.chal.forEach(c=>{L.push({k:c.sy?'sync':'desafio',at:c.when,t:c.t,m:c.m[0],pl:MED[c.m[0]].pl,goals:c.goals,season:c.season})});
@@ -1314,7 +1314,7 @@ function postBody(x){const k=PT[x.k][2];
  if(x.k==='logro')return`<div class="pb" style="--k:${RARC[x.rar]||k}"><span class="bi"><span>${x.ic}</span></span><div class="bt2"><small>${esc(x.rar)}</small><b>${esc(x.t)}</b><p>${esc(x.d||'')}${x.title?` · 🎁 Título «${esc(x.title)}»`:''}</p></div></div>`;
  if(x.k==='desafio'||x.k==='sync'){const m=MED[x.m]||MED.bronce,ok=(x.goals||[]).filter(g=>g.ok).length;return`<div class="pb" style="--k:${m.c}"><span class="bi"><span style="color:${m.c}">✦</span></span><div class="bt2"><small>Medalla de ${m.n}${x.k==='sync'?' · ✦ Todo completado':''}</small><b>${esc(x.t)}</b><p>${x.goals&&x.goals.length?`Logros del desafío ${ok}/${x.goals.length} · `:''}${esc(x.season||'')}</p></div><span class="pl3">+${x.pl}</span></div>`}
  if(x.k==='bib'){const r=x.rar.split(' · ')[0],rc={Común:'#a3adb5',Rara:'#5aa9ff',Épica:'#b57bff',Legendaria:'#ffc266'}[r]||'#5aa9ff',pp=x.t.split(' · ');return`<div class="pb" style="--k:${rc}"><span class="bi"><span>🕹️</span></span><div class="bt2"><small>Biblioteca · Logro ${esc(x.rar)}</small><b>${esc(pp.slice(1).join(' · ')||x.t)}</b><p>${esc(pp[0]||'')}</p></div><span class="pl3">+${x.pl||0}</span></div>`}
- if(x.k==='reto')return`<div class="pb" style="--k:#ff7772"><span class="bi"><span>⚔️</span></span><div class="bt2"><small>Reto cumplido</small><b>${esc(x.t)}</b></div><span class="pl3">+${x.pl||0}</span></div>`;
+ if(x.k==='reto')return`<div class="pb" style="--k:#ff7772"><span class="bi"><span>⚔️</span></span><div class="bt2"><small>Contrato cumplido</small><b>${esc(x.t)}</b></div><span class="pl3">+${x.pl||0}</span></div>`;
  if(x.k==='video')return`<a class="pb vid" style="--k:${k};text-decoration:none;color:inherit" ${x.url?`href="${esc(x.url)}" target="_blank" rel="noopener"`:''}><div class="th">${x.yt?`<img src="https://img.youtube.com/vi/${x.yt}/hqdefault.jpg" alt="">`:''}▶</div><p>${esc(x.t)}</p></a>`;
  if(x.k==='titulo')return`<div class="pb" style="--k:${RARC[x.rar]||k}"><span class="bi"><span>🏷</span></span><div class="bt2"><small>Título ${esc(x.rar)}</small><b>«${esc(x.t)}»</b><p>Por «${esc(x.from||'')}»</p></div></div>`;
  return`<div class="pb" style="--k:#d9b95b"><span class="bi"><span>${x.ic||'🏆'}</span></span><div class="bt2"><small>Vitrina de trofeos</small><b>${esc(x.t)}</b><p>${esc(x.season||'')}</p></div></div>`}
@@ -1324,26 +1324,23 @@ function vitGrid(p){const f=favOf(p);return p.tro.length?`<div class="vgr">${p.t
 function setFav(p,i){FAV[p.id]=p.tro[i].n;try{localStorage.setItem('nx_fav',JSON.stringify(FAV))}catch(e){}const y=$('scr').scrollTop;view();$('scr').scrollTop=y;SND.open()}
 function vMuro(p){const rk=p.rk||rankOf(p.xp),pos=posOf(p),P0=postsOf(p),fl=FF==='Vitrina'?null:FMAP[FF],L=P0.filter(x=>!fl||fl.includes(x.k)).slice(0,F.pn||12);
  const mx=Object.fromEntries(CATS.map(c=>[c,Math.max(.1,...PL.map(q=>q.stats[c].v))])),top=CATS.map(c=>({c,v:100*p.stats[c].v/mx[c]})).sort((a,b)=>b.v-a.v).slice(0,4);
- const left=`<div class="wl"><div class="wbox"><h4>Ficha</h4><div class="wb">${p.me&&SLOGAN?`<p class="slog">«${esc(SLOGAN)}»</p>`:''}
-  <div class="fic"><span>Puesto</span><b style="color:var(--amber)">#${pos} de ${PL.length}</b></div>
-  <div class="fic"><span>Rango</span><b style="color:${rk.c}">${rk.name} · Nv ${rk.lvl+1}</b></div>
-  <div class="fic"><span>XP</span><b>${p.xp}${rk.next?' / '+rk.next[0]:''}</b></div>
+ const left=`<div class="wl"><div class="wbox"><h4>Ficha</h4><div class="wb">
+  <div class="fic"><span>Rango</span><b style="color:${rk.c}">${rk.name}</b></div>
   ${p.prest?`<div class="fic"><span>Prestigio</span><b style="color:#d9b95b">✦ ${roman(p.prest)}</b></div>`:''}
   <div class="fic"><span>PL totales</span><b>${p.plAll}${p.bonus?` <small style="color:var(--muted)">(${p.bonus>0?'+':''}${p.bonus})</small>`:''}</b></div>
-  <div class="fic"><span>💎 Reliquias</span><b><a href="#" id="crq">${p.bal}</a></b></div>
   <div class="fic"><span>✦ Sincronía</span><b>${p.sync}</b></div>
   ${p.ra?`<div class="fic"><span>🕹️ RetroAchievements</span><a href="https://retroachievements.org/user/${encodeURIComponent(p.ra)}" target="_blank" rel="noopener">${esc(p.ra)} ↗</a></div>`:''}
   ${p.paused?'<div class="note pz" style="margin-top:8px">⏸ Retos suspendidos</div>':''}${p.pens.length?`<div class="note" id="bpen" style="margin-top:8px">⚠ ${p.pens.length} penalización · −${p.pens.reduce((s,x)=>s+x.v,0)} PL</div>`:''}</div></div>
-  <div class="wbox"><h4>Logros <small>${p.achs.length}</small><button id="gcol">Ver todos →</button></h4><div class="wb"><div class="agr">${[...p.achs].sort((a,b)=>(RO[a.rar]??4)-(RO[b.rar]??4)).slice(0,12).map(a=>`<div class="ahx" style="--k:${RARC[a.rar]}" title="${esc(a.n)} · ${esc(a.rar)}"><span>${a.ic}</span></div>`).join('')}${Array.from({length:Math.max(0,8-p.achs.length)},()=>'<div class="ahx lk"><span>?</span></div>').join('')}</div></div></div></div>`;
- const center=`<div class="wc">${p.me?`<button class="pass" id="gpass" style="margin-bottom:12px"><span class="lv"><small>PASE</small>${p.pass.lv}</span><span class="mid2"><b>Pase de temporada</b><p>${p.pass.claim?`🎁 ${p.pass.claim} por reclamar · `:''}${Math.round(150-p.pass.pct*1.5)} XP para el nivel ${p.pass.lv+1}</p><u><i style="width:${p.pass.pct.toFixed(0)}%"></i></u></span><span class="go">›</span></button>`:''}
+  <div class="wbox"><h4>Logros recientes <small>${p.achs.length}</small></h4><div class="wb"><div class="agr">${(p.achR||[...p.achs].reverse()).slice(0,6).map(a=>`<div class="ahx" style="--k:${RARC[a.rar]}" title="${esc(a.n)} · ${esc(a.rar)}"><span>${a.ic}</span></div>`).join('')}${Array.from({length:Math.max(0,6-p.achs.length)},()=>'<div class="ahx lk"><span>?</span></div>').join('')}</div></div></div></div>`;
+ const center=`<div class="wc">
   <div class="ffil">${Object.keys(FMAP).map(k=>`<button class="chp ${FF===k?'on':''}" data-ff="${k}">${k}</button>`).join('')}</div>
   ${FF==='Vitrina'?vitGrid(p):''}${FF==='Vitrina'?'':L.map((x,i)=>{const t=PT[x.k],key=p.id+'|'+x.k+'|'+x.t,r=RXN[key]||{},base=(x.t.length*7+i*3)%9;return`<article class="post" style="animation-delay:${i*40}ms"><div class="ph"><span class="mrm" style="--k:${p.col}"><span>${RB.svg(p.av,{thumb:1})}</span></span><div class="who"><b>${esc(p.name)}</b> <span>${t[1]}</span><small>${ago(x.at)}</small></div><span class="tp" style="--k:${t[2]}"><i>${t[0]}</i></span></div>
    ${postBody(x)}<div class="pf2">${[['gg','👍','Respeto'],['fire','🔥',''],['wow','😮','']].map(([k,e,l])=>`<button class="rx ${r[k]?'on':''}" data-rx="${esc(key)}|${k}">${e} ${base+(k==='gg'?2:0)+(r[k]?1:0)||''}${l?' '+l:''}</button>`).join('')}</div></article>`}).join('')||'<p class="empty">Todavía no hay actividad de este tipo.</p>'}
   ${FF!=='Vitrina'&&P0.filter(x=>!fl||fl.includes(x.k)).length>L.length?'<button class="lmore" id="pmore">Ver más actividad</button>':''}</div>`;
- const right=`<div class="wr"><div class="wbox"><h4>Medallero <small>${esc(SEASON)}</small></h4><div class="wb"><div class="md2">${['platino','oro','plata','bronce'].map(k=>`<div class="${p.n[k]?'':'z'}" style="--k:${MED[k].c}"><i>✦</i><b>${p.n[k]}</b><small>${MED[k].n}</small></div>`).join('')}<div class="${p.sync?'':'z'}" style="--k:#73dbe4"><i>⬡</i><b>${p.sync}</b><small>Sincronía</small></div><div class="${p.atm?'':'z'}" style="--k:#4fd6b8"><i>∞</i><b>${p.atm}</b><small>Atemporal</small></div></div></div></div>
+ const right=`<div class="wr"><div class="wbox"><h4>Fuerte en <button id="gst">Estadísticas →</button></h4><div class="wb">${top.map(x=>`<div class="fb2"><span>${x.c}</span><u><i style="width:${x.v.toFixed(0)}%"></i></u><b>${x.v.toFixed(0)}</b></div>`).join('')}</div></div><div class="wbox"><h4>Medallero <small>${esc(SEASON)}</small></h4><div class="wb"><div class="md2">${['platino','oro','plata','bronce'].map(k=>`<div class="${p.n[k]?'':'z'}" style="--k:${MED[k].c}"><i>✦</i><b>${p.n[k]}</b><small>${MED[k].n}</small></div>`).join('')}<div class="${p.sync?'':'z'}" style="--k:#73dbe4"><i>⬡</i><b>${p.sync}</b><small>Sincronía</small></div><div class="${p.atm?'':'z'}" style="--k:#4fd6b8"><i>∞</i><b>${p.atm}</b><small>Atemporal</small></div></div></div></div>
   <div class="wbox"><h4>Trofeo destacado ${p.me&&p.tro.length>1?'<button id="fvch">Cambiar</button>':''}</h4><div class="wb">${(()=>{const t=favOf(p);return t?`<button class="ftro" id="fvgo" title="Ver vitrina"><span class="vfr"><span>${t.ic}</span></span><b>${esc(t.n)}</b><small>${esc(t.season||'')}</small>${p.tro.length>1?`<em>+${p.tro.length-1} en su vitrina</em>`:''}</button>`:`<p class="empty" style="padding:10px">${p.me?'Gana un torneo o una temporada para presumir tu primer trofeo.':'Aún no tiene trofeos.'}</p>`})()}</div></div>
-  <div class="wbox"><h4>Fuerte en <button id="gst">Estadísticas →</button></h4><div class="wb">${top.map(x=>`<div class="fb2"><span>${x.c}</span><u><i style="width:${x.v.toFixed(0)}%"></i></u><b>${x.v.toFixed(0)}</b></div>`).join('')}</div></div>
-  <div class="wbox"><h4>Videos <small>${p.vids.length}</small></h4><div class="wb">${p.vids.length?`<div class="vmini">${p.vids.slice(0,4).map(v=>`<a href="${esc(v.url||'#')}" target="_blank" rel="noopener" title="${esc(v.t)}">${v.yt?`<img src="https://img.youtube.com/vi/${v.yt}/mqdefault.jpg" alt="">`:'▶'}</a>`).join('')}</div>`:'<p class="empty" style="padding:10px">Aún no hay videos.</p>'}</div></div></div>`;
+  <div class="wbox"><h4>Videos <small>${p.vids.length}</small></h4><div class="wb">${p.vids.length?`<div class="vmini">${p.vids.slice(0,4).map(v=>`<a href="${esc(v.url||'#')}" target="_blank" rel="noopener" title="${esc(v.t)}">${v.yt?`<img src="https://img.youtube.com/vi/${v.yt}/mqdefault.jpg" alt="">`:'▶'}</a>`).join('')}</div>`:'<p class="empty" style="padding:10px">Aún no hay videos.</p>'}</div></div>
+  <div class="wbox"><h4>🐾 Mascota <small>Próximamente</small></h4><div class="wb" style="display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center"><div class="nxpxp" data-seed="${esc(p.id)}-pet" style="width:72px;height:72px"></div><p class="empty" style="padding:0;text-align:left">El Archivo de mascotas llega pronto: sube de nivel a tu compañero con la XP de las temporadas.</p></div></div></div>`;
  return`<div class="wall">${left}${center}${right}</div>`}
 function bindMuro(p){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  document.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{FF=b.dataset.ff;F.pn=12;view();SND.open()});
@@ -1477,7 +1474,8 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/players.js?v=1797700000"></script>
+<script src="nx/nx-pixel.js?v=1797920000"></script>
+<script src="nx/real/players.js?v=1797920000"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';

@@ -70,11 +70,11 @@ NXD.then(X=>{if(!X)return;window.NXADMX=()=>{if(MODE!=='prof')return[];const p=X
 NXD.then(X=>{if(!X)return;const W=X.W;
  document.head.insertAdjacentHTML('beforeend','<style>.rmb .nxhav{position:absolute;inset:0;z-index:1;display:grid;place-items:center}.rmb>.fr,.rmb>.fi,.rmb>.ring{display:none!important}.rmb .lv{display:none!important}#bpen{display:none!important}.hban.nxcos{background-size:cover!important}.pcd .nxemb{margin-left:4px}</style>');
  const oh=window.hero;window.hero=function(){oh.apply(this,arguments);const p=P();if(!p||!p.rc)return;const r=p.rc,b=document.getElementById('bav');
-  if(b){b.insertAdjacentHTML('afterbegin',`<div class="nxhav">${NXCOS.avatar({svg:RB.svg(p.av),marco:r.marco,efecto:r.efecto,size:Math.round(b.offsetWidth*1.05)||170})}</div>`)}
+  if(b){b.insertAdjacentHTML('afterbegin',`<div class="nxhav">${NXCOS.avatar({svg:'<div class="nxpxh" style="width:100%;height:100%"></div>',marco:r.marco,efecto:r.efecto,size:Math.round(b.offsetWidth*1.05)||170})}</div>`);const ph=b.querySelector('.nxpxh');if(ph&&window.NXPX){ph.style.display='grid';ph.style.placeItems='center';NXPX.avatar(ph,{seed:p.id,size:Math.round((ph.clientWidth||140)*.9)})}}
   const bn=document.querySelector('#hero .hban');if(bn&&r.fondo&&!p.fondoImg){bn.className='hban';bn.style.position='relative';bn.insertAdjacentHTML('afterbegin',NXCOS.bgEl(r.fondo))}
   const h=document.querySelector('#hero h2');if(h){const sup=h.querySelector('sup');h.style.color='';h.innerHTML=NXCOS.name(p.name,r.color)+NXCOS.emblem(r.emblema)+(sup?sup.outerHTML:'')}
   const sn=document.getElementById('snow');if(sn)sn.remove()};
- window.react2=function(){const p=P(),el=document.querySelector('#bav .nxr .i');if(!el)return;el.innerHTML=RB.svg({...p.av,...REACT[Math.floor(Math.random()*REACT.length)]});SND.open();clearTimeout(react2.t);react2.t=setTimeout(()=>{const f=document.querySelector('#bav .nxr .i');if(f)f.innerHTML=RB.svg(P().av)},1300)};
+ window.react2=function(){const el=document.querySelector('#bav .nxpxh')||document.querySelector('#bav .nxr .i');if(!el)return;try{SND.open()}catch(e){}if(el.animate)el.animate([{transform:'translateY(0)'},{transform:'translateY(-10%)'},{transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(.3,1.6,.5,1)'})};
  // nombres con su color en la lista de tarjetas
  const ol=window.listView;if(ol)window.listView=function(){ol.apply(this,arguments);document.querySelectorAll('.pcd').forEach(c=>{const id=c.dataset.id||c.dataset.p,p=PL.find(x=>x.id===id||x.name===(c.querySelector('.nm,.vn,b')||{}).textContent);if(!p||!p.rc)return;const n=c.querySelector('.vn,.nm');if(n&&p.rc.color){n.innerHTML=NXCOS.name(p.name,p.rc.color)}})};
  if(MODE==='prof')render();else if(ol)listView();
@@ -144,10 +144,24 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
    return`<div class="nxbk${st==='activo'?' on':st==='usado'?' us':''}"><div class="bi">${b.img?`<img src="${TE(X.url(b.img))}" alt="">`:K[1]}</div><div><b>${TE(b.name||K[0])}</b><small>${TE(K[0])} · ${det}</small><span class="st">${st==='activo'?'● Activo · quedan '+left(b.end-now):st==='usado'?(b.k==='congelar'?'Usado · salvó tu racha':'Ya se usó'):st==='listo'?'Listo · protege tu racha':'Disponible'}</span></div>${p.me&&st==='disponible'?`<button data-bst="${b.key}">Activar</button>`:''}</div>`};
   return`<div class="wbox"><h4>⚡ Boosters${p.me?'':' activos'}</h4><div class="wb nxbs">${p.me&&R?`<p class="nxbsr">🔥 Racha diaria: <b>${R.cur} ${R.cur===1?'día':'días'}</b>${R.free?` · 🧊 ${R.free} protector${R.free===1?'':'es'}`:''}</p>`:''}${vis.map(it).join('')||'<p class="nxbsr" style="color:#8a959c">Aún no tienes boosters. Se consiguen como recompensa en el pase, eventos, logros o la tienda.</p>'}</div></div>`};
  const TE=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
- const v1=window.vMuro;window.vMuro=function(p){let h=v1(p);const b=bbox(p);if(b)h=h.replace('<div class="wr">','<div class="wr">'+b);return h};
+ window.NXBBOX=bbox;
  addEventListener('click',async e=>{const b=e.target.closest('[data-bst]');if(!b)return;e.preventDefault();e.stopPropagation();const raw=X.me.raw,it=T(()=>W.bstList(raw),[]).find(x=>x.key===b.dataset.bst);if(!it)return;const K=BK()[it.k]||['Booster'];
   if(!confirm(`¿Activar «${it.name||K[0]}» ahora?\n\n${K[2]||''}\nDura ${it.h} horas desde este momento y no se puede pausar.`))return;b.disabled=true;b.textContent='…';
   const rid='bst:'+it.key,j=await NXAPI({action:'passclaim',rids:[rid]});if(!j||!j.ok){b.disabled=false;b.textContent='Activar';return NXTOAST('No se pudo activar. Revisa tu conexión e inténtalo de nuevo.')}
   T(()=>W.win.NXG(`PASSC.push({p:${JSON.stringify(raw.id)},r:${JSON.stringify(rid)},at:Date.now()})`));NXTOAST('⚡ ¡Booster activado!');try{SND.open()}catch(_){}try{render()}catch(_){}},true);
  try{render()}catch(e){}
 });
+
+// ===== Fase 2: perfil limpio (avatar pixel provisional, racha junto a contadores, boosters en un botón, logros recientes, mascota) =====
+NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d:v}catch(e){return d}};
+ PL.forEach(p=>{const raw=X.byId[p.id]&&X.byId[p.id].raw;if(!raw)return;p.raw=raw;const R=T(()=>W.dStreak(raw),null);p.racha=R?R.cur:0;
+  const now=Date.now();p.bstN=T(()=>W.bstList(raw).filter(b=>b.k!=='congelar'&&(!b.act||now<b.end)).length,0);
+  const seen=new Set();p.achR=(p.posts||[]).filter(x=>x.k==='logro').map(x=>p.achs.find(a=>a.n===x.t)).filter(a=>a&&!seen.has(a.n)&&seen.add(a.n));p.achs.slice().reverse().forEach(a=>{if(!seen.has(a.n)){seen.add(a.n);p.achR.push(a)}})});
+ const px=seed=>T(()=>NXPX.png('avatar',seed),'');
+ const deco=()=>{document.querySelectorAll('.mrm').forEach(m=>{if(m.dataset.px)return;const p=P();if(!p)return;m.dataset.px=1;m.innerHTML=`<span><img src="${px(p.id)}" alt="" style="width:100%;height:100%;image-rendering:pixelated"></span>`});
+  document.querySelectorAll('.nxpxp').forEach(e=>{if(e.dataset.on)return;e.dataset.on=1;T(()=>NXPX.pet(e,{seed:e.dataset.seed,size:72}))});
+  const bb=document.getElementById('bbst');if(bb&&!bb.dataset.on){bb.dataset.on=1;bb.onclick=()=>{const p=P(),h=T(()=>NXBBOX(p),'');drw('⚡ Boosters',h.replace(/^<div class="wbox"><h4>[^<]*<\/h4>/,'').replace(/<\/div>$/,'')||'<p class="empty">Aún no tienes boosters.</p>')}}};
+ const ov=window.view;window.view=function(){ov.apply(this,arguments);deco()};
+ const oh=window.hero;window.hero=function(){oh.apply(this,arguments);deco()};
+ const ol=window.listView;if(ol)window.listView=function(){ol.apply(this,arguments);document.querySelectorAll('.pcd').forEach(c=>{const id=c.dataset.id;if(!id)return;const av=c.querySelector('.av,.pav,.cav,svg');const box=av&&(av.tagName==='svg'?av.parentElement:av);if(box&&!box.dataset.px){box.dataset.px=1;box.innerHTML=`<img src="${px(id)}" alt="" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated">`}})};
+ render()});
