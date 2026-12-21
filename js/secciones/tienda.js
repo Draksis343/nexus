@@ -123,7 +123,7 @@ function shopCatalog() {
   [['Coleccionista de Reliquias', 'Épica'], ['Cazador de logros', 'Rara'], ['Leyenda retro', 'Épica'], ['Maestro del pixel', 'Rara'], ['Sin miedo al jefe final', 'Rara'], ['Speedrunner', 'Rara'], ['Completista', 'Épica'], ['Rey del arcade', 'Nexus']].forEach(([n, r]) => add('titulo', '', n, r));
   FBG.forEach(([v, n], i) => add('fondo', v, 'Fondo ' + n.toLowerCase(), rar(v, i)));
   RB.XMAS.forEach(([v, n]) => add('avatar', v, n, 'Épica'));
-  return L;
+  return L.filter(x => !['marco','borde','emblema','avatar'].includes(x.type)); // v31: la tienda solo vende efectos, colores de nombre y fondos
 }
 
 // Formulario de artículo (usa el mismo formulario de recompensas del Núcleo)

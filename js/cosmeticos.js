@@ -36,7 +36,11 @@ const NEWC=new Set(['fr:gorro','fr:reno','fr:regalo','fr:esfera','fr:estrellanav
 const thOf=k=>THM.navidad.includes(k)?'navidad':THM.retro.includes(k)?'retro':'';
 const nmCls=v=>{if(v==='degradado')return'nm-grad';const m=/^fx:(\w+)$/.exec(v||'');return m&&NMC.some(x=>x[0]===v)?(NMG.includes(m[1])?'nmx ':'')+'nm-fx-'+m[1]:''};
 const nmSpan=(v,t,st)=>{const c=nmCls(v);return`<span class="${c}" style="${st||''}${!c&&/^#[0-9a-f]{6}$/i.test(v||'')?'color:'+v:''}">${t}</span>`};
-function cos(p,type){if(!p)return null;const q=(EQ[p.id]||{})[type];if(q==='none')return null;if(q){const r=rwOwned(p).find(x=>x.id===q);if(r)return r}let b=null;rwOwned(p).forEach(r=>{if(r.type===type&&!isSealed(p,r)&&(!b||(r.at||0)>=(b.at||0)))b=r});return b}
+// v31: marcos retirados salvo Laurel de Campeón, Brújula Dorada y Feliz Año Nuevo; los márgenes (borde) ya no existen
+const COS_KEEP={marco:new Set(['laurel','brujula','ano2027'])},cosOk=r=>r&&r.type!=='borde'&&(!COS_KEEP[r.type]||COS_KEEP[r.type].has(r.v));
+function cos(p,type){if(!p||type==='borde')return null;const r0=cos0(p,type);return cosOk(r0)?r0:(COS_KEEP[type]?cosBest(p,type):r0)}
+function cosBest(p,type){let b=null;rwOwned(p).forEach(r=>{if(r.type===type&&cosOk(r)&&!isSealed(p,r)&&(!b||(r.at||0)>=(b.at||0)))b=r});return b}
+function cos0(p,type){if(!p)return null;const q=(EQ[p.id]||{})[type];if(q==='none')return null;if(q){const r=rwOwned(p).find(x=>x.id===q);if(r)return r}let b=null;rwOwned(p).forEach(r=>{if(r.type===type&&!isSealed(p,r)&&(!b||(r.at||0)>=(b.at||0)))b=r});return b}
 const frm=p=>{const r=cos(p,'marco');return r&&FRAMES.some(f=>f[0]===r.v)?' fr-'+r.v:''};
 function pnm(p){if(!p)return'';const c=cos(p,'color'),e=cos(p,'emblema'),n=esc(p.name);const s=!c?n:nmCls(c.v)||/^#[0-9a-f]{6}$/i.test(c.v||'')?nmSpan(c.v,n):n;return s+(e&&e.v?`<span class="emb${e.a&&EA.some(x=>x[0]===e.a)?' ea-'+e.a:''}">${esc(String(e.v).slice(0,4))}</span>`:'')}
 const pfondoK=p=>{const r=cos(p,'fondo');return r&&!(r.img&&/^img\//.test(r.img))&&FBG.some(x=>x[0]===r.v)?r.v:''};
