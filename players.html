@@ -1299,8 +1299,8 @@ function hero(){const p=P(),rk=p.rk||rankOf(p.xp),pos=posOf(p),own=p.me,nc=p.cos
 function react2(){const p=P(),el=$('bav').querySelector('.fi');el.innerHTML=RB.svg({...p.av,...REACT[Math.floor(Math.random()*REACT.length)]});SND.open();clearTimeout(react2.t);react2.t=setTimeout(()=>{const f=$('bav')&&$('bav').querySelector('.fi');if(f)f.innerHTML=RB.svg(P().av)},1300)}
 
 // ================= MURO (publicaciones) =================
-const PT={logro:['🏅','desbloqueó un logro','var(--red)'],desafio:['💠','completó un desafío','var(--cyan)'],reto:['⚔️','cumplió un reto','#ff7772'],video:['🎬','subió un video','#b57bff'],titulo:['🏷','obtuvo un título','#d9b95b'],trofeo:['🏆','ganó un trofeo','#ffc266'],sync:['⬡','completó un desafío al 100 %','#73dbe4']};
-const FMAP={Todo:null,Logros:['logro','titulo','trofeo'],Desafíos:['desafio','sync'],Retos:['reto'],Videos:['video'],Vitrina:'vit'};
+const PT={logro:['🏅','desbloqueó un logro','var(--red)'],desafio:['💠','completó un desafío','var(--cyan)'],reto:['⚔️','cumplió un reto','#ff7772'],video:['🎬','subió un video','#b57bff'],titulo:['🏷','obtuvo un título','#d9b95b'],trofeo:['🏆','ganó un trofeo','#ffc266'],sync:['⬡','completó un desafío al 100 %','#73dbe4'],bib:['🕹️','consiguió un logro de RetroAchievements','#5aa9ff']};
+const FMAP={Todo:null,Logros:['logro','titulo','trofeo'],Desafíos:['desafio','sync'],Biblioteca:['bib'],Retos:['reto'],Videos:['video'],Vitrina:'vit'};
 const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?'hoy':d===1?'ayer':d<30?'hace '+d+' días':fmt(t)};
 function postsOf(p){if(p.posts)return p.posts;const L=[];
  p.chal.forEach(c=>{L.push({k:c.sy?'sync':'desafio',at:c.when,t:c.t,m:c.m[0],pl:MED[c.m[0]].pl,goals:c.goals,season:c.season})});
@@ -1313,6 +1313,7 @@ function postsOf(p){if(p.posts)return p.posts;const L=[];
 function postBody(x){const k=PT[x.k][2];
  if(x.k==='logro')return`<div class="pb" style="--k:${RARC[x.rar]||k}"><span class="bi"><span>${x.ic}</span></span><div class="bt2"><small>${esc(x.rar)}</small><b>${esc(x.t)}</b><p>${esc(x.d||'')}${x.title?` · 🎁 Título «${esc(x.title)}»`:''}</p></div></div>`;
  if(x.k==='desafio'||x.k==='sync'){const m=MED[x.m]||MED.bronce,ok=(x.goals||[]).filter(g=>g.ok).length;return`<div class="pb" style="--k:${m.c}"><span class="bi"><span style="color:${m.c}">✦</span></span><div class="bt2"><small>Medalla de ${m.n}${x.k==='sync'?' · ✦ Todo completado':''}</small><b>${esc(x.t)}</b><p>${x.goals&&x.goals.length?`Logros del desafío ${ok}/${x.goals.length} · `:''}${esc(x.season||'')}</p></div><span class="pl3">+${x.pl}</span></div>`}
+ if(x.k==='bib'){const r=x.rar.split(' · ')[0],rc={Común:'#a3adb5',Rara:'#5aa9ff',Épica:'#b57bff',Legendaria:'#ffc266'}[r]||'#5aa9ff',pp=x.t.split(' · ');return`<div class="pb" style="--k:${rc}"><span class="bi"><span>🕹️</span></span><div class="bt2"><small>Biblioteca · Logro ${esc(x.rar)}</small><b>${esc(pp.slice(1).join(' · ')||x.t)}</b><p>${esc(pp[0]||'')}</p></div><span class="pl3">+${x.pl||0}</span></div>`}
  if(x.k==='reto')return`<div class="pb" style="--k:#ff7772"><span class="bi"><span>⚔️</span></span><div class="bt2"><small>Reto cumplido</small><b>${esc(x.t)}</b></div><span class="pl3">+${x.pl||0}</span></div>`;
  if(x.k==='video')return`<a class="pb vid" style="--k:${k};text-decoration:none;color:inherit" ${x.url?`href="${esc(x.url)}" target="_blank" rel="noopener"`:''}><div class="th">${x.yt?`<img src="https://img.youtube.com/vi/${x.yt}/hqdefault.jpg" alt="">`:''}▶</div><p>${esc(x.t)}</p></a>`;
  if(x.k==='titulo')return`<div class="pb" style="--k:${RARC[x.rar]||k}"><span class="bi"><span>🏷</span></span><div class="bt2"><small>Título ${esc(x.rar)}</small><b>«${esc(x.t)}»</b><p>Por «${esc(x.from||'')}»</p></div></div>`;
@@ -1476,7 +1477,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/players.js?v=1797600000"></script>
+<script src="nx/real/players.js?v=1797700000"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
