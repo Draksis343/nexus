@@ -1,12 +1,12 @@
 // NEXUS ARENA · servidor
 // Conexión con Apps Script (cuentas, sincronización), sesión, carga y publicación de data.json, avisos push.
 // Se carga en orden desde index.html; comparte variables globales con los demás archivos.
-async function fbPost(obj){const body=JSON.stringify(obj),url=D.fb&&D.fb.url;if(!url)return{st:'fail',msg:'El buzón no está configurado.'};
+async function fbPost(obj){const body=JSON.stringify(obj),url=FBU();if(!url)return{st:'fail',msg:'El buzón no está configurado.'};
  try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body}),t=await r.text();let j=null;try{j=JSON.parse(t)}catch(x){}
   if(j&&j.ok)return{st:'ok'};if(j)return{st:'fail',msg:'El buzón respondió con un error'+(j.error?' ('+j.error+')':'')+'.'};return{st:'fail',msg:'La dirección del buzón no devolvió una respuesta válida. Revisa que la implementación sea «Aplicación web», con acceso «Cualquier persona».'}}
  catch(e){try{await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});return{st:'unsure'}}catch(x){return{st:'fail',msg:'No hay conexión con el buzón.'}}}}
 function fbToast(r,okMsg){toast(r.st==='ok'?okMsg:r.st==='unsure'?okMsg+' (no pude confirmar la recepción; avisa al administrador si no responde)':'No se pudo enviar. '+(r.msg||'Intenta de nuevo.'))}
-let U=null,PROF={},DUR={},PARTS=[],DEF={};let RAU=[],RAC=null;const FBU=()=>D.fb&&D.fb.url||'',TOK=()=>{try{return localStorage.getItem('nx_tok')||''}catch(e){return''}};
+let U=null,PROF={},DUR={},PARTS=[],DEF={};let RAU=[],RAC=null;const FBU=()=>{try{const o=localStorage.getItem('nx_api');if(o)return o}catch(e){}return D.fb&&D.fb.url||''},TOK=()=>{try{return localStorage.getItem('nx_tok')||''}catch(e){return''}};
 async function api(obj){const url=FBU();if(!url)return{ok:false,error:'El servidor de cuentas no está configurado.'};try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)}),t=await r.text();try{return JSON.parse(t)}catch(x){return{ok:false,error:'El servidor no respondió como se esperaba. El administrador debe actualizar el script de Google a la versión 2.'}}}catch(e){return{ok:false,error:'No hay conexión con el servidor.'}}}
 async function sessLoad(){if(!FBU()||!TOK()){U=null;return}const j=await api({action:'me',token:TOK()});if(j.ok)U=j;else{U=null;if(j.error==='sesion'){try{localStorage.removeItem('nx_tok')}catch(e){}}}}
 let PEND=0,_sp=null;

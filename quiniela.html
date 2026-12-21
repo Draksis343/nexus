@@ -274,7 +274,7 @@ function setQ(q){Q=q;CATS=(q.cats||[]).filter(c=>c&&c.n&&(c.o||[]).length).map(c
  $('#anbox').hidden=!FON();if(FON()){$('#anh').textContent='🎯 '+(q.free.label||'Predicciones extra');$('#anp').innerHTML=esc(q.free.desc||'')+' Cada una que se cumpla te da <b>+'+FP()+' punto'+(FP()===1?'':'s')+' extra</b>.'}
  if(MY.n)$('#nm').value=MY.n;if(MY.pin)$('#pin').value=MY.pin;$('#qsel').innerHTML=QL.length>1?QL.map(x=>`<a class="bt ${x.id===q.id?'':'gh'}" style="text-decoration:none;padding:6px 12px;font-size:13px" href="?q=${encodeURIComponent(x.id)}">${esc(x.title)}</a>`).join(''):'';drawAll()}
 (async()=>{tick();setInterval(()=>{if(Q)tick()},1000);
- let d={};try{d=await (await fetch('data.json?t='+Date.now())).json()}catch(e){}URL0=(d.fb&&d.fb.url)||'';const QQ=d.quin||{};QL=(QQ.on?(QQ.L||[]):[]).filter(x=>x&&x.on&&x.id&&(x.cats||[]).length);
+ let d={};try{d=await (await fetch('data.json?t='+Date.now())).json()}catch(e){}URL0=(()=>{try{return localStorage.getItem('nx_api')||''}catch(e){return''}})()||(d.fb&&d.fb.url)||'';const QQ=d.quin||{};QL=(QQ.on?(QQ.L||[]):[]).filter(x=>x&&x.on&&x.id&&(x.cats||[]).length);
  const want=new URLSearchParams(location.search).get('q'),q=QL.find(x=>x.id===want)||QL[0];
  if(!q){$('#qnone').hidden=false;['t-apuesta','t-tabla','t-cartones'].forEach(t=>$('#'+t).hidden=true);document.querySelector('.tabs').hidden=true;$('#cd').hidden=true;$('#qh1').innerHTML='Quinielas';$('#qdesc').textContent='';return}
  setQ(q);await refresh();setInterval(()=>{if(!document.hidden)refresh()},20000)})();

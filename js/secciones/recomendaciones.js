@@ -2,7 +2,7 @@
 // Buzón de recomendaciones.
 // Se carga en orden desde index.html; comparte variables globales con los demás archivos.
 let FB={items:null,err:'',loading:false};
-async function fbLoad(){if(!A||!D.fb||!D.fb.url||!FBK())return;FB.loading=true;FB.err='';render();try{const r=await fetch(D.fb.url+'?key='+encodeURIComponent(FBK())),j=await r.json();if(!j.ok)throw new Error(j.error||'error');FB.items=j.items}catch(e){FB.err='No se pudo leer el buzón ('+e.message+'). Revisa la URL y la clave.';FB.items=null}FB.loading=false;render()}
+async function fbLoad(){if(!A||!D.fb||!D.fb.url||!FBK())return;FB.loading=true;FB.err='';render();try{const r=await fetch(FBU()+'?key='+encodeURIComponent(FBK())),j=await r.json();if(!j.ok)throw new Error(j.error||'error');FB.items=j.items}catch(e){FB.err='No se pudo leer el buzón ('+e.message+'). Revisa la URL y la clave.';FB.items=null}FB.loading=false;render()}
 function recs(){const on=D.fb&&D.fb.url;
  const form=on?`<section class="panel pad"><h2 class="section-title">Cuéntanos tu idea</h2><div class="stack"><label class="lbl">Etiqueta<select id="rt" class="field">${TAGS.map(t=>`<option>${t}</option>`).join('')}</select></label><label class="lbl">Título*<input id="rti" class="field" maxlength="120"></label><label class="lbl">Tu mensaje*<textarea id="rm" class="field" rows="5" maxlength="2000"></textarea></label><label class="lbl">Tu nombre (opcional)<input id="rn" class="field" maxlength="60"></label><div><button class="btn" data-a="sendrec">Enviar</button></div><p class="subtle" style="margin:0">Solo el administrador puede leer lo que envíes.</p></div></section>`:`<section class="panel pad"><p class="muted" style="margin:0">El buzón de recomendaciones todavía no está activo. ¡Pronto!</p></section>`;
  let box='';
@@ -14,7 +14,7 @@ function recs(){const on=D.fb&&D.fb.url;
 Object.assign(act,{
  fbconf(){openForm('Buzón de recomendaciones',[['url','URL del script de Google (termina en /exec)*'],['key','Clave secreta (la misma del script)*','password']],{url:D.fb&&D.fb.url||'',key:FBK()},o=>{D.fb={url:o.url.trim()};localStorage.setItem('nx_fbkey',o.key.trim());touch();fbLoad()})},
  fbrefresh(){fbLoad()},
- async fbdel(e){if(!confirm('¿Eliminar esta recomendación?'))return;try{await fetch(D.fb.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'delete',key:FBK(),id:e.id})})}catch(x){}await fbLoad()},
+ async fbdel(e){if(!confirm('¿Eliminar esta recomendación?'))return;try{await fetch(FBU(),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'delete',key:FBK(),id:e.id})})}catch(x){}await fbLoad()},
  async sendrec(){const g=id=>$('#'+id).value.trim(),t=g('rti'),m=g('rm');if(!t||!m)return toast('Escribe un título y tu mensaje.');if(Date.now()-(+localStorage.getItem('nx_lastrec')||0)<20000)return toast('Espera unos segundos antes de enviar otro mensaje.');
   const r=await fbPost({action:'add',etiqueta:g('rt'),titulo:t,mensaje:m,nombre:g('rn')});if(r.st!=='fail'){localStorage.setItem('nx_lastrec',Date.now());['rti','rm','rn'].forEach(id=>$('#'+id).value='')}fbToast(r,'¡Gracias! Tu mensaje llegó al administrador.')}
 });

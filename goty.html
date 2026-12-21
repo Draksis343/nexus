@@ -299,7 +299,7 @@ async function expImg(k,n){try{await document.fonts.ready}catch(e){}const slug=t
  if(k==='todos'){const R=L.map(x=>({...x,...score(x.p||{})})).sort((a,b)=>b.pts-a.pts);for(const x of R){saveCv(cartonCanvas(x),'goty-2026-carton-'+slug(x.n)+'.png');await new Promise(r=>setTimeout(r,450))}}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;e.preventDefault();e.stopPropagation();toast('Preparando imagen…');expImg(b.dataset.exp,b.dataset.n)},true);
 (async()=>{if(MY.n)$('#nm').value=MY.n;if(MY.pin)$('#pin').value=MY.pin;drawAll();tick();setInterval(tick,1000);
- try{const d=await (await fetch('data.json?t='+Date.now())).json();URL0=(d.fb&&d.fb.url)||''}catch(e){}
+ try{const d=await (await fetch('data.json?t='+Date.now())).json();URL0=(()=>{try{return localStorage.getItem('nx_api')||''}catch(e){return''}})()||(d.fb&&d.fb.url)||''}catch(e){}
  await refresh();setInterval(()=>{if(!document.hidden)refresh()},20000)})();
 </script>
 </body>

@@ -1,3 +1,5 @@
+// Prueba del servidor nuevo (Supabase): ?api=supabase lo activa solo en este navegador, ?api=gas regresa al de siempre
+(()=>{try{const q=new URLSearchParams(location.search).get('api');if(q==='supabase'){localStorage.setItem('nx_api','https://gffqkagllqzlzdyiroxa.supabase.co/functions/v1/api');localStorage.removeItem('nx_tok')}else if(q==='gas'){localStorage.removeItem('nx_api');localStorage.removeItem('nx_tok')}}catch(e){}})();
 // NEXUS ARENA · contenedor del sitio.
 // Mantiene vivos el motor (datos y lógica) y la música mientras navegas: cada sección se abre dentro de #pg.
 (function(){
