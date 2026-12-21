@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1797800000"><script src="nx/perf.js?v=1797800000"></script><script src="nx/bossbar.js?v=1797800000"></script><script src="nx/datos.js?v=1797800000"></script><script src="nx/logros.js?v=1797800000"></script><script src="nx/tema.js?v=1797800000"></script><script src="nx/cosr.js?v=1797800000"></script><script src="nx/trn.js?v=1797800000"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1797900000"><script src="nx/perf.js?v=1797900000"></script><script src="nx/bossbar.js?v=1797900000"></script><script src="nx/datos.js?v=1797900000"></script><script src="nx/logros.js?v=1797900000"></script><script src="nx/tema.js?v=1797900000"></script><script src="nx/cosr.js?v=1797900000"></script><script src="nx/trn.js?v=1797900000"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEXUS ARENA · Retos</title>
+<title>NEXUS ARENA · Contratos</title>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 
@@ -487,14 +487,14 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 <main class="ui2">
  <header class="hd">
   <button class="back"><kbd>ESC</kbd><span>Inicio</span></button>
-  <div class="ttl"><small>Temporada 1 · ¿Invierno o infierno?</small><h1>Retos</h1></div>
+  <div class="ttl"><small>Temporada 1 · ¿Invierno o infierno?</small><h1>Contratos</h1></div>
   <div class="rchip"><b>RONDA 2</b><small>de 2 · esta temporada</small></div>
   <div class="top"><div class="chip"><div class="av">D</div><div><b>Draksis <i>#2</i></b><small>Recluta · <em>💎 155</em></small></div></div><button class="icon" title="Ajustes">⚙</button></div>
  </header>
 
  <nav class="tabs2">
-  <button class="tb on" data-v="mis">Mis retos <span class="c">2</span></button>
-  <button class="tb" data-v="ronda">Ronda actual</button>
+  <button class="tb on" data-v="mis">Mis contratos <span class="c">2</span></button>
+  <button class="tb" data-v="ronda">Contratos de temporada</button>
   <button class="tb" data-v="hist">Historial</button>
  </nav>
 
@@ -547,10 +547,10 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
  <aside class="rcol">
   <section class="box cdn"><div class="r"><span>Tiempo para retar</span><span style="color:#ff9f8f">FASE 1</span></div><div class="big" id="cd1"></div><p>Después se abre el plazo para jugar y enviar evidencia.</p></section>
   <section class="box"><div class="bh"><span>Cómo funciona</span></div><div class="steps">
-   <div class="stp now"><i><span>1</span></i><div><b>Define tu reto</b><p>Juego, reglas y un objetivo por medalla.</p></div></div>
+   <div class="stp now"><i><span>1</span></i><div><b>Crea el contrato</b><p>Elige rival, juego y un objetivo por medalla.</p></div></div>
    <div class="stp"><i><span>2</span></i><div><b>Acepta o rechaza</b><p>El retado decide si le entra.</p></div></div>
    <div class="stp"><i><span>3</span></i><div><b>Juega y grábate</b><p>Sube tu video de YouTube antes del límite.</p></div></div>
-   <div class="stp"><i><span>4</span></i><div><b>Calificación</b><p>Un admin revisa y da la medalla.</p></div></div>
+   <div class="stp"><i><span>4</span></i><div><b>Calificación</b><p>Quien retó califica los objetivos (o un admin).</p></div></div>
   </div></section>
   <section class="box"><div class="bh"><span>Medallas de reto</span></div><div class="mt3">
    <div style="--mc:var(--pt)"><u></u>Platino<b>+40 PL</b></div>
@@ -613,7 +613,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
  <button class="db"><i>🏆</i>Rankings</button>
  <button class="db main"><div class="gemb"></div><span>Desafíos</span></button>
  <button class="db"><i>🎟️</i>Pase</button>
- <button class="db on"><i>⚔️</i>Retos</button>
+ <button class="db on"><i>📜</i>Contratos</button>
 </nav>
 
 <script>
@@ -695,7 +695,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/retos.js?v=1797800000"></script>
+<script src="nx/real/retos.js?v=1797900000"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
@@ -709,7 +709,7 @@ addEventListener('pointerdown',()=>SND.unlock(),{once:true});
   else if(el=e.target.closest('[data-rn]')){u=el.dataset.rn==='Panel'?'admin.html':null}
   if(u&&go(u)){e.preventDefault();e.stopPropagation()}},true);
  // ---- barra inferior del celular: igual en todas las pantallas y con destinos fijos ----
- const SEC=[['inicio.html','⌂','Inicio'],['retos.html','⚔️','Retos'],['torneos.html','🏟️','Torneos'],['eventos.html','🎉','Eventos'],['players.html?p=me','🪪','Mi perfil'],['players.html','👥','Players'],['tienda.html','🛒','Tienda'],['holocartas.html','🎴','Holocartas'],['videos.html','🎬','Videos'],['triunfos.html','🛡️','Triunfos'],['linea-tiempo.html','🕒','Línea de tiempo'],['guia.html','📖','Guía'],['recomendaciones.html','⭐','Recomendaciones'],['#ajustes','⚙','Ajustes de cuenta']];
+ const SEC=[['inicio.html','⌂','Inicio'],['retos.html','📜','Contratos'],['torneos.html','🏟️','Torneos'],['eventos.html','🎉','Eventos'],['players.html?p=me','🪪','Mi perfil'],['players.html','👥','Players'],['tienda.html','🛒','Tienda'],['holocartas.html','🎴','Holocartas'],['videos.html','🎬','Videos'],['triunfos.html','🛡️','Triunfos'],['linea-tiempo.html','🕒','Línea de tiempo'],['guia.html','📖','Guía'],['recomendaciones.html','⭐','Recomendaciones'],['#ajustes','⚙','Ajustes de cuenta']];
  const MAIN=['inicio.html','rankings.html','desafios.html','pase.html'];
  const dockFix=()=>{const d=document.querySelector('nav.dock');if(!d||d.dataset.nx)return;d.dataset.nx=1;const cur=here,isMain=MAIN.includes(cur);
   d.innerHTML=`<button class="db${cur==='inicio.html'?' on':''}" data-u="inicio.html"><i>⌂</i>Inicio</button><button class="db${cur==='rankings.html'?' on':''}" data-u="rankings.html"><i>🏆</i>Rankings</button><button class="db main${cur==='desafios.html'?' on':''}" data-u="desafios.html"><div class="gemb"></div><span>Desafíos</span></button><button class="db${cur==='pase.html'?' on':''}" data-u="pase.html"><i>🎟️</i>Pase</button><button class="db${isMain?'':' on'}" data-u="#mas"><i>☰</i>Más</button>`;

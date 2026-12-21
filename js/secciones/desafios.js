@@ -49,8 +49,8 @@ function applyReg(c,pid,o){const at=c.rarity==='Atemporal';pend='Registró el re
 const PV=()=>Object.assign({ch:10,rej:5,noev:10,nodef:10},D.penv||{});
 function penCands(){const v=PV(),L=[],has=k=>(D.pens||[]).some(x=>x.k===k)||(D.pard||[]).includes(k);
  D.challenges.forEach(c=>{if(c.rarity==='Atemporal')return;const over=c.status==='Finalizado'||(c.end&&c.end<Date.now());if(!over)return;partIds(c).forEach(id=>{const k='c|'+c.id+'|'+id;if(has(k)||pstat(c,id)==='ok'||D.results.some(r=>r.p===id&&r.c===c.id))return;L.push({k,p:id,v:v.ch,why:'No entregó evidencia en el desafío «'+c.title+'»'})})});
- if(rdfOver())D.duels.forEach(d=>{if(defOf(d)||d.game||['Cumplido','No cumplido'].includes(dst(d)))return;const k='f|'+d.id+'|'+d.a;if(has(k)||!(d.at&&d.at<+D.rdf))return;L.push({k,p:d.a,v:v.nodef,why:'No definió a tiempo su reto contra '+pname(d.b)})});
- D.duels.forEach(d=>{if(dst(d)==='Cumplido'||d.m)return;const rs=dresp(d),k='d|'+d.id+'|'+d.b;if(!rs||has(k))return;
+ if(rdfOver())D.duels.forEach(d=>{if(d.lb||defOf(d)||d.game||['Cumplido','No cumplido'].includes(dst(d)))return;const k='f|'+d.id+'|'+d.a;if(has(k)||!(d.at&&d.at<+D.rdf))return;L.push({k,p:d.a,v:v.nodef,why:'No definió a tiempo su reto contra '+pname(d.b)})});
+ D.duels.forEach(d=>{if(d.lb||dst(d)==='Cumplido'||d.m)return;const rs=dresp(d),k='d|'+d.id+'|'+d.b;if(!rs||has(k))return;
   if(rs.e==='rechazado')L.push({k,p:d.b,v:v.rej,why:'Rechazó el reto contra '+pname(d.a)});
   else if(rs.e==='aceptado'&&!rs.u&&rdlOver())L.push({k,p:d.b,v:v.noev,why:'Aceptó el reto contra '+pname(d.a)+' y no envió evidencia a tiempo'})});
  return L.filter(x=>D.players.some(p=>p.id===x.p))}
