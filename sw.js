@@ -13,7 +13,7 @@ try {
   firebase.messaging(); // muestra los avisos recibidos con la app cerrada
 } catch (e) { /* sin conexión al instalar: la app sigue funcionando, solo sin avisos hasta la próxima actualización */ }
 
-const CACHE = 'nexus-arena-v4';
+const CACHE = 'nexus-arena-v5';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -23,7 +23,8 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || u.origin !== location.origin) return;
   const key = u.origin + u.pathname;
   e.respondWith(
-    fetch(r).then(res => {
+    // las páginas y data.json siempre se piden al servidor (sin la caché de 10 min de GitHub Pages)
+    fetch((r.mode === 'navigate' || /\.html$|\/$|data\.json$/.test(u.pathname)) ? new Request(r.url, { cache: 'no-cache', credentials: 'same-origin' }) : r).then(res => {
       if (res.ok) { const c = res.clone(); caches.open(CACHE).then(ca => ca.put(key, c)); }
       return res;
     }).catch(() => caches.match(key).then(m => m || (r.mode === 'navigate' ? caches.match(location.origin + u.pathname.replace(/[^/]*$/, '')) : undefined) || Response.error()))
