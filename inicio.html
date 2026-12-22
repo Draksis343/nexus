@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1797980000"><script src="nx/perf.js?v=1797980000"></script><script src="nx/bossbar.js?v=1797980000"></script><script src="nx/nx-pixel.js?v=1797980000"></script><script src="nx/datos.js?v=1797980000"></script><script src="nx/logros.js?v=1797980000"></script><script src="nx/tema.js?v=1797980000"></script><script src="nx/cosr.js?v=1797980000"></script><script src="nx/trn.js?v=1797980000"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1797990000"><script src="nx/perf.js?v=1797990000"></script><script src="nx/bossbar.js?v=1797990000"></script><script src="nx/nx-pixel.js?v=1797990000"></script><script src="nx/datos.js?v=1797990000"></script><script src="nx/logros.js?v=1797990000"></script><script src="nx/tema.js?v=1797990000"></script><script src="nx/cosr.js?v=1797990000"></script><script src="nx/trn.js?v=1797990000"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · menú principal</title>
@@ -250,7 +250,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffc266,#73dbe4)}
 ::-webkit-scrollbar-corner{background:#0b0d10}
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1797980000">
+<link rel="stylesheet" href="nx/ds.css?v=1797990000">
 </head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <!-- ======= ESCENA ======= -->
@@ -326,27 +326,26 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 
  <div class="top">
   <div class="chip" id="mechip" title="Ir a mi perfil" style="--fb:radial-gradient(ellipse at 30% 0,#4fd6b855,transparent 60%),radial-gradient(ellipse at 90% 30%,#b57bff44,transparent 60%),#101a22"><div class="av">D</div><div><b>Draksis <i>#2</i></b><small>Recluta · <em>💎 155</em></small></div></div>
+  <button class="icon" id="comp" title="Modo compañero: una ventanita con tu juego, tu contrato y tu escuadrón">⧉</button>
   <button class="icon" id="gear" title="Ajustes">⚙</button>
  </div>
 
  <nav class="menu" id="menu">
   <button class="mi play" data-h="Elige un desafío y gana PL. Aquí también están tus <b>Logros</b>.">Desafíos</button>
-  <button class="mi" data-h="Reta a quien quieras, cuando quieras, con un contrato. También están los contratos de temporada.">Contratos</button>
+  <button class="mi" data-h="Las hazañas de la liga como <b>holocartas</b>: logros, maestrías y contratos.">Registro de misión <span class="tag cy" id="mnew" style="display:none"></span></button>
+  <button class="mi" data-h="Reta a quien quieras, cuando quieras, con un contrato. También están los contratos de temporada.">Contratos <span class="tag" id="mcon" style="display:none"></span></button>
+  <button class="mi" data-h="Los juegos de la liga y la <b>carrera al 100%</b> contra tus amigos.">Expedientes</button>
   <button class="mi" data-h="Brackets, equipos y transmisión en vivo. <i>(Solo si los torneos están activos)</i>">Torneos <span class="tag gold">NUEVO</span></button>
   <button class="mi" data-h="Clasificación de la temporada e histórico.">Rankings</button>
-  <button class="mi" data-h="Los canales de cada jugador.">Videos</button>
-  <button class="mi" data-h="Perfiles, vitrinas y colecciones.">Players</button>
-  <button class="mi" data-h="Gasta tus Reliquias en cosméticos. <i>(Solo si la tienda está activa)</i>">Tienda</button>
   <button class="mi" data-h="Archivo de la temporada y Archivo de mascotas: sube de nivel y reclama recompensas.">Archivos <span class="cnt">NV 3</span></button>
-  <button class="mi" data-h="Cumple grupos de tareas para ganar sellos y títulos.">Triunfos</button>
-  <div class="sub"><button>Eventos</button><button>Guía</button><button>Feedback</button></div>
+  <div class="sub"><button>Players</button><button>Videos</button><button>Tienda</button><button>Triunfos</button><button>Eventos</button><button>Guía</button><button>Feedback</button></div>
   <div class="hint" id="hint">&nbsp;</div>
  </nav>
 
  <aside class="side">
   <section class="box">
-   <div class="bh"><span>Novedades</span><small>3 NUEVAS</small></div>
-   <div id="feed"></div><button class="seeall" id="seeall">Ver todas las novedades ▾</button>
+   <div class="bh"><span>Última actividad</span><small>EN VIVO</small></div>
+   <div id="feed"></div><button class="seeall" id="seeall" style="display:block">Ver el Registro de misión ▸</button>
   </section>
   <button class="mvpc" id="mvpc" title="Ver perfil del MVP"><div class="mav"><span class="ini">DP</span></div><div class="mvi"><small>⭐ MVP de la semana</small><b id="mvn">DarkPlayer</b><span id="mvs">Rival · 4 desafíos · 6 medallas</span></div><em id="mvpl">+120 PL</em></button>
   <button class="live">
@@ -374,7 +373,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 <div class="more" id="more"><div class="bk"></div><div class="sh">
  <h4>Más secciones</h4>
  <div class="mg2">
-  <button class="mt"><i>⚔️</i>Retos</button>
+  <button class="mt"><i>📜</i>Contratos</button>
   <button class="mt"><i>🏟️</i>Torneos<em>NUEVO</em></button>
   <button class="mt"><i>🎬</i>Videos</button>
   <button class="mt"><i>👥</i>Players</button>
@@ -432,7 +431,7 @@ $('bmore').onclick=()=>more(!$('more').classList.contains('on'));
 $('more').querySelector('.bk').onclick=()=>more(false);
 document.querySelectorAll('.db:not(#bmore)').forEach(b=>b.onclick=()=>{document.querySelectorAll('.db').forEach(x=>x.classList.toggle('on',x===b));SND.open()});
 document.querySelectorAll('.mt').forEach(b=>b.onclick=()=>{if(b.textContent.includes('Ajustes')){more(false);pause(true)}else{SND.open();more(false)}});
-$('seeall').onclick=()=>{const bx=$('seeall').closest('.box');bx.classList.toggle('all');$('seeall').textContent=bx.classList.contains('all')?'Ver menos ▴':'Ver todas las novedades ▾';SND.tick()};
+$('seeall').onclick=()=>{location.href='registro.html';return;const bx=$('seeall').closest('.box');bx.classList.toggle('all');$('seeall').textContent=bx.classList.contains('all')?'Ver menos ▴':'Ver todas las novedades ▾';SND.tick()};
 
 // ---------- menú ESC ----------
 const pause=on=>{$('pause').classList.toggle('on',on);on?SND.open():SND.close()};
@@ -486,12 +485,13 @@ const SND=(()=>{let ctx,master,NB;
  SND.hover=()=>play('k');SND.tick=()=>play('k');SND.open=()=>play('c');SND.close=()=>{};})();
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/inicio.js?v=1797980000"></script>
+<script src="nx/nxra.js?v=1797990000"></script>
+<script src="nx/real/inicio.js?v=1797990000"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
  const N=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
- const MAP=[['pase de temporada','pase.html'],['archivos','pase.html'],['desafios','desafios.html'],['contratos','retos.html'],['torneos','torneos.html'],['rankings','rankings.html'],['videos','videos.html'],['jugadores','players.html'],['players','players.html'],['triunfos','triunfos.html'],['recomendaciones','recomendaciones.html'],['feedback','recomendaciones.html'],['eventos','eventos.html'],['ver evento','eventos.html'],['guia','guia.html'],['tienda','tienda.html'],['pase','pase.html'],['holocartas','holocartas.html'],['linea de tiempo','linea-tiempo.html'],['inicio','inicio.html'],['sitio','inicio.html'],['panel','admin.html'],['ajustes','#ajustes']];
+ const MAP=[['pase de temporada','pase.html'],['archivos','pase.html'],['desafios','desafios.html'],['contratos','retos.html'],['registro de mision','registro.html'],['expedientes','expedientes.html'],['torneos','torneos.html'],['rankings','rankings.html'],['videos','videos.html'],['jugadores','players.html'],['players','players.html'],['triunfos','triunfos.html'],['recomendaciones','recomendaciones.html'],['feedback','recomendaciones.html'],['eventos','eventos.html'],['ver evento','eventos.html'],['guia','guia.html'],['tienda','tienda.html'],['pase','pase.html'],['holocartas','holocartas.html'],['linea de tiempo','linea-tiempo.html'],['inicio','inicio.html'],['sitio','inicio.html'],['panel','admin.html'],['ajustes','#ajustes']];
  const dest=t=>{t=N(t);for(const[k,u]of MAP)if(t===k||t.endsWith(' '+k)||t.startsWith(k+' '))return u;return null};
  const go=u=>{if(!u||u===here)return false;if(u==='#ajustes'){try{NXACT('accedit')}catch(_){}return true}try{SND.open()}catch(_){}setTimeout(()=>location.href=u,140);return true};
  document.addEventListener('click',e=>{let el,u=null;

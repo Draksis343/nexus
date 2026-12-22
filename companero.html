@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS · Compañero</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="nx/nx-pixel.js?v=1797990000"></script>
+<style>
+:root{--bg:#0b0d10;--line:#343c43;--txt:#eef0ec;--muted:#a3adb5;--amber:#ffc266;--cyan:#73dbe4;--teal:#4fd6b8;--red:#ff7772}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.4 'Fira Sans',system-ui,sans-serif;overflow-x:hidden}
+.hd{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#07090b;border-bottom:1px solid #ffc26633;font:700 10px 'Space Mono',monospace;letter-spacing:.12em;color:#cfd5d8;-webkit-app-region:drag;user-select:none}
+.hd i{width:11px;height:11px;border:2px solid var(--amber);transform:rotate(45deg);box-shadow:0 0 8px var(--amber)}.hd .sp{flex:1}.hd small{color:var(--muted);font-size:9px}
+.hd button{-webkit-app-region:no-drag;background:none;border:1px solid var(--line);color:var(--muted);font:700 9px 'Space Mono',monospace;padding:3px 7px;cursor:pointer}.hd button:hover{color:var(--amber);border-color:#ffc26688}
+.in{padding:12px;display:grid;gap:10px}
+.me{display:flex;align-items:center;gap:10px}.me img{width:40px;height:40px;image-rendering:pixelated;border:1px solid var(--amber);background:#0b0d10}.me b{display:block;font:700 13px 'Space Mono',monospace}.me small{color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.gc{padding:10px;border:1px solid var(--gc);background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 30%,#0b0d10),#0b0d10)}
+.gc small{font:800 8px 'Fira Sans';letter-spacing:.18em;color:var(--muted);text-transform:uppercase}.gc b{display:block;font:700 15px 'Space Mono',monospace;text-transform:uppercase;margin:3px 0;line-height:1.15}.gc p{margin:0;font-size:11px;color:#cdd5d9}
+.big{display:flex;align-items:baseline;gap:6px;margin-top:8px;font:700 24px 'Space Mono',monospace;color:var(--amber)}.big small{font-size:11px;color:var(--muted)}
+.pg{height:5px;background:#ffffff12;margin-top:4px}.pg u{display:block;height:100%;background:var(--amber)}
+.row{display:flex;gap:9px;align-items:center;font-size:11px;color:var(--muted)}.row img{width:30px;height:30px;image-rendering:pixelated;border:1px solid #ffffff22;flex:none}.row .ic{width:30px;text-align:center;font-size:18px;flex:none}.row b{color:var(--txt);display:block;font-size:12px;line-height:1.25}
+.sq{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:800 9px 'Fira Sans';letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.sq img{width:24px;height:24px;image-rendering:pixelated;border:1px solid #4fd6b866}
+.empty{color:var(--muted);font-size:12px;text-align:center;padding:24px 8px}.empty a{color:var(--amber)}
+.ft{padding:6px 12px 10px;font:700 9px 'Space Mono',monospace;color:#ffffff40;letter-spacing:.1em;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="hd"><i></i>COMPAÑERO<span class="sp"></span><small id="pin"></small><button id="rf" title="Actualizar">↻</button></div>
+<div class="in" id="in"><p class="empty">Cargando…</p></div>
+<div class="ft"><span>NEXUS ARENA</span><span id="upd"></span></div>
+<script>
+// Modo compañero: ventanita para tener encima del juego. Lee lo mismo que el sitio (data.json + servidor) y se actualiza sola cada minuto.
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'ahora':m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d'};
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h%360},gcol=s=>`hsl(${hue(s)} 55% 42%)`;
+const px=(k,s)=>{try{return NXPX.png(k,s)}catch(e){return''}};
+const tauri=(()=>{try{return window.__TAURI__||null}catch(e){return null}})();
+if(tauri)$('pin').textContent='📌 SIEMPRE ENCIMA';
+async function load(){
+ let D={};try{D=await (await fetch('data.json?t='+Date.now())).json()}catch(e){}
+ const API=(()=>{try{return localStorage.getItem('nx_api')||''}catch(e){return''}})()||(D.fb&&D.fb.url)||'';
+ const tok=(()=>{try{return localStorage.getItem('nx_tok')||''}catch(e){return''}})();
+ if(!API||!tok){$('in').innerHTML='<p class="empty">Inicia sesión en NEXUS ARENA para usar el modo compañero.<br><br><a href="./">Abrir NEXUS</a></p>';return}
+ let me=null,all={};
+ try{me=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'me',token:tok})})).json()}catch(e){}
+ try{all=await (await fetch(API+'?action=all')).json()}catch(e){}
+ if(!me||!me.ok||!me.pid){$('in').innerHTML='<p class="empty">Tu sesión venció. Vuelve a entrar en NEXUS ARENA.</p>';return}
+ const pid=me.pid,P=(D.players||[]),pn=id=>{const p=(all.profiles||[]).find(x=>x.pid===id);return(p&&p.n)||((P.find(x=>x.id===id)||{}).name)||'—'};
+ const RAP=all.rap||[],RAU=(all.ra||[]).filter(a=>a.p===pid).sort((a,b)=>b.at-a.at),mine=RAP.find(r=>r.p===pid)||{},n=mine.n||null;
+ const games={};RAP.forEach(r=>(r.h||[]).forEach(a=>{games[+a[0]]=games[+a[0]]||{t:a[1],tot:+a[3]||0}}));
+ const earned=g=>{const a=(mine.h||[]).find(x=>+x[0]===+g);return a?Math.max(+a[4]||0,+a[6]||0):0};
+ let h=`<div class="me"><img src="${px('avatar',pid)}" alt=""><div><b>${esc(pn(pid))}</b><small>${esc(D.season||'')}</small></div></div>`;
+ if(n&&n.g){const tot=(games[+n.g]||{}).tot||0,e=earned(n.g),live=Date.now()-(+n.at||0)<20*6e4;
+  h+=`<div class="gc" style="--gc:${gcol(n.t)}"><small>${live?'Jugando ahora':'Último juego · '+ago(+n.at)}${n.cn?' · '+esc(n.cn):''}</small><b>${esc(n.t)}</b>${n.rp?`<p>“${esc(n.rp)}”</p>`:''}${tot?`<div class="big">${e}<small>/ ${tot} logros</small></div><div class="pg"><u style="width:${Math.min(100,e/tot*100)}%"></u></div>`:''}</div>`}
+ else h+='<div class="gc" style="--gc:#343c43"><small>RetroAchievements</small><b>Sin juego activo</b><p>Cuando juegues con RetroAchievements aparecerá aquí tu avance.</p></div>';
+ const la=RAU[0];if(la)h+=`<div class="row"><img src="${px('avatar','logro'+la.a)}" alt=""><div><b>${esc(la.t||'Logro')}</b>Tu último logro · ${ago(la.at)}</div></div>`;
+ // contrato activo
+ const L=(all.libres||[]).filter(c=>(c.a===pid||c.b===pid)&&!c.r&&(!c.v||c.v>Date.now()));
+ if(L.length){const c=L.sort((a,b)=>(a.v||9e15)-(b.v||9e15))[0],o=c.o||{},rival=c.a===pid?c.b:c.a,goal=o.bronce||c.n||c.g;
+  h+=`<div class="row"><span class="ic">📜</span><div><b>${esc(c.g||'Contrato')}${goal&&goal!==c.g?' · '+esc(String(goal).replace(/<[^>]*>/g,'').slice(0,70)):''}</b>${c.a===pid?'Retaste a ':'Te retó '}${esc(pn(rival))}${c.v?' · vence '+ago(c.v).replace('hace','en'):''}${L.length>1?` · +${L.length-1} más`:''}</div></div>`}
+ // escuadrón en línea
+ const on=RAP.filter(r=>r.p!==pid&&r.n&&r.n.g&&Date.now()-(+r.n.at||0)<20*6e4);
+ h+=`<div class="sq">Escuadrón ${on.length?on.map(r=>`<img src="${px('avatar',r.p)}" title="${esc(pn(r.p))} · ${esc(r.n.t)}" alt="">`).join(''):'· nadie jugando ahora'}</div>`;
+ $('in').innerHTML=h;$('upd').textContent=new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+}
+$('rf').onclick=load;load();setInterval(load,60000);
+</script>
+</body>
+</html>

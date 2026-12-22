@@ -3,7 +3,8 @@
   "identifier": "nexus-sitio",
   "description": "Permisos para la página de NEXUS dentro de la app (solo el sitio oficial)",
   "windows": [
-    "main"
+    "main",
+    "companero"
   ],
   "remote": {
     "urls": [
@@ -18,6 +19,10 @@
     "autostart:default",
     "updater:default",
     "process:default",
-    "core:window:allow-set-title"
+    "core:window:allow-set-title",
+    "core:webview:allow-create-webview-window",
+    "core:window:allow-set-always-on-top",
+    "core:window:allow-show",
+    "core:window:allow-set-focus"
   ]
 }
