@@ -4,10 +4,11 @@ NXD.then(X=>{if(!X)return;const D=X.D,T0=(f,d)=>{try{return f()}catch(e){return 
  const ps=[X.me,...X.players.filter(p=>p.id!==X.me.id)];
  CH.length=0;ps.forEach(p=>CH.push([p.name,p.color]));const ci=Object.fromEntries(ps.map((p,i)=>[p.id,i]));
  const kind=t=>/^Reto/i.test(t)?'Reto':/desaf/i.test(t)?'Desafío':/torneo/i.test(t)?'Torneo':/evento|winterfest/i.test(t)?'Evento':'Reto';
- const emo={Reto:'⚔️',Desafío:'💠',Torneo:'🏆',Evento:'🎉'};
+ const emo={Compartido:'🎬',Reto:'⚔️',Desafío:'💠',Torneo:'🏆',Evento:'🎉'};
  V=(D.videos||[]).slice().reverse().map((v,i)=>{const id=yt(v.url),k=v.tag&&v.tag!=='Otro'?v.tag:/^d:/.test(v.src||'')?'Reto':/^c:/.test(v.src||'')?'Desafío':/^t:/.test(v.src||'')?'Torneo':/^(a|e):/.test(v.src||'')?'Evento':kind(v.title||''),t=(v.title||'Video').replace(/^Reto:\s*/,'');
-  return{id:i,t,g:t.split('·')[0].trim(),c:ci[v.p]??0,k,s:v.s||D.season,e:emo[k],key:String(v.id||id||v.url||''),own:!!v.p&&v.p===X.me.id,avg:0,n:0,nr:1,at:v.at?new Date(+v.at).toLocaleDateString('es-MX',{day:'numeric',month:'short'}):'',du:'',my:0,yt:id,url:v.url,
+  return{id:i,vid:v.id,lb:!!v.lb,t,g:v.lb?'':t.split('·')[0].trim(),c:ci[v.p]??0,k,s:v.s||D.season,e:emo[k],key:String(v.id||id||v.url||''),own:!!v.p&&v.p===X.me.id,avg:0,n:0,nr:1,at:v.at?new Date(+v.at).toLocaleDateString('es-MX',{day:'numeric',month:'short'}):'',du:'',my:0,yt:id,url:v.url,
    gr:id?`linear-gradient(180deg,transparent 50%,#0b0d10cc),url('https://i.ytimg.com/vi/${id}/hqdefault.jpg') center/cover,#11161a`:G(CH[ci[v.p]??0][1],'#5aa9ff')}});
+ $('vadd').onclick=()=>NXACT('vnew');
  const RT=v=>{const r=T0(()=>X.W.rateOf(v.key),null)||{n:0,avg:0,mine:0};v.n=r.n;v.avg=r.avg;v.my=r.mine;v.nr=r.n?0:1};V.forEach(RT);
  // temporadas reales en el filtro
  const SS=[...new Set(V.map(v=>v.s))];$('seas').innerHTML=`<option value="">Todas las temporadas</option>`+SS.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');F.s='';
@@ -16,6 +17,7 @@ NXD.then(X=>{if(!X)return;const D=X.D,T0=(f,d)=>{try{return f()}catch(e){return 
  const od=draw;window.draw=function(){od();fix()};
  // reproductor real de YouTube
  const op=play;window.play=function(id){op(id);const v=V[id],s=document.querySelector('#pl2 .scr');if(s&&v.yt){s.style.background='#000';s.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}fix();
+  if(v.lb&&(v.own||T0(()=>!!X.W.win.NXG('A'),false))){const bx=document.querySelector('#pl2 .rate');if(bx&&!document.getElementById('vrm')){bx.insertAdjacentHTML('afterend','<button class="btn2 ghost" id="vrm">🗑 Quitar video</button>');document.getElementById('vrm').onclick=()=>NXACT('vrm',{id:v.vid})}}
   const rp=document.querySelector('#pl2 .rate p');if(rp)rp.textContent=v.own?'No puedes valorar tus propios videos':v.my?'Toca otra estrella para cambiarla':'Toca una estrella para valorar';
   document.querySelectorAll('#rs i').forEach(s=>{s.onmouseenter=()=>{if(v.own)return;document.querySelectorAll('#rs i').forEach(x=>x.classList.toggle('on',+x.dataset.k<=+s.dataset.k))};
    s.onclick=async()=>{if(v.own)return;const k=+s.dataset.k;const j=await NXAPI({action:'rate',v:v.key,s:k});

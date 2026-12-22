@@ -25,6 +25,7 @@ nxExterno(document);
    G=new Proxy({},{get:(_,k)=>k==='win'?Wn:typeof k==='string'?Wn.NXG(k):undefined});res(G.D&&G.D.players?G:null)},()=>res(null))}else if(++n>400){clearInterval(t);res(null)}},40)}});
  const cw=()=>{try{return pg.contentWindow}catch(e){return null}};
  // ---- lo que el motor avisa ----
+ window.NXDONE=()=>{const w=cw();try{w&&w.NXREFRESH&&w.NXREFRESH()}catch(e){}};
  window.NXPING=()=>{const w=cw();try{w&&w.NXPING&&w.NXPING()}catch(e){}};
  window.NXOVL=on=>{eng.style.cssText=on?SHOW:HIDE;if(on)eng.removeAttribute('aria-hidden');else eng.setAttribute('aria-hidden','true');const w=cw();try{w&&w.NXOVL&&w.NXOVL(on)}catch(e){}};
  window.NXTOAST=t=>{let e=document.getElementById('nxtoast');if(!e){e=document.createElement('div');e.id='nxtoast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),Math.min(9000,2600+String(t).length*35))};

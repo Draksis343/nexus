@@ -176,11 +176,11 @@ NXD.then(X=>{if(!X)return;const W=X.W,Wn=W.win;
  const oc=window.close;window.close=function(){OPEN=null;oc()};
  // ---------- videos con etiqueta (se guardan en los datos del sitio) ----------
  const VT=[['Desafío','💠'],['Reto','⚔️'],['Torneo','🏆'],['Evento','🎉'],['Otro','🎬']];
- window.vidForm=function(i){const D=DD(),v=i!=null?D.videos[i]:{title:'',url:'',tag:'Otro',p:''};
+ window.vidForm=function(i){if(i!=null&&(DD().videos[i]||{}).lb)return NXTOAST('Este video lo compartió un jugador: solo se puede quitar.');const D=DD(),v=i!=null?D.videos[i]:{title:'',url:'',tag:'Otro',p:''};
   drawer('📰 Noticias y avisos',i!=null?'✏️ Editar video':'🎬 Compartir video','Pega el enlace de YouTube, ponle título y etiqueta, y elige de quién es.',`<label class="fl"><span>Enlace de YouTube</span><input id="vu" value="${esc(v.url||'')}" placeholder="https://youtu.be/…"></label><label class="fl"><span>Título</span><input id="vt" value="${esc(v.title||'')}"></label><label class="fl"><span>Etiqueta</span><select id="vg">${VT.map(([t,ic])=>`<option${(v.tag||'Otro')===t?' selected':''}>${t}</option>`).join('')}</select></label><label class="fl"><span>Jugador</span><select id="vp"><option value="">— Ninguno —</option>${D.players.map(p=>`<option value="${p.id}"${v.p===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`,`<button class="bt y" id="vsave">Guardar</button>`);
   $('vsave').onclick=()=>{const u=$('vu').value.trim(),t=$('vt').value.trim(),g=$('vg').value,p=$('vp').value;if(!/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u))return NXTOAST('Pega un enlace de YouTube válido.');
    const o=JSON.stringify({i,u,t:t||'Video',g,p});NXEDIT(`(()=>{const o=${o};D.videos=D.videos||[];if(o.i!=null){const v=D.videos[o.i];if(v){v.url=o.u;v.title=o.t;v.tag=o.g;v.p=o.p}}else D.videos.push({id:uid(),p:o.p,s:D.season,url:o.u,title:o.t,tag:o.g,at:Date.now()});pend=(o.i!=null?'Editó':'Compartió')+' el video «'+o.t+'»';touch()})()`);close()}};
- const vidDel=i=>{const v=DD().videos[i];if(!v||!confirm('¿Quitar el video «'+(v.title||'')+'»?'))return;NXEDIT(`(()=>{pend='Quitó un video';D.videos.splice(${i},1);touch()})()`)};
+ const vidDel=i=>{const v=DD().videos[i];if(v&&v.lb){G(`act.vrm({id:${JSON.stringify(v.id)}})`);return}if(!v||!confirm('¿Quitar el video «'+(v.title||'')+'»?'))return;NXEDIT(`(()=>{pend='Quitó un video';D.videos.splice(${i},1);touch()})()`)};
  window.NXEDIT=code=>{try{G(`(()=>{pre=JSON.stringify(D);${code}})()`)}catch(e){NXTOAST('No se pudo guardar.')}};
 
  // ---------- Biblioteca RA, tope semanal, montos, rangos, títulos, sonidos y forja ----------

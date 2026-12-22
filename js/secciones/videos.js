@@ -33,6 +33,25 @@ function videos() {
  <section class="panel pad mt"><h2 class="section-title">🆕 Subidos recientemente</h2>${rec.length ? `<div class="vgrid">${rec.map(v => vidCard(v, 1)).join('')}</div>` : '<p class="muted">Aún no hay videos.</p>'}</section>`;
 }
 Object.assign(act, {
+    vnew() {
+        if (!U || !U.pid) return toast('Inicia sesión para compartir un video.');
+        openForm.dk = 'vnew';
+        openForm('🎬 Compartir video', [['url', 'Enlace de YouTube*'], ['title', 'Título (vacío = el de YouTube)']], {}, async o => {
+            if (!ytId(o.url)) return toast('Pega un enlace de YouTube válido.');
+            toast('Subiendo video…');
+            const j = await api({ action: 'vadd', token: TOK(), url: o.url.trim(), title: (o.title || '').trim(), s: D.season });
+            if (!j.ok) return apiErr(j, 6);
+            toast('¡Video compartido!'); await syncAll(); vidInj(); render();
+            try { window.parent.NXDONE() } catch (e) { }
+        });
+    },
+    async vrm(e) {
+        if (!confirm('¿Quitar este video?')) return;
+        const j = await api(A ? { action: 'vdel', key: FBK(), id: e.id } : { action: 'vdel', token: TOK(), id: e.id });
+        if (!j.ok) return apiErr(j, 6);
+        VLIB = VLIB.filter(v => v.id !== e.id); vidInj(); render(); toast('Video quitado.');
+        try { window.parent.NXDONE() } catch (x) { }
+    },
     vch(e) { S.page = 'videos'; S.vch = e.id || null; S.vss = ''; render(); window.scrollTo({ top: 0 }) },
     vss(e) { S.vss = e.s || ''; render() },
     vplay(e) {
