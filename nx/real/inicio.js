@@ -78,7 +78,7 @@ NXD.then(X=>{if(!X||!window.NXBOSS)return;const W=X.W,T=(f,d)=>{try{return f()}c
   if(old&&old.dataset.k===B.name+'|'+B.hp+'|'+(B.img||'')){const el=old.querySelector('.nxbb');NXBOSS.set(el,B);const s=old.querySelector('.hpn small');if(s)s.textContent=note;return}
   if(old)old.remove();const m=document.getElementById('menu');if(!m)return;m.insertAdjacentHTML('afterbegin',`<a id="nxbossi" href="desafios.html" data-k="${(B.name+'|'+B.hp+'|'+(B.img||'')).replace(/"/g,'')}" style="display:block;margin:0 0 26px 22px;max-width:620px;text-decoration:none;color:inherit" title="Jefe de la comunidad · ver en Desafíos">${NXBOSS.html(B2,{note})}</a>`);NXBOSS.mount(document)};
  draw();if(window.NXON)NXON(draw);setInterval(draw,60000)});
-// ===== misiones diarias: lista debajo del menú del Command Center =====
+// ===== misiones diarias: solo un aviso en el Command Center (la lista está en Desafíos) =====
 NXD.then(X=>{if(!X||!X.me)return;const W=X.W,T=(f,d)=>{try{return f()}catch(e){return d}},esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  if(!document.getElementById('nxdmcss')){const st=document.createElement('style');st.id='nxdmcss';st.textContent=`
   #nxdmi{display:block;margin:0 0 0 18px;max-width:440px;text-decoration:none;color:inherit}
@@ -92,12 +92,11 @@ NXD.then(X=>{if(!X||!X.me)return;const W=X.W,T=(f,d)=>{try{return f()}catch(e){r
   #nxdmi li.ok em{color:#8a959c;text-decoration:line-through}
   #nxdmi li small{font:700 12px 'Space Mono',monospace;color:#a3adb5}#nxdmi li.ok small{color:#4fd6b8}
   #nxdmi:hover .dh b{text-decoration:underline}`;document.head.appendChild(st)}
- const draw=()=>{const old=document.getElementById('nxdmi');if(old)old.remove();const C=T(()=>W.dmCfg(),null);if(!C||!C.on)return;const x=T(()=>W.dmDay(X.me.raw,W.dayN(Date.now())),null);if(!x||!x.M.length)return;const m=document.getElementById('menu');if(!m)return;
-  const a=`<a id="nxdmi" href="desafios.html" title="Ver las misiones en Desafíos"><div class="dh"><b>🎯 Misiones de hoy</b><span class="${x.perfect?'pf':''}">${x.perfect?'Día perfecto ✓':x.done+' / '+x.M.length}</span></div>
-   <ul>${x.M.map(q=>`<li class="${q.ok?'ok':''}"><i>${q.ok?'✓':''}</i><em title="${esc(q.t)}">${esc(q.t)}</em><small>${q.v}/${q.n}</small></li>`).join('')}</ul></a>`;
+ const draw=()=>{['nxdmi','nxdmn'].forEach(id=>{const o=document.getElementById(id);if(o)o.remove()});const C=T(()=>W.dmCfg(),null);if(!C||!C.on)return;const x=T(()=>W.dmDay(X.me.raw,W.dayN(Date.now())),null);if(!x||!x.M.length)return;const m=document.getElementById('menu');if(!m)return;
+  const n=x.M.length,a=`<a id="nxdmn" href="desafios.html" title="Ver las misiones diarias en Desafíos">🎯 <b>${n} ${n===1?'misión diaria activa':'misiones diarias activas'}</b><em class="${x.perfect?'pf':''}">${x.perfect?'Día perfecto ✓':x.done+' / '+n}</em> ▸</a>`;
   const h=m.querySelector('#hint');if(h)h.insertAdjacentHTML('afterend',a);else m.insertAdjacentHTML('beforeend',a)};
  draw();NXON(draw);setInterval(draw,60000)});
 // ===== quinielas: acceso en el menú cuando hay alguna activa (y la Lotería GOTY hasta el 13 de dic) =====
-NXD.then(X=>{const sb=document.querySelector('#menu .sub');if(!sb)return;const add=(id,t,u)=>{if(document.getElementById(id))return;const b=document.createElement('button');b.id=id;b.innerHTML=t;b.style.color='#ffc266';b.onclick=e=>{e.stopPropagation();window.top.location.href=u};sb.appendChild(b)};
+NXD.then(X=>{const sb=document.querySelector('#subf')||document.querySelector('.sub');if(!sb)return;const add=(id,t,u)=>{if(document.getElementById(id))return;const b=document.createElement('button');b.id=id;b.innerHTML=t;b.style.color='#ffc266';b.onclick=e=>{e.stopPropagation();window.top.location.href=u};sb.appendChild(b)};
  try{const Q=(X&&X.D&&X.D.quin)||{},act=Q.on?(Q.L||[]).filter(q=>q&&q.on&&(q.cats||[]).length):[];if(act.length)add('nxquin','🎲 '+(act.length===1?String(act[0].title||'Quiniela'):'Quinielas'),'quiniela.html'+(act.length===1?'?q='+encodeURIComponent(act[0].id):''))}catch(e){}
  if(Date.now()<Date.UTC(2026,11,13,6))add('nxgoty','🏆 Lotería GOTY','goty.html')});

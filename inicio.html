@@ -251,6 +251,17 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 ::-webkit-scrollbar-corner{background:#0b0d10}
 </style>
 <link rel="stylesheet" href="nx/ds.css?v=1797990000">
+<style>
+#menu .mg{margin:12px 0 2px 22px;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#ffffff55;display:flex;align-items:center;gap:10px;width:260px}
+#menu .mg::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#ffffff22,transparent)}
+#menu .mg:first-child{margin-top:0}
+#menu .mi:not(.play){font-size:clamp(19px,2.75vh,30px);padding-top:1px;padding-bottom:1px}
+#menu .mi.play{margin-bottom:0}
+.foot .sub{margin:0 0 0 52px;align-self:flex-end}
+#nxdmn{display:inline-flex;align-self:flex-start;width:max-content;align-items:center;gap:10px;margin:6px 0 0 22px;padding:7px 14px;border:1px solid #73dbe455;background:#73dbe40d;color:#cfd6da;font:600 13px 'Fira Sans',sans-serif;text-decoration:none;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+#nxdmn b{color:#73dbe4;font:700 12px 'Space Mono',monospace}#nxdmn em{font-style:normal;color:#ffc266;font:700 12px 'Space Mono',monospace}#nxdmn em.pf{color:#4fd6b8}#nxdmn:hover{border-color:#73dbe4;background:#73dbe41a}
+@media(max-width:900px){#menu .mg{display:none}}
+</style>
 </head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <!-- ======= ESCENA ======= -->
@@ -331,14 +342,20 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
  </div>
 
  <nav class="menu" id="menu">
-  <button class="mi play" data-h="Elige un desafío y gana PL. Aquí también están tus <b>Logros</b>.">Desafíos</button>
-  <button class="mi" data-h="Las hazañas de la liga como <b>holocartas</b>: logros, maestrías y contratos.">Registro de misión <span class="tag cy" id="mnew" style="display:none"></span></button>
+  <div class="mg">Jugar</div>
+  <button class="mi play" data-h="Elige un desafío y gana PL. Aquí también están tus <b>Logros</b> y las misiones diarias.">Desafíos</button>
   <button class="mi" data-h="Reta a quien quieras, cuando quieras, con un contrato. También están los contratos de temporada.">Contratos <span class="tag" id="mcon" style="display:none"></span></button>
-  <button class="mi" data-h="Los juegos de la liga y la <b>carrera al 100%</b> contra tus amigos.">Expedientes</button>
   <button class="mi" data-h="Brackets, equipos y transmisión en vivo. <i>(Solo si los torneos están activos)</i>">Torneos <span class="tag gold">NUEVO</span></button>
-  <button class="mi" data-h="Clasificación de la temporada e histórico.">Rankings</button>
+  <div class="mg">Tu progreso</div>
   <button class="mi" data-h="Archivo de la temporada y Archivo de mascotas: sube de nivel y reclama recompensas.">Archivos <span class="cnt">NV 3</span></button>
-  <div class="sub"><button>Players</button><button>Videos</button><button>Tienda</button><button>Triunfos</button><button>Eventos</button><button>Guía</button><button>Feedback</button></div>
+  <button class="mi" data-h="Las hazañas de la liga como <b>holocartas</b>: logros, maestrías y contratos.">Registro de misión <span class="tag cy" id="mnew" style="display:none"></span></button>
+  <button class="mi" data-h="Los juegos de la liga y la <b>carrera al 100%</b> contra tus amigos.">Expedientes</button>
+  <button class="mi" data-h="Cumple grupos de tareas para ganar sellos y títulos.">Triunfos</button>
+  <div class="mg">La liga</div>
+  <button class="mi" data-h="Clasificación de la temporada e histórico.">Rankings</button>
+  <button class="mi" data-h="Perfiles, mascotas y vitrinas.">Players</button>
+  <button class="mi" data-h="Los canales de cada jugador.">Videos</button>
+  <button class="mi" data-h="Gasta tus Reliquias en efectos, colores y fondos. <i>(Solo si la tienda está activa)</i>">Tienda</button>
   <div class="hint" id="hint">&nbsp;</div>
  </nav>
 
@@ -357,7 +374,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
  </aside>
 
  <footer class="foot">
-  <span id="sleft" hidden></span><div></div>
+  <span id="sleft" hidden></span><div class="sub" id="subf"><button>Eventos</button><button>Guía</button><button>Feedback</button></div>
   <div><button class="esc" id="esc"><kbd>ESC</kbd> Menú</button><div class="ver">NEXUS_ARENA · FRIENDS_COMPETITIVE_CIRCUIT · V0.5</div></div>
  </footer>
 </main>
