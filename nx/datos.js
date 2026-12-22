@@ -163,3 +163,11 @@ NXD.then(()=>{let S;try{S=SND}catch(e){return}if(!S)return;const P=k=>()=>{try{p
  addEventListener('keydown',ev=>{if(ev.ctrlKey||ev.metaKey||ev.altKey)return;const k=(ev.key||'').toLowerCase();if(k!=='q'&&k!=='e')return;const t=ev.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;if(document.querySelector('.modal.on,#modal:not(.hidden),.ar-ov.on'))return;
   const L=bar();if(!L)return;let i=L.findIndex(b=>b.classList.contains('on'));if(i<0)i=0;const n=L[(i+(k==='e'?1:L.length-1))%L.length];if(n){ev.preventDefault();n.click()}});
  if(window.NXD)NXD.then(()=>setTimeout(hint,400));else addEventListener('load',()=>setTimeout(hint,400))})();
+
+// Esc regresa al Command Center (si hay una ventana abierta, Esc solo la cierra)
+(function(){const here=location.pathname.split('/').pop()||'inicio.html';if(['inicio.html','login.html','muro.html','obs.html','companero.html'].includes(here))return;
+ const abierta=()=>{const m=document.getElementById('nxsty');if(m){m.remove();return true}try{const g=parent!==window&&parent.document.getElementById('eng');if(g&&!g.getAttribute('aria-hidden'))return true}catch(e){}
+  return[...document.querySelectorAll('.on,.open')].some(el=>{const c=getComputedStyle(el);return c.position==='fixed'&&c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.05&&c.pointerEvents!=='none'&&el.offsetWidth>200&&el.offsetHeight>150})};
+ window.NXESC=()=>{if(abierta())return;const b=document.querySelector('button.back');if(b)b.click();else location.href='inicio.html'};
+ addEventListener('keydown',e=>{if(e.key!=='Escape'||e.repeat||e.target.closest&&e.target.closest('input,textarea,select'))return;if(abierta()){if(!document.getElementById('nxsty'))return}else{e.preventDefault();window.NXESC()}},true);
+})();

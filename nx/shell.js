@@ -36,21 +36,26 @@ nxExterno(document);
  const snd=document.getElementById('nxsnd'),sbt=snd.querySelector('button'),srg=snd.querySelector('input');srg.value=Math.round(M.vol*100);
  const ui=()=>{sbt.textContent=M.muted||M.vol===0?'🔇':'🔊';snd.hidden=!M.cur;sbt.title=M.cur?'Música: '+String(M.cur.name||'').replace(/\.[a-z0-9]+$/i,''):'Música'};
  const level=()=>M.vol*M.tv;
- const fade=(a,to,ms,done)=>{const from=a.volume,t0=performance.now();const st=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(st);else done&&done()};st()};
+ const ALL=new Set();
+ const fade=(a,to,ms,done)=>{const from=a.volume,t0=performance.now(),id=a._f=(a._f||0)+1;const st=()=>{if(a._f!==id)return;const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(st);else done&&done()};st()};
  function pick(page){if(!G)return null;const D=G.D;let m=null;try{if(page==='eventos.html'){const e=(D.events||[]).find(x=>+x.start<=Date.now()&&(!+x.end||+x.end>Date.now()));if(e&&e.music&&e.music.src)m=e.music}}catch(e){}
   if(!m){const k=SECK[page];if(k&&D.secMusic&&D.secMusic[k]&&D.secMusic[k].src)m=D.secMusic[k]}if(!m&&D.music&&D.music.src)m=D.music;return m}
- function play(m){M.cur=m;ui();if(!m){if(M.a){const a=M.a;fade(a,0,500,()=>a.pause());M.a=null;M.src=''}return}
+ const kill=(x,ms)=>{ALL.delete(x);const stop=()=>{x._f=(x._f||0)+1;x.pause();x.removeAttribute('src');x.load()};if(ms){fade(x,0,ms);setTimeout(stop,ms+80)}else stop()};
+ const resume=()=>{const a=M.a;if(!a||M.muted||!a.paused)return;a.play().then(()=>{if(M.a!==a)return a.pause();fade(a,level(),900)}).catch(()=>{})};
+ ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,resume));
+ function play(m){M.cur=m;ui();if(!m){ALL.forEach(x=>kill(x,500));M.a=null;M.src='';return}
   M.tv=Math.max(0,Math.min(1,m.vol==null?1:+m.vol));
-  if(M.src===m.src&&M.a){M.a.volume=level();return}
-  const old=M.a;if(old)fade(old,0,600,()=>old.pause());
-  const a=new Audio(String(m.src).replace(/^\.?\//,''));a.loop=true;a.volume=0;a.muted=M.muted;M.a=a;M.src=m.src;
-  const go=()=>{if(!M.muted)a.play().then(()=>fade(a,level(),900)).catch(()=>{})};go();['pointerdown','keydown'].forEach(ev=>addEventListener(ev,go,{once:true}))}
- sbt.onclick=e=>{e.stopPropagation();M.muted=!M.muted;lset('nx_mute',M.muted?'1':'0');if(M.a){M.a.muted=M.muted;if(!M.muted){M.a.play().catch(()=>{});M.a.volume=level()}}snd.classList.add('op');clearTimeout(snd._t);snd._t=setTimeout(()=>snd.classList.remove('op'),2500);ui()};
- srg.oninput=()=>{M.vol=srg.value/100;lset('nx_vol',M.vol);if(M.a)M.a.volume=level();if(M.vol>0&&M.muted){M.muted=false;lset('nx_mute','0');if(M.a){M.a.muted=false;M.a.play().catch(()=>{})}}ui()};
+  if(M.src===m.src&&M.a){M.a._f=(M.a._f||0)+1;M.a.volume=level();return}
+  ALL.forEach(x=>kill(x,600));
+  const a=new Audio(String(m.src).replace(/^\.?\//,''));a.loop=true;a.volume=0;a.muted=M.muted;M.a=a;M.src=m.src;ALL.add(a);
+  resume()}
+ sbt.onclick=e=>{e.stopPropagation();M.muted=!M.muted;lset('nx_mute',M.muted?'1':'0');ALL.forEach(x=>{x.muted=M.muted;if(M.muted)x.pause()});if(!M.muted&&M.a){M.a.volume=level();resume()}snd.classList.add('op');clearTimeout(snd._t);snd._t=setTimeout(()=>snd.classList.remove('op'),2500);ui()};
+ srg.oninput=()=>{M.vol=srg.value/100;lset('nx_vol',M.vol);if(M.a)M.a.volume=level();if(M.vol>0&&M.muted){M.muted=false;lset('nx_mute','0');if(M.a){M.a.muted=false;resume()}}ui()};
  // ---- acceso a la línea de tiempo ----
  const tl=document.getElementById('nxtl');tl.onclick=()=>{pg.contentWindow.location.href='linea-tiempo.html'};
+ addEventListener('keydown',e=>{if(e.key!=='Escape'||e.target.closest&&e.target.closest('input,textarea,select'))return;const w=cw();try{w&&w.NXESC&&w.NXESC()}catch(x){}});
  // ---- cada vez que cambia la sección ----
- pg.addEventListener('load',()=>{let w=null,path='';try{w=pg.contentWindow;path=w.location.pathname.split('/').pop()+w.location.search;nxExterno(w.document)}catch(e){}
+ pg.addEventListener('load',()=>{let w=null,path='';try{w=pg.contentWindow;path=w.location.pathname.split('/').pop()+w.location.search;nxExterno(w.document);if(!MOB&&eng.getAttribute('aria-hidden'))w.focus()}catch(e){}
   if(path){history.replaceState(null,'','#/'+path);try{document.title=w.document.title||'NEXUS ARENA'}catch(e){}}
   const pgn=path.split('?')[0];M.page=pgn;document.body.dataset.pg=pgn.replace('.html','');
   if(MOB&&pgn&&!MOK.includes(pgn)){try{pg.contentWindow.location.replace(pgn==='inicio.html'?'muro.html':'muro.html?pc='+encodeURIComponent(pgn))}catch(e){}return}

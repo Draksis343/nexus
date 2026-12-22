@@ -12,26 +12,32 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,T=(f,d)=>{try{const v=f();return v==
  const lvOf=r=>T(()=>W.rlv(r),+r.lv||1);
  let TAB=(()=>{try{return sessionStorage.getItem('nx_arc')||'t'}catch(e){return't'}})();
  const has=id=>T(()=>W.passHas(me.id,id),false);
- const icon=(r,big)=>{const t=r.type,sz=big?120:92;
+ const rarOf=r=>({Reliquia:'Anomalía',Legendaria:'Nexus','Mítica':'Nexus'}[r.rar]||r.rar||'Común');
+ const icon=(r,sm)=>{const t=r.type,sz=sm?64:92;
   if(t==='mascota')return`<div class="pc" data-pet="${esc(r.v||r.id)}" style="width:${sz}px;height:${sz}px"></div>`;
-  if(r.img&&/^img\//.test(r.img))return`<img src="${esc(X.url(r.img))}" alt="" style="max-width:${sz}px;max-height:${sz}px;filter:drop-shadow(0 8px 16px #000a)">`;
+  if(r.img&&/^img\//.test(r.img))return`<img src="${esc(X.url(r.img))}" alt="" style="width:${sz}px;height:${sz}px;object-fit:contain;filter:drop-shadow(0 8px 16px #000a)">`;
   if(t==='reliquias')return`<div class="q">💎${+r.v||0}</div>`;
   if(t==='booster')return`<div class="q">⚡${r.v==='pl'?'×'+(+r.bm||2):''}</div>`;
   const g=G[t==='trofeo'||t==='emblema'?'insignia':t]||G.insignia;return`<div class="g">${g}</div>`};
+ // una recompensa dentro de un nivel con varias
+ const item=(x,got)=>{const rar=rarOf(x);return`<div class="arm" style="--rc:${RCOL[rar]||'#a3adb5'}" title="${esc(x.desc||x.name)}"><div class="im">${icon(x,true)}</div><div><b>${esc(x.name)}${got===true?' ✔':''}</b><small>${esc(TYP[x.type]||'Objeto')} · <em>${esc(rar)}</em></small></div></div>`};
  // ---- columnas ----
  const groups=(rewards,lvf)=>{const by={};rewards.forEach(r=>{const lv=lvf(r);(by[lv]=by[lv]||[]).push(r)});return by};
  const pickMain=L=>L.find(r=>r.type==='mascota')||L.find(r=>r.type==='trofeo')||L.find(r=>r.img)||L.find(r=>r.type!=='reliquias')||L[0];
  function cols(N,by,q,canClaim,mode){let h='';const cur=Math.min(N,q.lv+1);
   for(let lv=1;lv<=N;lv++){const L=by[lv]||[];if(!L.length&&mode!=='t')continue;const r=L.length?pickMain(L):null,got=L.length&&L.every(x=>has(x.id)),un=q.lv>=lv,can=canClaim&&un&&!got&&L.length;
-   const rar=r?(r.rar==='Reliquia'?'Anomalía':r.rar||'Común'):'—',rc=RCOL[rar]||'#a3adb5',extra=L.length>1?` + ${L.length-1} más`:'';
+   const rar=r?rarOf(r):'—',rc=RCOL[rar]||'#a3adb5';
    const st=got?'✔ Reclamado':can?`<button data-claim="${L.map(x=>esc(x.id)).join(',')}">Reclamar</button>`:un?'Desbloqueado':`🔒 ${fmt(q.at?q.at(lv):lv*q.per)} ${q.unit||'XP'}`;
-   h+=`<article class="ar-col${lv===cur&&!got?' cur':''}${got?' got':''}${!un?' lock':''}" data-lv="${lv}" style="--rc:${rc}"><div class="n">${lv}<sup>+</sup></div>
-    <div class="t">${esc(r?r.name:'Sin recompensa')}</div><div class="r">${esc(rar)}</div>
-    <div class="k">${esc(r?TYP[r.type]||'Objeto':'')}<small>${esc(extra.trim()||(r&&r.desc?String(r.desc).slice(0,48):''))}</small></div>
-    <div class="im">${r?icon(r):''}</div><div class="st">${st}</div></article>`}
+   const body=L.length>1?`<div class="multi">${L.map(item).join('')}</div>`:`<div class="t">${esc(r?r.name:'Sin recompensa')}</div><div class="r">${esc(rar)}</div>
+    <div class="k">${esc(r?TYP[r.type]||'Objeto':'')}<small>${esc(r&&r.desc?String(r.desc).slice(0,48):'')}</small></div>
+    <div class="im">${r?icon(r):''}</div>`;
+   h+=`<article class="ar-col${lv===cur&&!got?' cur':''}${got?' got':''}${!un?' lock':''}" data-lv="${lv}" style="--rc:${rc}"><div class="n">${lv}<sup>+</sup></div>${body}<div class="st">${st}</div></article>`}
   return h}
  function arcCols(){const A=(D.passArc||[]).slice().sort((a,b)=>String(a.season||'').localeCompare(String(b.season||''))||(+a.lv||0)-(+b.lv||0));if(!A.length)return'<p class="ar-empty">Todavía no hay Archivos anteriores.</p>';
-  return A.map(r=>{const got=has(r.id),rar=r.rar==='Reliquia'?'Anomalía':r.rar||'Común',rc=RCOL[rar]||'#a3adb5';return`<article class="ar-col${got?' got':' lock'}" style="--rc:${rc}"><div class="n">${+r.lv||'—'}<sup>+</sup></div><div class="t">${esc(r.name)}</div><div class="r">${esc(rar)}</div><div class="k">${esc(TYP[r.type]||'Objeto')}<small>${esc(r.season||'')}</small></div><div class="im">${icon(r)}</div><div class="st">${got?'✔ Lo tienes':'No lo conseguiste'}</div></article>`}).join('')}
+  const by=new Map();A.forEach(r=>{const k=(r.season||'')+'|'+(+r.lv||0);if(!by.has(k))by.set(k,[]);by.get(k).push(r)});
+  return[...by.values()].map(L=>{const r=pickMain(L),n=L.filter(x=>has(x.id)).length,got=n===L.length,rar=rarOf(r),rc=RCOL[rar]||'#a3adb5';
+   const body=L.length>1?`<div class="multi">${L.map(x=>item(x,has(x.id))).join('')}</div>`:`<div class="t">${esc(r.name)}</div><div class="r">${esc(rar)}</div><div class="k">${esc(TYP[r.type]||'Objeto')}<small>${esc(r.season||'')}</small></div><div class="im">${icon(r)}</div>`;
+   return`<article class="ar-col${got?' got':' lock'}" style="--rc:${rc}"><div class="n">${+r.lv||'—'}<sup>+</sup></div>${body}<div class="st">${got?'✔ Lo tienes':n?`Tienes ${n} de ${L.length}`:'No lo conseguiste'}</div></article>`}).join('')}
  // ---- lado izquierdo ----
  const logo=`<div class="ar-logo"><i></i><div><b>NEXUS <span>ARENA</span></b><small>JUEGA · SUPERA · TRASCIENDE</small></div></div>`;
  const xpBox=(q,label)=>{const u=q.unit||'XP',U=u==='XP'?'XP':u;return q.lv>=q.N?`<div class="ar-xp"><b>${fmt(q.xp)} <small>${U}</small></b><p>¡${label} completo!</p><div class="bar"><i style="width:100%"></i></div></div>`:`<div class="ar-xp"><b>${fmt(q.into)} <small>/ ${fmt(q.per)} ${q.per===1&&u==='logros'?'logro':U}</small></b><p>Te ${q.per-q.into===1?'falta':'faltan'} <b style="font:inherit;color:#fff">${fmt(q.per-q.into)} ${q.per-q.into===1&&u==='logros'?'logro':U}</b> para el nivel ${q.lv+1}${u==='logros'?` · llevas ${fmt(q.xp)} en total`:''}</p><div class="bar"><i style="width:${Math.min(100,q.into/q.per*100)}%"></i></div></div>`};
@@ -55,6 +61,10 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,T=(f,d)=>{try{const v=f();return v==
   $('ov').innerHTML=`<div class="bx"><h3>¿Cómo consigo XP del Archivo?<button data-x>✕</button></h3><p>Todo lo que haces en la liga da XP. Cada ${fmt(T(()=>W.passXP(raw).per,150))} XP subes un nivel y desbloqueas su recompensa. El Archivo termina con la temporada.</p><div class="xl">${rows}</div></div>`;$('ov').classList.add('on');try{SND.open()}catch(e){}}
  $('ov').onclick=e=>{if(e.target.id==='ov'||e.target.closest('[data-x]'))$('ov').classList.remove('on')};
  addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on')){e.preventDefault();e.stopImmediatePropagation();$('ov').classList.remove('on')}},true);
+ document.head.insertAdjacentHTML('beforeend',`<style>.ar-col .multi{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:8px;margin:12px 0;border-top:2px solid #eef0ec;padding-top:8px;scrollbar-width:none}
+ .ar-col .arm{display:grid;justify-items:center;text-align:center;gap:3px;padding-bottom:7px;border-bottom:1px solid #ffffff14}.ar-col .arm:last-child{border:0}
+ .ar-col .arm .im{flex:none;min-height:66px;height:66px;margin:0}.ar-col .arm .im .g{width:56px;height:56px}.ar-col .arm .im .q{font-size:22px}
+ .ar-col .arm b{display:block;font:800 11px/1.2 'Fira Sans',sans-serif;text-transform:uppercase;color:#eef0ec}.ar-col .arm small{font:600 9px 'Fira Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a959c}.ar-col .arm em{font-style:normal;color:var(--rc)}.ar-col.cur .arm small,.ar-col.cur .arm em{color:#ffffffcc}</style>`);
  // ---- dibujar ----
  const PETV=T(()=>W.petVisible(),false);if(!PETV){const tb=document.querySelector('#tabs [data-t="m"]');if(tb)tb.remove();if(TAB==='m')TAB='t'}
  function draw(){document.querySelectorAll('#tabs .tb').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));const ar=$('ar');ar.style.setProperty('--acc',TAB==='m'?'#4fd6b8':'#e0475e');
