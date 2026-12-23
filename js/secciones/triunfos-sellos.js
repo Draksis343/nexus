@@ -23,7 +23,7 @@ function triVal(p,m,sc){try{const all=sc==='all',SS=triSS(),inS=r=>all||(r.s?r.s
  const tf=()=>typeof tFeed==='function'?tFeed().filter(x=>x.p===p.id&&inS(x)):[],tn=re=>new Set(tf().filter(x=>re.test(x.t)).map(x=>x.t.split('»')[0])).size;
  const own=()=>{try{return[...passMine(p.id),...achRw(p),...evRw(p),...(typeof seasonRw==='function'?seasonRw(p):[])].filter(r=>all||!r.at||(+r.at||0)>=SS)}catch(e){return[]}},adv=()=>(typeof PASSC!=='undefined'?PASSC:[]).filter(c=>c.p===p.id&&/^adv:/.test(c.r||'')&&SSs(c.at));
  const streak=L=>{let b=0,c=0;L.forEach(x=>{c=x?c+1:0;b=Math.max(b,c)});return b};
- const mcq=()=>{const e=(D.events||[]).find(x=>x.season===D.season)||{};return new Set(raRows().filter(r=>r.p===p.id&&/^mc:(?!ev_)/.test(String(r.a))&&r.at>=(+e.start||0)&&(!+e.end||r.at<=+e.end)).map(r=>String(r.a)))};
+ const mcq=()=>{const e=(D.events||[]).find(x=>(x.ch||[]).some(c=>c.mc))||{};return new Set(raRows().filter(r=>r.p===p.id&&/^mc:(?!ev_)/.test(String(r.a))&&r.at>=(+e.start||0)&&(!+e.end||r.at<=+e.end)).map(r=>String(r.a)))};
  switch(m){case'mc_caldera':return mcq().has('mc:50F8C724E61C8754')?1:0;case'mc_ftb':return mcq().size;case'retos_acept':return myD().filter(d=>{const r=typeof dresp==='function'&&dresp(d);return(r&&r.e==='aceptado')||fin(d)}).length;
   case'retos_racha':return streak(myD().filter(fin).map(cum));case'retados_dist':return new Set((D.duels||[]).filter(d=>d.a===p.id&&inS(d)).map(d=>d.b)).size;
   case'retos_invicto':{const L=myD().filter(fin);return L.some(d=>!cum(d))?0:L.length}
