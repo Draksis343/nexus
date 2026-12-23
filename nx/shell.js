@@ -5,6 +5,8 @@ const NXAPP=!!(window.__TAURI__||/[?&]app=1\b/.test(location.search));window.NXA
 function nxExterno(doc){if(!NXAPP||!doc||doc.__nxext)return;doc.__nxext=1;doc.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,doc.baseURI)}catch(x){return}
  if(u.origin!==location.origin||a.target==='_blank'){const op=window.__TAURI__&&window.__TAURI__.opener;if(op&&/^https?:/.test(u.protocol)){e.preventDefault();op.openUrl(u.href)}}},true)}
 nxExterno(document);
+// avisos de Windows (solo en la app)
+if(window.__TAURI__){const s=document.createElement('script');s.src='nx/avisos-app.js?v='+(((document.currentScript||{}).src||'').split('v=')[1]||Date.now());document.head.appendChild(s)}
 // NEXUS ARENA · contenedor del sitio.
 // Mantiene vivos el motor (datos y lógica) y la música mientras navegas: cada sección se abre dentro de #pg.
 (function(){
