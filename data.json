@@ -6812,7 +6812,7 @@
      "n": "Fogata",
      "d": "Prende la caldera en el servidor de Minecraft.",
      "ic": "llama",
-     "m": "manual",
+     "m": "mc_caldera",
      "goal": 1
     },
     {
@@ -6820,8 +6820,8 @@
      "n": "Misiones de nieve",
      "d": "Completa 10 misiones de FTB Quests del evento.",
      "ic": "cima",
-     "m": "manual",
-     "goal": 1
+     "m": "mc_ftb",
+     "goal": 10
     },
     {
      "id": "trey4",
@@ -6896,7 +6896,9 @@
  ],
  "trg": {
   "mwen9cex36h": {
-   "tmx9y6xgy": 1796447189972
+   "tmx9y6xgy": 1796447189972,
+   "trey2": 1798067261874,
+   "trey3": 1798067261874
   },
   "mwf4xxf13rm": {
    "tmx9y6xgy": 1796447189972

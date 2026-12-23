@@ -3,7 +3,7 @@
 // rep = se puede dorar cada temporada (D.tgild[jugador][sello] = [temporadas]); con al menos un dorado el título sale dorado.
 // m = qué se cuenta (ver TRIM). «manual» = lo entrega el admin (D.trg[jugador][triunfo] = fecha).
 // Se carga en orden desde index.html; comparte variables globales con los demás archivos.
-const TRIM={manual:['Lo entrega el admin','Admin'],medallas:['Medallas ganadas (bronce o mejor)','Desafíos'],oros:['Medallas de oro o platino','Desafíos'],platinos:['Medallas de platino','Desafíos'],desafios:['Desafíos distintos en los que participó','Desafíos'],
+const TRIM={manual:['Lo entrega el admin','Admin'],mc_caldera:['Encendió la caldera (Minecraft)','Eventos'],mc_ftb:['Misiones de FTB Quests del evento','Eventos'],medallas:['Medallas ganadas (bronce o mejor)','Desafíos'],oros:['Medallas de oro o platino','Desafíos'],platinos:['Medallas de platino','Desafíos'],desafios:['Desafíos distintos en los que participó','Desafíos'],
  retos:['Retos cumplidos','Retos'],retados:['Retos enviados a otros','Retos'],logros:['Logros del sitio conseguidos','Logros'],ra:['Logros Hardcore que suman en la Biblioteca','RetroAchievements'],ra_total:['Logros de RetroAchievements (con «Siempre» incluye los de antes)','RetroAchievements'],
  holocartas:['Holocartas conseguidas (siempre)','Holocartas'],pl:['PL de la temporada actual','Temporada'],
  retos_acept:['Retos que aceptó','Retos'],retos_racha:['Retos cumplidos seguidos (racha)','Retos'],retados_dist:['Jugadores distintos a los que retó','Retos'],retos_invicto:['Retos cumplidos sin fallar ninguno','Retos'],revancha:['Revanchas: cumplir un reto de alguien que cumplió uno tuyo','Retos'],
@@ -23,7 +23,8 @@ function triVal(p,m,sc){try{const all=sc==='all',SS=triSS(),inS=r=>all||(r.s?r.s
  const tf=()=>typeof tFeed==='function'?tFeed().filter(x=>x.p===p.id&&inS(x)):[],tn=re=>new Set(tf().filter(x=>re.test(x.t)).map(x=>x.t.split('»')[0])).size;
  const own=()=>{try{return[...passMine(p.id),...achRw(p),...evRw(p),...(typeof seasonRw==='function'?seasonRw(p):[])].filter(r=>all||!r.at||(+r.at||0)>=SS)}catch(e){return[]}},adv=()=>(typeof PASSC!=='undefined'?PASSC:[]).filter(c=>c.p===p.id&&/^adv:/.test(c.r||'')&&SSs(c.at));
  const streak=L=>{let b=0,c=0;L.forEach(x=>{c=x?c+1:0;b=Math.max(b,c)});return b};
- switch(m){case'retos_acept':return myD().filter(d=>{const r=typeof dresp==='function'&&dresp(d);return(r&&r.e==='aceptado')||fin(d)}).length;
+ const mcq=()=>{const e=(D.events||[]).find(x=>x.season===D.season)||{};return new Set(raRows().filter(r=>r.p===p.id&&/^mc:(?!ev_)/.test(String(r.a))&&r.at>=(+e.start||0)&&(!+e.end||r.at<=+e.end)).map(r=>String(r.a)))};
+ switch(m){case'mc_caldera':return mcq().has('mc:50F8C724E61C8754')?1:0;case'mc_ftb':return mcq().size;case'retos_acept':return myD().filter(d=>{const r=typeof dresp==='function'&&dresp(d);return(r&&r.e==='aceptado')||fin(d)}).length;
   case'retos_racha':return streak(myD().filter(fin).map(cum));case'retados_dist':return new Set((D.duels||[]).filter(d=>d.a===p.id&&inS(d)).map(d=>d.b)).size;
   case'retos_invicto':{const L=myD().filter(fin);return L.some(d=>!cum(d))?0:L.length}
   case'revancha':return myD().filter(d=>cum(d)&&(D.duels||[]).some(e=>e.a===p.id&&e.b===d.a&&cum(e)&&(+e.at||0)<(+d.at||0))).length;
@@ -40,5 +41,5 @@ function triVal(p,m,sc){try{const all=sc==='all',SS=triSS(),inS=r=>all||(r.s?r.s
   case'tienda':return(typeof shopBuys==='function'?shopBuys(p.id):[]).filter(c=>SSs(c.at)).length;
   case'estilo':return cos(p,'marco')&&cos(p,'fondo')&&cos(p,'emblema')?1:0}
  }catch(e){}return 0}
-function triOf(p){const G=(D.trg||{})[p.id]||{};return(D.tri||[]).filter(s=>s&&!s.off).map(s=>{const t=(s.t||[]).map(t=>{const goal=Math.max(1,+t.goal||1),man=!t.m||t.m==='manual',v=man?(G[t.id]?goal:0):triVal(p,t.m,t.sc);return{...t,goal,v:Math.max(0,+v||0),ok:(+v||0)>=goal,at:G[t.id]||0}});const gl=((D.tgild||{})[p.id]||{})[s.id]||[];return{...s,t,done:!!t.length&&t.every(x=>x.ok),n2:t.filter(x=>x.ok).length,gild:s.rep?gl.length:0,gilds:s.rep?gl.slice():[]}})}
+function triOf(p){const G=(D.trg||{})[p.id]||{};return(D.tri||[]).filter(s=>s&&!s.off).map(s=>{const t=(s.t||[]).map(t=>{const goal=Math.max(1,+t.goal||1),man=!t.m||t.m==='manual',v=G[t.id]?goal:man?0:triVal(p,t.m,t.sc);return{...t,goal,v:Math.max(0,+v||0),ok:(+v||0)>=goal,at:G[t.id]||0}});const gl=((D.tgild||{})[p.id]||{})[s.id]||[];return{...s,t,done:!!t.length&&t.every(x=>x.ok),n2:t.filter(x=>x.ok).length,gild:s.rep?gl.length:0,gilds:s.rep?gl.slice():[]}})}
 function triTitles(p){try{return triOf(p).filter(s=>(s.done||s.gild)&&s.title).map(s=>({name:s.title,rar:s.gild?'Dorado':s.rar||(s.legacy?'Reliquia':'Épica'),gild:s.gild||0,from:'Triunfo «'+s.n+'»'+(s.gild?' · dorado ×'+s.gild:''),season:'',at:Math.max(0,...s.t.map(x=>x.at||0))}))}catch(e){return[]}}
