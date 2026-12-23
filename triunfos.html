@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1798200001"><script src="nx/perf.js?v=1798200001"></script><script src="nx/bossbar.js?v=1798200001"></script><script src="nx/nx-pixel.js?v=1798200001"></script><script src="nx/datos.js?v=1798200001"></script><script src="nx/logros.js?v=1798200001"></script><script src="nx/tema.js?v=1798200001"></script><script src="nx/cosr.js?v=1798200001"></script><script src="nx/trn.js?v=1798200001"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1798300001"><script src="nx/perf.js?v=1798300001"></script><script src="nx/bossbar.js?v=1798300001"></script><script src="nx/nx-pixel.js?v=1798300001"></script><script src="nx/datos.js?v=1798300001"></script><script src="nx/logros.js?v=1798300001"></script><script src="nx/tema.js?v=1798300001"></script><script src="nx/cosr.js?v=1798300001"></script><script src="nx/trn.js?v=1798300001"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Triunfos y Sellos</title>
@@ -341,6 +341,7 @@ body.list .left,body.list .right{display:none}body:not(.list) .lst{display:none}
 .pop.on{opacity:1;transform:none}
 .pop h4{margin:0;padding:12px 14px 2px;font:700 20px/1.05 'Space Mono',monospace;text-transform:uppercase;letter-spacing:-.04em}
 .pop .k{padding:0 14px 10px;font-size:12px;color:var(--muted);border-bottom:1px solid #ffffff1a}
+.tr .tx p.que{color:#ffc266;font-size:12px}.pop .que{padding:0 14px 10px;font-size:13px;font-weight:600;color:#ffc266}
 .pop .d{padding:10px 14px;font-size:13px;color:#cfd6da;line-height:1.45}
 .pop .pr{padding:0 14px 10px;display:flex;justify-content:space-between;font:700 12px 'Space Mono',monospace}
 .pop .pr span{color:var(--muted)}
@@ -377,7 +378,7 @@ body.list .left,body.list .right{display:none}body:not(.list) .lst{display:none}
  .pop{left:10px!important;right:10px;width:auto;top:auto!important;bottom:90px}
 }
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1798200001">
+<link rel="stylesheet" href="nx/ds.css?v=1798300001">
 </head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <div class="scene" id="scene">
@@ -650,12 +651,12 @@ function draw(){const s=SEALS.find(x=>x.id===CUR),d=done(s),c=cnt(s),N=s.t.lengt
  const eq=$('eqt');if(eq)eq.onclick=()=>{EQT=s.title;$('chipt').innerHTML=`«${esc(s.title)}» · <em>💎 155</em>`;O();toast(`Título «${s.title}» equipado`);draw()};
  const dm=$('demo');if(dm)dm.onclick=()=>celebrate(s);
  $('grid').innerHTML=s.t.map((t,i)=>{const ok=t[2]>=t[3],seg=Math.min(t[3],10),on=Math.round(Math.min(1,t[2]/t[3])*seg);
-  return`<button class="tr${ok?' done':''}${s.secret?' hid':''}" data-i="${i}">${ok?'<span class="ok">✔ COMPLETADO</span>':`<span class="src">${esc(t[4])}</span>`}<div class="ic">${tIcon(t[5],ok)}</div><div class="tx"><b>${esc(t[0])}</b><p>${esc(t[1])}</p></div>
+  return`<button class="tr${ok?' done':''}${s.secret?' hid':''}" data-i="${i}">${ok?'<span class="ok">✔ COMPLETADO</span>':`<span class="src">${esc(t[4])}</span>`}<div class="ic">${tIcon(t[5],ok)}</div><div class="tx"><b>${esc(t[0])}</b><p>${esc(t[1])}</p>${t[6]&&t[6]!==t[1]?`<p class="que">🎯 ${esc(t[6])}</p>`:''}</div>
    <div class="seg">${Array.from({length:seg},(_,k)=>`<i class="${k<on?'on':''}"></i>`).join('')}</div></button>`}).join('');
  $('grid').querySelectorAll('.tr').forEach(b=>{const t=s.t[+b.dataset.i];b.onmouseenter=e=>{H();pop(b,t,s)};b.onmouseleave=()=>$('pop').classList.remove('on');b.onclick=()=>{pop(b,t,s);O()}});
  }
 function pop(el,t,s){const ok=t[2]>=t[3],r=el.getBoundingClientRect(),p=$('pop');
- p.innerHTML=`<h4>${esc(t[0])}</h4><div class="k">Triunfo · ${esc(s.n)}</div><div class="d">${esc(t[1])}</div><div class="pr"><span>Se cuenta solo desde: ${esc(t[4])}</span><b>${Math.min(t[2],t[3])} / ${t[3]}</b></div><div class="st${ok?' ok':''}"><i>${ok?'✔':''}</i>${ok?'Completado':'Incompleto'}</div><div class="rw">Cuenta para el sello «${esc(s.n)}»</div>`;
+ p.innerHTML=`<h4>${esc(t[0])}</h4><div class="k">Triunfo · ${esc(s.n)}</div><div class="d">${esc(t[1])}</div>${t[6]&&t[6]!==t[1]?`<div class="que">🎯 Cuenta: ${esc(t[6])}</div>`:''}<div class="pr"><span>Se cuenta solo desde: ${esc(t[4])}</span><b>${Math.min(t[2],t[3])} / ${t[3]}</b></div><div class="st${ok?' ok':''}"><i>${ok?'✔':''}</i>${ok?'Completado':'Incompleto'}</div><div class="rw">Cuenta para el sello «${esc(s.n)}»</div>`;
  let x=r.left+r.width*.35,y=r.top+r.height*.7;if(x+340>innerWidth)x=innerWidth-350;if(y+230>innerHeight)y=r.top-230;p.style.left=x+'px';p.style.top=y+'px';p.classList.add('on')}
 function celebrate(s){O();$('ov').innerHTML=`<div class="ovb"><span class="sm">Sello obtenido</span><div class="em"><span class="ring"></span>${crop(svgOf({...sealOf(s,1),glow:0,shine:true},{anim:true}))}</div><h2>${esc(s.n)}</h2><span class="tt">Nuevo título · «${esc(s.title)}»</span><p>${s.t.length===1?'Completaste el triunfo':'Completaste los '+s.t.length+' triunfos'}. El sello ya está en tu Vitrina.</p><div class="bts"><button class="bt y" id="oe">Equipar título</button><button class="bt" id="oc">Cerrar</button></div></div>`;
  $('ov').classList.add('on');$('oc').onclick=()=>{$('ov').classList.remove('on')};$('oe').onclick=()=>{$('ov').classList.remove('on');toast('Así se vería: «'+s.title+'» junto a tu nombre')}}
@@ -712,7 +713,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/triunfos.js?v=1798200001"></script>
+<script src="nx/real/triunfos.js?v=1798300001"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
