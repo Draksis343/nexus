@@ -1582,6 +1582,16 @@
    "p": "mwicujdshcq",
    "a": "mwciwzeiee8",
    "at": 1797261696901
+  },
+  {
+   "p": "mwen9cex36h",
+   "a": "mx3kz44hwsj",
+   "at": 1798069237165
+  },
+  {
+   "p": "mwen9cex36h",
+   "a": "mx3l0f5orc4",
+   "at": 1798069237211
   }
  ],
  "videos": [
@@ -2030,14 +2040,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795540920226,
-   "t": "Editó «Fondo papel de regalo» en la tienda"
-  },
-  {
-   "at": 1795540938614,
-   "t": "Editó «Fondo bosque nevado» en la tienda"
-  },
   {
    "at": 1795540977846,
    "t": "Editó «Fondo nevada» en la tienda"
@@ -3628,6 +3630,14 @@
   },
   {
    "at": 1797262914298,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1798069251200,
+   "t": "Guardó logros automáticos"
+  },
+  {
+   "at": 1798069256607,
    "t": "Publicó cambios"
   }
  ],
