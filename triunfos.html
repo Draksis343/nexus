@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1798300001"><script src="nx/perf.js?v=1798300001"></script><script src="nx/bossbar.js?v=1798300001"></script><script src="nx/nx-pixel.js?v=1798300001"></script><script src="nx/datos.js?v=1798300001"></script><script src="nx/logros.js?v=1798300001"></script><script src="nx/tema.js?v=1798300001"></script><script src="nx/cosr.js?v=1798300001"></script><script src="nx/trn.js?v=1798300001"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1798400001"><script src="nx/perf.js?v=1798400001"></script><script src="nx/bossbar.js?v=1798400001"></script><script src="nx/nx-pixel.js?v=1798400001"></script><script src="nx/datos.js?v=1798400001"></script><script src="nx/logros.js?v=1798400001"></script><script src="nx/tema.js?v=1798400001"></script><script src="nx/cosr.js?v=1798400001"></script><script src="nx/trn.js?v=1798400001"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Triunfos y Sellos</title>
@@ -377,8 +377,53 @@ body.list .left,body.list .right{display:none}body:not(.list) .lst{display:none}
  .right{overflow:visible;margin-top:12px}.grid{grid-template-columns:1fr}
  .pop{left:10px!important;right:10px;width:auto;top:auto!important;bottom:90px}
 }
+
+/* ===== Triunfos v2: estilo propio Nexus (ámbar plano) ===== */
+.lst{justify-content:flex-start}
+.tpan{max-width:1240px!important;width:100%;margin:auto;padding:4px 0!important;background:none;border:0;backdrop-filter:none}
+.tgrid{display:grid;grid-template-columns:320px 1fr;gap:34px;align-items:start}
+.intro{background:#14191dee;border:1px solid #343c43;text-align:center;align-self:stretch;min-height:480px}
+.intro .top3{height:240px;display:grid;place-items:center;background:#ffc266;clip-path:polygon(0 0,100% 0,100% 72%,0 100%)}
+.intro .nxlogo{width:140px;height:140px;margin-top:-22px}
+.intro .bd{padding:8px 24px 24px}.intro h2{margin:0 0 12px;font:900 24px 'Fira Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}.intro p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.tgrid .sg{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}
+.tgrid .nxemp{align-self:stretch}
+.slot{position:relative;aspect-ratio:1/1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 6px 22px;border:1px solid #343c43;background:#14191dcc;color:var(--txt);font:inherit;cursor:pointer;min-width:0;transition:.15s}
+button.slot:hover{border-color:#ffc266;transform:translateY(-3px)}
+.slot::before,.slot::after{content:"";position:absolute;width:11px;height:11px;border:0 solid #6b757d}.slot::before{left:-1px;top:-1px;border-width:2px 0 0 2px}.slot::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.slot .em{width:54%;max-width:80px}.slot .em svg{display:block;width:100%;height:auto}
+.slot .nm{font:800 11px/1.2 'Fira Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;text-align:center}
+.slot .num{position:absolute;left:9px;bottom:6px;font:700 11px 'Space Mono',monospace}.slot .num s{text-decoration:none;opacity:.55}
+.slot .ok{position:absolute;right:8px;bottom:6px;min-width:17px;height:17px;padding:0 3px;border-radius:9px;background:#0b0d10;color:#ffc266;font:800 10px/17px 'Fira Sans',sans-serif}
+.slot .lg{position:absolute;right:7px;top:6px;font:700 8px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.slot.done{background:#ffc266;border-color:#ffc266;color:#111}.slot.done .em{filter:drop-shadow(0 0 2px #000) drop-shadow(0 4px 8px #0006)}
+.slot.sec .em{opacity:.3}
+.slot.lock{cursor:default;background:repeating-linear-gradient(45deg,transparent 0 6px,#ffffff0d 6px 7px);opacity:.65}.slot.lock svg{width:20px;height:20px;fill:#6b757d}
+body:not(.list) .left{background:none;border:0;border-right:1px solid #343c43;padding:4px 30px 4px 4px;overflow:auto}
+.left::before,.left::after{display:none}
+.left .big{width:180px;height:200px;cursor:default;flex:none}
+.left h2{font:900 28px/1.1 'Fira Sans',sans-serif;letter-spacing:.02em;margin-top:8px}
+.left p.desc{font-style:italic;font-size:14px;color:var(--muted);margin-top:10px}
+.left .prg{margin-top:auto;padding-top:18px}.left .prg .r{display:flex;justify-content:space-between;font:700 11px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.left .prg .bar{height:6px;background:#2a3238;margin-bottom:16px}.left .prg .bar i{display:block;height:100%;background:#ffc266}
+.left .lbl{font:700 11px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#ffc266;margin-bottom:7px}
+.left .ttlb{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 12px;min-height:44px;border:2px solid #ffc266;background:#ffc2660d;clip-path:none}
+.left .ttlb.lk{border-color:#343c43;color:var(--muted)}
+body:not(.list) .right{min-height:0;overflow:auto;padding:4px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.tk{display:flex;gap:16px;align-items:center;min-height:106px;padding:13px 17px;border:1px solid #343c43;background:#14191dcc;min-width:0}
+.tk.done{border:2px solid #ffc266;padding:12px 16px;box-shadow:0 0 14px #ffc26622,inset 0 0 18px #ffc26612}
+.tk .ic{flex:0 0 54px;height:54px}.tk .ic svg{width:100%;height:100%}
+.tk:not(.done) .ic{opacity:.55}
+.tk .tx{flex:1;min-width:0}.tk h3{margin:0;padding-bottom:7px;border-bottom:1px solid #ffffff1c;font:700 16px/1.25 'Fira Sans',sans-serif}.tk.done h3{color:#ffc266}
+.tk p{margin:7px 0 0;font-size:13px;color:var(--muted)}.tk .que{display:block;margin-top:2px;font-size:12px;color:#8b969e}
+.tk .meter{display:flex;align-items:center;gap:10px;margin-top:8px;font:700 11px 'Space Mono',monospace;color:var(--muted)}.tk .meter span{flex:1;height:3px;background:#ffffff14}.tk .meter i{display:block;height:100%;background:#ffc266}.tk.done .meter{color:#ffc266}
+.tk.hid h3,.tk.hid p{color:#ffffff55}
+@media(max-width:1200px){.tgrid{grid-template-columns:260px 1fr;gap:20px}.tgrid .sg{grid-template-columns:repeat(4,minmax(0,1fr))!important}#grid{grid-template-columns:1fr}}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}.intro{min-height:0}.intro .top3{height:150px}.intro .nxlogo{width:90px;height:90px}.tgrid .sg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ body:not(.list) .left{border:0;padding:0;overflow:visible}.left .prg{margin-top:0}body:not(.list) .right{overflow:visible;padding:0}}
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1798300001">
+<link rel="stylesheet" href="nx/ds.css?v=1798400001">
 </head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <div class="scene" id="scene">
@@ -628,36 +673,25 @@ const crop=v=>v.replace('viewBox="0 0 240 240"','viewBox="52 40 136 152"');
 const sealOf=(s,big)=>{const d=done(s);return E({shape:'sello',pal:s.legacy?'plata':'oro',pal2:s.legacy?'plata':'oro',inner:'oscuro',mode:s.img?'img':'icon',img:s.img,icon:s.secret&&!d?'punto':s.ic,glow:0,shine:d&&big,spark:false})};
 const done=s=>s.t.every(t=>t[2]>=t[3]),cnt=s=>s.t.filter(t=>t[2]>=t[3]).length;
 const tIcon=(ic,ok,sl)=>svgOf(E({pal:ok?'oro':'plata',pal2:ok?'oro':'plata',icon:ic,shape:'hex',inner:'oscuro',glow:0,shine:false,spark:false}),{anim:false});
+const NXLOGO='<svg class="nxlogo" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 6 94 50 50 94 6 50Z" stroke="#0b0d10" stroke-width="6"/><circle cx="50" cy="50" r="15" stroke="#0b0d10" stroke-width="6"/></svg>';
+const LOCK='<div class="slot lock"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h2v11H5V10Zm2 0h6V8a3 3 0 0 0-6 0Z"/></svg></div>';
 function list(){const act=SEALS.filter(s=>!s.legacy),leg=SEALS.filter(s=>s.legacy),ca=act.filter(done).length,cl=leg.filter(done).length;
- const it=(s,sm)=>{const d=done(s),p=cnt(s)/s.t.length;return`<button class="sc${d?' ok':' no'}${s.secret&&!d?' sec':''}${s.legacy?' lgc':''}" data-s="${s.id}" aria-label="${esc(s.n)}">${crop(svgOf(sealOf(s),{anim:false}))}${d&&s.gild?`<span class="gx">×${s.gild}</span>`:''}</button>`};
- $('lst').innerHTML=`<div class="tpan"><div class="tph"><h2><i></i>Títulos</h2><div class="cn"><span>Títulos obtenidos: ${ca} de ${act.length}</span><span>Títulos de legado obtenidos: ${cl}${leg.length?' de '+leg.length:''}</span></div></div><div class="lh">Títulos</div><div class="sg">${act.map(x=>it(x)).join('')}</div>
- <div class="lh lg">Títulos de legado</div><div class="sg sm">${leg.map(x=>it(x,1)).join('')}</div></div>`;
- $('lst').querySelectorAll('[data-s]').forEach(b=>{const s=SEALS.find(x=>x.id===b.dataset.s);b.onmouseenter=()=>{H();popS(b,s)};b.onmouseleave=()=>$('pop').classList.remove('on');b.onclick=()=>{$('pop').classList.remove('on');CUR=s.id;O();document.body.classList.remove('list');draw()}});
- $('scnt').textContent=ca;$('lcnt').textContent=cl}
-function popS(el,s){const d=done(s),r=el.getBoundingClientRect(),p=$('pop');
- p.innerHTML=`<h4>${s.secret&&!d?'???':esc(s.n)}</h4><div class="k">${s.legacy?'Título de legado':'Título · '+esc(s.type)}</div><div class="d">${esc(s.d)}</div><div class="pr"><span>Triunfos</span><b>${cnt(s)} / ${s.t.length}</b></div><div class="ppb"><i style="width:${cnt(s)/s.t.length*100}%"></i></div><div class="st${d?' ok':''}"><i>${d?'✔':''}</i>${d?'Obtenido · título «'+esc(s.title)+'»':'Incompleto'}</div>`;
- let x=r.left+r.width*.5,y=r.bottom-10;if(x+340>innerWidth)x=innerWidth-350;if(y+220>innerHeight)y=r.top-220;p.style.left=x+'px';p.style.top=y+'px';p.classList.add('on')}
+ const it=s=>{const d=done(s),hid=s.secret&&!d;return`<button class="slot${d?' done':''}${hid?' sec':''}" data-s="${s.id}">${s.legacy?'<span class="lg">Legado</span>':''}<span class="em">${crop(svgOf(sealOf(s),{anim:false}))}</span><span class="nm">${hid?'???':esc(s.n)}</span><span class="num">${cnt(s)} <s>/ ${s.t.length}</s></span>${d?`<span class="ok">${s.gild?'×'+s.gild:'✔'}</span>`:''}</button>`};
+ $('lst').innerHTML=`<div class="tpan"><div class="tgrid"><div class="intro"><div class="top3">${NXLOGO}</div><div class="bd"><h2>Triunfos</h2><p>Son colecciones de objetivos. Elige una placa, cumple todas sus tareas y gana un título para lucirlo junto a tu nombre.</p><p>Algunos son permanentes y otros solo se pueden conseguir durante una temporada.</p></div></div>
+  <div class="sg">${[...act,...leg].map(it).join('')}${LOCK.repeat(Math.max(0,15-SEALS.length))}</div></div></div>`;
+ $('lst').querySelectorAll('[data-s]').forEach(b=>{b.onmouseenter=()=>H();b.onclick=()=>{CUR=b.dataset.s;O();document.body.classList.remove('list');draw();scrollTo(0,0)}});
+ $('pop').classList.remove('on');$('scnt').textContent=ca;$('lcnt').textContent=cl}
 function seals(){}
 function draw(){const s=SEALS.find(x=>x.id===CUR),d=done(s),c=cnt(s),N=s.t.length;
- $('left').innerHTML=`<button class="bk2" id="bk2">‹ Todos los títulos</button><div class="big" id="bigem">${d&&s.gild?'<div class="gild"></div>':''}${crop(svgOf(sealOf(s,1),{anim:true}))}${d&&s.gild?`<span class="cnt">×${s.gild}</span>`:''}</div>
- <h2>${esc(s.n)}</h2><div class="tg"><span class="tag" style="--k:${s.legacy?'var(--muted)':s.type==='Permanente'?'var(--cyan)':s.secret?'#b57bff':'var(--amber)'}">${s.type}</span>${d&&s.gild?'<span class="tag" style="--k:var(--gold)">★ Dorado</span>':''}${d?'<span class="tag" style="--k:var(--teal)">✔ Completado</span>':''}</div>
- <p>${esc(s.d)}</p>
- <div class="prg${d?' done':''}"><div class="r"><span>Progreso del sello</span><b>${c}/${N}</b></div><div class="bar"><i style="width:${c/N*100}%"></i></div>
-  <div class="ttlb${d?'':' lk'}"><div><small>Título del sello</small><b>${d?'«'+esc(s.title)+'»':s.secret?'???':'🔒 «'+esc(s.title)+'»'}</b></div>${d?`<button class="bt${EQT===s.title?'':' y'}" id="eqt" ${EQT===s.title?'disabled':''}>${EQT===s.title?'✔ Equipado':'Equipar'}</button>`:''}</div>
-  <p class="gnote">${s.legacy?'Este sello ya no se puede conseguir; quien lo tiene lo conserva para siempre.':s.type==='Permanente'?'<b>Dorado:</b> si lo vuelves a completar dentro de una temporada, el sello brilla en dorado y suma ×1. Se reinicia el progreso cada temporada.':s.secret?'Las pistas aparecen al cumplir el primer triunfo.':'Disponible hasta el fin de la Temporada 1. Después queda como Legado.'}</p>
-  <div style="display:flex;gap:6px;margin-top:10px">${!d&&!s.legacy&&!s.secret?'<button class="bt" id="demo" style="flex:1">▶ Ver cómo se obtiene</button>':''}<label class="bt" style="flex:1;text-align:center" title="Solo admin">📁 Imagen (admin)<input type="file" accept="image/*" id="simg" hidden></label></div></div>`;
- $('bk2').onclick=()=>{document.body.classList.add('list');O();list()};
- $('simg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{s.img=r.result;O();toast('Imagen del sello actualizada');draw()};r.readAsDataURL(f)};
- const eq=$('eqt');if(eq)eq.onclick=()=>{EQT=s.title;$('chipt').innerHTML=`«${esc(s.title)}» · <em>💎 155</em>`;O();toast(`Título «${s.title}» equipado`);draw()};
- const dm=$('demo');if(dm)dm.onclick=()=>celebrate(s);
- $('grid').innerHTML=s.t.map((t,i)=>{const ok=t[2]>=t[3],seg=Math.min(t[3],10),on=Math.round(Math.min(1,t[2]/t[3])*seg);
-  return`<button class="tr${ok?' done':''}${s.secret?' hid':''}" data-i="${i}">${ok?'<span class="ok">✔ COMPLETADO</span>':`<span class="src">${esc(t[4])}</span>`}<div class="ic">${tIcon(t[5],ok)}</div><div class="tx"><b>${esc(t[0])}</b><p>${esc(t[1])}</p>${t[6]&&t[6]!==t[1]?`<p class="que">🎯 ${esc(t[6])}</p>`:''}</div>
-   <div class="seg">${Array.from({length:seg},(_,k)=>`<i class="${k<on?'on':''}"></i>`).join('')}</div></button>`}).join('');
- $('grid').querySelectorAll('.tr').forEach(b=>{const t=s.t[+b.dataset.i];b.onmouseenter=e=>{H();pop(b,t,s)};b.onmouseleave=()=>$('pop').classList.remove('on');b.onclick=()=>{pop(b,t,s);O()}});
- }
-function pop(el,t,s){const ok=t[2]>=t[3],r=el.getBoundingClientRect(),p=$('pop');
- p.innerHTML=`<h4>${esc(t[0])}</h4><div class="k">Triunfo · ${esc(s.n)}</div><div class="d">${esc(t[1])}</div>${t[6]&&t[6]!==t[1]?`<div class="que">🎯 Cuenta: ${esc(t[6])}</div>`:''}<div class="pr"><span>Se cuenta solo desde: ${esc(t[4])}</span><b>${Math.min(t[2],t[3])} / ${t[3]}</b></div><div class="st${ok?' ok':''}"><i>${ok?'✔':''}</i>${ok?'Completado':'Incompleto'}</div><div class="rw">Cuenta para el sello «${esc(s.n)}»</div>`;
- let x=r.left+r.width*.35,y=r.top+r.height*.7;if(x+340>innerWidth)x=innerWidth-350;if(y+230>innerHeight)y=r.top-230;p.style.left=x+'px';p.style.top=y+'px';p.classList.add('on')}
+ $('left').innerHTML=`<div class="big" id="bigem">${d&&s.gild?'<div class="gild"></div>':''}${crop(svgOf(sealOf(s,1),{anim:true}))}${d&&s.gild?`<span class="cnt">×${s.gild}</span>`:''}</div>
+ <h2>${esc(s.n)}</h2><p class="desc">${esc(s.d)}</p>
+ <div class="prg${d?' done':''}"><div class="r"><span>${esc(s.type)}</span><b>${c}/${N}</b></div><div class="bar"><i style="width:${c/N*100}%"></i></div>
+  <div class="lbl">${d?'Sello completado':'Título que otorga'}</div>
+  <div class="ttlb${d?'':' lk'}"><b>${d?esc(s.title):s.secret?'???':'🔒 '+esc(s.title)}</b>${d?`<button class="bt${EQT===s.title?'':' y'}" id="eqt" ${EQT===s.title?'disabled':''}>${EQT===s.title?'✔ Equipado':'Equipar'}</button>`:''}</div>
+  <p class="gnote">${s.legacy?'Este sello ya no se puede conseguir; quien lo tiene lo conserva para siempre.':s.secret?'Las pistas aparecen al cumplir el primer triunfo.':''}</p></div>`;
+ const eq=$('eqt');if(eq)eq.onclick=()=>{EQT=s.title;O();toast(`Título «${s.title}» equipado`);draw()};
+ $('grid').innerHTML=s.t.map(t=>{const ok=t[2]>=t[3];
+  return`<div class="tk${ok?' done':''}${s.secret?' hid':''}"><div class="ic">${tIcon(t[5],ok)}</div><div class="tx"><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>${t[6]&&t[6]!==t[1]?`<span class="que">Cuenta: ${esc(t[6])}</span>`:''}<div class="meter"><span><i style="width:${Math.min(1,t[2]/t[3])*100}%"></i></span>${ok?'✔ ':''}${Math.min(t[2],t[3])}/${t[3]}</div></div></div>`}).join('')}
 function celebrate(s){O();$('ov').innerHTML=`<div class="ovb"><span class="sm">Sello obtenido</span><div class="em"><span class="ring"></span>${crop(svgOf({...sealOf(s,1),glow:0,shine:true},{anim:true}))}</div><h2>${esc(s.n)}</h2><span class="tt">Nuevo título · «${esc(s.title)}»</span><p>${s.t.length===1?'Completaste el triunfo':'Completaste los '+s.t.length+' triunfos'}. El sello ya está en tu Vitrina.</p><div class="bts"><button class="bt y" id="oe">Equipar título</button><button class="bt" id="oc">Cerrar</button></div></div>`;
  $('ov').classList.add('on');$('oc').onclick=()=>{$('ov').classList.remove('on')};$('oe').onclick=()=>{$('ov').classList.remove('on');toast('Así se vería: «'+s.title+'» junto a tu nombre')}}
 let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)}
@@ -713,7 +747,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/triunfos.js?v=1798300001"></script>
+<script src="nx/real/triunfos.js?v=1798400001"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
