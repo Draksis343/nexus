@@ -21,11 +21,12 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D;
   const vids=(D.videos||[]).filter(v=>v.p===p.id).map(v=>({at:parseInt(String(v.id||'').slice(0,8),36)||0,t:v.title,url:v.url,yt:T(()=>W.ytId(v.url),'')||'',s:v.s||D.season}));
   const c=k=>T(()=>W.cos(p,k),null);
   const mar=c('marco'),bor=c('borde'),col=c('color'),emb=c('emblema'),fon=c('fondo'),efe=c('efecto');
+  const embs=T(()=>{const seen=new Set();return W.rwOwned(p).filter(r=>r.type==='emblema'&&!W.isSealed(p,r)).filter(r=>{const k=r.img||r.v;if(!k||seen.has(k))return false;seen.add(k);return true}).map(r=>({id:r.id,n:r.name||'Emblema',season:r.season||'',on:!!emb&&(emb.img||emb.v)===(r.img||r.v),ic:!r.v&&/^img\//.test(r.img||'')?`<img src="${X.url(r.img)}" alt="" style="width:44px;height:44px;object-fit:contain">`:`<span style="font-size:32px">${String(r.v||'✦').slice(0,4).replace(/[<>&]/g,'')}</span>`}))},[]);
   let pass={lv:0,pct:0,claim:0};if(own)T(()=>{const q=W.passXP(p);pass={lv:q.lv,pct:q.pct,claim:W.passCanClaim(p,q).length}});
   return{id:x.id,name:x.name,me:own,xp:x.xp,prest:x.prest,av:T(()=>W.avSt(p),RB.def(x.id)),col:x.color,
    rk:{name:x.rank,c:RKC[x.rank]||'#73dbe4',from:fr,next:Array.isArray(s.next)?s.next:null,lvl:x.lvl},
    title:eq?{n:eq.name,rar:ren(eq.rar)}:null,pl:x.pl,plAll:x.plAll,bonus:+p.bonus||0,n:{platino:0,oro:0,plata:0,bronce:0,participacion:0,...(s.n||{})},medals:x.medals,
-   sync:syncs.filter(y=>y.p===p.id).length,atm:+s.atm||0,bal:x.bal,ra:T(()=>W.raU(p),''),achs,titles,chal,hist,stats,tro,vids,
+   sync:syncs.filter(y=>y.p===p.id).length,atm:+s.atm||0,bal:x.bal,ra:T(()=>W.raU(p),''),achs,titles,chal,hist,stats,tro,embs,vids,
    pens:(D.pens||[]).filter(y=>y.p===p.id).map(y=>({v:y.v,why:y.why,at:y.at})),paused:!!p.paused,
    cos:{marco:mar?[mar.name,'neon']:null,borde:bor?[bor.name,'oro']:null,color:col?[col.name,/^#[0-9a-f]{6}$/i.test(col.v||'')?col.v:'#ff8ad8']:null,emblema:emb?[emb.name,String(emb.v||'✦').slice(0,2)]:null,fondo:fon?fon.name:null,efecto:efe?efe.name:null},
    posts:(()=>{const L=[],mk=b=>{const m=String(b||'').toLowerCase();return['platino','oro','plata','bronce'].find(k=>m.includes(k))||'participacion'};

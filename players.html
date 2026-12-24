@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1798600001"><script src="nx/perf.js?v=1798600001"></script><script src="nx/bossbar.js?v=1798600001"></script><script src="nx/nx-pixel.js?v=1798600001"></script><script src="nx/datos.js?v=1798600001"></script><script src="nx/logros.js?v=1798600001"></script><script src="nx/tema.js?v=1798600001"></script><script src="nx/cosr.js?v=1798600001"></script><script src="nx/trn.js?v=1798600001"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1798700001"><script src="nx/perf.js?v=1798700001"></script><script src="nx/bossbar.js?v=1798700001"></script><script src="nx/nx-pixel.js?v=1798700001"></script><script src="nx/datos.js?v=1798700001"></script><script src="nx/logros.js?v=1798700001"></script><script src="nx/tema.js?v=1798700001"></script><script src="nx/cosr.js?v=1798700001"></script><script src="nx/trn.js?v=1798700001"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Perfil</title>
@@ -689,7 +689,7 @@ body{overflow:hidden}
 .vfb{margin-top:6px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px}
 .vfb:hover{color:#d9b95b;border-color:#d9b95b}
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1798600001">
+<link rel="stylesheet" href="nx/ds.css?v=1798700001">
 </head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <div class="scene" id="scene">
@@ -1301,7 +1301,7 @@ function react2(){const el=$('bav').querySelector('.fi');SND.open();if(el&&el.an
 
 // ================= MURO (publicaciones) =================
 const PT={logro:['🏅','desbloqueó un logro','var(--red)'],desafio:['💠','completó un desafío','var(--cyan)'],reto:['📜','cumplió un contrato','#ff7772'],video:['🎬','subió un video','#b57bff'],titulo:['🏷','obtuvo un título','#d9b95b'],trofeo:['🏆','ganó un trofeo','#ffc266'],sync:['⬡','completó un desafío al 100 %','#73dbe4'],bib:['🕹️','consiguió un logro de RetroAchievements','#5aa9ff']};
-const FMAP={Todo:null,Logros:['logro','titulo','trofeo'],Desafíos:['desafio','sync'],Biblioteca:['bib'],Contratos:['reto'],Videos:['video'],Vitrina:'vit'};
+const FMAP={Todo:null,Logros:['logro','titulo','trofeo'],Desafíos:['desafio','sync'],Biblioteca:['bib'],Contratos:['reto'],Videos:['video'],Vitrina:'vit',Emblemas:'emb'};
 const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?'hoy':d===1?'ayer':d<30?'hace '+d+' días':fmt(t)};
 function postsOf(p){if(p.posts)return p.posts;const L=[];
  p.chal.forEach(c=>{L.push({k:c.sy?'sync':'desafio',at:c.when,t:c.t,m:c.m[0],pl:MED[c.m[0]].pl,goals:c.goals,season:c.season})});
@@ -1322,8 +1322,9 @@ function postBody(x){const k=PT[x.k][2];
 let FAV={};try{FAV=JSON.parse(localStorage.getItem('nx_fav')||'{}')}catch(e){}
 const favOf=p=>p.tro.length?(p.tro.find(t=>t.n===FAV[p.id])||p.tro[0]):null;
 function vitGrid(p){const f=favOf(p);return p.tro.length?`<div class="vgr">${p.tro.map((t,i)=>`<div class="vgc ${f&&t.n===f.n?'fv':''}"><span class="vfr"><span>${t.ic}</span></span><b>${esc(t.n)}</b><small>${esc(t.season||'')}</small>${f&&t.n===f.n?'<em>★ Destacado</em>':p.me?`<button class="vfb" data-fv="${i}">★ Destacar</button>`:''}</div>`).join('')}</div>`:`<p class="empty">${p.me?'Tu vitrina está vacía. Los trofeos se ganan en torneos y temporadas.':'Su vitrina todavía está vacía.'}</p>`}
+function embGrid(p){const E=p.embs||[];return E.length?`<div class="vgr">${E.map(e=>`<div class="vgc ${e.on?'fv':''}"><span class="vfr"><span>${e.ic}</span></span><b>${esc(e.n)}</b><small>${esc(e.season||'')}</small>${p.me?`<button class="vfb" data-emb="${e.on?'none':esc(e.id)}">${e.on?'✔ Puesto · quitar':'Ponerme'}</button>`:e.on?'<em>★ En uso</em>':''}</div>`).join('')}</div>`:`<p class="empty">${p.me?'Todavía no tienes emblemas. Se ganan en los archivos, eventos y logros.':'Todavía no tiene emblemas.'}</p>`}
 function setFav(p,i){FAV[p.id]=p.tro[i].n;try{localStorage.setItem('nx_fav',JSON.stringify(FAV))}catch(e){}const y=$('scr').scrollTop;view();$('scr').scrollTop=y;SND.open()}
-function vMuro(p){const rk=p.rk||rankOf(p.xp),pos=posOf(p),P0=postsOf(p),fl=FF==='Vitrina'?null:FMAP[FF],L=P0.filter(x=>!fl||fl.includes(x.k)).slice(0,F.pn||12);
+function vMuro(p){const rk=p.rk||rankOf(p.xp),pos=posOf(p),P0=postsOf(p),sp=FF==='Vitrina'||FF==='Emblemas',fl=sp?null:FMAP[FF],L=P0.filter(x=>!fl||fl.includes(x.k)).slice(0,F.pn||12);
  const mx=Object.fromEntries(CATS.map(c=>[c,Math.max(.1,...PL.map(q=>q.stats[c].v))])),top=CATS.map(c=>({c,v:100*p.stats[c].v/mx[c]})).sort((a,b)=>b.v-a.v).slice(0,4);
  const left=`<div class="wl"><div class="wbox"><h4>Ficha</h4><div class="wb">
   <div class="fic"><span>Rango</span><b style="color:${rk.c}">${rk.name}</b></div>
@@ -1335,9 +1336,9 @@ function vMuro(p){const rk=p.rk||rankOf(p.xp),pos=posOf(p),P0=postsOf(p),fl=FF==
   <div class="wbox"><h4>Logros recientes <small>${p.achs.length}</small></h4><div class="wb"><div class="agr">${(p.achR||[...p.achs].reverse()).slice(0,6).map(a=>`<div class="ahx" style="--k:${RARC[a.rar]}" title="${esc(a.n)} · ${esc(a.rar)}"><span>${a.ic}</span></div>`).join('')}${Array.from({length:Math.max(0,6-p.achs.length)},()=>'<div class="ahx lk"><span>?</span></div>').join('')}</div></div></div></div>`;
  const center=`<div class="wc">
   <div class="ffil">${Object.keys(FMAP).map(k=>`<button class="chp ${FF===k?'on':''}" data-ff="${k}">${k}</button>`).join('')}</div>
-  ${FF==='Vitrina'?vitGrid(p):''}${FF==='Vitrina'?'':L.map((x,i)=>{const t=PT[x.k],key=p.id+'|'+x.k+'|'+x.t,r=RXN[key]||{},base=(x.t.length*7+i*3)%9;return`<article class="post" style="animation-delay:${i*40}ms"><div class="ph"><span class="mrm" style="--k:${p.col}"><span>${RB.svg(p.av,{thumb:1})}</span></span><div class="who"><b>${esc(p.name)}</b> <span>${t[1]}</span><small>${ago(x.at)}</small></div><span class="tp" style="--k:${t[2]}"><i>${t[0]}</i></span></div>
+  ${FF==='Vitrina'?vitGrid(p):FF==='Emblemas'?embGrid(p):''}${sp?'':L.map((x,i)=>{const t=PT[x.k],key=p.id+'|'+x.k+'|'+x.t,r=RXN[key]||{},base=(x.t.length*7+i*3)%9;return`<article class="post" style="animation-delay:${i*40}ms"><div class="ph"><span class="mrm" style="--k:${p.col}"><span>${RB.svg(p.av,{thumb:1})}</span></span><div class="who"><b>${esc(p.name)}</b> <span>${t[1]}</span><small>${ago(x.at)}</small></div><span class="tp" style="--k:${t[2]}"><i>${t[0]}</i></span></div>
    ${postBody(x)}<div class="pf2">${[['gg','👍','Respeto'],['fire','🔥',''],['wow','😮','']].map(([k,e,l])=>`<button class="rx ${r[k]?'on':''}" data-rx="${esc(key)}|${k}">${e} ${base+(k==='gg'?2:0)+(r[k]?1:0)||''}${l?' '+l:''}</button>`).join('')}</div></article>`}).join('')||'<p class="empty">Todavía no hay actividad de este tipo.</p>'}
-  ${FF!=='Vitrina'&&P0.filter(x=>!fl||fl.includes(x.k)).length>L.length?'<button class="lmore" id="pmore">Ver más actividad</button>':''}</div>`;
+  ${!sp&&P0.filter(x=>!fl||fl.includes(x.k)).length>L.length?'<button class="lmore" id="pmore">Ver más actividad</button>':''}</div>`;
  const right=`<div class="wr"><div class="wbox"><h4>Fuerte en <button id="gst">Estadísticas →</button></h4><div class="wb">${top.map(x=>`<div class="fb2"><span>${x.c}</span><u><i style="width:${x.v.toFixed(0)}%"></i></u><b>${x.v.toFixed(0)}</b></div>`).join('')}</div></div><div class="wbox"><h4>Medallero <small>${esc(SEASON)}</small></h4><div class="wb"><div class="md2">${['platino','oro','plata','bronce'].map(k=>`<div class="${p.n[k]?'':'z'}" style="--k:${MED[k].c}"><i>✦</i><b>${p.n[k]}</b><small>${MED[k].n}</small></div>`).join('')}<div class="${p.sync?'':'z'}" style="--k:#73dbe4"><i>⬡</i><b>${p.sync}</b><small>Sincronía</small></div><div class="${p.atm?'':'z'}" style="--k:#4fd6b8"><i>∞</i><b>${p.atm}</b><small>Atemporal</small></div></div></div></div>
   <div class="wbox"><h4>Trofeo destacado ${p.me&&p.tro.length>1?'<button id="fvch">Cambiar</button>':''}</h4><div class="wb">${(()=>{const t=favOf(p);return t?`<button class="ftro" id="fvgo" title="Ver vitrina"><span class="vfr"><span>${t.ic}</span></span><b>${esc(t.n)}</b><small>${esc(t.season||'')}</small>${p.tro.length>1?`<em>+${p.tro.length-1} en su vitrina</em>`:''}</button>`:`<p class="empty" style="padding:10px">${p.me?'Gana un torneo o una temporada para presumir tu primer trofeo.':'Aún no tiene trofeos.'}</p>`})()}</div></div>
   <div class="wbox"><h4>Videos <small>${p.vids.length}</small></h4><div class="wb">${p.vids.length?`<div class="vmini">${p.vids.slice(0,4).map(v=>`<a href="${esc(v.url||'#')}" target="_blank" rel="noopener" title="${esc(v.t)}">${v.yt?`<img src="https://img.youtube.com/vi/${v.yt}/mqdefault.jpg" alt="">`:'▶'}</a>`).join('')}</div>`:'<p class="empty" style="padding:10px">Aún no hay videos.</p>'}</div></div>
@@ -1346,7 +1347,7 @@ function vMuro(p){const rk=p.rk||rankOf(p.xp),pos=posOf(p),P0=postsOf(p),fl=FF==
 function bindMuro(p){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  document.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{FF=b.dataset.ff;F.pn=12;view();SND.open()});
  document.querySelectorAll('[data-rx]').forEach(b=>b.onclick=()=>{const[a,c,d,k]=b.dataset.rx.split('|'),key=a+'|'+c+'|'+d;RXN[key]=RXN[key]||{};RXN[key][k]=!RXN[key][k];const y=$('scr').scrollTop;view();$('scr').scrollTop=y;SND.hover()});
- document.querySelectorAll('[data-fv]').forEach(b=>b.onclick=()=>setFav(p,+b.dataset.fv));on('fvch',()=>{FF='Vitrina';view();SND.open()});on('fvgo',()=>{FF='Vitrina';view();SND.open()});
+ document.querySelectorAll('[data-fv]').forEach(b=>b.onclick=()=>setFav(p,+b.dataset.fv));document.querySelectorAll('[data-emb]').forEach(b=>b.onclick=()=>{if(window.NXEQ)NXEQ({emblema:b.dataset.emb})});on('fvch',()=>{FF='Vitrina';view();SND.open()});on('fvgo',()=>{FF='Vitrina';view();SND.open()});
  on('pmore',()=>{F.pn=(F.pn||12)+12;const y=$('scr').scrollTop;view();$('scr').scrollTop=y});
  on('gcol',()=>{TAB='Colección';SUB.col='Logros';render()});on('gst',()=>{TAB='Estadísticas';render()});
  on('crq',e=>{e.preventDefault();rqPop()});on('bpen',penOpen)}
@@ -1475,8 +1476,8 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/nx-pixel.js?v=1798600001"></script>
-<script src="nx/real/players.js?v=1798600001"></script>
+<script src="nx/nx-pixel.js?v=1798700001"></script>
+<script src="nx/real/players.js?v=1798700001"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
