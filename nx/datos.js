@@ -30,7 +30,8 @@
    try{svg=W.RB.svg(W.avSt(p),{thumb:true});const m=svg.match(/data-c="(#[0-9a-fA-F]{3,8})"/);if(m)col=m[1]}catch(e){}if(window.NXPX){try{svg=NXPX.html('avatar',p.id)}catch(e){}}
    const photo=p.img&&/^data:image\//.test(p.img)?p.img:'';
    let bal=0;try{bal=W.rqBal(p)}catch(e){bal=+s.rp||0}
-   return{id:p.id,name:p.name,bal,pos:i+1,title:p.title&&p.title.name||'',titleRar:p.title&&p.title.rar||'',titleCol:RARC[p.title&&p.title.rar]||'#a3adb5',
+   let tt=p.title;try{tt=W.ttlOf(p)}catch(e){}
+   return{id:p.id,name:p.name,bal,pos:i+1,title:tt&&tt.name||'',titleRar:tt&&tt.rar||'',titleCol:RARC[tt&&tt.rar]||'#a3adb5',
     rank:s.rank||'Recluta',pl:+s.pl||0,plAll:+s.plAll||0,xp:+s.xp||0,medals:+s.medals||0,ach:+x.g||0,rp:+s.rp||0,lvl:+s.lvl||0,prest:+s.prest||0,
     streak:+s.streak||0,dstreak:+s.dstreak||0,next:s.next,from:s.from,max:s.max,n:s.n||{},sync:+(s.sync&&s.sync.length||s.sync)||0,paused:!!p.paused,color:col,svg,photo,raw:p,s}});
   const byId=Object.fromEntries(players.map(p=>[p.id,p]));
