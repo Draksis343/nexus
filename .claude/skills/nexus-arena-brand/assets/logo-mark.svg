@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Nexus Arena">
+  <defs><filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+  <g fill="none">
+    <g filter="url(#g)" opacity=".6"><path d="M256 102 410 256 256 410 102 256Z" stroke="#ffc266" stroke-width="14"/><circle cx="256" cy="256" r="50" stroke="#73dbe4" stroke-width="10"/></g>
+    <path d="M256 102 410 256 256 410 102 256Z" stroke="#ffc266" stroke-width="14"/>
+    <circle cx="256" cy="256" r="50" stroke="#73dbe4" stroke-width="10"/>
+  </g>
+</svg>

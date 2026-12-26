@@ -1,0 +1,11 @@
+/* NEXUS ARENA · tokens de marca (mismos nombres que usa el sitio) */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap');
+:root{
+  --bg:#0b0d10; --p1:#1c2228; --p2:#14191d; --line:#343c43;
+  --txt:#eef0ec; --muted:#a3adb5;
+  --amber:#ffc266; --amber-ink:#1a1306; --cyan:#73dbe4; --teal:#4fd6b8; --red:#ff7772;
+  --r-com:#a3adb5; --r-rar:#5aa9ff; --r-epi:#b57bff; --r-nex:#ffc266; --r-ano:#ff5c8a;
+  --bronce:#cd8f5a; --plata:#c9d1d8; --oro:#ffc266; --platino:#9fe7ef;
+  --dsk:-16deg;
+  --font-head:'Space Mono',monospace; --font-body:'Fira Sans',system-ui,sans-serif;
+}
