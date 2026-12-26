@@ -99,7 +99,7 @@
  const ADMQ={
   'inicio.html':[['📰 Nueva noticia','newn'],['🛠 Notas de versión','notes'],['🗳 Nueva encuesta','polled'],['🎉 Evento en el inicio','evplace'],['📝 Ajustes de la temporada','settings']],
   'desafios.html':[['💠 Nuevo desafío','newc'],['🏅 Nuevo logro','newa'],['⚙ Logros automáticos','amp'],['🎮 Editar emuladores','emuedit'],['⚖ Penalizaciones','penset']],
-  'retos.html':[['⚔ Nuevo reto','newd'],['🎲 Retos aleatorios','randd'],['⏳ Plazo para retar','rdf'],['📅 Fecha límite','rdl'],['🏁 Terminar ronda','endround'],['👁 Mostrar/ocultar Retos','retoson']],
+  'retos.html':[['Girar la ruleta (nueva cadena)','cadena'],['Agregar un contrato a la cadena','newd'],['Plazo para definir contratos','rdf'],['Fecha límite de evidencias','rdl'],['Cerrar la cadena','endround']],
   'torneos.html':[['🏆 Nuevo torneo','tnew'],['👁 Mostrar/ocultar Torneos','trnon']],
   'rankings.html':[['📝 Ajustes de la temporada','settings'],['🏆 Trofeos de temporada','trcfg'],['⏭ Siguiente ronda','nextround'],['🔒 Cerrar temporada','closes']],
   'videos.html':[['🎬 Agregar video','addv']],
@@ -156,20 +156,20 @@
  // botón de ajustes ⚙: cuenta, avisos y salir
  function gear(b){let m=document.getElementById('nxgear');if(m){m.remove();return}m=document.createElement('div');m.id='nxgear';const r=b.getBoundingClientRect();
   m.style.cssText=`position:fixed;top:${r.bottom+8}px;right:${Math.max(8,innerWidth-r.right)}px;z-index:2147482000;min-width:230px;background:#0b0d10f7;border:1px solid #343c43;box-shadow:0 20px 50px #000c;padding:6px;font:600 13px 'Fira Sans',sans-serif`;
-  let adm=false;try{adm=!!localStorage.getItem('nx_admin')}catch(e){}const L=[['🎒','Mi inventario y estilo','inv'],['🎴','Holocartas','holo'],['👤','Datos de mi cuenta','acc'],['🤖','Editar mi avatar','av'],...(adm?[['⚙','Panel de admin','adm'],['🎮','Cambiar a Player','aplayer']]:vista()?[['🛡','Cambiar a Admin','aadmin']]:[]),['⚡','Modo rendimiento: '+(window.NXPERF?NXPERF.label():'Automático'),'perf'],['🛟','Sitio clásico','cl'],['🚪','Cerrar sesión','out']];
+  let adm=false;try{adm=!!localStorage.getItem('nx_admin')}catch(e){}const L=[['🎒','Mi inventario y estilo','inv'],['🎴','Holocartas','holo'],['👤','Datos de mi cuenta','acc'],['🤖','Editar mi avatar','av'],['⧉','Modo compañero','comp'],...(adm?[['⚙','Panel de admin','adm'],['🎮','Cambiar a Player','aplayer']]:vista()?[['🛡','Cambiar a Admin','aadmin']]:[]),['⚡','Modo rendimiento: '+(window.NXPERF?NXPERF.label():'Automático'),'perf'],['🛟','Sitio clásico','cl'],['🚪','Cerrar sesión','out']];
   m.innerHTML=L.map(([i,t,k])=>`<button data-g="${k}" style="display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;color:#eef0ec;cursor:pointer;padding:10px;text-align:left;font:inherit">${i} ${t}</button>`).join('');
   m.onclick=async e=>{const k=(e.target.closest('[data-g]')||{}).dataset;if(!k||!k.g)return;m.remove();
-   if(k.g==='perf'&&window.NXPERF){const v=NXPERF.mode(),n=v==='auto'?'1':v==='1'?'0':'auto';NXPERF.set(n);NXTOAST('⚡ Modo rendimiento: '+NXPERF.label()+(n!=='0'?'. Menos efectos, más fluidez.':'.'));setTimeout(()=>location.reload(),1100);return}if(k.g==='inv')location.href='players.html?p=me&sty=marco';if(k.g==='holo')location.href='holocartas.html';if(k.g==='acc')NXACT('accedit');if(k.g==='av')NXACT('rbedit');if(k.g==='cl')top.location.href='clasico/';if(k.g==='adm')location.href='admin.html';if(k.g==='aplayer')cambiar(false);if(k.g==='aadmin')cambiar(true);
+   if(k.g==='perf'&&window.NXPERF){const v=NXPERF.mode(),n=v==='auto'?'1':v==='1'?'0':'auto';NXPERF.set(n);NXTOAST('⚡ Modo rendimiento: '+NXPERF.label()+(n!=='0'?'. Menos efectos, más fluidez.':'.'));setTimeout(()=>location.reload(),1100);return}if(k.g==='inv')location.href='players.html?p=me&sty=marco';if(k.g==='holo')location.href='holocartas.html';if(k.g==='acc')NXACT('accedit');if(k.g==='av')NXACT('rbedit');if(k.g==='comp'){if(window.NXCOMP)NXCOMP.open();else{const w=open('companero.html','nxcomp','width=340,height=500,menubar=no,toolbar=no,location=no');if(!w)location.href='companero.html'}}if(k.g==='cl')top.location.href='clasico/';if(k.g==='adm')location.href='admin.html';if(k.g==='aplayer')cambiar(false);if(k.g==='aadmin')cambiar(true);
    if(k.g==='out'){if(!confirm('¿Cerrar sesión?'))return;const t=tok();try{localStorage.removeItem('nx_tok');localStorage.removeItem('nx_admin_g')}catch(x){}try{if(t)await NXAPI({action:'logout',token:t})}catch(x){}try{W.win.NXG('U=null')}catch(x){}location.href='login.html'}};
   document.body.appendChild(m)}
- document.addEventListener('click',e=>{const g=document.getElementById('nxgear');if(g&&!e.target.closest('#nxgear,.top .icon'))g.remove();const b=e.target.closest('.top .icon');if(!b||LOGIN||ADMP)return;e.preventDefault();e.stopPropagation();gear(b)},true);
+ document.addEventListener('click',e=>{const g=document.getElementById('nxgear');if(g&&!e.target.closest('#nxgear,.top .icon'))g.remove();const b=e.target.closest('.top .icon');if(!b||b.id==='comp'||LOGIN||ADMP)return;e.preventDefault();e.stopPropagation();gear(b)},true);
 })();
 
 // sonidos de los botones: todos pasan por el reproductor del contenedor (lista nueva del panel)
 NXD.then(()=>{let S;try{S=SND}catch(e){return}if(!S)return;const P=k=>()=>{try{parent.NXSHELL.sfx(k)}catch(e){}};
  S.hover=P('hover');S.tick=P('tick');S.open=P('open');S.close=P('close');window.NXSFX=k=>{try{parent.NXSHELL.sfx(k)}catch(e){}}});
 // ===== Sistema de diseño v31: Q / E cambian de pestaña en cualquier sección =====
-(()=>{const SEL=['.tabs2 .tb[data-k],.tabs2 .tb[data-v],.tabs2 .tb[data-t]','.ptabs .ptab','#tabs .tb'];
+(()=>{const SEL=['.tabs2 .tb[data-k],.tabs2 .tb[data-v],.tabs2 .tb[data-t],.tabs2 .tb[data-ct]','.ptabs .ptab','#tabs .tb'];
  const bar=()=>{if(document.querySelector('.ar-tabs'))return null;for(const s of SEL){const L=[...document.querySelectorAll(s)].filter(b=>b.offsetParent);if(L.length>1)return L}return null};
  const hint=()=>{const L=bar();if(!L)return;const p=L[0].parentElement;if(!p||p.querySelector('.nxqe'))return;const q=document.createElement('span');q.className='nxqe';q.textContent='Q';const e=q.cloneNode();e.textContent='E';p.insertBefore(q,L[0]);L[L.length-1].after(e)};
  addEventListener('keydown',ev=>{if(ev.ctrlKey||ev.metaKey||ev.altKey)return;const k=(ev.key||'').toLowerCase();if(k!=='q'&&k!=='e')return;const t=ev.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;if(document.querySelector('.modal.on,#modal:not(.hidden),.ar-ov.on'))return;

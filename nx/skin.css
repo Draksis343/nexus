@@ -28,3 +28,13 @@
 #modal small,#modal .subtle,#modal .muted{color:#a3adb5!important}
 #modal hr{border-color:#343c43!important}
 #modal ::-webkit-scrollbar{width:8px}#modal ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffc266aa,#73dbe488);border:2px solid #0b0d10}
+/* ---- formularios en plano técnico: sin degradados, sombras ni esquinas cortadas ---- */
+#modal form,#modal>form,.sheetm form{clip-path:none!important;box-shadow:none!important;border:0!important;--g:linear-gradient(#8a959c,#8a959c);background:var(--g) 0 0/16px 2px,var(--g) 0 0/2px 16px,var(--g) 100% 0/16px 2px,var(--g) 100% 0/2px 16px,var(--g) 0 100%/16px 2px,var(--g) 0 100%/2px 16px,var(--g) 100% 100%/16px 2px,var(--g) 100% 100%/2px 16px,#14191d!important;background-repeat:no-repeat!important}
+#modal h2,#modal h3,#modal .section-title{font-size:21px!important;letter-spacing:-.05em!important;text-shadow:none!important}
+#modal .fsec,#modal .sec{font:700 14px 'Space Mono',monospace!important;letter-spacing:-.02em!important;text-transform:none!important;color:#eef0ec!important;border-bottom:1px solid #343c43;padding-bottom:6px}
+#modal label,#modal .lbl{font:700 12.5px 'Fira Sans',sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;color:#cfd6da!important}
+#modal .checks{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important}#modal .checks label{padding:8px 10px;border:1px solid #343c43;cursor:pointer}#modal .checks label:has(input:checked){border-color:#ffc266;color:#eef0ec!important}#modal input[type=checkbox],#modal input[type=radio]{accent-color:#ffc266}
+#modal .btn,#modal .mbtn,#rbx .btn{clip-path:none!important;box-shadow:none!important;text-shadow:none!important;letter-spacing:.08em!important;font-size:12px!important}
+#modal .btn:not(.secondary):not(.ghost):not(.danger){background:#ffc266!important}#modal .btn:not(.secondary):not(.ghost):not(.danger):hover{background:#ffd394!important}
+#modal .btn.secondary,#modal .btn.ghost{background:none!important;border:2px solid #8a959c!important}#modal .btn.secondary:hover,#modal .btn.ghost:hover{border-color:#eef0ec!important}
+#modal .field:focus,#modal input:focus,#modal select:focus,#modal textarea:focus{box-shadow:none!important}#modal ::-webkit-scrollbar-thumb{background:#56616a}
