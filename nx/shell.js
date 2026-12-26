@@ -64,20 +64,20 @@ if(window.__TAURI__){const s=document.createElement('script');s.src='nx/avisos-a
   if(MOB)mobPage(pgn,path);else ftPage(pgn,path);
   if(!['login.html','admin.html','forja.html','fondos.html','articulos.html'].includes(pgn))ready.then(()=>play(pick(pgn)));else if(pgn==='login.html')play(null);
   tl.hidden=pgn!=='inicio.html'});
- // ---- barra inferior de PC: accesos con teclas 1-6, misiones, evento, escuadrón y sonido ----
- const FT=[['inicio.html','Inicio'],['desafios.html','Desafíos'],['retos.html','Contratos'],['pase.html','Archivos'],['rankings.html','Rankings'],['players.html?p=me','Perfil']],ft=document.getElementById('nxft'),fm=document.getElementById('ftmas');let FEV=null;
+ // ---- barra inferior de PC: accesos con teclas 1-7, misiones, evento, escuadrón y sonido ----
+ const FT=[['inicio.html','Inicio'],['desafios.html','Desafíos'],['retos.html','Contratos'],['pase.html','Archivos'],['rankings.html','Rankings'],['players.html?p=me','Perfil'],['quiniela.html','Quinielas']],ft=document.getElementById('nxft'),fm=document.getElementById('ftmas');let FEV=null;
  const irA=u=>{try{const w=cw();if(w.location.pathname.split('/').pop()+w.location.search===u)return;SFX('open');w.location.href=u}catch(e){}};
- if(ft&&!MOB){ft.innerHTML=FT.map(([u,t],i)=>`<button data-u="${u}" title="${t} (tecla ${i+1})"><kbd>${i+1}</kbd>${t}${u==='retos.html'?'<span class="n" id="ftc"></span>':''}</button>`).join('')+`<span class="sp"></span><button data-u="desafios.html" data-x="dm" id="ftd" hidden title="Misiones diarias"></button><button data-u="eventos.html" data-x="ev" id="fte" hidden title="Ver el evento"></button><i class="ln"></i><button id="ftq" title="Escuadrón: quién juega qué (tecla Tab)"><i class="rb"></i>Escuadrón <em>0</em></button><button id="ftx" title="Más secciones" aria-haspopup="true">Más ▴</button>`;
+ if(ft&&!MOB){ft.innerHTML=FT.map(([u,t],i)=>`<button data-u="${u}" title="${t} (tecla ${i+1})"><kbd>${i+1}</kbd>${t}${u==='retos.html'?'<span class="n" id="ftc"></span>':u==='quiniela.html'?'<span class="n a" id="ftqn"></span>':''}</button>`).join('')+`<span class="sp"></span><button data-u="desafios.html" data-x="dm" id="ftd" hidden title="Misiones diarias"></button><button data-u="eventos.html" data-x="ev" id="fte" hidden title="Ver el evento"></button><i class="ln"></i><button id="ftq" title="Escuadrón: quién juega qué (tecla Tab)"><i class="rb"></i>Escuadrón <em>0</em></button><button id="ftx" title="Más secciones" aria-haspopup="true">Más ▴</button>`;
   ft.appendChild(snd);fm.innerHTML=[['eventos.html','Eventos'],['linea-tiempo.html','Línea de tiempo'],['holocartas.html','Holocartas'],['videos.html','Videos'],['tienda.html','Tienda'],['guia.html','Guía'],['recomendaciones.html','Feedback']].map(([u,t])=>`<button data-u="${u}">${t}</button>`).join('');
   const cl=()=>fm.classList.remove('on');[ft,fm].forEach(n=>n.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;cl();irA(b.dataset.u)}));
   ft.querySelector('#ftx').onclick=e=>{e.stopPropagation();fm.classList.toggle('on')};document.addEventListener('click',e=>{if(!fm.contains(e.target))cl()});
   ft.querySelector('#ftq').onclick=()=>{cl();try{cw().NXSQ()}catch(e){}}}
  // teclas 1-6 (también desde la página): no actúan al escribir ni con una ventana abierta
- window.NXKEY=(e,ov)=>{if(MOB||e.ctrlKey||e.altKey||e.metaKey||!/^[1-6]$/.test(e.key)||!document.body.classList.contains('ft'))return;const t=e.target;if(ov||t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;irA(FT[e.key-1][0])};
+ window.NXKEY=(e,ov)=>{if(MOB||e.ctrlKey||e.altKey||e.metaKey||!/^[1-7]$/.test(e.key)||!document.body.classList.contains('ft'))return;const t=e.target;if(ov||t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;irA(FT[e.key-1][0])};
  addEventListener('keydown',e=>NXKEY(e,!eng.getAttribute('aria-hidden')));
  async function ftData(){if(!ft||MOB)return;const g=await ready;if(!g||!document.body.classList.contains('ft'))return;const q=x=>{try{return g.win.NXG(x)}catch(e){return null}},$=i=>document.getElementById(i);
   const me=q('(myP()||{}).id'),D=g.D,now=Date.now();
-  const c=(D.duels||[]).filter(d=>d.lb&&d.b===me&&d.status==='Pendiente').length;$('ftc').textContent=c||'';
+  const c=(D.duels||[]).filter(d=>d.lb&&d.b===me&&d.status==='Pendiente').length;$('ftc').textContent=c||'';{const K=D.quin||{},n=K.on?(K.L||[]).filter(x=>x&&x.on&&(x.cats||[]).length&&(!x.cierre||+x.cierre>now)).length:0;$('ftqn').textContent=n||''}
   const dm=me&&q('(()=>{const C=dmCfg();if(!C||!C.on)return null;const x=dmDay(myP(),dayN(Date.now()));return x&&x.M.length?[x.done,x.M.length]:null})()'),b=$('ftd');b.hidden=!dm;if(dm){b.className=dm[0]>=dm[1]?'ok':'';b.innerHTML=`Misiones <em>${dm[0]}/${dm[1]}</em>`}
   FEV=(D.events||[]).filter(x=>+x.start<=now&&+x.end>now).sort((a,b)=>b.start-a.start)[0]||null;ftCd();
   const on=(q('RAP')||[]).filter(r=>r.n&&r.n.at&&now-r.n.at<15*6e4&&r.p!==me).length,s=$('ftq');s.querySelector('em').textContent=on;s.querySelector('i').className='rb'+(on?' on':'')}
