@@ -6450,7 +6450,11 @@
   }
  ],
  "theme2": {
-  "p": "navidad"
+  "p": "nexus",
+  "bg": {
+   "m": "plano",
+   "r": {}
+  }
  },
  "lib": {
   "games": [],

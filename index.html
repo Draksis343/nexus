@@ -26,9 +26,26 @@ html,body{margin:0;height:100%;background:#0b0d10;overflow:hidden}
 #nxtoast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){#nxsnd{bottom:96px;right:12px}#nxtl{bottom:96px;left:10px}}
 body[data-pg="login"] #nxtl,body[data-pg="admin"] #nxsnd{display:none}
+/* barra inferior (PC): accesos, estado de la liga y sonido */
+#nxft{position:fixed;left:0;right:0;bottom:0;height:44px;z-index:45;display:none;align-items:stretch;gap:2px;padding:0 14px;background:#0b0d10;border-top:1px solid #343c43;color:#a3adb5;font:700 12px 'Space Mono','Courier New',monospace;white-space:nowrap}
+@media(min-width:901px){body.ft #nxft{display:flex}body.ft #pg{height:calc(100% - 44px)}body.ft #nxtl{display:none}body.ft #nxsnd{position:static;order:9}body.ft #nxtoast{bottom:62px}}
+#nxft button{display:flex;align-items:center;gap:8px;padding:0 11px;border:0;border-top:2px solid transparent;border-bottom:2px solid transparent;background:none;color:inherit;font:inherit;cursor:pointer;position:relative}
+#nxft button:hover{color:#eef0ec;background:#ffffff0a}#nxft button:focus-visible{outline:2px solid #73dbe4;outline-offset:-3px}
+#nxft button.on{color:#eef0ec;border-top-color:#ffc266}
+#nxft kbd{font:400 10px 'Space Mono',monospace;border:1px solid #4b545a;padding:0 5px;line-height:15px;color:#8a959c}
+#nxft em{font-style:normal;color:#eef0ec}#nxft .n{background:#ff7772;color:#1a0b0b;font:800 10px/16px 'Fira Sans',sans-serif;min-width:16px;padding:0 4px;text-align:center}#nxft .n:empty{display:none}
+#nxft .sp{flex:1}#nxft .ln{width:1px;margin:11px 6px;background:#343c43}
+#nxft .rb{width:8px;height:8px;transform:rotate(45deg);border:2px solid #8a959c}#nxft .rb.on{background:#4fd6b8;border-color:#4fd6b8}
+#nxft #ftm,#nxft [data-x=ev]{color:#a3adb5}#nxft .ok em{color:#4fd6b8}
+#nxft #nxsnd{gap:4px}#nxft #nxsnd button{width:40px;height:100%;border:0;background:none;clip-path:none;padding:0;justify-content:center;font-size:15px}
+#ftmas{position:fixed;right:14px;bottom:45px;z-index:46;display:none;min-width:230px;background:#14191d;border:1px solid #343c43;padding:6px}#ftmas.on{display:grid}
+#ftmas button{padding:11px 14px;border:0;background:none;color:#cfd6da;font:700 13px 'Space Mono',monospace;text-align:left;cursor:pointer}#ftmas button:hover,#ftmas button:focus-visible{background:#ffc266;color:#1a1306;outline:0}
+@media(max-width:1280px){#nxft kbd,#nxft .xl{display:none}#nxft button{padding:0 9px}}
+@media(max-width:1060px){#nxft [data-x=ev]{display:none}}
 </style></head><body>
 <iframe id="pg" title="NEXUS ARENA" allow="autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture"></iframe>
 <div id="nxsnd" hidden><button aria-label="Música">🔊</button><input type="range" min="0" max="100" aria-label="Volumen"></div>
+<nav id="nxft" aria-label="Accesos"></nav><div id="ftmas"></div>
 <button id="nxtl" title="Línea de tiempo" aria-label="Línea de tiempo" hidden><span class="d"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><i>Línea de tiempo</i></button>
-<script src="nx/perf.js?v=1798700001"></script><script src="nx/shell.js?v=1798700001"></script>
+<script src="nx/perf.js?v=1798800001"></script><script src="nx/shell.js?v=1798800001"></script>
 </body></html>

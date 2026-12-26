@@ -90,6 +90,11 @@
   if(!document.getElementById('nxhbk')){const k=document.createElement('style');k.id='nxhbk';k.textContent='@keyframes nxhb{50%{box-shadow:0 0 4px #73dbe422}}';document.head.appendChild(k)}
   t.insertBefore(b,t.firstChild)}
  NXD.then(()=>holoBadge());
+ // ---- Escuadrón en cualquier sección (barra inferior o Tab) y teclas 1-6 ----
+ let SQ=null,SQL=null;const carga=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u+'?v='+(SH.V||'');s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ window.NXSQ=async()=>{if(!X)return;if(!SQ){SQL=SQL||(async()=>{if(!window.NXPX)await carga('nx/nx-pixel.js');if(!window.NXRA)await carga('nx/nxra.js');if(!window.NXSQX)await carga('nx/escuadron.js');SQ=NXSQX(X);SQ.offsetWidth})();try{await SQL}catch(e){SQL=null;return}}SQ.classList.toggle('on')};
+ const abierta=()=>OV||!!document.querySelector('#nxgear,#nxlg,.pause.on,.det.on,.pop2.on');
+ addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey&&innerWidth>900&&!LOGIN&&!ADMP&&!abierta()&&(document.activeElement===document.body||!document.activeElement||(SQ&&SQ.classList.contains('on')))){e.preventDefault();NXSQ();return}try{parent.NXKEY&&parent.NXKEY(e,abierta())}catch(x){}});
  // ---- modo admin dentro de cada sección (como el sitio anterior) ----
  const ADMQ={
   'inicio.html':[['📰 Nueva noticia','newn'],['🛠 Notas de versión','notes'],['🗳 Nueva encuesta','polled'],['🎉 Evento en el inicio','evplace'],['📝 Ajustes de la temporada','settings']],
@@ -177,7 +182,7 @@ NXD.then(()=>{let S;try{S=SND}catch(e){return}if(!S)return;const P=k=>()=>{try{p
  const abierta=()=>{const m=document.getElementById('nxsty');if(m){m.remove();return true}try{const g=parent!==window&&parent.document.getElementById('eng');if(g&&!g.getAttribute('aria-hidden'))return true}catch(e){}
   return[...document.querySelectorAll('.on,.open')].some(el=>{const c=getComputedStyle(el);return c.position==='fixed'&&c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.05&&c.pointerEvents!=='none'&&el.offsetWidth>200&&el.offsetHeight>150})};
  // fondo atenuado en las secciones (como en la demo de la app); el Command Center queda igual
- document.head.insertAdjacentHTML('beforeend','<style>.vig::after,.bgs::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,#0b0d10f2,#0b0d10d9 60%,#0b0d10b0)}.bgs::after{background:linear-gradient(90deg,#0b0d10a6,#0b0d1080 60%,#0b0d1066)}</style>');
+ document.head.insertAdjacentHTML('beforeend','<style>.vig{display:none!important}.bgs::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none}.bgs::after{background:linear-gradient(90deg,#0b0d10a6,#0b0d1080 60%,#0b0d1066)}</style>');
  window.NXESC=()=>{if(abierta())return;const b=document.querySelector('button.back');if(b)b.click();else location.href='inicio.html'};
  addEventListener('keydown',e=>{if(e.key!=='Escape'||e.repeat||e.target.closest&&e.target.closest('input,textarea,select'))return;if(abierta()){if(!document.getElementById('nxsty'))return}else{e.preventDefault();window.NXESC()}},true);
 })();

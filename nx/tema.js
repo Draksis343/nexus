@@ -1,3 +1,18 @@
+// NEXUS ARENA · fondos «plano técnico»: una receta = un fondo. El Default es el fondo del sitio.
+// NXPLANO.render(elemento, receta) · NXPLANO.DEF · NXPLANO.PRE (plantillas) · NXPLANO.random()
+(function(){
+ const DEF={bg:'#0b0d10',c:'#ffffff',tr:'cruces',tt:64,to:.1,fg:'circulos',x:86,y:71,s:100,fo:.1,ej:1,fi:1,gi:-1,ve:240,sn:1};
+ const PRE={Default:{},Radar:{fg:'circulos',x:50,y:52,s:75,tr:'puntos',c:'#73dbe4',fo:.17,fi:0,ve:120,sn:0},Rombos:{fg:'rombos',x:50,y:50,s:90,c:'#ffc266',fo:.15,to:.08,fi:0,ve:300,sn:0},Colmena:{fg:'hexagonos',x:20,y:78,s:105,tr:'puntos',tt:44,c:'#4fd6b8',fo:.15,sn:0},'Milimétrico':{x:12,y:20,s:80,tr:'rejilla',tt:48,to:.07,sn:0},Rayado:{fg:'rombos',x:88,y:30,s:110,tr:'diagonales',tt:34,to:.06,c:'#ff7772',fo:.15,sn:0}};
+ const css=`.nxpl{position:absolute;inset:0;overflow:hidden;pointer-events:none}.nxpl .tr{position:absolute;inset:0;width:100%;height:100%}.nxpl .gi{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%)}.nxpl .gi svg{position:static;display:block;width:100%;height:100%;will-change:transform;animation:nxgi var(--t,240s) linear infinite}@keyframes nxgi{to{transform:rotate(var(--v,-360deg))}}@media(prefers-reduced-motion:reduce){.nxpl .gi svg{animation:none}}`;
+ let uid=0;const col=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d,num=(v,d)=>isFinite(+v)?+v:d;
+ function html(r,mini){const R=Object.assign({},DEF,r||{}),id='nxp'+(++uid),t=Math.max(12,num(R.tt,64)),C=col(R.c,'#ffffff'),fo=num(R.fo,.1),to=num(R.to,.1),perf=!!(window.NXPERF&&NXPERF.on());
+  const shp=(x,y,q)=>R.fg==='circulos'?`<circle cx="${x}" cy="${y}" r="${q}"/>`:R.fg==='rombos'?`<path d="M${x} ${y-q}L${x+q} ${y}L${x} ${y+q}L${x-q} ${y}Z"/>`:`<path d="M${[0,1,2,3,4,5].map(k=>(x+q*Math.cos(k*Math.PI/3)).toFixed(1)+' '+(y+q*Math.sin(k*Math.PI/3)).toFixed(1)).join('L')}Z"/>`;
+  const m=t/2,T={cruces:`<path d="M${m-4} ${m-4}l8 8M${m+4} ${m-4}l-8 8"/>`,puntos:`<circle cx="${m}" cy="${m}" r="1.3" fill="${C}" stroke="none"/>`,rejilla:`<path d="M0 .5H${t}M.5 0V${t}"/>`,diagonales:`<path d="M0 ${t}L${t} 0"/>`}[R.tr]||'';
+  return`<div class="nxpl" style="background:${col(R.bg,'#0b0d10')}"><svg class="tr"><defs><pattern id="${id}" width="${t}" height="${t}" patternUnits="userSpaceOnUse"><g stroke="${C}" stroke-opacity="${to}" fill="none" fill-opacity="${Math.min(1,to*2.5)}">${T}</g></pattern></defs><rect width="100%" height="100%" fill="url(#${id})"/></svg>${R.fg==='nada'?'':`<div class="gi" style="left:${num(R.x,86)}%;top:${num(R.y,71)}%;width:${num(R.s,100)*1.1}%;${mini?'':`min-width:${num(R.s,100)*9}px`}"><svg viewBox="0 0 1720 1720" style="--v:${num(R.gi,-1)*360}deg;--t:${Math.max(20,num(R.ve,240))}s;${mini||perf||!+R.gi?'animation:none':''}"><g fill="none" stroke="${C}" stroke-opacity="${fo}" stroke-width="${mini?8:1.2}">${[165,325,600,850].map(q=>shp(860,860,q)).join('')}${+R.fi?shp(540,860,100)+shp(405,860,34)+shp(320,860,22)+shp(255,860,42):''}${+R.ej?'<path d="M10 860H1710M860 10V1710M259 259L1461 1461M1461 259L860 860"/>':''}</g></svg></div>`}</div>`}
+ function render(el,r,mini){if(!el)return;if(!document.getElementById('nxplc')){const s=document.createElement('style');s.id='nxplc';s.textContent=css;(document.head||document.documentElement).appendChild(s)}el.innerHTML=html(r,mini)}
+ const pk=a=>a[Math.random()*a.length|0];
+ window.NXPLANO={DEF,PRE,render,html,random:()=>({fg:pk(['circulos','rombos','hexagonos']),tr:pk(['cruces','puntos','rejilla','diagonales']),c:pk(['#ffffff','#ffc266','#73dbe4','#4fd6b8','#ff7772']),x:Math.random()*100|0,y:Math.random()*100|0,s:60+(Math.random()*80|0),tt:36+(Math.random()*20|0)*2,fo:.14,to:.07,gi:pk([-1,1]),fi:pk([0,1]),sn:0})};
+})();
 // NEXUS ARENA · temas del sitio nuevo: colores, partículas, escarcha y fondo (escena, degradado, espacio o imagen con movimiento)
 (function(){
  const TH={
@@ -40,10 +55,12 @@
   const put=()=>{if(!FON)return;document.querySelectorAll(FSEL).forEach(el=>{if(el.querySelector(':scope>.nxfr'))return;if(el.getBoundingClientRect().width<120)return;if(getComputedStyle(el).position==='static')el.style.position='relative';const i=document.createElement('i');i.className='nxfr';el.prepend(i)})};
   put();MO=new MutationObserver(()=>{clearTimeout(FT);FT=setTimeout(put,250)});MO.observe(document.body,{childList:true,subtree:true})}
  function bg(b){const sc=document.getElementById('scene');if(!sc)return;let el=sc.querySelector('.nxbg');const kids=[...sc.children].filter(e=>!e.classList.contains('nxbg'));
-  if(!b||!b.m||b.m==='escena'){if(el)el.remove();kids.forEach(k=>k.style.display='');return}
+  if(!b||!b.m||b.m==='escena')b={m:'plano',r:{}};
   if(!el){el=document.createElement('div');el.className='nxbg';sc.prepend(el)}
   const c1=b.c1||'#0b2b2a',c2=b.c2||'#0b0d10',c3=b.c3||'#ffc266',dim=Math.max(0,Math.min(.9,b.dim==null?.45:+b.dim));
   const pat={rejilla:`linear-gradient(${c3}14 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,${c3}14 1px,transparent 1px) 0 0/48px 48px,`,diagonal:`repeating-linear-gradient(135deg,${c3}10 0 2px,transparent 2px 22px),`,estrellas:`radial-gradient(1.5px 1.5px at 20% 30%,#fff9,transparent),radial-gradient(1px 1px at 70% 20%,#fff8,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff7,transparent),radial-gradient(1px 1px at 85% 65%,#fff9,transparent),radial-gradient(1px 1px at 10% 70%,#fff6,transparent),`,hex:`radial-gradient(circle at 50% 50%,${c3}18 2px,transparent 3px) 0 0/34px 30px,`}[b.pat]||'';
+  if(b.m==='plano'){const k=JSON.stringify(b.r||{});kids.forEach(x=>x.style.display='none');if(el.dataset.k===k&&el.firstChild)return;el.dataset.k=k;el.style.cssText='inset:0;background:none;filter:none';NXPLANO.render(el,b.r);return}
+  delete el.dataset.k;
   if(b.m==='forja'&&b.r){if(window.NXSCENE){el.style.background='';el.style.filter='none';NXSCENE.render(el,b.r)}else{const sc2=document.createElement('script');sc2.src='nx/escena.js';sc2.onload=()=>bg(b);document.head.appendChild(sc2)}kids.forEach(k=>k.style.display='none');return}
   el.innerHTML='';
   if(b.m==='imagen'&&b.img){el.style.background=`linear-gradient(#0b0d10${Math.round(dim*255).toString(16).padStart(2,'0')},#0b0d10${Math.round(dim*255).toString(16).padStart(2,'0')}),url('${String(b.img).replace(/'/g,'')}') center/cover`;kids.forEach(k=>{if(!/sky|vig|fog/.test(k.className))k.style.display='none'})}
@@ -51,7 +68,7 @@
   else{el.style.background=`${pat}radial-gradient(ellipse at 50% 0%,${c3}22,transparent 60%),linear-gradient(${+b.ang||160}deg,${c1},${c2})`;kids.forEach(k=>{if(!/vig|fog/.test(k.className))k.style.display='none'})}}
  window.NXTHEME=t=>{t=t||{};P=TH[t.p]||TH.nexus;const a=t.a||P.a,c=t.c||P.c,r=document.documentElement;r.style.setProperty('--amber',a);r.style.setProperty('--cyan',c);
   if(!css.isConnected)(document.head||document.documentElement).appendChild(css);css.textContent=FIX+`.scene>svg,.scene>.sky,.scene>.rays{filter:hue-rotate(${P.h}deg) saturate(${P.s})}`;
-  const go=()=>{parts(t.pt||P.pt);frost(t.fr==null?!!P.fr:!!t.fr);bg(t.bg)};if(document.body)go();else addEventListener('DOMContentLoaded',go)};
+  const go=()=>{const pl=!t.bg||!t.bg.m||t.bg.m==='escena'||t.bg.m==='plano',sn=+Object.assign({},NXPLANO.DEF,(t.bg||{}).r||{}).sn,pg=location.pathname.split('/').pop(),fest=pg==='inicio.html'||pg==='eventos.html'||pg==='login.html';parts(!fest?'ninguna':t.pt||(pl&&P===TH.nexus?(sn?'nieve':'ninguna'):P.pt));frost(false);bg(t.bg)};if(document.body)go();else addEventListener('DOMContentLoaded',go)};
  try{const c=JSON.parse(localStorage.getItem('nx_th2')||'null');if(c)NXTHEME(c)}catch(e){}
  if(window.NXD)NXD.then(x=>{if(!x)return;const t=x.D.theme2||null;NXTHEME(t);try{localStorage.setItem('nx_th2',JSON.stringify(t||{}))}catch(e){}});
 })();
