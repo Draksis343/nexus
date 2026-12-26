@@ -7,7 +7,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,shop=D.shop||{},now=Date.now();if(!(
  const own=T(()=>W.rwOwned(raw),[]),key=r=>r.type+'|'+String(r.v);
  const ownK=new Set(own.map(key));
  const avail=i=>T(()=>W.shopOpen(i),true)||T(()=>W.shopMine(raw.id,i),false);
- ITEMS=shop.items.filter(i=>i.rw&&avail(i)).map((i,k)=>{const r=i.rw;return{id:k,_id:i.id,_it:i,t:r.type,n:r.name,r:r.rar==='Reliquia'?'Anomalía':(r.rar||'Común'),p:T(()=>W.shopPr(i),+i.price||0),o:Math.max(+i.price||0,+i.old||0),v:r.v,nw:now-(+i.at||0)<14*864e5?1:0,sync:+i.sync||0,feat:!!i.feat,_k:key(r)}}).filter(x=>TN[x.t]&&x.t!=='borde');
+ ITEMS=shop.items.filter(i=>i.rw&&avail(i)).map((i,k)=>{const r=i.rw;return{id:k,_id:i.id,_it:i,t:r.type,n:r.name,r:NXRWR(r.rar),p:T(()=>W.shopPr(i),+i.price||0),o:Math.max(+i.price||0,+i.old||0),v:r.v,nw:now-(+i.at||0)<14*864e5?1:0,sync:+i.sync||0,feat:!!i.feat,_k:key(r)}}).filter(x=>TN[x.t]&&x.t!=='borde');
  {for(const k of ['borde','marco','emblema','avatar']){const bi=TYPES.findIndex(t=>t[0]===k);if(bi>=0)TYPES.splice(bi,1)}} // v31: solo efectos, colores de nombre y fondos
  OWN=new Set(ITEMS.filter(x=>ownK.has(x._k)).map(x=>x.id));
  EQ={marco:null,fondo:null,emblema:null,color:null,borde:null,efecto:null};

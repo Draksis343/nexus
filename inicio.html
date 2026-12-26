@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1799200006"><script src="nx/perf.js?v=1799200006"></script><script src="nx/bossbar.js?v=1799200006"></script><script src="nx/nx-pixel.js?v=1799200006"></script><script src="nx/datos.js?v=1799200006"></script><script src="nx/logros.js?v=1799200006"></script><script src="nx/tema.js?v=1799200006"></script><script src="nx/cosr.js?v=1799200006"></script><script src="nx/trn.js?v=1799200006"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1799200007"><script src="nx/perf.js?v=1799200007"></script><script src="nx/bossbar.js?v=1799200007"></script><script src="nx/nx-pixel.js?v=1799200007"></script><script src="nx/datos.js?v=1799200007"></script><script src="nx/logros.js?v=1799200007"></script><script src="nx/tema.js?v=1799200007"></script><script src="nx/cosr.js?v=1799200007"></script><script src="nx/trn.js?v=1799200007"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · menú principal</title>
@@ -250,7 +250,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffc266,#73dbe4)}
 ::-webkit-scrollbar-corner{background:#0b0d10}
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1799200006">
+<link rel="stylesheet" href="nx/ds.css?v=1799200007">
 <style>
 #menu .mg{margin:12px 0 2px 22px;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#ffffff55;display:flex;align-items:center;gap:10px;width:260px}
 #menu .mg::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#ffffff22,transparent)}
@@ -297,7 +297,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 .live .cd{display:flex!important;gap:12px!important;margin:0!important;color:#0b0d10!important}.live .cd>span{display:block!important;font:700 19px/1 'Space Mono',monospace!important;color:#0b0d10!important;text-shadow:none!important;background:none!important;padding:0!important;border:0!important;min-width:0!important}.live .cd small{display:block!important;margin-top:3px!important;font:700 9.5px 'Fira Sans',sans-serif!important;letter-spacing:.1em!important;color:#4b545a!important}
 .live .tr{display:flex;flex-direction:column;justify-content:space-between;gap:6px;border-left:2px dashed #8a959c;padding:11px 10px}.live .tr small{display:block;font:700 10px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#4b545a}.live .tr b{font:700 13px 'Space Mono',monospace}.live canvas{width:100%;height:28px;display:block}.live .go{position:static!important;background:none!important;color:#0b0d10!important;clip-path:none!important;padding:0!important;box-shadow:none!important;font:800 11px 'Fira Sans',sans-serif!important;letter-spacing:.06em!important;white-space:nowrap}
 </style>
-</head>
+<style>.ssn{position:absolute;left:50%;top:26px;width:var(--sw,430px);transform:translateX(calc(-50% + var(--sx,0px)));text-align:center;z-index:2}.ssn[hidden]{display:none}.ssn small{display:block;font:500 14px 'Fira Sans',sans-serif;color:#a3adb5}.ssn b{display:block;margin:1px 0 7px;font:700 21px/1.15 'Space Mono',monospace;letter-spacing:-.05em;color:#eef0ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ssn span{display:flex;align-items:center;justify-content:center;gap:12px}.ssn i{display:flex;gap:3px;width:170px}.ssn u{flex:1;height:5px;background:#343c43;text-decoration:none}.ssn u.on{background:#ffc266}.ssn em{font:500 14px 'Fira Sans',sans-serif;color:#ffc266}@media(max-width:900px){.ssn{position:static;transform:none;width:auto;order:-1;margin:14px 0}}</style></head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <!-- ======= ESCENA ======= -->
 <div class="scene" id="scene">
@@ -370,6 +370,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 <main class="ui">
  <div class="logo"><div class="dia"></div><div><h1>Nexus <span>Arena</span></h1><small>Juega · Supera · Trasciende</small></div></div>
 
+ <div class="ssn" id="ssn" hidden title="Temporada actual"></div>
  <div class="top">
   <div class="chip" id="mechip" title="Ir a mi perfil" style="--fb:radial-gradient(ellipse at 30% 0,#4fd6b855,transparent 60%),radial-gradient(ellipse at 90% 30%,#b57bff44,transparent 60%),#101a22"><div class="av">D</div><div><b>Draksis <i>#2</i></b><small>Recluta · <em>💎 155</em></small></div></div>
   <button class="icon" id="comp" title="Modo compañero: una ventanita con tu juego, tu contrato y tu escuadrón">⧉</button>
@@ -534,8 +535,8 @@ const SND=(()=>{let ctx,master,NB;
  SND.hover=()=>play('k');SND.tick=()=>play('k');SND.open=()=>play('c');SND.close=()=>{};})();
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/nxra.js?v=1799200006"></script>
-<script src="nx/real/inicio.js?v=1799200006"></script>
+<script src="nx/nxra.js?v=1799200007"></script>
+<script src="nx/real/inicio.js?v=1799200007"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';

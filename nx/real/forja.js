@@ -11,7 +11,7 @@ NXD.then(X=>{const W=X&&X.W;const T=(f,d)=>{try{return f()}catch(e){return d}};
  window.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.querySelector('.fg-dim.on,.fg-modal.on,dialog[open]'))return;e.preventDefault();e.stopImmediatePropagation();salir()},true);
  try{AV=(X.me&&X.byId[X.me.id]||{}).svg||''}catch(e){}
  // biblioteca real
- const saved=(D().forja||[]);if(saved.length){LIB=saved.map(x=>Object.assign(DEF(),x.c||{},{id:+x.id,name:x.name,kind:x.kind,uses:(x.uses||[]).slice()}));SEQ=Math.max(1,...LIB.map(x=>+x.id||0))+1;ED={...LIB[0],uses:[...LIB[0].uses]}}else{LIB=[];ED=DEF()}
+ const saved=(D().forja||[]);if(saved.length){LIB=saved.map(x=>Object.assign(DEF(),x.c||{},{id:+x.id,name:x.name,kind:x.kind,uses:(x.uses||[]).slice(),rar:RAR[(x.c||{}).rar]?x.c.rar:'Legendaria'}));SEQ=Math.max(1,...LIB.map(x=>+x.id||0))+1;ED={...LIB[0],uses:[...LIB[0].uses]}}else{LIB=[];ED=DEF()}
  // a dónde se puede asignar: los logros reales del sitio
  Object.keys(TGT).forEach(k=>delete TGT[k]);TGT['Logro']=(D().achs||[]).map(a=>a.name).filter(Boolean);if(!TGT['Logro'].length)TGT['Logro']=['(no hay logros todavía)'];
  TGT['Triunfo (sello)']=(D().tri||[]).map(t=>t.n).filter(Boolean);if(!TGT['Triunfo (sello)'].length)TGT['Triunfo (sello)']=['(crea primero el sello en Triunfos)'];

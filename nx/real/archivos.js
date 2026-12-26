@@ -12,7 +12,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,T=(f,d)=>{try{const v=f();return v==
  const lvOf=r=>T(()=>W.rlv(r),+r.lv||1);
  let TAB=(()=>{try{return sessionStorage.getItem('nx_arc')||'t'}catch(e){return't'}})();
  const has=id=>T(()=>W.passHas(me.id,id),false);
- const rarOf=r=>({Reliquia:'Anomalía',Legendaria:'Nexus','Mítica':'Nexus'}[r.rar]||r.rar||'Común');
+ const rarOf=r=>({Reliquia:'Nexus','Anomalía':'Nexus',Legendaria:'Nexus','Mítica':'Nexus'}[r.rar]||r.rar||'Común');
  const icon=(r,sm)=>{const t=r.type,sz=sm?64:92;
   if(t==='mascota')return`<div class="pc" data-pet="${esc(r.v||r.id)}" style="width:${sz}px;height:${sz}px"></div>`;
   if(r.img&&/^img\//.test(r.img))return`<img src="${esc(X.url(r.img))}" alt="" style="width:${sz}px;height:${sz}px;object-fit:contain;filter:drop-shadow(0 8px 16px #000a)">`;

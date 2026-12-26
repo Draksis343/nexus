@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1799200006"><script src="nx/perf.js?v=1799200006"></script><script src="nx/bossbar.js?v=1799200006"></script><script src="nx/nx-pixel.js?v=1799200006"></script><script src="nx/datos.js?v=1799200006"></script><script src="nx/logros.js?v=1799200006"></script><script src="nx/tema.js?v=1799200006"></script><script src="nx/cosr.js?v=1799200006"></script><script src="nx/trn.js?v=1799200006"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="nx/cos.css?v=1799200007"><script src="nx/perf.js?v=1799200007"></script><script src="nx/bossbar.js?v=1799200007"></script><script src="nx/nx-pixel.js?v=1799200007"></script><script src="nx/datos.js?v=1799200007"></script><script src="nx/logros.js?v=1799200007"></script><script src="nx/tema.js?v=1799200007"></script><script src="nx/cosr.js?v=1799200007"></script><script src="nx/trn.js?v=1799200007"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Forja de fondos · NEXUS ARENA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Fira+Sans:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -33,54 +33,104 @@
 .rg{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;font-size:13px;color:#cfd6da;margin:8px 0}.rg input[type=range]{width:100%;accent-color:var(--amber)}.rg input[type=color]{width:46px;height:26px;padding:0;border:1px solid var(--line);background:none}.rg input[type=text]{width:100%;height:36px;background:#0b0d10;border:1px solid var(--line);color:#eef0ec;padding:0 10px;font:15px 'Fira Sans',sans-serif}.rg input[type=file]{width:100%;font-size:12px;color:#a3adb5}.nota{margin:0;font-size:12px;color:#a3adb5}
 .pre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pre button{position:relative;height:64px;overflow:hidden;border:1px solid var(--line);background:#0b0d10;cursor:pointer;padding:0;color:#eef0ec}.pre button.on{border-color:var(--amber)}.pre .mi2{position:absolute;inset:0}.pre span{position:absolute;left:6px;right:6px;bottom:3px;font:700 11px 'Fira Sans',sans-serif;text-align:left;text-shadow:0 0 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pre em{position:absolute;left:3px;top:3px;font:800 8.5px 'Fira Sans',sans-serif;background:var(--amber);color:#1a1306;padding:2px 5px}.pre i{position:absolute;right:3px;top:3px;width:20px;height:20px;line-height:20px;background:#000a;color:#ff9f8f;font-style:normal;font-size:11px;display:none}.pre button:hover i{display:block}
 .bt.y{background:var(--amber);border-color:var(--amber)}
-</style><link rel="stylesheet" href="nx/ds.css?v=1799200006">
-</head><body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
+</style><link rel="stylesheet" href="nx/ds.css?v=1799200007">
+<style>.fp{width:400px}.fh{padding:18px 20px 14px}.fh small{font:500 13px 'Fira Sans',sans-serif;letter-spacing:0}#nom{width:100%;margin-top:12px;height:40px;padding:0 12px;border:1px solid var(--line);background:#0b0d10;color:#eef0ec;font:500 15px 'Fira Sans',sans-serif}
+.fb{padding:0}.cu{padding:4px 20px 20px}.tbs{position:sticky;top:0;z-index:3;display:flex;gap:18px;padding:14px 20px 10px;background:#14191d;border-bottom:1px solid var(--line)}.tbs button{border:0;border-bottom:2px dotted transparent;background:none;padding:2px 0;color:#a3adb5;font:700 14px 'Space Mono',monospace;letter-spacing:-.06em;cursor:pointer}.tbs button.on{color:#eef0ec;border-color:#eef0ec}
+.fb h3{border:0;padding:0;margin:22px 0 11px;font:700 15px 'Space Mono',monospace;letter-spacing:-.04em;text-transform:none}.fb .cu h3:first-child{margin-top:16px}.nota{font-size:13px;margin:8px 0}
+.dib{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.dib button,.fgs button{display:grid;justify-items:center;align-content:center;gap:5px;min-height:62px;padding:7px 2px;border:1px solid var(--line);background:#0b0d10;color:#cfd6da;cursor:pointer}.dib button:hover,.fgs button:hover{border-color:#8a959c}.dib button.on{background:#ffc266;border-color:#ffc266;color:#1a1306}.dib span{font:500 11.5px 'Fira Sans',sans-serif}.dib b{height:26px;line-height:26px}
+.fgs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:4px}.fgs button.on{border:2px solid #ffc266}.fgs span{font:500 12px 'Fira Sans',sans-serif;color:#a3adb5}.fgs b{font:700 24px/28px 'Space Mono',monospace;color:#eef0ec}.fgs+.nota+.dib{margin-top:10px}
+.rg{grid-template-columns:128px minmax(0,1fr) 46px;font-size:14px;margin:10px 0}.rg>.ops,.rg>.cl,.rg input[type=file]{grid-column:2/4}.rg output{font:700 13px 'Space Mono',monospace;color:#a3adb5;text-align:right;white-space:nowrap}.cl{display:flex;align-items:center;gap:12px}.cl small{color:#a3adb5;font-size:13px}.lk{border:0;background:none;color:#eef0ec;text-decoration:underline;font:500 13px 'Fira Sans',sans-serif;cursor:pointer;padding:0}
+.ops button{font:500 13.5px 'Fira Sans',sans-serif;padding:8px 12px}.ops button.on{background:#ffc266;color:#1a1306;border-color:#ffc266;font-weight:700}.pal{display:flex;gap:9px;margin:4px 0 14px 138px}.pal button{width:26px;height:26px;border:1px solid #56616a;padding:0;cursor:pointer}.pal button.on{outline:2px solid #eef0ec;outline-offset:2px}
+.pre{grid-template-columns:repeat(2,1fr)}.pre button{height:88px}.pre button.on{border:2px solid #ffc266}.pre span{font:500 13px 'Fira Sans',sans-serif;left:0;right:0;bottom:0;padding:4px 8px;background:#0b0d10d9;text-shadow:none}.pre em{font:700 11px 'Fira Sans',sans-serif;padding:3px 7px}
+.bt,.bt:hover{border:2px solid #8a959c;background:none;padding:10px 14px;font-size:12px}.bt:hover{border-color:#eef0ec}.bt.y,.bt.y:hover{background:#ffc266;border-color:#ffc266;color:#1a1306}.bt.r{border-color:#ff7772;color:#ff9f8f}.bt[disabled]{opacity:.4;cursor:default}.ff{padding:14px 20px 18px;background:#14191d}
+#pv{cursor:grab}#fx,#fh{border:2px solid #8a959c;background:#0b0d10}#fx:hover,#fh:hover{border-color:#eef0ec;color:#eef0ec}.tip{border:0;background:#14191d;font-size:13px}@media(max-width:700px){.fp{width:auto}}</style></head><body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <div id="pv"></div>
-<aside class="fp" id="fp"><div class="fh"><small>Panel de admin · Herramientas</small><h1>Forja de fondos</h1></div><div class="fb" id="fb"></div>
+<aside class="fp" id="fp"><div class="fh"><small>Panel de admin</small><h1>Forja de fondos</h1><input id="nom" maxlength="40" aria-label="Nombre del fondo" placeholder="Nombre del fondo"></div><div class="fb" id="fb"></div>
  <div class="ff"><div class="row"><button class="bt" id="brnd">Sorpresa</button><button class="bt" id="bsave">Guardar</button></div><div class="row"><button class="bt y" id="buse">Usar en el sitio</button><button class="bt" id="bpub">Publicar</button></div></div></aside>
-<button id="fh">Ocultar panel</button><button id="fx" title="Salir (Esc)">✕<small>ESC</small></button>
-<div class="tip">Lo que ves aquí es exactamente como se verá de fondo en el sitio.</div>
+<button id="fh">Ocultar panel</button><button id="fx" title="Salir (Esc)">✕</button>
+<div class="tip">Así se verá de fondo en el sitio.</div>
 <script>
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-// Una receta de fondo «plano técnico» (nx/tema.js · NXPLANO). R es lo que se está editando.
-let R={...NXPLANO.DEF,name:'Default'},CUR=null,IMG=null,PRE='Default';
-const ops=(k,L)=>`<div class="ops">${L.map(([v,n])=>`<button data-o="${k}" data-v="${v}" class="${String(R[k])===String(v)?'on':''}">${n}</button>`).join('')}</div>`;
-const rg=(k,n,a,b,s)=>`<label class="rg"><span>${n}</span><input type="range" data-i="${k}" min="${a}" max="${b}" step="${s}" value="${R[k]}"></label>`;
+// Una receta de fondo «plano técnico» (nx/tema.js · NXPLANO). R es lo que se está editando; FI, la figura elegida.
+const P0=NXPLANO,cop=o=>JSON.parse(JSON.stringify(o));
+let R={...P0.norm({}),name:'Default'},CUR=null,IMG=null,PRE='Default',TAB='pla',FI=0;
+const TABS=[['pla','Plantillas'],['fig','Figuras'],['tra','Trama'],['ret','Retro'],['col','Color']];
+// o = objeto que se edita: 'r' (la receta) o 'f' (la figura elegida)
+const val=(o,k)=>o==='f'?(R.figs[FI]||{})[k]:R[k];
+const ops=(k,L,o='r')=>`<div class="ops">${L.map(([v,n])=>`<button data-o="${k}" data-s="${o}" data-v="${v}" class="${String(val(o,k)??'')===String(v)?'on':''}">${n}</button>`).join('')}</div>`;
+const rg=(k,n,a,b,s,o='r',u='')=>`<label class="rg"><span>${n}</span><input type="range" data-i="${k}" data-s="${o}" min="${a}" max="${b}" step="${s}" value="${val(o,k)}"><output>${val(o,k)}${u}</output></label>`;
+const dib=(k,L,o='r')=>`<div class="dib">${L.map(([v,n])=>`<button data-o="${k}" data-s="${o}" data-v="${v}" class="${String(val(o,k)??'')===String(v)?'on':''}" title="${n}">${v?P0.ico(v,26):'<b>—</b>'}<span>${n}</span></button>`).join('')}</div>`;
+const sino=(k,n,o='r')=>`<div class="rg"><span>${n}</span>${ops(k,[[1,'Sí'],[0,'No']],o)}</div>`;
 function lib(){const L=((window.X0&&X0.D.bgs)||[]).filter(b=>b.r&&b.r.k==='plano'),use=((window.X0&&X0.D.theme2||{}).bg||{});
- return L.length?`<h3>Mis fondos</h3><div class="pre">${L.map(b=>`<button data-id="${E(b.id)}" class="${CUR===b.id?'on':''}"><div class="mi2"></div><span>${E(b.name||'Fondo')}</span>${use.id===b.id?'<em>EN USO</em>':''}<i data-del="${E(b.id)}" title="Borrar">✕</i></button>`).join('')}</div>`:''}
-function draw(){const fb=$('fb'),y=fb.scrollTop;fb.innerHTML=lib()+`<h3>Plantillas</h3><div class="pre">${Object.keys(NXPLANO.PRE).map(k=>`<button data-pre="${k}" class="${!CUR&&PRE===k?'on':''}"><div class="mi2"></div><span>${k}</span></button>`).join('')}</div>
- <label class="rg" style="margin-top:14px"><span>Nombre</span><input type="text" data-i="name" maxlength="40" value="${E(R.name||'')}"></label>
- <h3>Figura grande</h3>${ops('fg',[['circulos','Círculos'],['rombos','Rombos'],['hexagonos','Hexágonos'],['nada','Ninguna']])}${rg('s','Tamaño',40,160,1)}${rg('x','Horizontal',0,100,1)}${rg('y','Vertical',0,100,1)}${rg('fo','Intensidad',.02,.4,.01)}<div class="rg"><span>Fila pequeña</span>${ops('fi',[[1,'Sí'],[0,'No']])}</div><div class="rg"><span>Líneas eje</span>${ops('ej',[[1,'Sí'],[0,'No']])}</div>
- <h3>Giro</h3>${ops('gi',[[-1,'↺ Contrario al reloj'],[1,'↻ A favor'],[0,'Quieto']])}${rg('ve','Segundos por vuelta',30,400,10)}
- <h3>Trama</h3>${ops('tr',[['cruces','Cruces'],['puntos','Puntos'],['rejilla','Rejilla'],['diagonales','Diagonales'],['nada','Ninguna']])}${rg('tt','Separación',20,120,2)}${rg('to','Intensidad',.02,.4,.01)}
- <h3>Color y clima</h3><label class="rg"><span>Líneas</span><input type="color" data-i="c" value="${R.c}"></label><label class="rg"><span>Fondo</span><input type="color" data-i="bg" value="${R.bg}"></label><div class="rg"><span>Nieve</span>${ops('sn',[[1,'Sí'],[0,'No']])}</div><p class="nota">La nieve solo se ve en Inicio y Eventos.</p>
- <h3>Imagen propia</h3><label class="rg"><span>${R.img?'Cambiar':'Subir'}</span><input type="file" accept="image/*" id="fimg"></label>${R.img?rg('io','Opacidad',.05,1,.05)+'<button class="bt" id="imgx">Quitar imagen</button>':''}`;
- fb.querySelectorAll('[data-pre]').forEach(b=>NXPLANO.render(b.firstChild,{...NXPLANO.PRE[b.dataset.pre],fo:.55,to:.35,tt:22},1));
- fb.querySelectorAll('[data-id]').forEach(b=>{const x=X0.D.bgs.find(q=>q.id===b.dataset.id);NXPLANO.render(b.firstChild,{...x.r,fo:.55,to:.35,tt:22},1)});fb.scrollTop=y}
-const prev=()=>{NXPLANO.render($('pv'),R);const v=$('nieve');if(v)v.hidden=!+R.sn};
-$('fb').addEventListener('input',e=>{const k=e.target.dataset.i;if(!k)return;R[k]=e.target.type==='range'?+e.target.value:e.target.value;if(k!=='name')prev()});
-$('fb').addEventListener('change',e=>{if(e.target.id!=='fimg')return;const f=e.target.files[0];if(!f)return;if(f.size>3e6)return NXTOAST('La imagen pesa más de 3 MB.');const r=new FileReader();r.onload=()=>{IMG={b64:String(r.result).split(',')[1],ext:(f.name.split('.').pop()||'jpg').toLowerCase(),url:URL.createObjectURL(f)};R.img=IMG.url;NXPLANO.render($('pv'),R);const d=$('pv').querySelector('.nxpl>div');if(d)d.style.backgroundImage=`url("${IMG.url}")`;draw()};r.readAsDataURL(f)});
+ return L.length?`<h3>Mis fondos</h3><div class="pre">${L.map(b=>`<button data-id="${E(b.id)}" class="${CUR===b.id?'on':''}"><div class="mi2"></div><span>${E(b.name||'Fondo')}</span>${use.id===b.id?'<em>En uso</em>':''}<i data-del="${E(b.id)}" title="Borrar">✕</i></button>`).join('')}</div>`:''}
+const MV=[['giro','Giro'],['flota','Flota'],['pulso','Late'],['cruza','Cruza la pantalla'],['quieto','Quieta']];
+const SEC={
+ pla:()=>lib()+`<h3>Plantillas</h3><div class="pre">${Object.keys(P0.PRE).map(k=>`<button data-pre="${k}" class="${!CUR&&PRE===k?'on':''}"><div class="mi2"></div><span>${k}</span></button>`).join('')}</div>`,
+ fig:()=>{const q=R.figs[FI],px=q&&P0.SPR[q.t];return`<h3>Figuras grandes</h3><div class="fgs">${R.figs.map((f,i)=>`<button data-fi="${i}" class="${i===FI?'on':''}" style="color:${f.c||R.c}">${P0.ico(f.t,28)}<span>${i+1}</span></button>`).join('')}${R.figs.length<5?'<button data-add title="Agregar figura"><b>+</b><span>Agregar</span></button>':''}</div>
+  ${q?`<p class="nota">Arrástrala en la vista previa para moverla. Hasta 5 figuras.</p>${dib('t',P0.FIGS,'f')}
+  <h3>Tamaño y lugar</h3>${rg('s','Tamaño',6,180,1,'f')}${rg('x','Horizontal',0,100,1,'f')}${rg('y','Vertical',0,100,1,'f')}${rg('fo','Intensidad',.02,1,.02,'f')}
+  <h3>Aspecto</h3>${px?`<div class="rg"><span>Dibujo</span>${ops('es',[['lineas','Líneas'],['relleno','Relleno']],'f')}</div>`:sino('fi','Fila pequeña','f')+sino('ej','Líneas eje','f')}<div class="rg"><span>Color propio</span><div class="cl"><input type="color" data-i="c" data-s="f" value="${q.c||R.c}">${q.c?'<button class="lk" data-cx>Usar el del fondo</button>':'<small>El del fondo</small>'}</div></div>
+  <h3>Movimiento</h3>${ops('mv',MV,'f')}${q.mv==='giro'||q.mv==='cruza'?`<div class="rg"><span>Sentido</span>${ops('gi',q.mv==='giro'?[[-1,'↺'],[1,'↻']]:[[-1,'←'],[1,'→']],'f')}</div>`:''}${q.mv==='quieto'?'':rg('ve',q.mv==='giro'?'Segundos por vuelta':'Segundos por ciclo',q.mv==='giro'?10:2,q.mv==='giro'?400:q.mv==='cruza'?90:30,1,'f')}
+  <div class="row" style="margin-top:14px"><button class="bt" data-dup ${R.figs.length>4?'disabled':''}>Duplicar</button><button class="bt r" data-qf>Quitar figura</button></div>`:'<p class="nota">No hay figuras grandes en este fondo.</p>'}`},
+ tra:()=>`<h3>Figura de la trama</h3>${dib('tr',[['nada','Ninguna'],...P0.TRS].map(([v,n])=>[v==='nada'?'':v,n]))}
+  <h3>Combinar con otra</h3>${dib('tr2',[['','Ninguna'],...P0.TRS.filter(x=>!['rejilla','diagonales'].includes(x[0]))])}
+  <h3>Tamaño</h3>${rg('ts','De cada figura',2,80,1,'r',' px')}${rg('tt','Separación',14,200,2,'r',' px')}${rg('to','Intensidad',.02,.8,.01)}${sino('al','Intercaladas')}
+  <h3>Movimiento</h3>${ops('tm',[['quieto','Quieta'],['itinerante','Itinerante'],['ola','En ola'],['lluvia','Lluvia'],['parpadeo','Parpadeo']])}
+  ${R.tm==='itinerante'?`<div class="rg"><span>Dirección</span>${ops('td',[[5,'↖'],[6,'↑'],[7,'↗'],[4,'←'],[0,'→'],[3,'↙'],[2,'↓'],[1,'↘']])}</div>`:''}${R.tm==='ola'?rg('ta','Altura de la ola',2,120,1,'r',' px'):''}${R.tm==='quieto'?'':rg('tv','Segundos por ciclo',1,60,1)}`,
+ ret:()=>`<h3>Movimiento retro</h3>${sino('pa','A pasos')}<p class="nota">Todo se mueve por cuadros, como en las consolas de 8 bits.</p>
+  <h3>Pantalla vieja</h3>${rg('crt','Líneas CRT',0,.6,.02)}
+  <h3>Suelo en perspectiva</h3>${sino('su','Mostrar')}${+R.su?rg('sv','Segundos por cuadro',.5,12,.5):''}
+  <h3>Píxeles que suben</h3>${rg('px','Cantidad',0,60,1)}
+  <h3>Degradado de píxeles</h3>${rg('dt','Altura',0,100,5,'r',' %')}${+R.dt?`<label class="rg"><span>Color</span><input type="color" data-i="c2" data-s="r" value="${R.c2}"></label>`:''}<p class="nota">Tablero de píxeles que sube desde abajo, como en los juegos viejos.</p>`,
+ col:()=>`<h3>Colores</h3><label class="rg"><span>Dibujo</span><input type="color" data-i="c" data-s="r" value="${R.c}"></label><div class="pal">${['#ffffff','#ffc266','#73dbe4','#4fd6b8','#ff7772','#b57bff','#5aa9ff','#ff6bc6'].map(c=>`<button data-o="c" data-s="r" data-v="${c}" class="${R.c===c?'on':''}" style="background:${c}" aria-label="Color ${c}"></button>`).join('')}</div>
+  <label class="rg"><span>Fondo</span><input type="color" data-i="bg" data-s="r" value="${R.bg}"></label><div class="pal">${['#0b0d10','#0d1420','#120d1c','#0a1614','#1a0f10','#17130b'].map(c=>`<button data-o="bg" data-s="r" data-v="${c}" class="${R.bg===c?'on':''}" style="background:${c}" aria-label="Fondo ${c}"></button>`).join('')}</div>
+  <h3>Clima</h3>${sino('sn','Nieve')}<p class="nota">La nieve solo se ve en Inicio y Eventos.</p>
+  <h3>Imagen propia</h3><label class="rg"><span>${R.img?'Cambiar':'Subir'}</span><input type="file" accept="image/*" id="fimg"></label>${R.img?rg('io','Opacidad',.05,1,.05)+'<button class="bt" id="imgx">Quitar imagen</button>':''}`};
+let vista='';
+function draw(){const fb=$('fb'),y=vista===TAB?fb.scrollTop:0;vista=TAB;FI=Math.max(0,Math.min(FI,R.figs.length-1));
+ fb.innerHTML=`<div class="tbs">${TABS.map(([k,n])=>`<button data-tab="${k}" class="${TAB===k?'on':''}">${n}</button>`).join('')}</div><div class="cu">${SEC[TAB]()}</div>`;
+ const mini=r=>{const q=P0.norm(r);return{...q,to:Math.min(.8,q.to*2.6),tt:Math.max(16,q.tt/3.2),ts:Math.max(4,q.ts/2.4),figs:q.figs.map(f=>({...f,fo:Math.min(1,f.fo*3)}))}};
+ fb.querySelectorAll('[data-pre]').forEach(b=>P0.render(b.firstChild,mini(P0.PRE[b.dataset.pre]),1));
+ fb.querySelectorAll('[data-id]').forEach(b=>{const x=X0.D.bgs.find(q=>q.id===b.dataset.id);P0.render(b.firstChild,mini(x.r),1)});fb.scrollTop=y}
+const prev=()=>{P0.render($('pv'),R);if(IMG&&IMG.url){const d=$('pv').querySelector('.im');if(d)d.style.backgroundImage=`url("${IMG.url}")`}const v=$('nieve');if(v)v.hidden=!+R.sn};
+let pt=0;const prevT=()=>{clearTimeout(pt);pt=setTimeout(prev,40)};
+$('nom').oninput=e=>{R.name=e.target.value};const nom=()=>{$('nom').value=R.name||''};
+$('fb').addEventListener('input',e=>{const t=e.target,k=t.dataset.i;if(!k)return;const o=t.dataset.s==='f'?R.figs[FI]:R;if(!o)return;o[k]=t.type==='range'?+t.value:t.value;const u=t.parentNode.querySelector('output');if(u)u.textContent=u.textContent.replace(/^[\d.]+/,t.value);prevT()});
+$('fb').addEventListener('change',e=>{if(e.target.dataset.i==='c'&&e.target.dataset.s==='f')return draw();if(e.target.id!=='fimg')return;const f=e.target.files[0];if(!f)return;if(f.size>3e6)return NXTOAST('La imagen pesa más de 3 MB.');const r=new FileReader();r.onload=()=>{IMG={b64:String(r.result).split(',')[1],ext:(f.name.split('.').pop()||'jpg').toLowerCase(),url:URL.createObjectURL(f)};R.img=IMG.url;prev();draw()};r.readAsDataURL(f)});
 $('fb').addEventListener('click',e=>{const t=e.target,dl=t.closest('[data-del]');
  if(dl){e.stopPropagation();if(!confirm('¿Borrar este fondo de tu biblioteca?'))return;edit(`D.bgs=(D.bgs||[]).filter(b=>b.id!==${JSON.stringify(dl.dataset.del)})`,'Borró un fondo de la forja');if(CUR===dl.dataset.del)CUR=null;draw();return}
- const o=t.closest('[data-o]');if(o){const v=o.dataset.v;R[o.dataset.o]=v===''||isNaN(v)?v:+v;draw();prev();return}
- const p=t.closest('[data-pre]');if(p){PRE=p.dataset.pre;CUR=null;IMG=null;R={...NXPLANO.DEF,...NXPLANO.PRE[PRE],name:PRE};draw();prev();return}
- const q=t.closest('[data-id]');if(q){const x=X0.D.bgs.find(b=>b.id===q.dataset.id);if(x){CUR=x.id;IMG=null;R={...NXPLANO.DEF,...x.r,name:x.name};draw();prev()}return}
+ const tb=t.closest('[data-tab]');if(tb){TAB=tb.dataset.tab;draw();return}
+ const fi=t.closest('[data-fi]');if(fi){FI=+fi.dataset.fi;draw();return}
+ if(t.closest('[data-add]')){const n=R.figs.length;R.figs.push({...P0.FD,t:['mando','nave','corazon','rombos','estrella'][n%5],x:[50,22,78,30,70][n],y:[50,30,68,76,24][n],s:36,mv:'flota',ve:8});FI=n;draw();prev();return}
+ if(t.closest('[data-dup]')){const q=cop(R.figs[FI]);q.x=(q.x+14)%100;R.figs.push(q);FI=R.figs.length-1;draw();prev();return}
+ if(t.closest('[data-qf]')){R.figs.splice(FI,1);draw();prev();return}
+ if(t.closest('[data-cx]')){R.figs[FI].c='';draw();prev();return}
+ const o=t.closest('[data-o]');if(o){const k=o.dataset.o,q=o.dataset.s==='f'?R.figs[FI]:R,v=o.dataset.v;q[k]=v===''||isNaN(v)?v:+v;
+  if(k==='mv')q.ve={giro:200,flota:8,pulso:5,cruza:30}[v]||q.ve;if(k==='tr'){if(!v)R.tr='nada';else if(P0.SPR[v]&&R.ts<14){R.ts=24;R.tt=Math.max(R.tt,72)}else if(v==='botones'&&R.ts<12){R.ts=15}else if(['cruces','puntos','mas','pixel'].includes(v)&&R.ts>20)R.ts=8}
+  if(k==='tm')R.tv={itinerante:10,ola:5,lluvia:9,parpadeo:4}[v]||R.tv;draw();prev();return}
+ const p=t.closest('[data-pre]');if(p){PRE=p.dataset.pre;CUR=null;IMG=null;FI=0;R={...cop(P0.norm(P0.PRE[PRE])),name:PRE};nom();draw();prev();return}
+ const q=t.closest('[data-id]');if(q){const x=X0.D.bgs.find(b=>b.id===q.dataset.id);if(x){CUR=x.id;IMG=null;FI=0;R={...cop(P0.norm(x.r)),name:x.name};nom();draw();prev()}return}
  if(t.id==='imgx'){R.img='';IMG=null;draw();prev()}});
-$('brnd').onclick=()=>{R={...NXPLANO.DEF,...NXPLANO.random(),name:'Fondo sorpresa'};CUR=null;IMG=null;PRE='';draw();prev()};
+// arrastrar una figura en la vista previa
+{let g=null;const pv=$('pv'),el=()=>pv.querySelector(`.gi[data-f="${FI}"]`);pv.style.touchAction='none';
+ pv.addEventListener('pointerdown',e=>{if(!R.figs.length)return;const X=e.clientX/innerWidth*100,Y=e.clientY/innerHeight*100;let b=FI,m=1e9;R.figs.forEach((f,i)=>{const d=Math.hypot((f.x-X)*innerWidth/innerHeight,f.y-Y)/Math.max(8,f.s);if(d<m){m=d;b=i}});FI=b;const f=R.figs[b];g={dx:f.x-X,dy:f.y-Y,mv:0};pv.setPointerCapture(e.pointerId)});
+ pv.addEventListener('pointermove',e=>{if(!g)return;const f=R.figs[FI],c=v=>Math.round(Math.max(0,Math.min(100,v)));f.x=c(e.clientX/innerWidth*100+g.dx);f.y=c(e.clientY/innerHeight*100+g.dy);g.mv=1;const n=el();if(n){n.style.left=f.x+'%';n.style.top=f.y+'%'}});
+ pv.addEventListener('pointerup',()=>{if(!g)return;g=null;TAB='fig';draw()})}
+$('brnd').onclick=()=>{R={...P0.random(),name:'Fondo sorpresa'};CUR=null;IMG=null;PRE='';FI=0;nom();draw();prev()};
 $('fh').onclick=()=>{const h=$('fp').classList.toggle('hide');$('fh').textContent=h?'Mostrar panel':'Ocultar panel'};
 const salir=()=>{location.href='admin.html'};$('fx').onclick=salir;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){e.preventDefault();salir()}},true);
 window.X0=null;const edit=(code,msg)=>{try{X0.W.win.NXG(`(()=>{pre=JSON.stringify(D);${code};pend=${JSON.stringify(msg)};touch()})()`)}catch(e){NXTOAST('No se pudo guardar.')}};
 async function guardar(){if(!X0)return null;const id=CUR||('bg'+Date.now().toString(36));
  if(IMG&&IMG.b64){try{NXTOAST('Subiendo imagen…');const path='img/fondos/'+id+'.'+(IMG.ext.replace(/[^a-z0-9]/g,'')||'jpg');await X0.W.repoPut(path,IMG.b64,'Imagen de fondo de la forja');R.img=path;IMG=null}catch(e){NXTOAST('No se pudo subir la imagen. Revisa tu sesión de admin.');return null}}
- const r={...JSON.parse(JSON.stringify(R)),k:'plano'};delete r.name;if(/^(data|blob):/.test(r.img||''))r.img='';const o={id,name:R.name||'Fondo',r};
+ const r={...JSON.parse(JSON.stringify(R)),k:'plano'};delete r.name;['fg','x','y','s','fo','ej','fi','gi','ve'].forEach(k=>delete r[k]);if(/^(data|blob):/.test(r.img||''))r.img='';const o={id,name:R.name||'Fondo',r};
  edit(`D.bgs=(D.bgs||[]).filter(b=>b.id!==${JSON.stringify(id)}).concat([${JSON.stringify(o).replace(/</g,'\\u003c')}]);if(D.theme2&&D.theme2.bg&&D.theme2.bg.m==='forja'&&D.theme2.bg.id===${JSON.stringify(id)})D.theme2.bg.r=${JSON.stringify(r).replace(/</g,'\\u003c')}`,'Guardó el fondo «'+o.name+'»');CUR=id;return o}
 $('bsave').onclick=async()=>{const o=await guardar();if(o){draw();NXTOAST('Guardado en tu biblioteca. Publica para que lo vean todos.')}};
 $('buse').onclick=async()=>{const o=await guardar();if(!o)return;edit(`D.theme2=Object.assign({p:'nexus'},D.theme2||{},{bg:{m:'forja',id:${JSON.stringify(o.id)},r:${JSON.stringify(o.r).replace(/</g,'\\u003c')}}})`,'Puso el fondo «'+o.name+'» en el sitio');draw();NXTOAST('Listo: este es el fondo del sitio. Publica para que lo vean todos.')};
 $('bpub').onclick=()=>NXACT('publish');
 NXD.then(X=>{X0=X;if(!X||!X.W||!(()=>{try{return X.W.A}catch(e){return null}})()){document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#0b0d10f2;color:#cfd6da;font:600 15px Fira Sans,sans-serif;text-align:center">La forja de fondos es solo para el admin.<br><br><a href="admin.html" style="color:#ffc266">Ir al panel de admin</a></div>');return}
- const u=((X.D.theme2||{}).bg||{});if(u.r&&u.r.k==='plano'){const x=(X.D.bgs||[]).find(b=>b.id===u.id);R={...NXPLANO.DEF,...u.r,name:x?x.name:'Fondo'};CUR=x?x.id:null}draw();prev()});
-draw();prev();
+ const u=((X.D.theme2||{}).bg||{});if(u.r&&u.r.k==='plano'){const x=(X.D.bgs||[]).find(b=>b.id===u.id);R={...cop(NXPLANO.norm(u.r)),name:x?x.name:'Fondo'};CUR=x?x.id:null}nom();draw();prev()});
+nom();draw();prev();
 </script>
 <script>
 // Navegación entre pantallas del sitio

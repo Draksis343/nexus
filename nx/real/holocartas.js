@@ -1,7 +1,7 @@
 // Holocartas reales: las recompensas cifradas de tu cuenta (eventos y logros) se descifran aquí.
 NXD.then(X=>{if(!X)return;const W=X.W,raw=X.me.raw;
  const IC={marco:'🖼️',fondo:'🌌',efecto:'✨',emblema:'🔰',color:'🎨',borde:'⭕',avatar:'🤖',reliquias:'💎',titulo:'🏷️',trofeo:'🏆',insignia:'🎖️'},TN={booster:'Booster',objeto:'Objeto',marco:'Marco de perfil',fondo:'Fondo de tarjeta',efecto:'Efecto de perfil',emblema:'Emblema',color:'Color de nombre',borde:'Marco de perfil',avatar:'Pieza de robot',reliquias:'Reliquias',titulo:'Título',trofeo:'Trofeo',insignia:'Insignia'};
- const RMAP=r=>({'Común':'Común','Rara':'Rara','Épica':'Épica','Legendaria':'Nexus','Nexus':'Nexus','Reliquia':'Anomalía','Anomalía':'Anomalía','Mítica':'Nexus'}[r]||'Rara');
+ const RMAP=r=>({'Común':'Común','Rara':'Rara','Épica':'Épica','Legendaria':'Nexus','Nexus':'Nexus','Reliquia':'Nexus','Anomalía':'Nexus','Mítica':'Nexus'}[r]||'Rara');
  let Q=[];try{Q=W.sealedOf(raw)}catch(e){}
  const DEMO=/[?&]demo=1/.test(location.search);
  if(DEMO){const pool=[...(X.D.events||[]).flatMap(e=>e.core||[]),...(X.D.achs||[]).filter(a=>a.rw).map(a=>({...a.rw,rar:a.rw.rar||a.rar})),...(((X.D.shop||{}).items)||[]).map(i=>i.rw).filter(Boolean)].filter(r=>r&&r.type);

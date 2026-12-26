@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1799200006"><script src="nx/perf.js?v=1799200006"></script><script src="nx/bossbar.js?v=1799200006"></script><script src="nx/nx-pixel.js?v=1799200006"></script><script src="nx/datos.js?v=1799200006"></script><script src="nx/logros.js?v=1799200006"></script><script src="nx/tema.js?v=1799200006"></script><script src="nx/cosr.js?v=1799200006"></script><script src="nx/trn.js?v=1799200006"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1799200007"><script src="nx/perf.js?v=1799200007"></script><script src="nx/bossbar.js?v=1799200007"></script><script src="nx/nx-pixel.js?v=1799200007"></script><script src="nx/datos.js?v=1799200007"></script><script src="nx/logros.js?v=1799200007"></script><script src="nx/tema.js?v=1799200007"></script><script src="nx/cosr.js?v=1799200007"></script><script src="nx/trn.js?v=1799200007"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Admin · Forja de emblemas</title>
@@ -467,7 +467,7 @@ span.fg-c{cursor:default}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffc266,#73dbe4)}
 ::-webkit-scrollbar-corner{background:#0b0d10}
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1799200006">
+<link rel="stylesheet" href="nx/ds.css?v=1799200007">
 <style>/* Forja: estilo plano */
 .fg{grid-template-columns:330px minmax(0,1fr) 310px;grid-template-rows:auto minmax(0,1fr);gap:0 20px;padding:20px 28px 18px}.fg>.fg-hd{grid-column:1/-1!important;align-items:center;margin-bottom:18px}.fg-dim{background:none}
 .fg-tt small{font:500 13px 'Fira Sans',sans-serif;letter-spacing:0;text-transform:none;color:#a3adb5}.fg-tt h1{text-shadow:none;font-size:30px}
@@ -592,24 +592,24 @@ span.fg-c{cursor:default}
 </main>
 <div class="fg-toast" id="toast"></div>
 <div class="fg-ov" id="ov"></div>
-<script src="nx/emblema.js?v=1799200006"></script>
+<script src="nx/emblema.js?v=1799200007"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S=()=>{try{SND.hover()}catch(e){}},O=()=>{try{SND.open()}catch(e){}};
-const RAR={'Común':['#a3adb5','plata'],'Rara':['#5aa9ff','zafiro'],'Épica':['#b57bff','amatista'],'Legendaria':['#ffc266','oro'],'Mítica':['#ff6b4a','infierno'],'Reliquia':['#ff5c8a','iri']},RN=r=>({Legendaria:'Nexus',Reliquia:'Anomalía'}[r]||r);
+const RAR={'Común':['#a3adb5','plata'],'Rara':['#5aa9ff','zafiro'],'Épica':['#b57bff','amatista'],'Legendaria':['#ffc266','oro']},RN=r=>r==='Legendaria'?'Nexus':r;
 // ================= datos =================
 const DEF=()=>({id:null,name:'Nuevo emblema',kind:'insignia',rar:'Épica',shape:'hex',pal:'amatista',pal2:'amatista',c1:'#ff9a3c',c2:'#3ca0ff',inner:'color',mode:'icon',txt:'I',icon:'estrella',emoji:'🏆',img:null,wings:1,crown:false,ribbon:'none',spikes:false,rays:false,trama:'liso',sil:false,plaque:'',tmodel:'llama',tint:true,legacy:false,desc:'',uses:[]});
 let SEQ=1;const mk=o=>({...DEF(),...o,id:SEQ++});
 let LIB=[
  mk({name:'Rango 30',kind:'medalla',rar:'Legendaria',shape:'hex',pal:'nexus',pal2:'zafiro',inner:'claro',mode:'num',txt:'30',wings:3,crown:true,ribbon:'doble',desc:'Nivel 30 del pase.',uses:['Pase de temporada']}),
  mk({name:'Nivel 15',kind:'medalla',rar:'Épica',shape:'hex',pal:'oro',pal2:'oro',inner:'color',mode:'num',txt:'15',wings:2,ribbon:'doble',desc:'Nivel 15 del pase.',uses:['Pase de temporada']}),
- mk({name:'Campeón WinterFest',kind:'trofeo',tmodel:'cristal',rar:'Mítica',pal:'plata',pal2:'nexus',inner:'color',mode:'icon',icon:'copo',rays:true,plaque:'WinterFest 2026',desc:'Trofeo del campeón del torneo WinterFest.',uses:['Torneo · WinterFest']}),
+ mk({name:'Campeón WinterFest',kind:'trofeo',tmodel:'cristal',rar:'Legendaria',pal:'plata',pal2:'nexus',inner:'color',mode:'icon',icon:'copo',rays:true,plaque:'WinterFest 2026',desc:'Trofeo del campeón del torneo WinterFest.',uses:['Torneo · WinterFest']}),
  mk({name:'Rey del torneo',kind:'trofeo',tmodel:'alas',rar:'Legendaria',pal:'plata',pal2:'oro',mode:'icon',icon:'espada',plaque:'Temporada 1',desc:'Campeón de un torneo de la temporada.'}),
  mk({name:'Velocista',kind:'trofeo',tmodel:'bandera',rar:'Épica',pal:'plata',pal2:'esmeralda',mode:'icon',icon:'rayo',plaque:'Speedrun',desc:'Récord de speedrun.'}),
  mk({name:'Sincronía',kind:'medalla',rar:'Rara',shape:'roseta',pal:'zafiro',pal2:'nexus',inner:'claro',mode:'icon',icon:'reloj',ribbon:'doble',wings:0,desc:'Racha de 7 días.'}),
  mk({name:'Pirata',kind:'insignia',rar:'Épica',shape:'tall',pal:'rubi',pal2:'rubi',inner:'oscuro',mode:'icon',icon:'calavera',wings:0,desc:'Encontraste el token pirata.',uses:['Logro · El rey de los piratas']}),
- mk({name:'Leyenda',kind:'insignia',rar:'Mítica',shape:'hex',pal:'iri',pal2:'iri',inner:'color',mode:'icon',icon:'estrella',wings:3,spikes:true,rays:true,desc:'Para los que lo tienen todo.'}),
+ mk({name:'Leyenda',kind:'insignia',rar:'Legendaria',shape:'hex',pal:'iri',pal2:'iri',inner:'color',mode:'icon',icon:'estrella',wings:3,spikes:true,rays:true,desc:'Para los que lo tienen todo.'}),
  mk({name:'Cazador',kind:'insignia',rar:'Épica',shape:'circ',pal:'iri',pal2:'amatista',inner:'oscuro',mode:'icon',icon:'rayo',wings:0,desc:'100 logros desbloqueados.'}),
  mk({name:'Cima',kind:'insignia',rar:'Rara',shape:'tall',pal:'nexus',pal2:'nexus',inner:'oscuro',mode:'icon',icon:'cima',wings:0}),
  mk({name:'Duelista',kind:'sello',rar:'Legendaria',shape:'sello',pal:'oro',pal2:'oro',inner:'oscuro',mode:'icon',icon:'espada',desc:'Sello del triunfo Duelista.'}),
@@ -668,7 +668,7 @@ function stage(pop){const big=$('big');big.innerHTML=svgOf(ED,{anim:ANIM});if(po
  $('bgs').querySelectorAll('button').forEach(b=>b.onclick=()=>{BG=b.dataset.bg;$('stage').dataset.bg=BG;O();stage()})}
 const PROG={metal:['bronce','bronce','bronce','plata','plata','plata','oro','oro','oro','oro'],liga:['rubi','rubi','rubi','amatista','amatista','amatista','oro','oro','oro','oro'],rar:['plata','plata','esmeralda','esmeralda','zafiro','zafiro','amatista','amatista','oro','iri'],nexus:['obsidiana','obsidiana','nexus','nexus','nexus','zafiro','zafiro','oro','oro','oro']};
 const WG=[0,1,2,0,1,2,1,2,3,3];
-const serCfg=i=>{const p=PROG[$('prog').value][i];return{...ED,kind:ED.kind==='trofeo'?'insignia':ED.kind,id:null,name:(ED.name.replace(/\s+[IVX]+$/,'')||'Rango')+' '+ROM[i],pal:p,pal2:p,mode:'num',txt:ROM[i],wings:WG[i],crown:i>=8,spikes:i===9,rays:i===9,inner:ED.inner,rar:i<2?'Común':i<4?'Rara':i<7?'Épica':i<9?'Legendaria':'Mítica',uses:[]}};
+const serCfg=i=>{const p=PROG[$('prog').value][i];return{...ED,kind:ED.kind==='trofeo'?'insignia':ED.kind,id:null,name:(ED.name.replace(/\s+[IVX]+$/,'')||'Rango')+' '+ROM[i],pal:p,pal2:p,mode:'num',txt:ROM[i],wings:WG[i],crown:i>=8,spikes:i===9,rays:i===9,inner:ED.inner,rar:i<2?'Común':i<4?'Rara':i<7?'Épica':i<9?'Legendaria':'Legendaria',uses:[]}};
 function strip(){$('strip').innerHTML=ROM.map((r,i)=>`<button data-s="${i}">${svgOf(serCfg(i),{anim:false})}<span>${r}</span></button>`).join('');
  $('strip').querySelectorAll('button').forEach(b=>{b.onmouseenter=S;b.onclick=()=>{ED=serCfg(+b.dataset.s);DIRTY=true;O();upd(true,true)}})}
 function ctx(){const sm=s=>svgOf(ED,{anim:false,size:s});
@@ -764,7 +764,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/forja.js?v=1799200006"></script>
+<script src="nx/real/forja.js?v=1799200007"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';

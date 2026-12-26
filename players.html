@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1799200006"><script src="nx/perf.js?v=1799200006"></script><script src="nx/bossbar.js?v=1799200006"></script><script src="nx/nx-pixel.js?v=1799200006"></script><script src="nx/datos.js?v=1799200006"></script><script src="nx/logros.js?v=1799200006"></script><script src="nx/nxra.js?v=1799200006"></script><script src="nx/evlog.js?v=1799200006"></script><script src="nx/tema.js?v=1799200006"></script><script src="nx/cosr.js?v=1799200006"></script><script src="nx/trn.js?v=1799200006"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1799200007"><script src="nx/perf.js?v=1799200007"></script><script src="nx/bossbar.js?v=1799200007"></script><script src="nx/nx-pixel.js?v=1799200007"></script><script src="nx/datos.js?v=1799200007"></script><script src="nx/logros.js?v=1799200007"></script><script src="nx/nxra.js?v=1799200007"></script><script src="nx/evlog.js?v=1799200007"></script><script src="nx/tema.js?v=1799200007"></script><script src="nx/cosr.js?v=1799200007"></script><script src="nx/trn.js?v=1799200007"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Perfil</title>
@@ -689,7 +689,7 @@ body{overflow:hidden}
 .vfb{margin-top:6px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px}
 .vfb:hover{color:#d9b95b;border-color:#d9b95b}
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1799200006">
+<link rel="stylesheet" href="nx/ds.css?v=1799200007">
 </head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <div class="scene" id="scene">
@@ -1168,7 +1168,7 @@ function card(){const p=P(),rk=p.rk||rankOf(p.xp),pos=posOf(p),own=p.me,nc=p.cos
  <div class="acts">${own?`<button class="bt y" id="bedit">🤖 Editar avatar</button><button class="bt" id="bsty">🎨 Estilo</button>`:`<button class="bt" id="bcmp">⚔ Comparar</button><button class="bt" id="bshr">📤 Compartir</button>`}
   ${own?`<button class="bt w" id="bshr">📤 Compartir perfil</button>`:''}</div>
  ${p.paused?'<div class="note pz">⏸ Retos suspendidos · no entra en el generador de retos</div>':''}
- ${p.pens.length?`<div class="note" id="bpen">⚠ ${p.pens.length} ${p.pens.length===1?'penalización':'penalizaciones'} · −${p.pens.reduce((s,x)=>s+x.v,0)} PL <span style="margin-left:auto">›</span></div>`:''}
+ 
  ${ADMIN?'<button class="adm" id="badm">⚙ Acciones de admin</button>':''}`;
  $('bav').onclick=()=>own?openEd():react();
  $('crq').onclick=rqPop;$('csy').onclick=()=>toast('Núcleos de Sincronía: no se gastan, desbloquean objetos exclusivos.');
@@ -1332,7 +1332,7 @@ function vMuro(p){const rk=p.rk||rankOf(p.xp),pos=posOf(p),P0=postsOf(p),sp=FF==
   <div class="fic"><span>PL totales</span><b>${p.plAll}${p.bonus?` <small style="color:var(--muted)">(${p.bonus>0?'+':''}${p.bonus})</small>`:''}</b></div>
   <div class="fic"><span>✦ Sincronía</span><b>${p.sync}</b></div>
   ${p.ra?`<div class="fic"><span>🕹️ RetroAchievements</span><a href="https://retroachievements.org/user/${encodeURIComponent(p.ra)}" target="_blank" rel="noopener">${esc(p.ra)} ↗</a></div>`:''}
-  ${p.paused?'<div class="note pz" style="margin-top:8px">⏸ Retos suspendidos</div>':''}${p.pens.length?`<div class="note" id="bpen" style="margin-top:8px">⚠ ${p.pens.length} penalización · −${p.pens.reduce((s,x)=>s+x.v,0)} PL</div>`:''}</div></div>
+  ${p.paused?'<div class="note pz" style="margin-top:8px">⏸ Retos suspendidos</div>':''}</div></div>
   <div class="wbox"><h4>Logros recientes <small>${p.achs.length}</small></h4><div class="wb"><div class="agr">${(p.achR||[...p.achs].reverse()).slice(0,6).map(a=>`<div class="ahx" style="--k:${RARC[a.rar]}" title="${esc(a.n)} · ${esc(a.rar)}"><span>${a.ic}</span></div>`).join('')}${Array.from({length:Math.max(0,6-p.achs.length)},()=>'<div class="ahx lk"><span>?</span></div>').join('')}</div></div></div></div>`;
  const center=`<div class="wc">
   <div class="ffil">${Object.keys(FMAP).map(k=>`<button class="chp ${FF===k?'on':''}" data-ff="${k}">${k}</button>`).join('')}</div>
@@ -1476,8 +1476,8 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/nx-pixel.js?v=1799200006"></script>
-<script src="nx/real/players.js?v=1799200006"></script><script src="nx/real/perfil.js?v=1799200006"></script>
+<script src="nx/nx-pixel.js?v=1799200007"></script>
+<script src="nx/real/players.js?v=1799200007"></script><script src="nx/real/perfil.js?v=1799200007"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';

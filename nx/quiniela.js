@@ -85,6 +85,9 @@
  const baja=(c,n)=>new Promise(r=>c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);setTimeout(r,400)},'image/png'));
  async function expo(k,n){await T(()=>document.fonts.ready);const b=ANK(Q.title)||Q.id;if(k==='tabla')return baja(cTabla(),b+'-tabla.png');for(const x of orden())if(k==='todos'||x.n===n)await baja(cCarton(x),b+'-'+(ANK(x.n)||'carton')+'.png')}
  window.NXKEEP={get:()=>({TAB,CI,q:Q&&Q.id,ED:(lee(),ED)}),set:o=>{TAB=o.TAB||TAB;CI=o.CI||0;ED=o.ED||null;const q=QL.find(x=>x.id===o.q);if(q&&q!==Q)pon(q);pinta()}};
+ // Esc o la flecha de volver: al Command Center (dentro del sitio) o a la portada (página suelta)
+ const salir=()=>{location.href=window.QSHELL?'inicio.html':'./'};document.querySelector('button.back').onclick=salir;
+ if(!window.QSHELL)addEventListener('keydown',e=>{if(e.key==='Escape'&&!(e.target.closest&&e.target.closest('input,textarea,select')))salir()});
  // ---- arranque ----
  (async()=>{const srvUrl=()=>T(()=>localStorage.getItem('nx_api'),'')||(D.fb&&D.fb.url)||'';
   if(window.QSHELL&&window.NXD){X=await NXD;if(!X)return;D=X.D}

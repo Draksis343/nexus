@@ -13,7 +13,7 @@ const stTrName = (sn, k) => ((sn.tr || {})[k] || {}).name || (k === 1 ? 'Campeó
 const stHas = (tr, k) => !!(tr && tr[k] && (tr[k].img || tr[k].name));
 // trofeos que ya ganó un jugador (se suman a su colección / vitrina)
 function seasonRw(p) {
-    const L = []; (D.seasons || []).forEach(sn => { const k = stPlace(sn, p); if (!k || !stHas(sn.tr, k)) return; L.push({ id: 'st:' + sn.name + ':' + k, type: 'trofeo', name: stTrName(sn, k), img: sn.tr[k].img || '', desc: TRP[k].n + ' de la temporada', season: sn.name, at: sn.at, rar: k === 1 ? 'Reliquia' : k === 2 ? 'Nexus' : 'Épica', from: 'Temporada' }) });
+    const L = []; (D.seasons || []).forEach(sn => { const k = stPlace(sn, p); if (!k || !stHas(sn.tr, k)) return; L.push({ id: 'st:' + sn.name + ':' + k, type: 'trofeo', name: stTrName(sn, k), img: sn.tr[k].img || '', desc: TRP[k].n + ' de la temporada', season: sn.name, at: sn.at, rar: k === 1 ? 'Nexus' : k === 2 ? 'Épica' : 'Rara', from: 'Temporada' }) });
     return L;
 }
 const stImg = (t, cls = '') => t && t.img && /^img\/([\w\-]+\/)?[\w.\-]+$/.test(t.img) ? `<img class="${cls}" src="${esc(t.img)}" alt="">` : `<span class="${cls} stemo">🏆</span>`;

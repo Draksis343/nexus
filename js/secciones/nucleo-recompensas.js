@@ -121,7 +121,9 @@ function visSet(p){const L=String((EQ[p.id]||{}).visto||'').split(',').filter(Bo
 const SEALCUT=Date.parse('2026-12-05T06:00:00Z');
 function isSealed(p,r){if(!p||!r)return false;const id=String(r.id||'');if(!(/^(ach|hall|ev)-/.test(id)||(/^(adv-|pr|trc-|trp-)/.test(id)&&(+r.at||0)>=SEALCUT)))return false;const e=EQ[p.id]||{};if(Object.values(e).includes(r.id))return false;return!visSet(p).has(r.id)}
 const sealedOf=p=>p?rwOwned(p).filter(r=>isSealed(p,r)):[];
-function rwRar(r){if(r&&r.rar&&RAR[r.rar])return r.rar;const N=Math.max(1,+PS().levels||30),f=(rlv(r)||0)/N;return f>=.9?'Nexus':f>=.6?'Épica':f>=.3?'Rara':'Común'}
+// la rareza Reliquia/Anomalía es solo de desafíos y logros: en una recompensa cuenta como Nexus
+const RWRS=()=>Object.keys(RAR).filter(k=>k!=='Reliquia');
+function rwRar(r){if(r&&['Reliquia','Anomalía'].includes(r.rar))return'Nexus';if(r&&r.rar&&RAR[r.rar])return r.rar;const N=Math.max(1,+PS().levels||30),f=(rlv(r)||0)/N;return f>=.9?'Nexus':f>=.6?'Épica':f>=.3?'Rara':'Común'}
 async function markSeen(p,ids){const s=visSet(p);ids.forEach(i=>s.add(i));const L=[...s];while(L.join(',').length>4000)L.shift();try{localStorage.setItem('nx_vis_'+p.id,JSON.stringify(L))}catch(e){}
  EQ[p.id]={...(EQ[p.id]||{}),visto:L.join(',')};render();if(S.sty&&!$('#modal').classList.contains('hidden'))stySheet(S.sty);PEND++;const j=await api({action:'equip',token:TOK(),eq:EQ[p.id]});PEND--;if(j.ok)softSync()}
 function sealBtn(p,r,cls){if(r.ev){const e=(D.events||[]).find(x=>x.id===r.ev),n=sealedOf(p).filter(x=>x.ev===r.ev).length,rar=e?evCoreRar(e):rwRar(r),c=lcol(rar),own=!!(U&&U.pid===p.id);return`<button type="button" class="lt-seal ${cls||''}" style="--lc:${c}" ${own?`data-a="rwopen" data-id="${esc(r.id)}"`:'disabled'}>${coreSvg(c)}<b>${own?'Recibir recompensa':'Sin abrir'}</b><small>Núcleo del evento «${esc(e?e.title:'')}» · ${n} ${n===1?'recompensa':'recompensas'}</small></button>`}const rar=rwRar(r),c=lcol(rar),own=!!(U&&U.pid===p.id);return`<button type="button" class="lt-seal ${cls||''}" style="--lc:${c}" ${own?`data-a="rwopen" data-id="${esc(r.id)}"`:'disabled'}>${coreSvg(c)}<b>${own?'Recibir recompensa':'Sin abrir'}</b><small>${esc(rar)} · Logro «${esc(r.from||'')}»</small></button>`}
@@ -132,5 +134,5 @@ const RARORD=['Común','Rara','Épica','Nexus','Atemporal','Reliquia'];
 Object.assign(act,{
  async rwopen(e){const p=myP();if(!p)return;let L=e.all?sealedOf(p):rwOwned(p).filter(r=>r.id===e.id&&isSealed(p,r));if(!L.length)return;if(!e.all&&L[0].ev)L=sealedOf(p).filter(r=>r.ev===L[0].ev);
   await lootPlay(L.map(r=>({r,rar:rwRar(r),src:r.ev?'Núcleo · '+(r.from||''):'Logro «'+(r.from||'')+'»'})),p);markSeen(p,L.map(r=>r.id))},
- lootdemo(){const L=Object.keys(RAR).map((k,i)=>({r:{id:'demo'+i,type:['marco','color','efecto','emblema','reliquias','trofeo'][i%6],v:['laurel','fx:oro','oro','👑',25,''][i%6],name:'Recompensa '+k,a:'latido'},rar:k,src:'Demostración'}));lootPlay(L,null)}
+ lootdemo(){const L=RWRS().map((k,i)=>({r:{id:'demo'+i,type:['marco','color','efecto','emblema','reliquias','trofeo'][i%6],v:['laurel','fx:oro','oro','👑',25,''][i%6],name:'Recompensa '+k,a:'latido'},rar:k,src:'Demostración'}));lootPlay(L,null)}
 });
