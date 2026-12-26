@@ -127,6 +127,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
  .nxra .gt{font:700 15px 'Chakra Petch',sans-serif;color:#fff;line-height:1.2}.nxra.nxbig .gt{font-size:19px}.nxra .bar{height:5px;background:#ffffff12}.nxra .bar i{display:block;height:100%;background:linear-gradient(90deg,#73dbe4,#ffc266)}
  .nxra .pl{color:#ffc266;font-weight:800}.nxra .nxch{display:flex;flex-wrap:wrap;gap:4px}.nxra .nxch span{font:700 10px 'Fira Sans',sans-serif;padding:3px 7px;border:1px solid color-mix(in srgb,var(--k) 55%,transparent);color:var(--k);background:color-mix(in srgb,var(--k) 10%,transparent)}.nxra .nxch .more{--k:#9aa6ae}
  .nxra .rp{font-size:12px;color:#cfe9ec;background:#73dbe414;border-left:2px solid #73dbe4;padding:4px 8px}.nxra .old{font-size:11px;color:#8a959c}.nxra .lk a{font-size:11px;color:#73dbe4;text-decoration:none}.nxrag{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.nxrah{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 10px;color:#9aa6ae;font-size:12px}.nxrah b{color:#fff;font:700 15px 'Chakra Petch',sans-serif}</style>`);
+ window.NXRAG=p=>({G:games(p.id),card});
  FMAP['RetroAchievements']='ra';
  const v0=window.vMuro;window.vMuro=function(p){let h=v0(p);const G=games(p.id),on=T(()=>W.libStart(),0)||G.length;
   // «Jugando ahora» arriba de la columna derecha
