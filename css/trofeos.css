@@ -27,3 +27,8 @@
 .stc-b{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
 html.lite .stc-rays,html.lite .stc-conf{display:none}
 @media(prefers-reduced-motion:reduce){.stc-rays,.stc-conf i,.stc-img,.sti{animation:none!important}}
+
+/* estilo plano */
+.trpt{border:0;border-top:4px solid var(--tc);border-radius:0;background:#14191d}.trpt.p1{box-shadow:none}.trpt .sti{filter:none;animation:none!important}
+.stcel{background:#0b0d10f5}.stc-rays{width:620px;height:620px;margin:-310px 0 0 -310px;background:none;-webkit-mask:none;mask:none;border:2px solid var(--tc);opacity:.5;animation-duration:60s}.stc-rays::before,.stc-rays::after{content:"";position:absolute;inset:9%;border:1px solid var(--tc)}.stc-rays::after{inset:20%;border-style:dashed}
+.stc-conf i{border-radius:0}.stc-k{letter-spacing:-.02em;text-shadow:none}.stc-img{filter:none}

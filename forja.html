@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1799200005"><script src="nx/perf.js?v=1799200005"></script><script src="nx/bossbar.js?v=1799200005"></script><script src="nx/nx-pixel.js?v=1799200005"></script><script src="nx/datos.js?v=1799200005"></script><script src="nx/logros.js?v=1799200005"></script><script src="nx/tema.js?v=1799200005"></script><script src="nx/cosr.js?v=1799200005"></script><script src="nx/trn.js?v=1799200005"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1799200006"><script src="nx/perf.js?v=1799200006"></script><script src="nx/bossbar.js?v=1799200006"></script><script src="nx/nx-pixel.js?v=1799200006"></script><script src="nx/datos.js?v=1799200006"></script><script src="nx/logros.js?v=1799200006"></script><script src="nx/tema.js?v=1799200006"></script><script src="nx/cosr.js?v=1799200006"></script><script src="nx/trn.js?v=1799200006"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Admin · Forja de emblemas</title>
@@ -467,8 +467,30 @@ span.fg-c{cursor:default}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffc266,#73dbe4)}
 ::-webkit-scrollbar-corner{background:#0b0d10}
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1799200005">
-</head>
+<link rel="stylesheet" href="nx/ds.css?v=1799200006">
+<style>/* Forja: estilo plano */
+.fg{grid-template-columns:330px minmax(0,1fr) 310px;grid-template-rows:auto minmax(0,1fr);gap:0 20px;padding:20px 28px 18px}.fg>.fg-hd{grid-column:1/-1!important;align-items:center;margin-bottom:18px}.fg-dim{background:none}
+.fg-tt small{font:500 13px 'Fira Sans',sans-serif;letter-spacing:0;text-transform:none;color:#a3adb5}.fg-tt h1{text-shadow:none;font-size:30px}
+.fg-kinds{gap:26px;margin-left:30px}.fg-k{border:0;background:none;transform:none;padding:6px 0;font:700 16px 'Space Mono',monospace;letter-spacing:-.05em;text-transform:none;color:#a3adb5;border-bottom:2px dotted transparent}.fg-k:hover{color:#eef0ec}.fg-k.on{background:none;color:#eef0ec;border:0;border-bottom:2px dotted #eef0ec;box-shadow:none}
+.fg-b{clip-path:none;background:none;border:2px solid #8a959c;padding:9px 16px;font:800 12px 'Fira Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase}.fg-b:hover{border-color:#eef0ec;color:#eef0ec}.fg-b.pri,.fg-b.pri:hover{background:#ffc266;border-color:#ffc266;color:#1a1306;filter:none}.fg-b.cy{border-color:#73dbe4;color:#73dbe4}.fg-b.dg:hover{border-color:#ff7772;color:#ff7772}
+.fg-pn{clip-path:none;border:0;background:var(--esqs),#14191de6;background-repeat:no-repeat;padding:18px;margin-bottom:14px}.fg-pn::before{display:none}
+.fg-h{font:700 16px 'Space Mono',monospace;letter-spacing:-.04em;text-transform:none;color:#eef0ec;margin-bottom:14px}.fg-h span+span{font:700 14px 'Fira Sans',sans-serif;letter-spacing:0}.fg-lb{font:500 14px 'Fira Sans',sans-serif;letter-spacing:0;text-transform:none}
+.fg-c{font-size:13px;background:none;font-weight:500}.fg-c.on{background:#ffc266;color:#1a1306!important;border-color:#ffc266!important;box-shadow:none}.fg-c[data-rar].on{background:none;color:#eef0ec!important;border-color:currentColor!important;border-width:2px}
+.fg-shp{grid-template-columns:repeat(3,1fr)}.fg-shp .fg-c{font-size:12.5px;letter-spacing:0;padding:8px 2px;gap:4px}.fg-tm{grid-template-columns:repeat(3,1fr)}.fg-tm .fg-c{font-size:12.5px;padding:8px 4px}.fg-tm .fg-c.on{background:#242b31;color:#eef0ec!important}
+.fg-s,.fg-s.on{border-radius:0;box-shadow:none;border:0}.fg-s:hover{transform:none;outline:2px solid #8a959c;outline-offset:2px}.fg-s.on{outline:2px solid #eef0ec;outline-offset:2px}.fg-sw{gap:9px}.fg-s.cu{background:repeating-linear-gradient(45deg,#ffc266 0 6px,#ff5c8a 6px 12px,#73dbe4 12px 18px,#b57bff 18px 24px)}
+.fg-ico{grid-template-columns:repeat(6,1fr);gap:6px}.fg-ico .fg-c{padding:8px}
+.fg-seg button{font:500 13.5px 'Fira Sans',sans-serif;padding:9px 4px}.fg-seg button.on{background:#ffc266;color:#1a1306;font-weight:700}.fg-tg{border-bottom:1px solid #343c43;padding:10px 0;font-weight:500;font-size:14px}.fg-tg small{font-size:13px}.fg-note{font-size:13px}.fg-in{font-size:14px;font-weight:500}
+.fg-stage{clip-path:none;border:0;min-height:250px}.fg-mid{overflow:auto;scrollbar-width:none}.fg-mid>*{flex-shrink:0}.fg-mid>.fg-stage{flex:1 0 auto}.fg-ser{margin-bottom:0;padding:14px 18px}.fg-ctxp{padding:14px 18px}.fg-ser .fg-h,.fg-ctxp .fg-h{margin-bottom:8px}.fg-ser .fg-in{font-size:13px!important}.fg-stage::before{display:none}.fg-stage[data-bg=oscuro]{background:var(--esqs),radial-gradient(circle,transparent 0 119px,#343c43 119px 120px,transparent 120px) center,linear-gradient(#262d33,#262d33) center/1px 100%,linear-gradient(#262d33,#262d33) center/100% 1px,#0d1013;background-repeat:no-repeat}.fg-stage[data-bg=panel]{background:var(--esqs),#1c2228;background-repeat:no-repeat}.fg-stage[data-bg=claro]{background:#eef0ec}.fg-stage[data-bg=ambar]{background:#ffc266}
+.fg-big{filter:none;animation:none;width:min(420px,78%,calc(100vh - 500px));min-width:220px}.fg-meta{left:20px;top:18px;font:500 14px 'Fira Sans',sans-serif;color:#a3adb5}.fg-meta b{text-shadow:none;color:#eef0ec}.fg-stage[data-bg=claro] .fg-meta,.fg-stage[data-bg=claro] .fg-meta *,.fg-stage[data-bg=ambar] .fg-meta,.fg-stage[data-bg=ambar] .fg-meta *{color:#0b0d10!important}
+.fg-tools{right:18px;top:18px}.fg-tools button{width:auto;height:auto;padding:8px 12px;font:500 13px 'Fira Sans',sans-serif;color:#a3adb5;background:#0b0d10}.fg-tools button[aria-pressed=true]{color:#eef0ec;border-color:#8a959c}.fg-bgs{left:20px;bottom:18px;gap:9px}.fg-bgs button{width:26px;height:26px;border-color:#8a959c}.fg-bgs button.on{outline-color:#eef0ec}
+.fg-strip span{font-size:12px}.fg-strip button:hover{transform:translateY(-3px)}
+.fg-x{border:0;background:#0b0d10;padding:12px}.fg-x small{font:500 13px 'Fira Sans',sans-serif;letter-spacing:0;text-transform:none;color:#a3adb5}.fg-x b{font:700 14px 'Space Mono',monospace;letter-spacing:-.04em}.fg-x.toast{background:#eef0ec}.fg-x.toast b{color:#0b0d10}.fg-x.toast small{color:#4a545c}.fg-av{background:#1c2228;border:0;width:44px;height:44px}.fg-av svg,.fg-av img{width:100%;height:100%}
+.fg-lib{gap:8px}.fg-li{border:1px solid transparent;background:#0b0d10;padding:8px 6px}.fg-li:hover{border-color:#8a959c;transform:none}.fg-li.on{border:2px solid #ffc266;box-shadow:none;padding:7px 5px}.fg-li b{font:500 12.5px 'Fira Sans',sans-serif}.fg-li em{width:7px;height:7px;background:#4fd6b8;top:7px;right:7px}
+.fg-filt{flex-wrap:wrap;gap:14px;margin-bottom:14px}.fg-filt .fg-c,.fg-filt .fg-c.on{flex:none;border:0;background:none;padding:2px 0;font-size:13.5px;color:#a3adb5!important}.fg-filt .fg-c.on{color:#eef0ec!important;border-bottom:2px dotted #eef0ec}
+.fg-uses{flex-direction:column}.fg-uses span{border:0;background:#0b0d10;color:#eef0ec;font:500 13px 'Fira Sans',sans-serif;padding:7px 10px;display:flex;justify-content:space-between}.fg-toast{background:#14191d;box-shadow:none}
+@media(min-width:1051px) and (max-width:1380px){.fg{grid-template-columns:300px minmax(0,1fr) 280px!important}}
+@media(max-width:1050px){.fg-kinds{gap:18px;margin-left:0;overflow-x:auto}.fg-k{flex:none}.fg-big{width:210px}}
+</style></head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <div class="scene" id="scene">
  <div class="sky"></div>
@@ -539,15 +561,13 @@ span.fg-c{cursor:default}
 
 <div class="fg-dim"></div>
 <main class="fg">
- <aside class="fg-rail" id="rail"></aside>
  <header class="fg-hd">
-  <nav class="fg-railm" id="railm"></nav>
-  <div class="fg-tt"><small>Panel de admin · Herramientas</small><h1>Forja de emblemas</h1></div>
+  <div class="fg-tt"><small>Panel de admin</small><h1>Forja de emblemas</h1></div>
   <div class="fg-kinds" id="kinds"></div>
   <div class="fg-hact">
    <button class="fg-b" id="bnew">＋ Nuevo</button>
-   <button class="fg-b" id="brnd">🎲 Sorpresa</button>
-   <button class="fg-b pri" id="bsave">💾 Guardar</button>
+   <button class="fg-b" id="brnd">Sorpresa</button>
+   <button class="fg-b pri" id="bsave">Guardar</button>
   </div>
  </header>
  <section class="fg-col" id="ctl"></section>
@@ -555,11 +575,11 @@ span.fg-c{cursor:default}
   <div class="fg-stage" id="stage" data-bg="oscuro">
    <div class="fg-meta" id="meta"></div>
    <div class="fg-big" id="big"></div>
-   <div class="fg-tools"><button id="tanim" title="Animación">✨</button><button id="tspin" title="Girar">🔄</button></div>
+   <div class="fg-tools"><button id="tanim" aria-pressed="true">Movimiento</button></div>
    <div class="fg-bgs" id="bgs"></div>
   </div>
   <div class="fg-pn fg-ser">
-   <div class="fg-h"><span>Generar serie <b>I – X</b> <small style="letter-spacing:.05em;text-transform:none;font-weight:500">· rangos con evolución</small></span>
+   <div class="fg-h"><span>Serie del I al X</span>
     <span class="fg-row"><select class="fg-in" id="prog" style="width:auto;padding:4px 6px;font-size:11px"><option value="metal">Bronce → Plata → Oro</option><option value="liga">Rubí → Amatista → Oro</option><option value="rar">Por rareza</option><option value="nexus">Nexus → Oro</option></select><button class="fg-b cy" id="bser" style="padding:5px 10px;font-size:11px">Guardar serie</button></span></div>
    <div class="fg-strip" id="strip"></div>
   </div>
@@ -572,380 +592,108 @@ span.fg-c{cursor:default}
 </main>
 <div class="fg-toast" id="toast"></div>
 <div class="fg-ov" id="ov"></div>
+<script src="nx/emblema.js?v=1799200006"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S=()=>{try{SND.hover()}catch(e){}},O=()=>{try{SND.open()}catch(e){}};
-// ================= colores =================
-const hx=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
-const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
-const PAL={
- bronce:{n:'Bronce',a:'#ffc7a3',b:'#e07a4c',c:'#8e3f22'},
- plata:{n:'Plata',a:'#ffffff',b:'#b9c4cf',c:'#66727e'},
- oro:{n:'Oro',a:'#fff3ad',b:'#ffc23a',c:'#c27410'},
- rubi:{n:'Rubí',a:'#ffab9c',b:'#ec5848',c:'#951f1f'},
- amatista:{n:'Amatista',a:'#e2d6ff',b:'#9a7bff',c:'#4c34b0'},
- nexus:{n:'Nexus',a:'#d2fbff',b:'#5fd6e2',c:'#1f7f8e'},
- zafiro:{n:'Zafiro',a:'#b3d9ff',b:'#4a8cff',c:'#2238a8'},
- esmeralda:{n:'Esmeralda',a:'#c4ffe0',b:'#3ddc84',c:'#157a46'},
- hielo:{n:'Hielo',a:'#ffffff',b:'#c4f0ff',c:'#5aa4c8'},
- infierno:{n:'Infierno',a:'#ffd896',b:'#ff6b3a',c:'#a01e14'},
- rosa:{n:'Neón',a:'#ffd1f0',b:'#ff5fc4',c:'#9a1e78'},
- obsidiana:{n:'Obsidiana',a:'#6a7480',b:'#2c333a',c:'#0e1216'},
- iri:{n:'Iridiscente',a:'#ffe9b8',b:'#b57bff',c:'#4c34b0',grad:['#ffc266','#ff6bc6','#b57bff','#5aa9ff','#73dbe4']},
-};
-const palOf=(k,cu)=>k==='custom'?{n:'Propio',a:mix(cu,'#ffffff',.55),b:cu,c:mix(cu,'#000000',.5)}:PAL[k]||PAL.oro;
-const pcss=p=>p.grad?`linear-gradient(135deg,${p.grad.join(',')})`:`linear-gradient(135deg,${p.a},${p.b} 55%,${p.c})`;
-const RAR={'Común':['#a3adb5','plata'],'Rara':['#5aa9ff','zafiro'],'Épica':['#b57bff','amatista'],'Legendaria':['#d9b95b','oro'],'Mítica':['#ff6b4a','iri']};
-// ================= iconos (caja 100×100) =================
-const IC={
- estrella:{n:'Estrella',d:'M50 6 62 37 95 38 69 58 78 91 50 72 22 91 31 58 5 38 38 37Z'},
- calavera:{n:'Calavera',d:'M50 8C25 8 11 26 11 47c0 14 7 23 17 27v16h44V74c10-4 17-13 17-27C89 26 75 8 50 8ZM24 50a10 10 0 1 0 20 0a10 10 0 1 0-20 0ZM56 50a10 10 0 1 0 20 0a10 10 0 1 0-20 0ZM45 70l5-10 5 10ZM37 79h5v11h-5ZM47.5 79h5v11h-5ZM58 79h5v11h-5Z'},
- rayo:{n:'Rayo',d:'M60 2 16 58h28l-8 40 48-58H56Z'},
- espada:{n:'Espada',d:'M46 4h8l4 58H42ZM26 62h48v9H26ZM45.5 71h9v14h-9ZM43 91a7 7 0 1 0 14 0a7 7 0 1 0-14 0Z'},
- corona:{n:'Corona',d:'M10 74 16 26l19 24L50 18l15 32 19-24 6 48ZM12 80h76v12H12Z'},
- llama:{n:'Llama',d:'M52 4c8 20 32 30 30 58-2 20-16 34-32 34S18 84 18 64c0-16 12-24 14-38 8 10 8 18 12 22 4-12 10-26 8-44Z'},
- escudo:{n:'Escudo',d:'M50 4l38 13-2 35c-2 23-17 37-36 45C31 89 16 75 14 52L12 17Z'},
- cristal:{n:'Cristal Nexus',d:'M50 2 88 50 50 98 12 50ZM37 50a13 13 0 1 0 26 0a13 13 0 1 0-26 0Z'},
- cima:{n:'Cima',d:'M4 92 36 44l14 18 16-28 30 58ZM32 34l4-20 8 10 6-14 6 14 8-10 4 20Z'},
- rango:{n:'Rango',d:'M18 22 50 4l32 18v14L50 18 18 36ZM18 50l32-18 32 18v14L50 46 18 64ZM18 78l32-18 32 18v14L50 74 18 92Z'},
- diana:{n:'Diana',d:'M8 50a42 42 0 1 0 84 0a42 42 0 1 0-84 0ZM20 50a30 30 0 1 0 60 0a30 30 0 1 0-60 0ZM32 50a18 18 0 1 0 36 0a18 18 0 1 0-36 0ZM42 50a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z'},
- mando:{n:'Mando',d:'M26 26h48c16 0 22 14 22 34 0 18-6 28-15 28-9 0-13-10-19-17H38c-6 7-10 17-19 17-9 0-15-10-15-28 0-20 6-34 22-34ZM20 45h7v-7h7v7h7v7h-7v7h-7v-7h-7ZM62 46a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM74 56a5 5 0 1 0 10 0a5 5 0 1 0-10 0Z'},
- copa:{n:'Copa',d:'M28 8h44v26c0 16-10 26-22 26S28 50 28 34ZM10 14h14v8h-7c0 8 4 13 10 15l-2 7C15 42 10 32 10 14ZM90 14H76v8h7c0 8-4 13-10 15l2 7c10-2 15-12 15-30ZM44 60h12v14H44ZM28 76h44v14H28Z'},
- copo:{n:'Copo',s:1,d:'M50 8v84M14 29l72 42M86 29 14 71M50 22 40 12M50 22l10-10M50 78 40 88M50 78l10 10M22 34l-14 0M22 34l-6-12M78 66l14 0M78 66l6 12M78 34l14 0M78 34l6-12M22 66 8 66M22 66l-6 12'},
- corazon:{n:'Corazón',d:'M50 90C20 68 6 52 6 34 6 19 17 9 31 9c9 0 15 5 19 12 4-7 10-12 19-12 14 0 25 10 25 25 0 18-14 34-44 56Z'},
- reloj:{n:'Reloj',d:'M10 56a40 40 0 1 0 80 0a40 40 0 1 0-80 0ZM20 56a30 30 0 1 0 60 0a30 30 0 1 0-60 0ZM47 32h6v27h-6ZM47 53h20v6H47ZM40 4h20v9H40Z'},
- ojo:{n:'Ojo',d:'M4 50C16 28 32 18 50 18s34 10 46 32C84 72 68 82 50 82S16 72 4 50ZM30 50a20 20 0 1 0 40 0a20 20 0 1 0-40 0ZM42 50a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z'},
- hoja:{n:'Hoja',d:'M50 4c22 18 30 38 22 58-4 10-12 18-22 22-10-4-18-12-22-22C20 42 28 22 50 4ZM47 30h6v66h-6Z'},
- pirata:{n:'Bandera',d:'M14 6h7v90h-7ZM24 10h66L76 32l14 22H24ZM46 26a9 9 0 1 0 18 0a9 9 0 1 0-18 0Z'},
- pocion:{n:'Poción',d:'M40 6h20v8h-3v18c16 6 27 20 27 36 0 18-15 28-34 28S16 86 16 68c0-16 11-30 27-36V14h-3ZM30 64h40c-2 12-10 18-20 18s-18-6-20-18Z'},
- nieve:{n:'Montaña',d:'M2 90 38 30l14 22 12-18 34 56ZM38 30l-8 14 8-4 6 6Z'},
- rombo:{n:'Rombo',d:'M50 6 92 50 50 94 8 50Z'},
- punto:{n:'Vacío',d:''},
-};
-// ================= formas =================
-const SHP={sello:{n:'Sello',t:1,b:1.1},hex:{n:'Hexágono',t:1,b:1},tall:{n:'Placa',t:1.3,b:1.3},circ:{n:'Círculo',t:1,b:1},roseta:{n:'Roseta',t:1.07,b:1.07},escudo:{n:'Escudo',t:.95,b:1.18},rombo:{n:'Rombo',t:1.22,b:1.22},octa:{n:'Octágono',t:1.02,b:1.02},estrella:{n:'Estrella',t:1.15,b:1}};
-function shapeD(sh,cx,cy,r){const f=v=>v.toFixed(1),poly=P=>'M'+P.map(([x,y])=>f(cx+x*r)+' '+f(cy+y*r)).join('L')+'Z',ang=(n,o,k=1)=>Array.from({length:n},(_,i)=>{const a=(o+360/n*i)*Math.PI/180;return[Math.cos(a)*k,Math.sin(a)*k]});
- if(sh==='circ')return`M${f(cx-r)} ${f(cy)}a${f(r)} ${f(r)} 0 1 0 ${f(2*r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2*r)} 0Z`;
- if(sh==='sello')return poly([[-.82,-1],[.82,-1],[.82,.52],[0,1.1],[-.82,.52]]);
- if(sh==='hex')return poly(ang(6,-90));
- if(sh==='octa')return poly(ang(8,-112.5,1.04));
- if(sh==='tall')return poly([[0,-1.3],[.8,-.9],[.8,.9],[0,1.3],[-.8,.9],[-.8,-.9]]);
- if(sh==='rombo')return poly([[0,-1.22],[1.08,0],[0,1.22],[-1.08,0]]);
- if(sh==='roseta')return poly(Array.from({length:96},(_,i)=>{const a=i/96*2*Math.PI,k=1+.065*Math.cos(12*a);return[Math.cos(a)*k,Math.sin(a)*k]}));
- if(sh==='estrella')return poly(Array.from({length:10},(_,i)=>{const a=(-90+36*i)*Math.PI/180,k=i%2?.72:1.15;return[Math.cos(a)*k,Math.sin(a)*k]}));
- if(sh==='escudo')return`M${f(cx-.9*r)} ${f(cy-.95*r)}L${f(cx-.3*r)} ${f(cy-.82*r)}L${f(cx)} ${f(cy-.98*r)}L${f(cx+.3*r)} ${f(cy-.82*r)}L${f(cx+.9*r)} ${f(cy-.95*r)}L${f(cx+.9*r)} ${f(cy+.1*r)}Q${f(cx+.9*r)} ${f(cy+.78*r)} ${f(cx)} ${f(cy+1.18*r)}Q${f(cx-.9*r)} ${f(cy+.78*r)} ${f(cx-.9*r)} ${f(cy+.1*r)}Z`;
- return poly(ang(6,-90))}
-// ================= render del emblema =================
-let UID=0;
-const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
-function grad(id,p,dir='v',rev){const st=p.grad?p.grad:[p.a,p.b,p.c],L=rev?[...st].reverse():st,[x2,y2]=dir==='d'?[1,1]:[0,1];
- return`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${L.map((c,i)=>`<stop offset="${(i/(L.length-1)).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient>`}
-function svgOf(c,o={}){if(c.kind==='trofeo')return trophySvg(c,o);
- const id='e'+(UID++),P=palOf(c.pal,c.c1),Q=palOf(c.pal2,c.c2),A=o.anim!==false,tro=c.kind==='trofeo';
- const sh=SHP[c.shape]?c.shape:'hex',R=sh==='sello'?56:sh==='tall'?47:sh==='rombo'?50:sh==='estrella'?54:58;
- const cx=120,cy=tro?104:(c.ribbon&&c.ribbon!=='none'?102:114),top=cy-R*SHP[sh].t;
- const dark=mix(P.c,'#000000',.45),tc=c.tc||(c.inner==='claro'?(P.grad?'#5a3fc0':P.c):'#ffffff');
- const inG=c.inner==='claro'?{a:'#ffffff',b:'#f1f4f7',c:'#d5dce3'}:c.inner==='color'?P:{a:mix(P.c,'#000',.55),b:mix(P.c,'#000',.35),c:P.c};
- let d=`<defs>${grad(id+'f',P,P.grad?'d':'v')}${grad(id+'r',P,P.grad?'d':'v')}${grad(id+'i',inG.grad?inG:{a:inG.a,b:inG.b,c:inG.c},inG.grad?'d':'v',c.inner==='oscuro')}${grad(id+'w',Q,Q.grad?'d':'v')}
- <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
- <linearGradient id="${id}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c4"/><stop offset=".5" stop-color="#ffc23a"/><stop offset="1" stop-color="#c27410"/></linearGradient>
- <radialGradient id="${id}g"><stop offset="0" stop-color="${P.b}" stop-opacity=".9"/><stop offset=".45" stop-color="${P.b}" stop-opacity=".35"/><stop offset="1" stop-color="${P.b}" stop-opacity="0"/></radialGradient>
- <clipPath id="${id}c"><path d="${tro?'M65 40H175V82C175 122 150 142 120 142S65 122 65 82Z':shapeD(sh,cx,cy,R)}"/></clipPath>
- <clipPath id="${id}ci"><path d="${shapeD(sh,cx,cy,R*.74)}"/></clipPath></defs>`;
- let g='';
- // brillo y rayos
- if(c.glow>0)g+=`<circle cx="${cx}" cy="${cy}" r="${R*2}" fill="url(#${id}g)" opacity="${c.glow/100}">${A?`<animate attributeName="opacity" values="${c.glow/100};${c.glow/160};${c.glow/100}" dur="3s" repeatCount="indefinite"/>`:''}</circle>`;
- if(c.rays){let r='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180,w=.11;r+=`<path d="M${cx} ${cy}L${(cx+Math.cos(a-w)*118).toFixed(1)} ${(cy+Math.sin(a-w)*118).toFixed(1)}L${(cx+Math.cos(a+w)*118).toFixed(1)} ${(cy+Math.sin(a+w)*118).toFixed(1)}Z"/>`}
-  g+=`<g fill="${P.a}" opacity=".2">${r}${A?`<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="24s" repeatCount="indefinite"/>`:''}</g>`}
- // picos
- if(c.spikes){const pts=Array.from({length:16},(_,i)=>{const a=(-90+22.5*i)*Math.PI/180,k=i%2?R*1.02:R*1.42;return(cx+Math.cos(a)*k).toFixed(1)+','+(cy+Math.sin(a)*k).toFixed(1)}).join(' ');
-  g+=`<polygon points="${pts}" fill="${dark}" transform="translate(0 6)"/><polygon points="${pts}" fill="url(#${id}w)"/><polygon points="${pts}" fill="url(#${id}h)" opacity=".6"/>`}
- // listones
- if(!tro&&c.ribbon==='doble'){const y0=cy+R*SHP[sh].b*.35,L=`M${cx-2} ${y0}L${cx-30} ${y0}L${cx-46} ${y0+62}L${cx-33} ${y0+52}L${cx-20} ${y0+68}L${cx+6} ${y0+14}Z`;
-  g+=`<path d="${L}" fill="${mix(Q.c,'#000',.2)}" transform="translate(240 0) scale(-1 1)"/><path d="${L}" fill="url(#${id}w)"/><path d="${L}" fill="#000" opacity=".12" transform="translate(240 0) scale(-1 1)"/>`}
- if(!tro&&c.ribbon==='banda'){const y0=cy+R*SHP[sh].b*.4;g+=`<path d="M${cx-24} ${y0}H${cx+24}V${y0+78}L${cx} ${y0+62}L${cx-24} ${y0+78}Z" fill="url(#${id}w)"/><path d="M${cx-8} ${y0}H${cx+8}V${y0+66}L${cx} ${y0+62}L${cx-8} ${y0+67}Z" fill="#fff" opacity=".28"/>`}
- // alas
- if(c.wings>0){const wy=tro?cy-30:cy-R*.42,ox=tro?50:R*.62;let w='';
-  for(let k=c.wings-1;k>=0;k--){const y=wy+k*17,L=64-k*12+(c.wings-1)*6,P1=`M${cx-ox} ${y}L${cx-ox-L} ${y-12+k*4}L${cx-ox-L+14} ${y+11}L${cx-ox} ${y+20}Z`;
-   w+=`<path d="${P1}" fill="${mix(Q.c,'#000',.35)}" transform="translate(0 5)"/><path d="${P1}" fill="url(#${id}w)"/><path d="M${cx-ox} ${y}L${cx-ox-L} ${y-12+k*4}L${cx-ox-L+5} ${y-4+k*3}L${cx-ox} ${y+6}Z" fill="#fff" opacity=".3"/>`}
-  g+=`<g>${w}</g><g transform="translate(240 0) scale(-1 1)">${w}</g>`}
- // corona
- if(c.crown){const y=tro?28:top+4;g+=`<g transform="translate(${cx} ${y})"><path d="M-26 6-30-20-13-6 0-28 13-6 30-20 26 6Z" fill="#8a4c08" transform="translate(0 4)"/><path d="M-26 6-30-20-13-6 0-28 13-6 30-20 26 6Z" fill="url(#${id}k)"/><circle cx="0" cy="-5" r="4" fill="${P.b}"/></g>`}
- // cuerpo
- if(tro){const bowl='M65 40H175V82C175 122 150 142 120 142S65 122 65 82Z';
-  g+=`<path d="M68 52C34 50 34 104 80 112" fill="none" stroke="${dark}" stroke-width="12" transform="translate(0 4)"/><path d="M172 52C206 50 206 104 160 112" fill="none" stroke="${dark}" stroke-width="12" transform="translate(0 4)"/>
-  <path d="M68 52C34 50 34 104 80 112" fill="none" stroke="url(#${id}r)" stroke-width="10"/><path d="M172 52C206 50 206 104 160 112" fill="none" stroke="url(#${id}r)" stroke-width="10"/>
-  <path d="M108 140h24l-2 26h-20Z" fill="url(#${id}r)"/><ellipse cx="120" cy="150" rx="16" ry="5" fill="${P.a}" opacity=".7"/>
-  <path d="M82 168h76l10 34H72Z" fill="${dark}" transform="translate(0 4)"/><path d="M82 168h76l10 34H72Z" fill="url(#${id}i)"/><path d="M88 176h64l5 18H83Z" fill="url(#${id}f)" opacity=".9"/>
-  <text x="120" y="189.5" text-anchor="middle" font-family="Arial Black,'Fira Sans',sans-serif" font-weight="900" font-size="${(c.plaque||'').length>14?7:9}" fill="${mix(P.c,'#000',.4)}" letter-spacing=".5">${esc((c.plaque||'').toUpperCase().slice(0,22))}</text>
-  <path d="${bowl}" fill="${dark}" transform="translate(0 5)"/><path d="${bowl}" fill="url(#${id}f)"/>
-  <ellipse cx="120" cy="40" rx="55" ry="9" fill="url(#${id}i)"/><ellipse cx="120" cy="40" rx="55" ry="9" fill="none" stroke="${P.a}" stroke-width="2"/>
-  <path d="M76 52C76 92 86 118 104 132C82 124 72 100 72 52Z" fill="#fff" opacity=".45"/>`}
- else{const D=shapeD(sh,cx,cy,R);
-  g+=`<path d="${D}" fill="${dark}" transform="translate(0 7)"/><path d="${D}" fill="url(#${id}r)"/>
-  <path d="${shapeD(sh,cx,cy,R*.9)}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
-  <path d="${shapeD(sh,cx,cy+2.5,R*.75)}" fill="${mix(P.c,'#000',.3)}" opacity=".7"/><path d="${shapeD(sh,cx,cy,R*.74)}" fill="url(#${id}i)"/>
-  <path d="${D}" fill="url(#${id}h)"/>`}
- // centro
- const ccy=tro?84:cy,box=tro?42:R*(sh==='tall'?1.2:.9),st=c.inner==='claro'?'':`stroke="${mix(P.c,'#000',.5)}" stroke-width="${tro?2:3}" paint-order="stroke" stroke-linejoin="round"`;
- if(c.mode==='img'&&c.img&&c.tint!==false){const T=hx(c.inner==='claro'?P.c:P.a).map(v=>v/255);d=d.replace('</defs>',`<filter id="${id}t" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${[0,1,2].map(i=>`${(.2126*T[i]).toFixed(3)} ${(.7152*T[i]).toFixed(3)} ${(.0722*T[i]).toFixed(3)} 0 0`).join(' ')} 0 0 0 1 0"/></filter></defs>`)}
- if(c.mode==='img'&&c.img)g+=`<image ${c.tint!==false?`filter="url(#${id}t)" `:''}href="${c.img}" x="${cx-R*.8}" y="${cy-R*.8}" width="${R*1.6}" height="${R*1.6}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id}ci)"/>`;
- else if(c.mode==='num'){const t=String(c.txt||'').slice(0,4),fs=(tro?30:R*.82)*(t.length<=2?1:t.length===3?.78:.62);
-  g+=`<text x="${cx}" y="${ccy}" dy=".35em" text-anchor="middle" font-family="Arial Black,'Fira Sans',sans-serif" font-weight="900" font-size="${fs.toFixed(1)}" fill="${tc}" ${st}>${esc(t)}</text>`}
- else if(c.mode==='emoji')g+=`<text x="${cx}" y="${ccy}" dy=".36em" text-anchor="middle" font-size="${(box*.85).toFixed(1)}">${esc(c.emoji||'⭐')}</text>`;
- else{const ic=IC[c.icon]||IC.estrella,s=box,tr=`translate(${(cx-s/2).toFixed(1)} ${(ccy-s/2).toFixed(1)}) scale(${(s/100).toFixed(3)})`;
-  if(ic.d)g+=ic.s?`<path d="${ic.d}" fill="none" stroke="${tc}" stroke-width="9" stroke-linecap="round" transform="${tr}"/>`:`<path d="${ic.d}" fill="${tc}" fill-rule="evenodd" ${c.inner==='claro'?'':`stroke="${mix(P.c,'#000',.5)}" stroke-width="5" paint-order="stroke"`} transform="${tr}"/>`}
- // reflejo animado
- if(c.shine&&A)g+=`<g clip-path="url(#${id}c)"><rect x="-60" y="-20" width="34" height="300" fill="#fff" opacity=".35" transform="skewX(-20)"><animate attributeName="x" values="-80;320;320" keyTimes="0;.45;1" dur="3.6s" repeatCount="indefinite"/></rect></g>`;
- // destellos
- if(c.spark){const SP=[[cx+R*1.05,top+8,7],[cx-R*1.15,cy+R*.3,5],[cx+R*.85,cy+R*1.05,5],[cx-R*.7,top-6,4]];
-  g+=SP.map(([x,y,s],i)=>`<path d="M${x} ${y-s}Q${x} ${y} ${x+s} ${y}Q${x} ${y} ${x} ${y+s}Q${x} ${y} ${x-s} ${y}Q${x} ${y} ${x} ${y-s}Z" fill="#fff">${A?`<animate attributeName="opacity" values="1;.1;1" dur="${1.6+i*.5}s" repeatCount="indefinite"/>`:''}</path>`).join('')}
- return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"${o.size?` width="${o.size}" height="${o.size}"`:''}>${d}${g}</svg>`}
-// ================= trofeos (modelos fuera de lo común) =================
-const TMOD={llama:'Llama',corona:'Corona',alas:'Alas',cristal:'Cristal',marco:'Marco',bandera:'Bandera',monolito:'Monolito'};
-function hgrad(id,p){if(p.grad)return grad(id,p,'d');const s=[mix(p.c,'#000000',.2),p.a,p.b,p.c,p.b];return`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0">${s.map((c,i)=>`<stop offset="${i/4}" stop-color="${c}"/>`).join('')}</linearGradient>`}
-function cen(c,x,y,box,tc,dk,id){const st=dk?`stroke="${dk}" stroke-width="3" paint-order="stroke" stroke-linejoin="round"`:'';
- if(c.mode==='img'&&c.img)return`<clipPath id="${id}ct"><circle cx="${x}" cy="${y}" r="${box/2}"/></clipPath><image href="${c.img}" x="${x-box/2}" y="${y-box/2}" width="${box}" height="${box}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id}ct)"/>`;
- if(c.mode==='num'){const t=String(c.txt||'').slice(0,4),fs=box*.85*(t.length<=2?1:t.length===3?.75:.6);return`<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-family="Arial Black,'Fira Sans',sans-serif" font-weight="900" font-size="${fs.toFixed(1)}" fill="${tc}" ${st}>${esc(t)}</text>`}
- if(c.mode==='emoji')return`<text x="${x}" y="${y}" dy=".36em" text-anchor="middle" font-size="${(box*.8).toFixed(1)}">${esc(c.emoji||'⭐')}</text>`;
- const ic=IC[c.icon]||IC.estrella,tr=`translate(${(x-box/2).toFixed(1)} ${(y-box/2).toFixed(1)}) scale(${(box/100).toFixed(3)})`;if(!ic.d)return'';
- return ic.s?`<path d="${ic.d}" fill="none" stroke="${tc}" stroke-width="9" stroke-linecap="round" transform="${tr}"/>`:`<path d="${ic.d}" fill="${tc}" fill-rule="evenodd" ${dk?`stroke="${dk}" stroke-width="6" paint-order="stroke"`:''} transform="${tr}"/>`}
-function trophySvg(c,o){const id='t'+(UID++),P=palOf(c.pal,c.c1),Q=palOf(c.pal2,c.c2),A=o.anim!==false,m=TMOD[c.tmodel]?c.tmodel:'llama';
- const M=`url(#${id}m)`,K=`url(#${id}a)`,V=`url(#${id}v)`,B=`url(#${id}b)`,dk=mix(P.c,'#000000',.55),qd=mix(Q.c,'#000000',.5);
- const pq=esc((c.plaque||'').toUpperCase().slice(0,18)),T=(x,y,fs,col,anc='middle')=>pq?`<text x="${x}" y="${y}" text-anchor="${anc}" font-family="Arial Black,'Fira Sans',sans-serif" font-weight="900" font-size="${fs}" fill="${col}" letter-spacing=".4">${pq}</text>`:'';
- const mir=s=>s+`<g transform="translate(240 0) scale(-1 1)">${s}</g>`;
- let g='',CL=[],E=[120,100,30,Q.a,dk];
- if(m==='llama'){
-  const bl=`M112 198L108 162C102 132 84 104 81 72C78 44 88 24 104 10C99 36 101 60 110 84C114 96 118 108 120 124V198Z`,
-   gi=`M104 10C99 36 101 60 110 84C114 96 118 108 120 124L118 132C111 108 99 92 93 70C87 48 91 26 104 10Z`;
-  g+=`<path d="M90 198H150L147 230H93Z" fill="${B}"/>`+[203,209,215,221].map(y=>`<rect x="91" y="${y}" width="58" height="2" fill="#ffffff18"/>`).join('')+`<rect x="98" y="201" width="44" height="22" fill="${M}"/>${T(120,214.5,4.2,dk)}`;
-  g+=mir(`<path d="${bl}" fill="${M}"/><path d="${gi}" fill="${K}"/>`+[[95,130],[99,146],[103,162]].map(([x,y])=>`<path d="M${x} ${y}l12-7 2 4-12 7Z" fill="${K}"/>`).join(''));
-  g+=`<path d="M115 124L120 94L125 124L124 198H116Z" fill="${M}"/><path d="M115 124L120 94V198H116Z" fill="${dk}" opacity=".45"/>`;
-  CL=[bl,'M136 198L132 162C138 132 156 104 159 72C162 44 152 24 136 10C141 36 139 60 130 84C126 96 122 108 120 124V198Z'];E=[120,62,30,Q.a,qd]}
- if(m==='corona'){
-  g+=`<path d="M74 206L90 199H150L166 206Z" fill="#2c333a"/><path d="M74 206H166V229H74Z" fill="${B}"/>${T(120,221,6,P.a)}`;
-  g+=`<path d="M100 200C104 190 112 186 113 176H127C128 186 136 190 140 200Z" fill="${M}"/>`;
-  const AN=[-40,-30,-18,-8,8,18,30,40,0],LN=[150,125,140,112,112,140,125,150,150];let bl='';
-  AN.forEach((a,i)=>{const r=a*Math.PI/180,L=LN[i],bx=120+a*.12,tx=120+L*Math.sin(r),ty=178-L*Math.cos(r),mx=bx+(tx-bx)*.55,my=178+(ty-178)*.55,nx=Math.cos(r)*5,ny=Math.sin(r)*5,
-   d=`M${(bx-3).toFixed(1)} 178L${(mx-nx).toFixed(1)} ${(my-ny).toFixed(1)}L${tx.toFixed(1)} ${ty.toFixed(1)}L${(mx+nx).toFixed(1)} ${(my+ny).toFixed(1)}L${(bx+3).toFixed(1)} 178Z`;
-   bl+=`<path d="${d}" fill="${i%2||a===0?dk:M}" ${i%2||a===0?`stroke="${P.b}" stroke-width="1.2"`:''}/>`;CL.push(d)});
-  g+=mir(`<path d="M120 176C104 150 98 130 80 100M120 176C112 146 112 120 100 96" fill="none" stroke="${M}" stroke-width="2.5"/>`)+bl;
-  g+=`<path d="M120 82L141 118L120 154L99 118Z" fill="${dk}" stroke="${K}" stroke-width="4"/>`;E=[120,118,26,Q.a,0]}
- if(m==='alas'){
-  g+=`<path d="M72 228L80 208H160L168 228Z" fill="${B}"/><path d="M84 208L90 200H150L156 208Z" fill="#1c2228"/><path d="M98 200C98 192 106 188 112 188H128C134 188 142 192 142 200Z" fill="${K}"/>${T(120,222,6,Q.a)}`;
-  g+=`<path d="M111 188L103 126H137L129 188Z" fill="${M}"/>`+mir(`<path d="M90 44L98 12L108 44Z" fill="${M}"/>`);
-  const pl='M96 36H144L142 118L120 142L98 118Z';g+=`<path d="${pl}" fill="${V}"/><path d="M100 40H140L138 115L120 136L102 115Z" fill="none" stroke="${dk}" stroke-opacity=".35" stroke-width="1.5"/>`;
-  const pn='M52 22L98 30L100 120L120 142V154L92 128L88 76L64 62Z';
-  g+=mir(`<path d="${pn}" fill="${qd}" transform="translate(0 4)"/><path d="${pn}" fill="${K}"/><path d="M64 34L88 38L88 62L70 54Z" fill="${qd}"/><path d="M56 27L96 34" stroke="${Q.a}" stroke-width="2"/>`);
-  CL=[pl,pn,'M188 22L142 30L140 120L120 142V154L148 128L152 76L176 62Z'];E=[120,80,46,dk,0]}
- if(m==='cristal'){
-  g+=`<ellipse cx="120" cy="226" rx="54" ry="6" fill="#000" opacity=".5"/><rect x="68" y="212" width="104" height="13" rx="3" fill="${B}"/>`;
-  g+=`<path d="M78 214L84 190L102 174L120 184L138 174L156 190L162 214Z" fill="${M}"/><path d="M84 190L120 207L156 190M102 174L120 207L138 174M120 184V207" fill="none" stroke="${dk}" stroke-opacity=".5" stroke-width="1.5"/>`;
-  const col='M102 180C106 150 100 112 93 74C88 46 98 22 120 10C142 22 152 46 147 74C140 112 134 150 138 180Z';
-  g+=`<path d="${col}" fill="${M}"/><path d="M108 172C110 140 104 100 100 70C98 50 104 32 114 22C108 40 106 60 110 84C114 110 116 140 114 172Z" fill="#fff" opacity=".35"/>`;
-  g+=`<radialGradient id="${id}q"><stop offset="0" stop-color="${Q.b}" stop-opacity=".9"/><stop offset="1" stop-color="${Q.c}" stop-opacity=".2"/></radialGradient><ellipse cx="120" cy="76" rx="20" ry="32" fill="#06080a"/><ellipse cx="120" cy="76" rx="20" ry="32" fill="url(#${id}q)" opacity=".6"/><ellipse cx="120" cy="76" rx="20" ry="32" fill="none" stroke="${P.a}" stroke-width="2"/>`;
-  g+=`<g><path d="M120 50L138 76L120 104L102 76Z" fill="${K}"/><path d="M120 50L138 76L120 80Z" fill="${Q.a}" opacity=".8"/><path d="M102 76L120 80L120 104Z" fill="${Q.c}" opacity=".8"/>${A?`<animate attributeName="opacity" values="1;.75;1" dur="2.4s" repeatCount="indefinite"/>`:''}</g>`;
-  CL=[col];E=[120,198,18,Q.b,dk]}
- if(m==='marco'){
-  const oc=(x,y,r)=>'M'+Array.from({length:8},(_,i)=>{const a=(22.5+45*i)*Math.PI/180;return(x+Math.cos(a)*r).toFixed(1)+' '+(y+Math.sin(a)*r).toFixed(1)}).join('L')+'Z';
-  g+=`<path d="M68 228V212H172V228Z" fill="${M}"/><path d="M68 228V212H172V228Z" fill="#000" opacity=".25"/>`+[80,100,120,140,160].map(x=>`<path d="${oc(x,220,6.5)}" fill="${P.a}" stroke="${dk}" stroke-width="1"/>`).join('');
-  g+=`<path d="M82 212L88 198H152L158 212Z" fill="${M}"/><path d="M100 198L106 188H134L140 198Z" fill="${M}"/><rect x="112" y="178" width="16" height="10" fill="${dk}"/>${T(120,208,5.5,dk)}`;
-  g+=`<path d="M92 148H148L140 176C136 182 104 182 100 176Z" fill="${M}"/><rect x="88" y="143" width="64" height="7" fill="${V}"/>`;
-  const cw='M108 146L80 126V44L96 18L104 24L90 46V122L112 138Z';g+=mir(`<path d="${cw}" fill="${M}"/><path d="M84 46L96 22" stroke="#fff" stroke-opacity=".4" stroke-width="2"/><rect x="88" y="82" width="10" height="8" fill="${dk}"/>`);
-  g+=`<path d="${oc(120,86,34)}" fill="${qd}" transform="translate(0 3)"/><path d="${oc(120,86,34)}" fill="${K}"/><path d="${oc(120,86,27)}" fill="${mix(Q.c,'#000000',.15)}"/>`;
-  CL=[cw,'M132 146L160 126V44L144 18L136 24L150 46V122L128 138Z',oc(120,86,34)];E=[120,86,34,Q.a,qd]}
- if(m==='bandera'){
-  g+=`<pattern id="${id}p" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="14" height="14" fill="${dk}"/><rect width="7" height="7" fill="${P.a}"/><rect x="7" y="7" width="7" height="7" fill="${P.a}"/></pattern>`;
-  g+=`<rect x="80" y="218" width="80" height="10" rx="2" fill="#0e1216"/><rect x="86" y="213" width="68" height="5" fill="#eef0ec"/><rect x="90" y="186" width="60" height="27" fill="${M}"/><rect x="88" y="180" width="64" height="7" rx="2" fill="#0e1216"/>${T(120,203,5.5,dk)}`;
-  const lf='M120 178C98 152 74 124 76 74C78 44 98 22 118 12L120 178Z';g+=mir(`<path d="${lf}" fill="url(#${id}p)" stroke="${dk}" stroke-width="1.5"/>`);
-  const ar='M120 182C106 156 74 142 62 112C86 118 104 98 120 66C136 98 154 118 178 112C166 142 134 156 120 182Z';
-  g+=`<path d="${ar}" fill="${M}"/><path d="M120 168C110 150 88 140 80 122C98 124 110 110 120 88C130 110 142 124 160 122C152 140 130 150 120 168Z" fill="${dk}"/><path d="M120 58L148 94L120 84L92 94Z" fill="${K}"/>`;
-  CL=[ar,lf];E=[120,128,28,Q.b,0]}
- if(m==='monolito'){
-  g+=`<ellipse cx="116" cy="227" rx="60" ry="5" fill="#000" opacity=".45"/><path d="M70 226V124L98 84V226Z" fill="${dk}"/><path d="M70 226V124L98 84V226Z" fill="${M}" opacity=".35"/>`;
-  const sl='M96 226V58L122 20L152 52V226Z';g+=`<path d="M152 52L160 60V226H152Z" fill="${dk}"/><path d="${sl}" fill="${M}"/><path d="M119 26L125 22V226H119Z" fill="${K}"/>`;
-  g+=`<circle cx="122" cy="138" r="27" fill="${dk}" stroke="${K}" stroke-width="7"/><rect x="98" y="204" width="54" height="12" fill="${dk}"/>${T(125,212.5,5,P.a)}`;
-  CL=[sl];E=[122,138,32,Q.b,0]}
- // efectos
- let fx='';
- if(c.glow>0)fx+=`<circle cx="120" cy="104" r="118" fill="url(#${id}g)" opacity="${c.glow/100}">${A?`<animate attributeName="opacity" values="${c.glow/100};${c.glow/160};${c.glow/100}" dur="3s" repeatCount="indefinite"/>`:''}</circle>`;
- if(c.rays){let r='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180,w=.11;r+=`<path d="M120 100L${(120+Math.cos(a-w)*130).toFixed(1)} ${(100+Math.sin(a-w)*130).toFixed(1)}L${(120+Math.cos(a+w)*130).toFixed(1)} ${(100+Math.sin(a+w)*130).toFixed(1)}Z"/>`}
-  fx+=`<g fill="${Q.a}" opacity=".18">${r}${A?`<animateTransform attributeName="transform" type="rotate" from="0 120 100" to="360 120 100" dur="24s" repeatCount="indefinite"/>`:''}</g>`}
- g+=cen(c,E[0],E[1],E[2],c.inner==='claro'?'#ffffff':c.inner==='oscuro'?dk:E[3],E[4],id);
- if(c.shine&&A)g+=`<clipPath id="${id}c">${CL.map(d=>`<path d="${d}"/>`).join('')}</clipPath><g clip-path="url(#${id}c)"><rect x="-60" y="-20" width="30" height="300" fill="#fff" opacity=".4" transform="skewX(-20)"><animate attributeName="x" values="-80;320;320" keyTimes="0;.45;1" dur="3.6s" repeatCount="indefinite"/></rect></g>`;
- if(c.spark)g+=[[176,36,7],[58,92,5],[178,150,5],[66,26,4]].map(([x,y,s],i)=>`<path d="M${x} ${y-s}Q${x} ${y} ${x+s} ${y}Q${x} ${y} ${x} ${y+s}Q${x} ${y} ${x-s} ${y}Q${x} ${y} ${x} ${y-s}Z" fill="#fff">${A?`<animate attributeName="opacity" values="1;.1;1" dur="${1.6+i*.5}s" repeatCount="indefinite"/>`:''}</path>`).join('');
- const defs=`<defs>${hgrad(id+'m',P)}${hgrad(id+'a',Q)}${grad(id+'v',P,P.grad?'d':'v')}<linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a525c"/><stop offset=".12" stop-color="#1c2228"/><stop offset="1" stop-color="#07090b"/></linearGradient><radialGradient id="${id}g"><stop offset="0" stop-color="${Q.b}" stop-opacity=".9"/><stop offset=".45" stop-color="${Q.b}" stop-opacity=".3"/><stop offset="1" stop-color="${Q.b}" stop-opacity="0"/></radialGradient></defs>`;
- return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"${o.size?` width="${o.size}" height="${o.size}"`:''}>${defs}${fx}${g}</svg>`}
-
+const RAR={'Común':['#a3adb5','plata'],'Rara':['#5aa9ff','zafiro'],'Épica':['#b57bff','amatista'],'Legendaria':['#ffc266','oro'],'Mítica':['#ff6b4a','infierno'],'Reliquia':['#ff5c8a','iri']},RN=r=>({Legendaria:'Nexus',Reliquia:'Anomalía'}[r]||r);
 // ================= datos =================
-const DEF=()=>({id:null,name:'Nuevo emblema',kind:'insignia',rar:'Épica',shape:'hex',pal:'amatista',pal2:'amatista',c1:'#ff9a3c',c2:'#3ca0ff',inner:'color',mode:'icon',txt:'I',icon:'estrella',emoji:'🏆',img:null,wings:1,crown:false,ribbon:'none',spikes:false,glow:40,rays:false,spark:true,shine:true,plaque:'',tmodel:'llama',tint:true,legacy:false,desc:'',uses:[]});
+const DEF=()=>({id:null,name:'Nuevo emblema',kind:'insignia',rar:'Épica',shape:'hex',pal:'amatista',pal2:'amatista',c1:'#ff9a3c',c2:'#3ca0ff',inner:'color',mode:'icon',txt:'I',icon:'estrella',emoji:'🏆',img:null,wings:1,crown:false,ribbon:'none',spikes:false,rays:false,trama:'liso',sil:false,plaque:'',tmodel:'llama',tint:true,legacy:false,desc:'',uses:[]});
 let SEQ=1;const mk=o=>({...DEF(),...o,id:SEQ++});
 let LIB=[
- mk({name:'Rango 30',kind:'medalla',rar:'Legendaria',shape:'hex',pal:'nexus',pal2:'zafiro',inner:'claro',mode:'num',txt:'30',wings:3,crown:true,ribbon:'doble',glow:45,desc:'Nivel 30 del pase.',uses:['Pase de temporada']}),
- mk({name:'Nivel 15',kind:'medalla',rar:'Épica',shape:'hex',pal:'oro',pal2:'oro',inner:'color',mode:'num',txt:'15',wings:2,ribbon:'doble',glow:30,desc:'Nivel 15 del pase.',uses:['Pase de temporada']}),
- mk({name:'Campeón WinterFest',kind:'trofeo',tmodel:'cristal',rar:'Mítica',pal:'plata',pal2:'nexus',inner:'color',mode:'icon',icon:'copo',glow:50,rays:true,plaque:'WinterFest 2026',desc:'Trofeo del campeón del torneo WinterFest.',uses:['Torneo · WinterFest']}),
- mk({name:'Rey del torneo',kind:'trofeo',tmodel:'alas',rar:'Legendaria',pal:'plata',pal2:'oro',mode:'icon',icon:'espada',glow:40,plaque:'Temporada 1',desc:'Campeón de un torneo de la temporada.'}),
- mk({name:'Velocista',kind:'trofeo',tmodel:'bandera',rar:'Épica',pal:'plata',pal2:'esmeralda',mode:'icon',icon:'rayo',glow:30,plaque:'Speedrun',desc:'Récord de speedrun.'}),
- mk({name:'Sincronía',kind:'medalla',rar:'Rara',shape:'roseta',pal:'zafiro',pal2:'nexus',inner:'claro',mode:'icon',icon:'reloj',ribbon:'doble',wings:0,glow:35,desc:'Racha de 7 días.'}),
- mk({name:'Pirata',kind:'insignia',rar:'Épica',shape:'tall',pal:'rubi',pal2:'rubi',inner:'oscuro',mode:'icon',icon:'calavera',wings:0,glow:25,desc:'Encontraste el token pirata.',uses:['Logro · El rey de los piratas']}),
- mk({name:'Leyenda',kind:'insignia',rar:'Mítica',shape:'hex',pal:'iri',pal2:'iri',inner:'color',mode:'icon',icon:'estrella',wings:3,spikes:true,glow:55,rays:true,desc:'Para los que lo tienen todo.'}),
- mk({name:'Cazador',kind:'insignia',rar:'Épica',shape:'circ',pal:'iri',pal2:'amatista',inner:'oscuro',mode:'icon',icon:'rayo',wings:0,glow:40,desc:'100 logros desbloqueados.'}),
- mk({name:'Cima',kind:'insignia',rar:'Rara',shape:'tall',pal:'nexus',pal2:'nexus',inner:'oscuro',mode:'icon',icon:'cima',wings:0,glow:20,spark:false}),
- mk({name:'Duelista',kind:'sello',rar:'Legendaria',shape:'sello',pal:'oro',pal2:'oro',inner:'oscuro',mode:'icon',icon:'espada',glow:25,spark:false,desc:'Sello del triunfo Duelista.'}),
- mk({name:'Pionero',kind:'sello',rar:'Épica',shape:'sello',pal:'plata',pal2:'plata',legacy:true,inner:'oscuro',mode:'icon',icon:'cristal',glow:10,spark:false,shine:false,desc:'Sello de legado: Protocolo Zero.'}),
- mk({name:'Novato',kind:'medalla',rar:'Común',shape:'circ',pal:'oro',pal2:'hielo',inner:'color',mode:'icon',icon:'estrella',ribbon:'banda',wings:0,glow:15,shine:false}),
+ mk({name:'Rango 30',kind:'medalla',rar:'Legendaria',shape:'hex',pal:'nexus',pal2:'zafiro',inner:'claro',mode:'num',txt:'30',wings:3,crown:true,ribbon:'doble',desc:'Nivel 30 del pase.',uses:['Pase de temporada']}),
+ mk({name:'Nivel 15',kind:'medalla',rar:'Épica',shape:'hex',pal:'oro',pal2:'oro',inner:'color',mode:'num',txt:'15',wings:2,ribbon:'doble',desc:'Nivel 15 del pase.',uses:['Pase de temporada']}),
+ mk({name:'Campeón WinterFest',kind:'trofeo',tmodel:'cristal',rar:'Mítica',pal:'plata',pal2:'nexus',inner:'color',mode:'icon',icon:'copo',rays:true,plaque:'WinterFest 2026',desc:'Trofeo del campeón del torneo WinterFest.',uses:['Torneo · WinterFest']}),
+ mk({name:'Rey del torneo',kind:'trofeo',tmodel:'alas',rar:'Legendaria',pal:'plata',pal2:'oro',mode:'icon',icon:'espada',plaque:'Temporada 1',desc:'Campeón de un torneo de la temporada.'}),
+ mk({name:'Velocista',kind:'trofeo',tmodel:'bandera',rar:'Épica',pal:'plata',pal2:'esmeralda',mode:'icon',icon:'rayo',plaque:'Speedrun',desc:'Récord de speedrun.'}),
+ mk({name:'Sincronía',kind:'medalla',rar:'Rara',shape:'roseta',pal:'zafiro',pal2:'nexus',inner:'claro',mode:'icon',icon:'reloj',ribbon:'doble',wings:0,desc:'Racha de 7 días.'}),
+ mk({name:'Pirata',kind:'insignia',rar:'Épica',shape:'tall',pal:'rubi',pal2:'rubi',inner:'oscuro',mode:'icon',icon:'calavera',wings:0,desc:'Encontraste el token pirata.',uses:['Logro · El rey de los piratas']}),
+ mk({name:'Leyenda',kind:'insignia',rar:'Mítica',shape:'hex',pal:'iri',pal2:'iri',inner:'color',mode:'icon',icon:'estrella',wings:3,spikes:true,rays:true,desc:'Para los que lo tienen todo.'}),
+ mk({name:'Cazador',kind:'insignia',rar:'Épica',shape:'circ',pal:'iri',pal2:'amatista',inner:'oscuro',mode:'icon',icon:'rayo',wings:0,desc:'100 logros desbloqueados.'}),
+ mk({name:'Cima',kind:'insignia',rar:'Rara',shape:'tall',pal:'nexus',pal2:'nexus',inner:'oscuro',mode:'icon',icon:'cima',wings:0}),
+ mk({name:'Duelista',kind:'sello',rar:'Legendaria',shape:'sello',pal:'oro',pal2:'oro',inner:'oscuro',mode:'icon',icon:'espada',desc:'Sello del triunfo Duelista.'}),
+ mk({name:'Pionero',kind:'sello',rar:'Épica',shape:'sello',pal:'plata',pal2:'plata',legacy:true,inner:'oscuro',mode:'icon',icon:'cristal',shine:false,desc:'Sello de legado: Protocolo Zero.'}),
+ mk({name:'Novato',kind:'medalla',rar:'Común',shape:'circ',pal:'oro',pal2:'hielo',inner:'color',mode:'icon',icon:'estrella',ribbon:'banda',wings:0,shine:false}),
 ];
-let ED={...LIB[0],uses:[...LIB[0].uses]},FIL='all',ANIM=true,SPIN=false,BG='oscuro',DIRTY=false;
-const KINDS=[['insignia','Insignia'],['medalla','Medalla'],['trofeo','Trofeo'],['sello','Sello de triunfo']];
-const RAIL=[['Liga',[['📊','Panel'],['👥','Jugadores'],['🛡️','Equipos']]],['Contenido',[['💠','Desafíos'],['⚔️','Retos'],['🏆','Torneos'],['🎉','Eventos'],['📰','Noticias'],['🎬','Videos']]],['Economía',[['🛒','Tienda'],['🎟️','Pase'],['🎁','Recompensas']]],['Herramientas',[['⚒️','Forja de emblemas',1],['🎨','Temas'],['⚙️','Ajustes']]]];
-// ================= rangos y prestigio =================
-let VIEW='emb',PSEL=2;
-const R0={kind:'insignia',inner:'oscuro',mode:'icon',ribbon:'none',spark:true,shine:true,uses:[],desc:''};
-let RANKS=[
- {n:'Recluta',xp:0,e:{...DEF(),...R0,name:'Recluta',rar:'Común',shape:'escudo',pal:'bronce',pal2:'bronce',icon:'rango',wings:0,glow:10,spark:false}},
- {n:'Rival',xp:200,e:{...DEF(),...R0,name:'Rival',rar:'Común',shape:'hex',pal:'plata',pal2:'plata',icon:'espada',wings:1,glow:15}},
- {n:'Veterano',xp:500,e:{...DEF(),...R0,name:'Veterano',rar:'Rara',shape:'tall',pal:'esmeralda',pal2:'plata',icon:'escudo',wings:1,glow:25}},
- {n:'Élite',xp:900,e:{...DEF(),...R0,name:'Élite',rar:'Épica',shape:'hex',pal:'zafiro',pal2:'nexus',icon:'rayo',wings:2,glow:35}},
- {n:'Maestro',xp:1400,e:{...DEF(),...R0,name:'Maestro',rar:'Legendaria',shape:'octa',pal:'amatista',pal2:'amatista',icon:'corona',wings:2,spikes:true,glow:45}},
- {n:'Leyenda',xp:2000,e:{...DEF(),...R0,name:'Leyenda',rar:'Legendaria',shape:'hex',pal:'oro',pal2:'oro',icon:'estrella',wings:3,crown:true,glow:55,rays:true}}];
-let PREST={...DEF(),...R0,name:'Sello de prestigio',rar:'Mítica',shape:'estrella',pal:'iri',pal2:'iri',inner:'oscuro',mode:'num',txt:'I',wings:3,crown:true,spikes:true,glow:70,rays:true,_rk:'p'};
-let PRW={rel:50,title:'Ascendido',frame:true,news:true};
-const PP=['plata','oro','rubi','amatista','iri'];
-const presCfg=n=>({...PREST,pal:PP[Math.min(n,5)-1],pal2:PP[Math.min(n,5)-1],mode:'num',txt:n<=10?ROM[n-1]:String(n),name:'Prestigio '+(n<=10?ROM[n-1]:n),glow:Math.min(90,50+n*8)});
-const shown=()=>ED._rk==='p'?presCfg(PSEL):ED;
-function sync(){if(VIEW!=='rangos')return;if(ED._rk==='p')PREST={...ED};else if(ED._rk>=0)RANKS[ED._rk].e={...ED}}
-function loadRank(i){VIEW='rangos';ED=i==='p'?{...PREST,_rk:'p'}:{...RANKS[i].e,_rk:i};O();upd(true,true)}
-function rightR(){const k=ED._rk;
- $('right').innerHTML=`
- <div class="fg-pn"><div class="fg-h"><span>Rangos</span><b>automáticos</b></div>
-  <div class="fg-rks">${RANKS.map((r,i)=>`<button class="fg-rk${k===i?' on':''}" data-rk="${i}">${svgOf(r.e,{anim:false,size:46})}<span><b>${r.n}</b><small>desde ${r.xp.toLocaleString('es-MX')} XP</small></span><em>${i?'↑':''}</em></button>`).join('')}
-   <button class="fg-rk pr${k==='p'?' on':''}" data-rk="p">${svgOf(presCfg(1),{anim:false,size:46})}<span><b>Prestigio</b><small>al pasar Leyenda · la XP vuelve a 0</small></span><em>★</em></button></div>
-  <div class="fg-acts" style="margin-top:10px"><button class="fg-b cy wide" id="bru">▶ Probar subida de rango</button></div>
-  <p class="fg-note">Cada jugador recibe la insignia de su rango en cuanto llega a la XP indicada. Si cambias el diseño aquí, se actualiza para todos los que ya la tienen.</p></div>
- <div class="fg-pn" style="--pc:#ff6bc6"><div class="fg-h"><span>Prestigio</span><b style="color:#ffc266">especial</b></div>
-  <div class="fg-pls">${[1,2,3,4,5].map(n=>`<button class="${k==='p'&&PSEL===n?'on':''}" data-pl="${n}">${svgOf(presCfg(n),{anim:false})}<span>${ROM[n-1]}</span></button>`).join('')}</div>
-  <p class="fg-note" style="margin-top:4px">El sello evoluciona solo: <b style="color:#b9c4cf">plata</b> → <b style="color:#ffc23a">oro</b> → <b style="color:#ec5848">rubí</b> → <b style="color:#9a7bff">amatista</b> → <b style="background:linear-gradient(90deg,#ffc266,#ff6bc6,#73dbe4);-webkit-background-clip:text;color:transparent">iridiscente</b>. Tú diseñas la forma; el color y el número cambian por nivel.</p>
-  <label class="fg-lb">Recompensas por ascender</label>
-  <div class="fg-2"><label class="fg-in" style="display:flex;align-items:center;gap:6px">💎<input data-pw="rel" type="number" value="${PRW.rel}" style="width:100%;background:none;border:0;color:inherit;font:inherit;outline:none"></label><input class="fg-in" data-pw="title" value="${esc(PRW.title)}" placeholder="Título"></div>
-  <div style="margin-top:6px">${[['frame','Marco de prestigio en su perfil','Con brillo del color de su nivel'],['news','Anuncio para todos en el inicio','«Draksis ascendió a Prestigio II»']].map(([q,a,b])=>`<label class="fg-tg"><span>${a}<small>${b}</small></span><span class="fg-sw2"><input type="checkbox" data-pw="${q}" ${PRW[q]?'checked':''}><i></i></span></label>`).join('')}</div>
-  <div class="fg-acts" style="margin-top:8px"><button class="fg-b pri wide" id="bas">✦ Probar ascenso a prestigio</button></div></div>
- <div class="fg-pn"><div class="fg-h"><span>Exportar</span></div><div class="fg-acts"><button class="fg-b cy" id="bpng">⬇ PNG</button><button class="fg-b cy" id="bsvg">⬇ SVG</button></div></div>`;
- const R=$('right');
- R.querySelectorAll('[data-rk]').forEach(b=>{b.onmouseenter=S;b.onclick=()=>loadRank(b.dataset.rk==='p'?'p':+b.dataset.rk)});
- R.querySelectorAll('[data-pl]').forEach(b=>{b.onmouseenter=S;b.onclick=()=>{PSEL=+b.dataset.pl;if(ED._rk!=='p')loadRank('p');else{O();upd(false,true)}}});
- R.querySelectorAll('[data-pw]').forEach(i=>{i.oninput=i.onchange=()=>{const q=i.dataset.pw;PRW[q]=i.type==='checkbox'?i.checked:i.type==='number'?+i.value:i.value}});
- $('bru').onclick=()=>{const i=typeof k==='number'&&k>0?k:1;rankUp(i)};$('bas').onclick=()=>ascend(ED._rk==='p'?PSEL:1);
- $('bpng').onclick=png;$('bsvg').onclick=()=>{dl('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgOf(shown(),{anim:true})),slug()+'.svg');toast('⬇','SVG descargado')}}
-// ----- animaciones que verá el jugador -----
-function ovl(h,cls){const o=$('ov');o.className='fg-ov on '+(cls||'');o.innerHTML=h;O();const c=o.querySelector('[data-x]');if(c)c.onclick=()=>{o.className='fg-ov';try{SND.close()}catch(e){}}}
-function rankUp(i){const a=RANKS[i-1],b=RANKS[i];
- ovl(`<div class="fg-ru"><small>¡Subiste de rango!</small><div class="fg-ru2"><div class="old">${svgOf(a.e,{anim:false})}<span>${a.n}</span></div><div class="arr">➜</div><div class="new"><div class="fg-burst"></div>${svgOf(b.e)}<span>${b.n}</span></div></div>
- <p>Llegaste a <b>${b.xp.toLocaleString('es-MX')} XP</b>. Tu nueva insignia ya aparece junto a tu nombre.</p><button class="fg-b pri" data-x>Continuar</button></div>`,'ru')}
-function ascend(n){const c=presCfg(n);
- ovl(`<div class="fg-as"><div class="fg-as1">${svgOf(RANKS[5].e,{anim:false})}</div><div class="fg-flash"></div>
- <div class="fg-as2"><div class="fg-burst big" style="--k:${palOf(c.pal).b}"></div><div class="fg-ring"></div>${svgOf(c)}</div>
- <div class="fg-as3"><small>Has trascendido</small><h2 style="--k:${palOf(c.pal).b}">Prestigio ${ROM[n-1]}</h2><p>Tu XP vuelve a 0 y empiezas de nuevo como Recluta…<br>pero conservas logros, medallas, Reliquias y cosméticos.</p>
- <div class="fg-rw">${PRW.rel?`<span>💎 +${PRW.rel} Reliquias</span>`:''}${PRW.title?`<span>🏷️ Título «${esc(PRW.title)}»</span>`:''}${PRW.frame?`<span>🖼️ Marco de Prestigio ${ROM[n-1]}</span>`:''}<span>✦ Sello de Prestigio ${ROM[n-1]}</span></div>
- <button class="fg-b pri" data-x>Aceptar mi destino</button></div></div>`,'as')}
-// ----- demo: elegir emblema al crear un logro -----
+let ED={...LIB[0],uses:[...LIB[0].uses]},FIL='all',ANIM=true,BG='oscuro',DIRTY=false;
+const KINDS=[['insignia','Insignia'],['medalla','Núcleo'],['trofeo','Trofeo'],['sello','Sello de triunfo']];
+let AV='';const shown=()=>ED;
 const TGT={'Logro':['El rey de los piratas','Cazador de tokens','Maratonista retro','Sin dormir','＋ Logro nuevo…'],'Torneo · trofeo de campeón':['WinterFest 2026','Copa Retro','Torneo por equipos'],'Torneo · medalla de participación':['WinterFest 2026','Copa Retro','Torneo por equipos'],'Pase de temporada':['Nivel 5','Nivel 10','Nivel 15','Nivel 20','Nivel 30','Nivel 40','Nivel 50'],'Tienda (a la venta)':['Publicar como insignia'],'Evento':['WinterFest'],'Calendario de adviento':Array.from({length:31},(_,i)=>'Día '+(i+1))};
-function pickDemo(){let sel=LIB.find(x=>x.kind!=='trofeo')||LIB[0],q='';
- const draw=()=>{const L=LIB.filter(x=>x.kind!=='trofeo'&&x.name.toLowerCase().includes(q.toLowerCase()));
-  $('pkg').innerHTML=L.map(x=>`<button class="fg-li${x.id===sel.id?' on':''}" data-pk="${x.id}">${svgOf(x,{anim:false})}<b>${esc(x.name)}</b></button>`).join('')||'<p class="fg-note">Sin resultados</p>';
-  $('pkv').innerHTML=svgOf(sel,{size:90});$('pkn').textContent=sel.name;
-  $('pkg').querySelectorAll('[data-pk]').forEach(b=>{b.onmouseenter=S;b.onclick=()=>{sel=LIB.find(y=>y.id===+b.dataset.pk);O();draw()}})};
- ovl(`<div class="fg-md"><div class="fg-h" style="margin:0"><span>Panel · Logros › <b>Nuevo logro</b></span><button class="fg-b" data-x style="padding:4px 10px">✕</button></div>
- <p class="fg-note" style="margin:6px 0 12px">Así se vería el formulario de logros: el emblema se elige de tu biblioteca de la Forja.</p>
- <div class="fg-mdg"><div><label class="fg-lb">Nombre</label><input class="fg-in" value="Cazador de tokens"><label class="fg-lb">Rareza</label><div class="fg-row"><span class="fg-c">Común</span><span class="fg-c">Rara</span><span class="fg-c on">Épica</span><span class="fg-c">Nexus</span></div>
-  <label class="fg-lb">Emblema</label><div class="fg-pkr"><div id="pkv"></div><div><b id="pkn"></b><p class="fg-note" style="margin:2px 0 0">Elegido de la Forja</p></div></div>
-  <label class="fg-lb">Recompensas</label><div class="fg-row"><span class="fg-c on">💎 5</span><span class="fg-c on">+40 PL</span><span class="fg-c">🏷️ Título</span></div></div>
- <div><div class="fg-row" style="margin-bottom:8px"><input class="fg-in" id="pkq" placeholder="🔍 Buscar emblema…" style="flex:1"><button class="fg-b cy" id="pkf">⚒ Forjar uno nuevo</button></div><div class="fg-lib" id="pkg" style="grid-template-columns:repeat(4,minmax(0,1fr));max-height:300px;overflow:auto"></div></div></div>
- <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button class="fg-b" data-x>Cancelar</button><button class="fg-b pri" id="pkok">Crear logro</button></div></div>`,'md');
- $('pkq').oninput=e=>{q=e.target.value;draw()};draw();
- $('pkf').onclick=()=>{$('ov').className='fg-ov';VIEW='emb';ED=DEF();upd(true,true);toast('⚒','Diseña el emblema y guárdalo; aparecerá en esta lista')};
- $('pkok').onclick=()=>{const n='Logro · Cazador de tokens';if(!sel.uses.includes(n))sel.uses.push(n);$('ov').className='fg-ov';if(ED.id===sel.id)ED.uses=[...sel.uses];right();toast('🔗',`«${sel.name}» ahora es el emblema del logro`)}}
-
 // ================= UI =================
-function rail(){const h=RAIL.map(([t,L])=>`<div class="fg-rh">${t}</div>`+L.map(([i,n,on])=>`<button class="fg-ra${on?' on':''}" data-rn="${n}"><i>${i}</i><span>${n}</span>${on?'<b class="nw">NUEVO</b>':''}</button>`).join('')).join('');
- $('rail').innerHTML=`<div class="fg-brand"><div class="fg-gem"><i></i></div><div><b>NEXUS ARENA</b><small>Admin</small></div></div>`+h;
- $('railm').innerHTML=RAIL.flatMap(x=>x[1]).map(([i,n,on])=>`<button class="fg-ra${on?' on':''}" data-rn="${n}"><i>${i}</i><span>${n}</span></button>`).join('');
- document.querySelectorAll('[data-rn]').forEach(b=>{b.onmouseenter=S;b.onclick=()=>{if(!b.classList.contains('on'))toast('🛠️',`«${b.dataset.rn}» se rediseña después; aquí solo está la Forja.`)}})}
-function kinds(){$('kinds').innerHTML=KINDS.map(([k,n])=>`<button class="fg-k${VIEW==='emb'&&ED.kind===k?' on':''}" data-kind="${k}"><span>${n}</span></button>`).join('')+`<button class="fg-k${VIEW==='rangos'?' on':''}" data-kind="rangos"><span>⬢ Rangos</span></button>`;
- $('kinds').querySelectorAll('[data-kind]').forEach(b=>{b.onmouseenter=S;b.onclick=()=>{const k=b.dataset.kind;if(k==='rangos'){if(VIEW!=='rangos')loadRank(0);return}if(VIEW==='rangos'){VIEW='emb';ED={...DEF(),kind:k,ribbon:k==='medalla'?'doble':'none'};O();upd(true,true);return}if(ED.kind===k)return;ED.kind=k;if(k==='sello'){Object.assign(ED,{shape:'sello',pal:ED.legacy?'plata':'oro',pal2:ED.legacy?'plata':'oro',inner:'oscuro',ribbon:'none',wings:0,spikes:false,crown:false})}if(k==='medalla'&&ED.ribbon==='none')ED.ribbon='doble';if(k==='insignia')ED.ribbon='none';if(k==='trofeo'&&!ED.plaque)ED.plaque=ED.name.slice(0,18);O();upd(true)}})}
+function rail(){}
+function kinds(){$('kinds').innerHTML=KINDS.map(([k,n])=>`<button class="fg-k${ED.kind===k?' on':''}" data-kind="${k}">${n}</button>`).join('');
+ $('kinds').querySelectorAll('[data-kind]').forEach(b=>{b.onmouseenter=S;b.onclick=()=>{const k=b.dataset.kind;if(ED.kind===k)return;ED.kind=k;if(k==='sello')Object.assign(ED,{shape:'sello',pal:ED.legacy?'plata':'oro',pal2:ED.legacy?'plata':'oro',inner:'oscuro',ribbon:'none',wings:0,spikes:false,crown:false});if(k==='medalla'&&ED.ribbon==='none')ED.ribbon='doble';if(k==='insignia')ED.ribbon='none';if(k==='trofeo'&&!ED.plaque)ED.plaque=ED.name.slice(0,18);O();upd(true)}})}
 const chip=(k,v,lab,inner='')=>`<button class="fg-c${String(ED[k])===String(v)?' on':''}" data-k="${k}" data-v="${v}">${inner}${lab}</button>`;
 const tog=(k,lab,sub)=>`<label class="fg-tg"><span>${lab}${sub?`<small>${sub}</small>`:''}</span><span class="fg-sw2"><input type="checkbox" data-k="${k}" ${ED[k]?'checked':''}><i></i></span></label>`;
 const sw=(k,ck)=>Object.entries(PAL).map(([p,v])=>`<button class="fg-s${ED[k]===p?' on':''}" style="--g:${pcss(v)}" data-k="${k}" data-v="${p}" title="${v.n}"></button>`).join('')+`<label class="fg-s cu${ED[k]==='custom'?' on':''}" title="Color propio"><input type="color" data-k="${ck}" data-cu="${k}" value="${ED[ck]}"></label>`;
 function ctl(){const tro=ED.kind==='trofeo',sel=ED.kind==='sello';
  $('ctl').innerHTML=`
- <div class="fg-pn"><div class="fg-h"><span>Datos</span><span style="color:${RAR[ED.rar][0]}">● ${ED.rar}</span></div>
+ <div class="fg-pn"><div class="fg-h"><span>Datos</span><span style="color:${RAR[ED.rar][0]}">${RN(ED.rar)}</span></div>
   <label class="fg-lb">Nombre</label><input class="fg-in" data-k="name" value="${esc(ED.name)}" maxlength="40">
   <label class="fg-lb">Rareza <small style="text-transform:none;letter-spacing:0;font-weight:500">· también pinta el color</small></label>
-  <div class="fg-row">${Object.keys(RAR).map(r=>`<button class="fg-c${ED.rar===r?' on':''}" data-rar="${r}" style="${ED.rar===r?`color:${RAR[r][0]};border-color:${RAR[r][0]};box-shadow:inset 0 0 0 1px ${RAR[r][0]}`:''}">${r}</button>`).join('')}</div>
+  <div class="fg-row">${Object.keys(RAR).map(r=>`<button class="fg-c${ED.rar===r?' on':''}" data-rar="${r}" style="${ED.rar===r?`color:${RAR[r][0]};border-color:${RAR[r][0]};`:''}">${RN(r)}</button>`).join('')}</div>
   <label class="fg-lb">Descripción</label><textarea class="fg-in" data-k="desc" rows="2" placeholder="Cómo se gana…">${esc(ED.desc)}</textarea></div>
- ${sel?`<div class="fg-pn"><div class="fg-h"><span>Sello de triunfo</span></div><p class="fg-note" style="margin:0 0 10px">Todos los sellos tienen la misma forma, como en Destiny: los <b style="color:#ffc23a">activos son dorados</b> y los de <b style="color:#b9c4cf">legado plateados</b>. En el centro va un ícono o tu imagen.</p><label class="fg-lb">Estado</label><div class="fg-seg"><button class="${ED.legacy?'':'on'}" data-k="legacy" data-v="false">🟡 Activo (dorado)</button><button class="${ED.legacy?'on':''}" data-k="legacy" data-v="true">⚪ Legado (plateado)</button></div></div>`:tro?`<div class="fg-pn"><div class="fg-h"><span>Modelo de trofeo</span></div><div class="fg-tm">${Object.entries(TMOD).map(([k,n])=>`<button class="fg-c${ED.tmodel===k?' on':''}" data-k="tmodel" data-v="${k}">${trophySvg({...ED,tmodel:k,glow:0,rays:false,spark:false,shine:false},{anim:false})}<span>${n}</span></button>`).join('')}</div></div>`:`<div class="fg-pn"><div class="fg-h"><span>Forma</span></div><div class="fg-shp">${Object.entries(SHP).map(([k,v])=>chip('shape',k,v.n,`<svg viewBox="0 0 40 40"><path d="${shapeD(k,20,20,k==='tall'?12:14)}" fill="currentColor"/></svg>`)).join('')}</div></div>`}
+ ${sel?`<div class="fg-pn"><div class="fg-h"><span>Sello de triunfo</span></div><p class="fg-note" style="margin:0 0 10px">Todos los sellos comparten la forma. Los activos van en ámbar y los de legado en plata.</p><label class="fg-lb">Estado</label><div class="fg-seg"><button class="${ED.legacy?'':'on'}" data-k="legacy" data-v="false">Activo</button><button class="${ED.legacy?'on':''}" data-k="legacy" data-v="true">Legado</button></div></div>`:tro?`<div class="fg-pn"><div class="fg-h"><span>Modelo de trofeo</span></div><div class="fg-tm">${Object.entries(TMOD).map(([k,n])=>`<button class="fg-c${ED.tmodel===k?' on':''}" data-k="tmodel" data-v="${k}">${trophySvg({...ED,tmodel:k,rays:false},{anim:false})}<span>${n}</span></button>`).join('')}</div></div>`:`<div class="fg-pn"><div class="fg-h"><span>Forma</span></div><div class="fg-shp">${Object.entries(SHP).map(([k,v])=>chip('shape',k,v.n,`<svg viewBox="0 0 40 40"><path d="${shapeD(k,20,20,k==='tall'?12:14)}" fill="currentColor"/></svg>`)).join('')}</div></div>`}
  ${sel?'':` <div class="fg-pn"><div class="fg-h"><span>Colores</span></div>
-  <label class="fg-lb">${tro?'Metal principal':'Cuerpo'}</label><div class="fg-sw">${sw('pal','c1')}</div>
-  <label class="fg-lb">${tro?'Acento (oro, cristal, detalles)':'Alas, picos y listones'}</label><div class="fg-sw">${sw('pal2','c2')}</div>
+  <label class="fg-lb">${tro?'Principal':'Cuerpo'}</label><div class="fg-sw">${sw('pal','c1')}</div>
+  <label class="fg-lb">${tro?'Acento':'Alas, picos y listones'}</label><div class="fg-sw">${sw('pal2','c2')}</div>
   <label class="fg-lb">Interior</label><div class="fg-seg">${[['color','Color'],['oscuro','Oscuro'],['claro','Claro']].map(([k,n])=>`<button class="${ED.inner===k?'on':''}" data-k="inner" data-v="${k}">${n}</button>`).join('')}</div></div>`}
  <div class="fg-pn"><div class="fg-h"><span>Centro</span></div>
   <div class="fg-seg">${[['icon','Ícono'],['num','Número'],['emoji','Emoji'],['img','Imagen']].map(([k,n])=>`<button class="${ED.mode===k?'on':''}" data-k="mode" data-v="${k}">${n}</button>`).join('')}</div>
   <div style="margin-top:10px">${ED.mode==='icon'?`<div class="fg-ico">${Object.entries(IC).map(([k,v])=>`<button class="fg-c${ED.icon===k?' on':''}" data-k="icon" data-v="${k}" title="${v.n}"><svg viewBox="0 0 100 100">${v.s?`<path d="${v.d}" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>`:`<path d="${v.d}" fill-rule="evenodd"/>`}</svg></button>`).join('')}</div>`:
    ED.mode==='num'?`<input class="fg-in" data-k="txt" value="${esc(ED.txt)}" maxlength="4" placeholder="30, IV, S+…"><div class="fg-row" style="margin-top:6px">${['I','V','X','15','30','99','S+','MVP'].map(v=>`<button class="fg-c" data-k="txt" data-v="${v}">${v}</button>`).join('')}</div>`:
    ED.mode==='emoji'?`<input class="fg-in" data-k="emoji" value="${esc(ED.emoji)}" maxlength="4"><div class="fg-row" style="margin-top:6px">${['🏆','🎄','❄️','🔥','👾','🎮','⚡','💎','🐉','🏴‍☠️'].map(v=>`<button class="fg-c" data-k="emoji" data-v="${v}">${v}</button>`).join('')}</div>`:
-   `<label class="fg-b" style="display:block;text-align:center">📁 Subir imagen<input type="file" accept="image/*" id="upl" hidden></label>${tog('tint','Teñir del color del emblema','Dorado o plateado, estilo Destiny')}<p class="fg-note">Se recorta dentro del interior de la forma. Ideal para el logo de un juego o la cara de un jugador.</p>`}</div></div>
+   `<label class="fg-b" style="display:block;text-align:center">Subir imagen<input type="file" accept="image/*" id="upl" hidden></label>${tog('sil','Silueta plana','Un solo color; ideal para logos con fondo transparente')}${ED.sil?'':tog('tint','Teñir del color del emblema','Para fotos y dibujos')}<p class="fg-note">Se recorta dentro del interior de la forma. Ideal para el logo de un juego o la cara de un jugador.</p>`}</div></div>
  ${tro?`<div class="fg-pn"><div class="fg-h"><span>Placa</span></div><input class="fg-in" data-k="plaque" value="${esc(ED.plaque)}" maxlength="18" placeholder="Torneo, fecha…"></div>`:`<div class="fg-pn"><div class="fg-h"><span>Adornos</span></div>
   <label class="fg-lb">Alas</label><div class="fg-wl">${[0,1,2,3].map(n=>chip('wings',n,n?'▸'.repeat(n):'Sin')).join('')}</div>
   ${tro?'':`<label class="fg-lb">Listones</label><div class="fg-seg">${[['none','Sin'],['doble','Doble'],['banda','Banda']].map(([k,n])=>`<button class="${ED.ribbon===k?'on':''}" data-k="ribbon" data-v="${k}">${n}</button>`).join('')}</div>`}
   ${tro?`<label class="fg-lb">Placa</label><input class="fg-in" data-k="plaque" value="${esc(ED.plaque)}" maxlength="22" placeholder="Torneo, fecha…">`:''}
   <div style="margin-top:8px">${tog('crown','Corona','Para lo más alto')}${tog('spikes','Picos','Estrella detrás')}</div></div>`}
- <div class="fg-pn"><div class="fg-h"><span>Efectos</span></div>
-  <label class="fg-lb">Brillo</label><div class="fg-rgv"><input type="range" class="fg-rg" min="0" max="100" data-k="glow" value="${ED.glow}"><b id="glv">${ED.glow}</b></div>
-  <div style="margin-top:6px">${tog('rays','Rayos girando')}${tog('spark','Destellos')}${tog('shine','Reflejo que cruza')}</div></div>`;
+ <div class="fg-pn"><div class="fg-h"><span>Detalles</span></div>
+  ${tro?'':`<label class="fg-lb">Trama</label><div class="fg-seg">${[['liso','Lisa'],['rayas','Rayas'],['puntos','Puntos'],['mitad','Mitad']].map(([k,n])=>`<button class="${(ED.trama||'liso')===k?'on':''}" data-k="trama" data-v="${k}">${n}</button>`).join('')}</div>`}
+  <div style="margin-top:6px">${tog('rays','Plano técnico','Círculos de medida detrás')}</div></div>`;
  const C=$('ctl');
  C.querySelectorAll('[data-v]').forEach(b=>{b.onmouseenter=S;b.onclick=()=>{let v=b.dataset.v;const k=b.dataset.k;if(k==='wings')v=+v;if(k==='legacy'){v=v==='true';ED.pal=ED.pal2=v?'plata':'oro'}ED[k]=v;O();upd(true)}});
  C.querySelectorAll('[data-rar]').forEach(b=>{b.onmouseenter=S;b.onclick=()=>{ED.rar=b.dataset.rar;ED.pal=RAR[ED.rar][1];O();upd(true)}});
  C.querySelectorAll('input[data-k],textarea[data-k]').forEach(i=>{const k=i.dataset.k;
-  if(i.type==='checkbox')i.onchange=()=>{ED[k]=i.checked;O();upd()};
+  if(i.type==='checkbox')i.onchange=()=>{ED[k]=i.checked;O();upd(k==='sil')};
   else if(i.type==='color')i.oninput=()=>{ED[k]=i.value;ED[i.dataset.cu]='custom';upd();i.closest('.fg-sw').querySelectorAll('.fg-s').forEach(s=>s.classList.toggle('on',s.contains(i)))};
   else if(i.type==='range')i.oninput=()=>{ED[k]=+i.value;$('glv').textContent=i.value;upd()};
   else i.oninput=()=>{ED[k]=i.value;upd()}});
  const u=$('upl');if(u)u.onchange=()=>{const f=u.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{ED.img=r.result;O();upd()};r.readAsDataURL(f)}}
-function stage(pop){const big=$('big'),EV=shown();big.innerHTML=svgOf(EV,{anim:ANIM});if(pop){big.classList.remove('pop');void big.offsetWidth;big.classList.add('pop')}
- big.style.animation=SPIN?'none':'';big.querySelector('svg').style.cssText=SPIN?'animation:fgspin 6s linear infinite':'';
- const k=RAR[ED.rar][0];$('meta').innerHTML=`<span class="fg-tag" style="--k:${k}">${ED.rar}</span><span class="fg-tag" style="--k:var(--muted)">${VIEW==='rangos'?(ED._rk==='p'?'Prestigio':'Rango · desde '+RANKS[ED._rk].xp+' XP'):KINDS.find(x=>x[0]===ED.kind)[1]}</span><b>${esc(EV.name)}</b>`;
- $('stage').style.setProperty('--sc',palOf(ED.pal,ED.c1).b);
- $('bgs').innerHTML=[['oscuro','#14191d'],['morado','#3a1a5a'],['rayas','linear-gradient(90deg,#05080c,'+palOf(ED.pal,ED.c1).b+',#05080c)'],['claro','#e8ecef'],['escena','linear-gradient(#16292d,#0b1112)']].map(([k,c])=>`<button class="${BG===k?'on':''}" data-bg="${k}" style="background:${c}" title="Fondo ${k}"></button>`).join('');
+function stage(pop){const big=$('big');big.innerHTML=svgOf(ED,{anim:ANIM});if(pop){big.classList.remove('pop');void big.offsetWidth;big.classList.add('pop')}
+ $('meta').innerHTML=`<span style="color:${RAR[ED.rar][0]}">${RN(ED.rar)}</span> · ${KINDS.find(x=>x[0]===ED.kind)[1]}<b>${esc(ED.name)}</b>`;
+ $('bgs').innerHTML=[['oscuro','#0b0d10','Plano técnico'],['panel','#1c2228','Panel'],['claro','#eef0ec','Boleto claro'],['ambar','#ffc266','Ámbar']].map(([k,c,n])=>`<button class="${BG===k?'on':''}" data-bg="${k}" style="background:${c}" title="${n}" aria-label="Fondo ${n}"></button>`).join('');
  $('bgs').querySelectorAll('button').forEach(b=>b.onclick=()=>{BG=b.dataset.bg;$('stage').dataset.bg=BG;O();stage()})}
 const PROG={metal:['bronce','bronce','bronce','plata','plata','plata','oro','oro','oro','oro'],liga:['rubi','rubi','rubi','amatista','amatista','amatista','oro','oro','oro','oro'],rar:['plata','plata','esmeralda','esmeralda','zafiro','zafiro','amatista','amatista','oro','iri'],nexus:['obsidiana','obsidiana','nexus','nexus','nexus','zafiro','zafiro','oro','oro','oro']};
 const WG=[0,1,2,0,1,2,1,2,3,3];
-const serCfg=i=>{const p=PROG[$('prog').value][i];return{...ED,kind:ED.kind==='trofeo'?'insignia':ED.kind,id:null,name:(ED.name.replace(/\s+[IVX]+$/,'')||'Rango')+' '+ROM[i],pal:p,pal2:p,mode:'num',txt:ROM[i],wings:WG[i],crown:i>=8,spikes:i===9,glow:10+i*7,rays:i===9,inner:ED.inner,rar:i<2?'Común':i<4?'Rara':i<7?'Épica':i<9?'Legendaria':'Mítica',uses:[]}};
+const serCfg=i=>{const p=PROG[$('prog').value][i];return{...ED,kind:ED.kind==='trofeo'?'insignia':ED.kind,id:null,name:(ED.name.replace(/\s+[IVX]+$/,'')||'Rango')+' '+ROM[i],pal:p,pal2:p,mode:'num',txt:ROM[i],wings:WG[i],crown:i>=8,spikes:i===9,rays:i===9,inner:ED.inner,rar:i<2?'Común':i<4?'Rara':i<7?'Épica':i<9?'Legendaria':'Mítica',uses:[]}};
 function strip(){$('strip').innerHTML=ROM.map((r,i)=>`<button data-s="${i}">${svgOf(serCfg(i),{anim:false})}<span>${r}</span></button>`).join('');
  $('strip').querySelectorAll('button').forEach(b=>{b.onmouseenter=S;b.onclick=()=>{ED=serCfg(+b.dataset.s);DIRTY=true;O();upd(true,true)}})}
-function ctx(){const EV=shown(),sm=s=>svgOf(EV,{anim:false,size:s});if(VIEW==='rangos'){$('ctx').innerHTML=`<div class="fg-x toast">${sm(54)}<div style="min-width:0"><small>${ED._rk==='p'?'¡Ascendiste!':'¡Subiste de rango!'}</small><b>${esc(EV.name)}</b><p>Notificación automática</p></div></div><div class="fg-x"><div class="fg-av">DR</div><div style="min-width:0"><b style="display:flex;gap:6px;align-items:center">${sm(20)}Draksis</b><p>Junto al nombre</p></div></div><div class="fg-x">${sm(30)}<div style="min-width:0"><b style="font-size:11px">Rankings</b><p>Columna de rango</p></div></div>`;return}
- $('ctx').innerHTML=`<div class="fg-x toast">${sm(54)}<div style="min-width:0"><small>¡${ED.kind==='trofeo'?'Trofeo ganado':ED.kind==='medalla'?'Medalla obtenida':'Insignia desbloqueada'}!</small><b>${esc(ED.name)}</b><p>${esc(ED.desc||'Notificación al ganarla')}</p></div></div>
- <div class="fg-x"><div class="fg-av">DR</div><div style="min-width:0"><b>Draksis</b><span style="display:flex;gap:2px;margin-top:2px">${sm(22)}${svgOf(LIB[4],{anim:false,size:22})}${svgOf(LIB[3],{anim:false,size:22})}</span></div></div>
- <div class="fg-x">${sm(30)}<div style="min-width:0"><b style="font-size:11px">En la vitrina</b><p>${ED.kind==='trofeo'?'Sala de trofeos':'Perfil del Player'}</p></div></div>`}
-function right(){if(VIEW==='rangos')return rightR();const L=LIB.filter(x=>FIL==='all'||x.kind===FIL),sel=LIB.find(x=>x.id===ED.id);
+function ctx(){const sm=s=>svgOf(ED,{anim:false,size:s});
+ $('ctx').innerHTML=`<div class="fg-x toast">${sm(56)}<div style="min-width:0"><small>${ED.kind==='trofeo'?'Trofeo ganado':ED.kind==='medalla'?'Núcleo obtenido':'Insignia desbloqueada'}</small><b>${esc(ED.name)}</b></div></div>
+ <div class="fg-x"><div class="fg-av">${AV}</div><div style="min-width:0"><b>Draksis</b>${sm(24)}</div></div>
+ <div class="fg-x">${sm(40)}<div style="min-width:0"><b>Vitrina</b><small>Tamaño pequeño</small></div></div>`}
+function right(){const L=LIB.filter(x=>FIL==='all'||x.kind===FIL),sel=LIB.find(x=>x.id===ED.id);
  $('right').innerHTML=`
  <div class="fg-pn"><div class="fg-h"><span>Exportar y usar</span></div>
-  <div class="fg-acts"><button class="fg-b cy" id="bpng">⬇ PNG</button><button class="fg-b cy" id="bsvg">⬇ SVG</button>
+  <div class="fg-acts"><button class="fg-b cy" id="bpng">PNG</button><button class="fg-b cy" id="bsvg">SVG</button>
   <select class="fg-in wide" id="use"><option value="">Asignar a…</option>${Object.keys(TGT).map(k=>`<option>${k}</option>`).join('')}</select><select class="fg-in wide" id="use2" style="display:none"></select>
-  <button class="fg-b pri wide" id="buse">Asignar</button><button class="fg-b wide" id="bdemo" style="font-size:11px">👁 Así se elige al crear un logro</button></div>
+  <button class="fg-b pri wide" id="buse">Asignar</button></div>
   ${ED.uses.length?`<div class="fg-uses">${ED.uses.map((u,i)=>`<span>${esc(u)}<a data-un="${i}">✕</a></span>`).join('')}</div>`:''}
-  <p class="fg-note">Se guarda como receta (forma, colores, ícono…), no como imagen: pesa casi nada y se ve nítido a cualquier tamaño.</p></div>
+</div>
  <div class="fg-pn"><div class="fg-h"><span>Biblioteca</span><b>${LIB.length}</b></div>
-  <div class="fg-filt">${[['all','Todo'],['insignia','Insig.'],['medalla','Medallas'],['trofeo','Trofeos'],['sello','Sellos']].map(([k,n])=>`<button class="fg-c${FIL===k?' on':''}" data-f="${k}">${n}</button>`).join('')}</div>
-  <div class="fg-lib">${L.map(x=>`<button class="fg-li${x.id===ED.id?' on':''}" data-l="${x.id}"><i>${x.kind.slice(0,3)}</i>${x.uses.length?'<em title="En uso">🔗</em>':''}${svgOf(x,{anim:false})}<b>${esc(x.name)}</b></button>`).join('')||'<p class="fg-note">Nada aquí todavía.</p>'}</div>
-  ${sel?`<div class="fg-acts" style="margin-top:10px"><button class="fg-b" id="bdup">⧉ Duplicar</button><button class="fg-b dg" id="bdel">🗑 Eliminar</button></div>`:''}</div>`;
+  <div class="fg-filt">${[['all','Todo'],['insignia','Insig.'],['medalla','Núcleos'],['trofeo','Trofeos'],['sello','Sellos']].map(([k,n])=>`<button class="fg-c${FIL===k?' on':''}" data-f="${k}">${n}</button>`).join('')}</div>
+  <div class="fg-lib">${L.map(x=>`<button class="fg-li${x.id===ED.id?' on':''}" data-l="${x.id}">${x.uses.length?'<em title="En uso"></em>':''}${svgOf(x,{anim:false})}<b>${esc(x.name)}</b></button>`).join('')||'<p class="fg-note">Nada aquí todavía.</p>'}</div>
+  ${sel?`<div class="fg-acts" style="margin-top:10px"><button class="fg-b" id="bdup">Duplicar</button><button class="fg-b dg" id="bdel">Eliminar</button></div>`:''}</div>`;
  const R=$('right');
  R.querySelectorAll('[data-f]').forEach(b=>{b.onmouseenter=S;b.onclick=()=>{FIL=b.dataset.f;O();right()}});
  R.querySelectorAll('[data-l]').forEach(b=>{b.onmouseenter=S;b.onclick=()=>{const x=LIB.find(y=>y.id===+b.dataset.l);ED={...x,uses:[...x.uses]};DIRTY=false;O();upd(true,true)}});
  R.querySelectorAll('[data-un]').forEach(a=>a.onclick=()=>{ED.uses.splice(+a.dataset.un,1);O();right()});
- $('bpng').onclick=png;$('bsvg').onclick=()=>{dl('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgOf(ED,{anim:true})),slug()+'.svg');toast('⬇','SVG descargado (con animación)')};
+ $('bpng').onclick=png;$('bsvg').onclick=()=>{dl('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgOf(ED,{anim:true})),slug()+'.svg');toast('⬇','SVG descargado')};
  $('use').onchange=()=>{const v=$('use').value,u2=$('use2');u2.style.display=v?'':'none';u2.innerHTML=v?TGT[v].map(x=>`<option>${x}</option>`).join(''):'';O()};
  $('buse').onclick=()=>{const v=$('use').value;if(!v){toast('⚠️','Elige dónde usarlo');return}const w=$('use2').value,n=(v.startsWith('Torneo')?'Torneo':v.split(' ')[0])+' · '+w;if(!ED.uses.includes(n))ED.uses.push(n);save(true);toast('🔗',`Asignado: ${n}`)};
- $('bdemo').onclick=pickDemo;
  const bd=$('bdup');if(bd)bd.onclick=()=>{const c=mk({...ED,id:null,name:ED.name+' (copia)',uses:[]});LIB.unshift(c);ED={...c,uses:[]};O();toast('⧉','Duplicado');upd(true,true)};
  const bx=$('bdel');if(bx)bx.onclick=()=>{if(ED.uses.length&&!confirmDel)return askDel();LIB=LIB.filter(x=>x.id!==ED.id);ED=DEF();confirmDel=false;SND.close&&SND.close();toast('🗑','Eliminado de la biblioteca');upd(true,true)}}
 let confirmDel=false;function askDel(){confirmDel=true;toast('⚠️','Está en uso. Pulsa Eliminar otra vez para confirmar');setTimeout(()=>confirmDel=false,4000)}
@@ -956,18 +704,16 @@ function save(q){if(ED.id&&LIB.some(x=>x.id===ED.id))LIB=LIB.map(x=>x.id===ED.id
  DIRTY=false;if(!q){toast('💾',`«${ED.name}» guardado en la biblioteca`);O()}right()}
 let tt;function toast(i,m){const t=$('toast');t.innerHTML=`<span>${i}</span><span>${m}</span>`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 let lastStrip='';
-function upd(full,all){sync();document.body.classList.toggle('vr',VIEW==='rangos');if(full)ctl();kinds();stage(full);const sk=JSON.stringify([ED.shape,ED.inner,ED.mode==='img',ED.kind,ED.name,$('prog').value]);if(sk!==lastStrip){lastStrip=sk;strip()}ctx();if(all||full)right();DIRTY=true}
+function upd(full,all){if(full)ctl();kinds();stage(full);const sk=JSON.stringify([ED.shape,ED.inner,ED.mode==='img',ED.kind,ED.name,$('prog').value]);if(sk!==lastStrip){lastStrip=sk;strip()}ctx();if(all||full)right();DIRTY=true}
 const RND=a=>a[Math.floor(Math.random()*a.length)];
 $('brnd').onclick=()=>{const k=RND(['insignia','insignia','medalla','trofeo']),p=RND(Object.keys(PAL)),r=RND(Object.keys(RAR));
- ED={...DEF(),name:RND(['Guardián','Furia','Eco','Ventisca','Titán','Fantasma','Relámpago','Centinela','Brasa'])+' '+RND(['de hielo','del Nexus','eterno','dorado','retro','oscuro','']).trim(),kind:k,rar:r,shape:RND(Object.keys(SHP)),pal:p,pal2:Math.random()<.5?p:RND(Object.keys(PAL)),inner:RND(['color','oscuro','claro']),mode:Math.random()<.75?'icon':'num',icon:RND(Object.keys(IC).filter(x=>x!=='punto')),txt:RND(ROM),wings:RND([0,0,1,2,3]),crown:Math.random()<.3,ribbon:k==='medalla'?RND(['doble','banda']):'none',spikes:Math.random()<.25,glow:RND([0,20,40,60]),rays:Math.random()<.3,plaque:k==='trofeo'?'Temporada 1':'',tmodel:RND(Object.keys(TMOD))};
+ ED={...DEF(),name:RND(['Guardián','Furia','Eco','Ventisca','Titán','Fantasma','Relámpago','Centinela','Brasa'])+' '+RND(['de hielo','del Nexus','eterno','dorado','retro','oscuro','']).trim(),kind:k,rar:r,shape:RND(Object.keys(SHP)),pal:p,pal2:Math.random()<.5?p:RND(Object.keys(PAL)),inner:RND(['color','oscuro','claro']),mode:Math.random()<.75?'icon':'num',icon:RND(Object.keys(IC).filter(x=>x!=='punto')),txt:RND(ROM),wings:RND([0,0,1,2,3]),crown:Math.random()<.3,ribbon:k==='medalla'?RND(['doble','banda']):'none',spikes:Math.random()<.2,trama:RND(['liso','liso','rayas','mitad','puntos']),rays:Math.random()<.3,plaque:k==='trofeo'?'Temporada 1':'',tmodel:RND(Object.keys(TMOD))};
  O();upd(true,true)};
 $('bnew').onclick=()=>{ED=DEF();O();upd(true,true)};
 $('bsave').onclick=()=>save();
 $('bser').onclick=()=>{for(let i=9;i>=0;i--)LIB.unshift(mk({...serCfg(i)}));O();toast('💾','Serie I–X guardada (10 emblemas)');right()};
 $('prog').onchange=()=>{lastStrip='';strip();O()};
-$('tanim').onclick=()=>{ANIM=!ANIM;$('tanim').style.opacity=ANIM?1:.4;O();stage()};
-$('tspin').onclick=()=>{SPIN=!SPIN;$('tspin').style.borderColor=SPIN?'var(--amber)':'';O();stage()};
-const stl=document.createElement('style');stl.textContent='@keyframes fgspin{0%{transform:perspective(600px) rotateY(0)}100%{transform:perspective(600px) rotateY(360deg)}}';document.head.appendChild(stl);
+$('tanim').onclick=()=>{ANIM=!ANIM;$('tanim').setAttribute('aria-pressed',ANIM);O();stage()};
 rail();upd(true,true);DIRTY=false;
 // ---------- paralaje suave con el mouse ----------
 addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);$('scene').style.transform=`translate(${-x*18}px,${-y*12}px)`});
@@ -1018,7 +764,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/forja.js?v=1799200005"></script>
+<script src="nx/real/forja.js?v=1799200006"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';

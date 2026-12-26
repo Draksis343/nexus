@@ -5,10 +5,11 @@ NXD.then(X=>{const W=X&&X.W;const T=(f,d)=>{try{return f()}catch(e){return d}};
  const D=()=>W.D,clone=o=>JSON.parse(JSON.stringify(o));
  // botón para volver al panel
  // sin el menú lateral de prueba; para salir: ✕ arriba a la derecha o la tecla Esc
- document.head.insertAdjacentHTML('beforeend','<style>.fg-rail{display:none!important}@media(min-width:1381px){.fg{grid-template-columns:330px 1fr 300px!important}}@media(min-width:1051px) and (max-width:1380px){.fg{grid-template-columns:310px 1fr 270px!important}}@media(min-width:1051px){.fg>.fg-hd{grid-column:1/-1!important}}.fg>.fg-hd{padding-right:56px}#fgx{position:fixed;top:14px;right:16px;z-index:70;width:42px;height:42px;display:grid;place-items:center;border:1px solid #343c43;background:#0b0d10e6;color:#eef0ec;font-size:18px;cursor:pointer}#fgx:hover{border-color:#ffc266;color:#ffc266}#fgx small{position:absolute;bottom:-16px;font:800 8.5px Fira Sans,sans-serif;letter-spacing:.14em;color:#8a959c}</style>');
- document.body.insertAdjacentHTML('beforeend','<button id="fgx" title="Salir de la forja (Esc)">✕<small>ESC</small></button>');
+ document.head.insertAdjacentHTML('beforeend','<style>.fg>.fg-hd{padding-right:64px}#fgx{position:fixed;top:24px;right:28px;z-index:70;width:44px;height:44px;border:2px solid #8a959c;background:#0b0d10;color:#eef0ec;font-size:16px;cursor:pointer}#fgx:hover{border-color:#eef0ec}</style>');
+ document.body.insertAdjacentHTML('beforeend','<button id="fgx" title="Salir de la forja (Esc)">✕</button>');
  const salir=()=>{location.href='admin.html'};document.getElementById('fgx').onclick=salir;
  window.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.querySelector('.fg-dim.on,.fg-modal.on,dialog[open]'))return;e.preventDefault();e.stopImmediatePropagation();salir()},true);
+ try{AV=(X.me&&X.byId[X.me.id]||{}).svg||''}catch(e){}
  // biblioteca real
  const saved=(D().forja||[]);if(saved.length){LIB=saved.map(x=>Object.assign(DEF(),x.c||{},{id:+x.id,name:x.name,kind:x.kind,uses:(x.uses||[]).slice()}));SEQ=Math.max(1,...LIB.map(x=>+x.id||0))+1;ED={...LIB[0],uses:[...LIB[0].uses]}}else{LIB=[];ED=DEF()}
  // a dónde se puede asignar: los logros reales del sitio
@@ -29,7 +30,7 @@ NXD.then(X=>{const W=X&&X.W;const T=(f,d)=>{try{return f()}catch(e){return d}};
  const persist=async(newUses)=>{
   // emblemas asignados a un sello de Triunfos: el sello usa este diseño
   for(const [id,u] of newUses.filter(x=>/^Triunfo · /.test(x[1]))){const it=LIB.find(x=>+x.id===+id),tn=u.replace(/^Triunfo · /,''),t=(D().tri||[]).find(x=>x.n===tn);if(!it||!t)continue;
-   if(it.kind==='trofeo'){NXTOAST('Los trofeos no se pueden usar como sello. Usa una insignia, medalla o sello.');continue}
+   if(it.kind==='trofeo'){NXTOAST('Los trofeos no se pueden usar como sello. Usa una insignia, un núcleo o un sello.');continue}
    const c=clone(it);delete c.id;delete c.uses;W.NXG(`(()=>{const t=(D.tri||[]).find(x=>x.id===${JSON.stringify(t.id)});if(t){t.fxid=${+id};t.fxc=${JSON.stringify(c).replace(/</g,'\\u003c')}}})()`);NXTOAST('Listo: «'+it.name+'» es el diseño del sello «'+tn+'».')}const out=LIB.map(x=>{const c=clone(x);delete c.id;delete c.uses;const old=(D().forja||[]).find(y=>+y.id===+x.id)||{};return{id:+x.id,name:x.name,kind:x.kind,uses:x.uses.slice(),img:old.img||'',h:old.h||'',c}});
   // emblemas asignados al pase, torneos, eventos, adviento o tienda: subir el SVG y crear la recompensa (y su artículo del catálogo)
   for(const [id,u] of newUses.filter(x=>/^(Pase|Campeón|Participación|Núcleo|Adviento|Tienda|Temporada) · /.test(x[1]))){const it=LIB.find(x=>+x.id===+id);if(!it)continue;const k=u.split(' · ')[0],w=u.slice(k.length+3),ref=(REF[k]||{})[w];if(ref==null)continue;
@@ -53,8 +54,7 @@ NXD.then(X=>{const W=X&&X.W;const T=(f,d)=>{try{return f()}catch(e){return d}};
  // borrar o duplicar también se guarda
  document.addEventListener('click',e=>{const b=e.target.closest('#bdel,#bdup,#bser,[data-un]');if(b)setTimeout(()=>{prevUses=JSON.stringify(LIB.map(x=>[x.id,x.uses]));persist([])},50)},true);
  // aviso de cambios sin publicar
- const pub=document.createElement('div');pub.style.cssText='position:fixed;right:16px;bottom:16px;max-width:420px;z-index:60;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#11161af2;border:1px solid #343c43;font:700 12px Fira Sans,sans-serif;color:#cfd6da';
- pub.innerHTML='<span id="fgpn">Los cambios se guardan en el sitio. Publica para que los vean todos.</span><button class="fg-b pri" id="fgpub">Publicar</button>';document.body.appendChild(pub);
+ document.getElementById('bsave').insertAdjacentHTML('afterend','<button class="fg-b pri" id="fgpub" title="Los cambios se guardan en el sitio; publica para que los vean todos">Publicar</button>');document.getElementById('bsave').classList.remove('pri');
  document.getElementById('fgpub').onclick=async()=>{
   // sube la imagen de cada diseño nuevo o cambiado, para poder elegirlo en cualquier recompensa
   const F=D().forja||[],hs=x=>{const c=clone(x);delete c.id;delete c.uses;const t=JSON.stringify(c);let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h.toString(36)},ch=[];
