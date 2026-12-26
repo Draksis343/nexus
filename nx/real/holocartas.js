@@ -8,8 +8,8 @@ NXD.then(X=>{if(!X)return;const W=X.W,raw=X.me.raw;
   const sh=pool.sort(()=>Math.random()-.5).slice(0,5);Q=(sh.length?sh:[{type:'emblema',v:'🎁',name:'Emblema de prueba',rar:'Rara'}]).map((r,i)=>({...r,id:'demo-'+i}));
   document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;padding:8px 14px;background:#ffc266;color:#1a1306;font:800 11px Fira Sans,sans-serif;letter-spacing:.14em;text-transform:uppercase">Modo prueba · no gasta ni guarda nada · <a href="admin.html" style="color:#1a1306">volver al panel</a></div>')}
  let CURR=null;
- document.querySelectorAll('.pn').forEach(e=>{const h=e.querySelector('h3');if(!h)return;if(/Nombres que van|Cómo se abre/.test(h.textContent))e.style.display='none';if(/toca una/.test(h.textContent))h.textContent='Las 4 rarezas'});
- const cnt=()=>{N=Q.length;$('ncnt').textContent='◆ '+N};cnt();
+ document.querySelectorAll('.pn').forEach(e=>{const h=e.querySelector('h3');if(!h)return;if(/Nombres que van|Cómo se abre/.test(h.textContent))e.style.display='none';});
+ const cnt=()=>{N=Q.length;$('ncnt').textContent=N};cnt();
  // ?abrir=<id>: abrir esa holocarta en cuanto la pantalla esté lista (p. ej. al reclamar el regalo del adviento)
  {const m=location.search.match(/[?&]abrir=([^&]+)/);if(m&&!DEMO){const id=decodeURIComponent(m[1]),i=Q.findIndex(r=>r.id===id);if(i>0)Q.unshift(Q.splice(i,1)[0]);
   if(i>=0){let n=0;const tk=setInterval(()=>{const h=document.getElementById('hc');if(++n>60)return clearInterval(tk);if(h&&h.classList.contains('ready')&&!busy){clearInterval(tk);h.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));h.click()}},150)}
@@ -23,7 +23,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,raw=X.me.raw;
    if(!Q.length)return NXTOAST('No tienes holocartas por descifrar. Las ganas completando eventos y logros.');
    CURR=Q.shift();const rr=RMAP((()=>{try{return W.rwRar(CURR)}catch(x){return CURR.rar}})());
    const save=LOOT[rr];LOOT[rr]=[[CURR.type==='emblema'&&CURR.v?CURR.v:IC[CURR.type]||'🎁',CURR.type==='reliquias'?(CURR.v||'')+' Reliquias':CURR.name||TN[CURR.type],TN[CURR.type]||CURR.type]];
-   PICKED=rr;od();LOOT[rr]=save;N=Q.length;$('ncnt').textContent='◆ '+N;
+   PICKED=rr;od();LOOT[rr]=save;{const L=LOOTNOW[1],v=window.NXRW?NXRW(CURR):'';if(v)$('ff').innerHTML=card(rr,[L[0],L[1],L[2],v])}N=Q.length;$('ncnt').textContent=N;
    if(!DEMO)try{W.markSeen(raw,[CURR.id])}catch(x){}
    setTimeout(()=>{const eq=!DEMO&&['marco','fondo','efecto','emblema','color','borde','titulo'].includes(CURR.type);$('req').style.display=eq?'':'none'},3200);return}
   if(t.closest('#req')){e.stopPropagation();e.preventDefault();if(!CURR)return;if(CURR.type==='titulo')NXACT('ttlset',{n:CURR.name});else NXACT('equip',{t:CURR.type,id:CURR.id});$('req').textContent='✔ Equipado';return}

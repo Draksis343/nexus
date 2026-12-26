@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1799200004"><script src="nx/perf.js?v=1799200004"></script><script src="nx/bossbar.js?v=1799200004"></script><script src="nx/nx-pixel.js?v=1799200004"></script><script src="nx/datos.js?v=1799200004"></script><script src="nx/logros.js?v=1799200004"></script><script src="nx/tema.js?v=1799200004"></script><script src="nx/cosr.js?v=1799200004"></script><script src="nx/trn.js?v=1799200004"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1799200005"><script src="nx/perf.js?v=1799200005"></script><script src="nx/bossbar.js?v=1799200005"></script><script src="nx/nx-pixel.js?v=1799200005"></script><script src="nx/datos.js?v=1799200005"></script><script src="nx/logros.js?v=1799200005"></script><script src="nx/tema.js?v=1799200005"></script><script src="nx/cosr.js?v=1799200005"></script><script src="nx/trn.js?v=1799200005"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Holocartas</title>
@@ -350,7 +350,19 @@ html.nxperf .hc::before{animation:none!important}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffc266,#73dbe4)}
 ::-webkit-scrollbar-corner{background:#0b0d10}
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1799200004">
+<link rel="stylesheet" href="nx/ds.css?v=1799200005"><style>
+.stg{perspective:1300px}.hc{width:min(300px,58vw,calc((100vh - 330px)*.714));aspect-ratio:5/7;margin-bottom:54px}.hc::before,.hc .sheen,.hc .glare{display:none!important}.hc .face>*{width:100%}
+.hc.tease .face.back{animation:none}.sl{height:3px;box-shadow:none}.flash{display:none}
+.tap{bottom:-44px;font:700 15px 'Space Mono',monospace;letter-spacing:-.02em;text-transform:none;text-shadow:none;color:#eef0ec}
+.burst{width:min(86vh,720px);height:min(86vh,720px);border-radius:0;background:none!important;-webkit-mask:none;mask:none;border:2px solid var(--rb)}.burst::before,.burst::after{content:"";position:absolute;inset:9%;border:1px solid var(--rb)}.burst::after{inset:21%;border-style:dashed}.burst.on{opacity:.55;animation:spin 60s linear infinite,bi .5s cubic-bezier(.2,.8,.2,1)}
+.res{bottom:14px;width:min(560px,92vw)}.res small{font:700 14px 'Fira Sans',sans-serif;letter-spacing:.02em;text-transform:none}.res h2{font-size:27px;letter-spacing:-.06em}
+html body .hc .face svg{filter:none!important;animation:none!important}
+html body .bt{background:none;padding:11px 22px;border:2px solid #8a959c;font:800 12px 'Fira Sans',sans-serif;letter-spacing:.08em;color:#eef0ec}html body .bt::before{display:none}html body .bt:hover{color:#eef0ec;border-color:#eef0ec}html body .bt.y{background:#ffc266;border-color:#ffc266;color:#1a1306}
+.ssel{clip-path:none!important;background:none!important;border:0!important;border-left:1px solid #343c43!important;padding:6px 0 6px 18px!important;margin-left:18px}.ssel small{font:700 12px 'Fira Sans',sans-serif!important;letter-spacing:.02em!important;text-transform:none!important}
+.side{justify-content:center}.pn{clip-path:none;background:var(--esqs),#14191de6;background-repeat:no-repeat;border:0;padding:18px 20px}.pn::before{display:none}.pn h3{font:700 16px 'Space Mono',monospace;letter-spacing:-.04em;text-transform:none;color:#eef0ec}
+.rr{grid-template-columns:repeat(3,1fr);gap:14px 12px}.rr button{border:0;background:none;padding:0;gap:7px;font:500 14px 'Fira Sans',sans-serif}.rr button svg{width:100%}.rr button>.nxkw{width:100%}.rr button:hover{transform:translateY(-3px)}.rr button.on{box-shadow:none;color:#eef0ec}.rr .fg{width:72cqw!important;height:72cqw}.rr .br{height:7cqw}
+@media(max-width:900px){.ssel{margin:8px 0 0;padding-left:0!important;border:0!important}.rr{grid-template-columns:repeat(5,1fr);gap:8px}}
+</style>
 </head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <div class="scene" id="scene">
@@ -435,7 +447,7 @@ html.nxperf .hc::before{animation:none!important}
   <div class="res" id="res"><small id="rt"></small><h2 id="rn"></h2><div class="bts"><button class="bt y" id="req">Equipar</button><button class="bt" id="ragain">Siguiente</button></div></div>
  </section>
  <aside class="side">
-  <div class="pn"><h3>Las 4 rarezas · toca una para probar</h3><div class="rr" id="rr"></div></div>
+  <div class="pn"><h3>Las 5 rarezas</h3><div class="rr" id="rr"></div></div>
   <div class="pn"><h3>Cómo se abre</h3><ol class="st">
    <li><span><b>La holocarta ya está en pantalla</b>, cifrada, flotando y con brillo holográfico que sigue al cursor (o al girar el celular).</span></li>
    <li><span><b>Tócala para descifrarla:</b> hace un glitch y empieza la ruleta de rareza; cambia de color y se detiene en la tuya. Mientras más rara, más vueltas.</span></li>
@@ -457,44 +469,8 @@ const RAR={'Anomalía':['#ffd6e2','#ff5c8a','#7a1636','#ffc266'],'Común':['#f2f
 const ORD=['Común','Rara','Épica','Nexus','Anomalía'];
 const LOOT={'Anomalía':[['💠','Anomalía','Objeto de Anomalía']],'Común':[['🖼️','Marco Acero','Marco de perfil'],['🌫️','Fondo Grafito','Fondo de tarjeta']],'Rara':[['❄️','Marco Escarcha','Marco de perfil'],['🎨','Nombre Hielo','Color de nombre']],'Épica':[['🌌','Fondo Ventisca','Fondo de tarjeta'],['✨','Efecto Llamas','Efecto de perfil']],'Nexus':[['💠','Corona del Nexus','Marco de perfil'],['🏆','Trofeo Invierno','Trofeo']]};
 let UID=0;
-// ---------- la holocarta (dibujada en SVG, toma los colores de la rareza) ----------
-function card(r,front){const [A,B,C,K]=RAR[r],id='h'+(UID++),dk='#000000';
- const frame='M16 4H134L146 16V244L134 256H16L4 244V16Z',inner='M14 14H136V246H14Z';
- let mid;
- if(!front)mid=`<g transform="translate(75 112)">
-   <path d="M-64 -44 L-46 -44 L-40 -36 L-58 -36Z M64 -44 L46 -44 L40 -36 L58 -36Z" fill="url(#${id}m)" opacity=".9"/>
-   <path d="M-60 -36H60L0 64Z" fill="${C}" transform="translate(0 5)"/>
-   <path d="M-60 -36H60L0 64Z" fill="url(#${id}m)"/>
-   <path d="M-44 -26H44L0 46Z" fill="url(#${id}d)"/>
-   <path d="M-34 -20H34L0 34Z" fill="url(#${id}m)" opacity=".95"/>
-   <path d="M-60 -36H60L56 -30H-56Z" fill="#fff" opacity=".55"/>
-   <path d="M-70 -40 L-60 -36 L0 64 L-4 72Z M70 -40 L60 -36 L0 64 L4 72Z" fill="url(#${id}m)" opacity=".55"/>
-   <text x="0" y="12" text-anchor="middle" font-family="Arial Black,'Fira Sans',sans-serif" font-weight="900" font-size="34" fill="${C}" stroke="${A}" stroke-width="1.5">?</text></g>`;
- else{const [ic,n,t]=front;mid=`<circle cx="75" cy="104" r="50" fill="url(#${id}g)"/><text x="75" y="104" dy=".35em" text-anchor="middle" font-size="58">${ic}</text>
-   <text x="75" y="178" text-anchor="middle" font-family="'Space Mono',monospace" font-weight="700" font-size="11" fill="#fff" letter-spacing="-.3">${esc(n.toUpperCase().slice(0,20))}</text>
-   <text x="75" y="193" text-anchor="middle" font-family="'Fira Sans',sans-serif" font-weight="800" font-size="7" fill="${A}" letter-spacing="1.5">${esc(t.toUpperCase())}</text>`}
- return`<svg viewBox="0 0 150 260" xmlns="http://www.w3.org/2000/svg"><defs>
-  <linearGradient id="${id}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${A}"/><stop offset=".45" stop-color="${B}"/><stop offset="1" stop-color="${C}"/></linearGradient>
-  <linearGradient id="${id}i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${B}"/><stop offset=".55" stop-color="${C}"/><stop offset="1" stop-color="${front?'#0b0d10':B}"/></linearGradient>
-  <linearGradient id="${id}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${A}"/><stop offset="1" stop-color="${B}"/></linearGradient>
-  <linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C}"/><stop offset="1" stop-color="${B}"/></linearGradient>
-  <radialGradient id="${id}r" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-  <radialGradient id="${id}g"><stop offset="0" stop-color="${A}" stop-opacity=".7"/><stop offset="1" stop-color="${B}" stop-opacity="0"/></radialGradient>
-  <pattern id="${id}p" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="none" stroke="${A}" stroke-opacity=".18" stroke-width="1"/></pattern>
-  <clipPath id="${id}c"><path d="${inner}"/></clipPath></defs>
-  <path d="${frame}" fill="${dk}" opacity=".5" transform="translate(0 3)"/>
-  <path d="${frame}" fill="url(#${id}f)"/>
-  <path d="M16 7H134L143 16V244L134 253H16L7 244V16Z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>
-  <rect x="55" y="0" width="40" height="5" fill="${A}"/><rect x="55" y="255" width="40" height="5" fill="${A}"/>
-  <rect x="0" y="118" width="4" height="24" fill="${A}"/><rect x="146" y="118" width="4" height="24" fill="${A}"/>
-  <g clip-path="url(#${id}c)"><path d="${inner}" fill="url(#${id}i)"/><path d="${inner}" fill="url(#${id}p)"/>
-   ${front?'':`<g opacity=".35">${Array.from({length:10},(_,i)=>`<path d="M75 112 L${75+Math.cos(i*.628)*160} ${112+Math.sin(i*.628)*160} L${75+Math.cos(i*.628+.12)*160} ${112+Math.sin(i*.628+.12)*160}Z" fill="${A}"/>`).join('')}</g>`}
-   <path d="${inner}" fill="url(#${id}r)"/>
-   ${mid}
-   <path d="M14 214H136V246H14Z" fill="${front?B:A}" opacity="${front?.25:.35}"/><path d="M14 214H136" stroke="#fff" stroke-opacity=".6"/>
-   <text x="75" y="234" text-anchor="middle" font-family="'Fira Sans',sans-serif" font-weight="800" font-size="8" letter-spacing="2.5" fill="${front?A:C}">${r.toUpperCase()}</text></g>
-  <path d="M14 14H136V246H14Z" fill="none" stroke="${C}" stroke-width="1.5"/>
- </svg>`}
+// ---------- la holocarta: la dibuja NXCARD (nx/datos.js) ----------
+const card=(r,f)=>window.NXCARD?NXCARD(r,f?{html:f[3]||esc(f[0]),n:f[1],t:f[2]}:null):'';
 // ---------- galería ----------
 let PICK=null;
 function gallery(){$('rr').innerHTML=ORD.map(r=>`<button class="${PICK===r?'on':''}" style="--c:${RAR[r][1]}" data-r="${r}">${card(r)}${r}</button>`).join('');
@@ -578,7 +554,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/holocartas.js?v=1799200004"></script>
+<script src="nx/real/holocartas.js?v=1799200005"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
