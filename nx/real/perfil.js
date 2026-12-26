@@ -1,4 +1,4 @@
-// NEXUS ARENA · Perfil «plano técnico»: tarjeta del jugador + rango por PL acumulado + estadísticas por género (RetroAchievements).
+// NEXUS ARENA · Perfil «plano técnico»: tarjeta del jugador + rango por XP + estadísticas por género (RetroAchievements).
 // Va después de nx/real/players.js y se monta sobre sus funciones (hero, tabs, view).
 NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d:v}catch(e){return d}},px=id=>T(()=>NXPX.png('avatar',id),'');
  const RKS=T(()=>W.RANKS,[[0,'Recluta'],[200,'Rival'],[500,'Veterano'],[900,'Élite'],[1400,'Maestro'],[2000,'Leyenda']]),LOCK='<svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h2v11H5V10Zm2 0h6V8a3 3 0 0 0-6 0Z"/></svg>';
@@ -18,9 +18,9 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
   <div class="wbox"><h4>Más cerca del 100%</h4><div class="wb">${top.map(g=>`<a class="jg" href="https://retroachievements.org/game/${+g.id}" target="_blank" rel="noopener"><b>${esc(g.t)}</b><em>${Math.round(g.n/g.na*100)}%</em><small>${esc(g.g)} · ${esc(g.cn)}</small><small>${g.n}/${g.na}</small></a>`).join('')}</div></div></div>`}
  // ---- rombo de rango ----
  const P1='M50 7 93 50 50 93 7 50Z';
- function rombo(p){const pl=Math.max(0,p.plAll|0);let i=0;RKS.forEach((r,k)=>{if(pl>=r[0])i=k});const nx=RKS[i+1],pc=nx?Math.max(0,Math.min(100,(pl-RKS[i][0])/(nx[0]-RKS[i][0])*100)):100,big=String(pl).length>3?'n4':'';
+ function rombo(p){const xp=Math.max(0,p.xp|0);let i=0;RKS.forEach((r,k)=>{if(xp>=r[0])i=k});const nx=RKS[i+1],pc=nx?Math.max(0,Math.min(100,(xp-RKS[i][0])/(nx[0]-RKS[i][0])*100)):100,big=String(xp).length>3?'n4':'';
   return`<div class="lvd"><div class="dm"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 21 79 50 50 79 21 50Z" fill="#ffffff08"/><path d="${P1}" stroke="#343c43" stroke-width="5"/><clipPath id="pmr"><path d="M50 0h50v100H50Z"/></clipPath><clipPath id="pml"><path d="M0 0h50v100H0Z"/></clipPath><g stroke="#ffc266" stroke-width="5">${pc>0?`<path clip-path="url(#pmr)" d="M28.5 28.5 50 7 93 50 50 93 7 50 28.5 28.5" pathLength="112.5" stroke-dasharray="${pc+12.5} 200"/>`:''}${pc>50?(pc>=100?`<path clip-path="url(#pml)" d="${P1}"/>`:`<path clip-path="url(#pml)" d="${P1}" pathLength="100" stroke-dasharray="${pc} 100"/>`):''}</g></svg>
-   <div class="c"><small>PL acumulado</small><b class="${big}">${pl}</b><em>${nx?`Faltan <u>${nx[0]-pl} PL</u><br>para <u>${esc(nx[1])}</u>`:`Rango máximo<br><u>${esc(RKS[i][1])}</u>`}</em></div></div>
+   <div class="c"><small>XP</small><b class="${big}">${xp}</b><em>${nx?`Faltan <u>${nx[0]-xp} XP</u><br>para <u>${esc(nx[1])}</u>`:`Rango máximo<br><u>${esc(RKS[i][1])}</u>`}</em></div></div>
    <div class="esr">${RKS.map((r,k)=>`<div class="${k<=i?'ya':''}${k===i?' hoy':''}"><i></i>${esc(r[1])}<small>${r[0]}</small></div>`).join('')}</div></div>`}
  function vPerfil(p){const E=p.embs||[],m=['platino','oro','plata','bronce'];
   return`<div class="pfp">${rombo(p)}<div class="pfr"><div class="wbox"><h4>Núcleos <small>${p.medals} en total</small></h4><div class="wb"><div class="nu">${m.map(k=>`<div class="${p.n[k]?'':'z'}" style="--k:${MED[k].c}"><i></i><b>${p.n[k]}</b><small>${MED[k].n}</small></div>`).join('')}</div></div></div>

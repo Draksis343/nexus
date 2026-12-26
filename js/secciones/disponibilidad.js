@@ -23,7 +23,3 @@ function dispFromForm(o){const t=o.rwt||o.type;if(!DISP_T.includes(t))return nul
    if(r&&!L.includes(place))L.push(place); // donde lo estás agregando siempre cuenta
    if(r){const k=dispKey(r);if(k){D.disp=D.disp||{};D.disp[k]=L}} // se guarda junto con el objeto
    return cb.call(this,o,...a)},...rest)}}
-
-// Rango por PL acumulado (todas las temporadas): va al final para contar también misiones diarias, boosters y mecánicas.
-// s.max se queda como estaba (por XP): solo lo usa el Prestigio.
-{const st0=stats;stats=function(p){const s=st0(p);let k=0;RANKS.forEach((q,i)=>{if(s.plAll>=q[0])k=i});s.lvl=k;s.rank=RANKS[k][1];s.from=RANKS[k][0];s.next=RANKS[k+1];return s}}

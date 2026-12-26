@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1798900001"><script src="nx/perf.js?v=1798900001"></script><script src="nx/bossbar.js?v=1798900001"></script><script src="nx/nx-pixel.js?v=1798900001"></script><script src="nx/datos.js?v=1798900001"></script><script src="nx/logros.js?v=1798900001"></script><script src="nx/tema.js?v=1798900001"></script><script src="nx/cosr.js?v=1798900001"></script><script src="nx/trn.js?v=1798900001"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1799000001"><script src="nx/perf.js?v=1799000001"></script><script src="nx/bossbar.js?v=1799000001"></script><script src="nx/nx-pixel.js?v=1799000001"></script><script src="nx/datos.js?v=1799000001"></script><script src="nx/logros.js?v=1799000001"></script><script src="nx/tema.js?v=1799000001"></script><script src="nx/cosr.js?v=1799000001"></script><script src="nx/trn.js?v=1799000001"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Guía</title>
@@ -356,7 +356,7 @@ details ol,details ul{padding-left:20px;margin:8px 0}
  .gmt{grid-template-columns:repeat(3,1fr)}.pc3{grid-template-columns:1fr}.lad{height:120px}
 }
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1798900001"><style>html body section.start{background:#14191de6!important;border:1px solid #343c43!important;box-shadow:none!important;clip-path:none!important}html body .tp.on{background:#ffc266!important;color:#1a1306!important}html body .tp.on *{color:#1a1306!important}html body article.card{background:var(--esqs),#14191de6!important;background-repeat:no-repeat!important;border:0!important;box-shadow:none!important;clip-path:none!important;backdrop-filter:none!important}</style>
+<link rel="stylesheet" href="nx/ds.css?v=1799000001"><style>html body section.start{background:#14191de6!important;border:1px solid #343c43!important;box-shadow:none!important;clip-path:none!important}html body .tp.on{background:#ffc266!important;color:#1a1306!important}html body .tp.on *{color:#1a1306!important}html body article.card{background:var(--esqs),#14191de6!important;background-repeat:no-repeat!important;border:0!important;box-shadow:none!important;clip-path:none!important;backdrop-filter:none!important}</style>
 </head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <div class="scene" id="scene">
@@ -471,8 +471,8 @@ const T=[
   v:`<div class="pc3"><div style="--k:#ffc266"><b>◆ Nexus</b><small>El desafío estrella. Dura toda la temporada y da PL extra.</small></div><div style="--k:#4fd6b8"><b>∞ Atemporal</b><small>Sin fecha límite y muy difícil. No da PL: da un título y Núcleo Atemporal.</small></div><div style="--k:#ff5c8a"><b>⚠ Anomalía</b><small>Cupo limitado: solo los primeros X jugadores pueden conseguirlo.</small></div></div>
    <div class="difs">${[['Fácil','#4fd6b8',1],['Normal','#73dbe4',2],['Difícil','#ffc266',3],['Extrema','#ff7772',4]].map(([n,c,v])=>`<span style="--k:${c}"><u>${[1,2,3,4].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</u>${n}</span>`).join('')}</div>`,
   p:[['📚','La biblioteca no dice qué tan difícil es cada juego: descúbrelo.'],['🏷','Las rarezas (Común, Rara, Épica…) son solo para objetos y logros.']],m:''},
- {g:'Progreso',id:'rangos',i:'⭐',k:'#5aa9ff',t:'Rangos y Prestigio',s:`Todo el ${g('PL')} que has acumulado te sube de rango. Con 2000 ${g('XP')} puedes ascender a ${g('Prestigio')}.`,
-  v:`<div class="lad">${RK.map(([n,x,c],i)=>`<div style="--k:${c}"><b>${n}</b><u style="height:${20+i*20}px"></u><small>${x} PL</small></div>`).join('')}</div>`,
+ {g:'Progreso',id:'rangos',i:'⭐',k:'#5aa9ff',t:'Rangos y Prestigio',s:`Tu ${g('XP')} te sube de rango. Al llegar a Leyenda puedes ascender a ${g('Prestigio')}.`,
+  v:`<div class="lad">${RK.map(([n,x,c],i)=>`<div style="--k:${c}"><b>${n}</b><u style="height:${20+i*20}px"></u><small>${x} XP</small></div>`).join('')}</div>`,
   p:[['🎖','Cada rango te da su insignia automáticamente.'],['✦','Prestigio: reinicias XP y ganas un número romano dorado junto a tu nombre.']],m:''},
  {g:'Progreso',id:'logros',i:'🎯',k:'#ff7772',t:'Logros',s:'Los logros son hazañas especiales. Algunos desafíos traen logros propios que dan PL extra.',
   v:`<div class="chips"><span><b>🎯</b>Logros del desafío: metas extra como «sin recibir daño»</span><span><b>🏅</b>Logros generales: se quedan en tu Colección</span></div>`,
