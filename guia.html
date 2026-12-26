@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1798800001"><script src="nx/perf.js?v=1798800001"></script><script src="nx/bossbar.js?v=1798800001"></script><script src="nx/nx-pixel.js?v=1798800001"></script><script src="nx/datos.js?v=1798800001"></script><script src="nx/logros.js?v=1798800001"></script><script src="nx/tema.js?v=1798800001"></script><script src="nx/cosr.js?v=1798800001"></script><script src="nx/trn.js?v=1798800001"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1798900001"><script src="nx/perf.js?v=1798900001"></script><script src="nx/bossbar.js?v=1798900001"></script><script src="nx/nx-pixel.js?v=1798900001"></script><script src="nx/datos.js?v=1798900001"></script><script src="nx/logros.js?v=1798900001"></script><script src="nx/tema.js?v=1798900001"></script><script src="nx/cosr.js?v=1798900001"></script><script src="nx/trn.js?v=1798900001"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Guía</title>
@@ -356,7 +356,7 @@ details ol,details ul{padding-left:20px;margin:8px 0}
  .gmt{grid-template-columns:repeat(3,1fr)}.pc3{grid-template-columns:1fr}.lad{height:120px}
 }
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1798800001">
+<link rel="stylesheet" href="nx/ds.css?v=1798900001"><style>html body section.start{background:#14191de6!important;border:1px solid #343c43!important;box-shadow:none!important;clip-path:none!important}html body .tp.on{background:#ffc266!important;color:#1a1306!important}html body .tp.on *{color:#1a1306!important}html body article.card{background:var(--esqs),#14191de6!important;background-repeat:no-repeat!important;border:0!important;box-shadow:none!important;clip-path:none!important;backdrop-filter:none!important}</style>
 </head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <div class="scene" id="scene">
@@ -438,7 +438,7 @@ details ol,details ul{padding-left:20px;margin:8px 0}
   <div class="stp"><span class="gdia" style="--k:#73dbe4"><span>🎮</span></span><div><b>1 · Elige</b><small>Abre un desafío de la semana.</small></div></div>
   <div class="stp"><span class="gdia" style="--k:#b57bff"><span>🎥</span></span><div><b>2 · Juega y graba</b><small>Cumple la misión y súbelo a YouTube.</small></div></div>
   <div class="stp"><span class="gdia" style="--k:#ff7772"><span>📎</span></span><div><b>3 · Envía</b><small>Pega el enlace en «Enviar evidencia».</small></div></div>
-  <div class="stp"><span class="gdia"><span>🏅</span></span><div><b>4 · Gana</b><small>Medalla → <span class="g" data-g="PL">PL</span> y <span class="g" data-g="XP">XP</span>.</small></div></div>
+  <div class="stp"><span class="gdia"><span>🏅</span></span><div><b>4 · Gana</b><small>Núcleo → <span class="g" data-g="PL">PL</span> y <span class="g" data-g="XP">XP</span>.</small></div></div>
  </section>
  <div class="bd">
   <aside class="nav"><label class="srch">⌕<input id="q" placeholder="¿Qué quieres saber?"></label><div class="lst" id="lst"></div></aside>
@@ -453,42 +453,42 @@ details ol,details ul{padding-left:20px;margin:8px 0}
 </nav>
 <script>
 const $=id=>document.getElementById(id);
-const G={PL:'Puntos de liga. Deciden el ranking de la temporada y empiezan de cero cuando termina.',XP:'Experiencia. Te sube de rango y nunca se pierde.',Reliquias:'La moneda de Nexus Arena. Se gasta en la Tienda.',Sincronía:'Medalla que ganas con una racha de 7 días seguidos consiguiendo logros. Se acumula y no se gasta: abre objetos exclusivos.',Prestigio:'Al llegar a Leyenda reinicias tu XP y ganas un número romano dorado (I, II, III…).',Protocolo:'Tipo especial de desafío: Nexus, Atemporal o Anomalía.',Ronda:'Cada periodo dentro de una temporada. Al cerrarla se arman retos nuevos.',Temporada:'Varias rondas seguidas. Al terminar se guarda el ranking y los PL vuelven a cero.',Título:'Un nombre especial que se muestra junto al tuyo. Se gana, no se compra.',Holocarta:'Carta cifrada que ganas en eventos y otras recompensas. Al descifrarla revela tu premio; su color indica la rareza.',Evidencia:'El enlace de YouTube que demuestra que cumpliste un desafío o reto.'};
+const G={PL:'Puntos de liga. Deciden el ranking de la temporada y empiezan de cero cuando termina.',XP:'Experiencia. Te sube de rango y nunca se pierde.',Reliquias:'La moneda de Nexus Arena. Se gasta en la Tienda.',Sincronía:'Núcleo que ganas con una racha de 7 días seguidos consiguiendo logros. Se acumula y no se gasta: abre objetos exclusivos.',Prestigio:'Al llegar a Leyenda reinicias tu XP y ganas un número romano dorado (I, II, III…).',Protocolo:'Tipo especial de desafío: Nexus, Atemporal o Anomalía.',Ronda:'Cada periodo dentro de una temporada. Al cerrarla se arman retos nuevos.',Temporada:'Varias rondas seguidas. Al terminar se guarda el ranking y los PL vuelven a cero.',Título:'Un nombre especial que se muestra junto al tuyo. Se gana, no se compra.',Holocarta:'Carta cifrada que ganas en eventos y otras recompensas. Al descifrarla revela tu premio; su color indica la rareza.',Evidencia:'El enlace de YouTube que demuestra que cumpliste un desafío o reto.'};
 const g=t=>`<span class="g" data-g="${t}">${t}</span>`;
 const MED=[['Participación','#a3adb5',5,15],['Bronce','#ca906c',10,25],['Plata','#c6d2da',20,35],['Oro','#ffc266',30,45],['Platino','#c7f5f7',40,55]];
 const RK=[['Recluta',0,'#4fd6b8'],['Rival',200,'#5aa9ff'],['Veterano',500,'#b57bff'],['Élite',900,'#73dbe4'],['Maestro',1400,'#ff7772'],['Leyenda',2000,'#ffc266']];
 const flow=a=>`<div class="flow">${a.map(([i,b,s,k])=>`<div><span class="gdia" style="--k:${k||'var(--amber)'}"><span>${i}</span></span><b>${b}</b><small>${s}</small></div>`).join('')}</div>`;
 const T=[
- {g:'Lo básico',id:'jugar',i:'🎮',k:'#73dbe4',t:'Cómo jugar',s:`Juegas un desafío, mandas tu ${g('Evidencia')} y el admin te da una medalla.`,
-  v:flow([['📂','Abre','el desafío','#73dbe4'],['🎥','Graba','tu partida','#b57bff'],['▶','Sube','a YouTube','#ff7772'],['📎','Envía','el enlace'],['🏅','Medalla','en tu perfil','#4fd6b8']]),
-  p:[['🙌','Es voluntario: faltar una semana no te quita puntos.'],['🔁','Puedes intentarlo varias veces e ir sumando medallas.'],['▶','Solo se aceptan enlaces de YouTube.']],
-  m:`<ol><li>Inicia sesión y abre el desafío.</li><li>Despliega <b>Enviar evidencia</b>.</li><li>Elige la medalla que pides y pega el enlace.</li><li>El admin la revisa y te la registra.</li></ol>`},
- {g:'Lo básico',id:'medallas',i:'🏅',k:'#ffc266',t:'Medallas, PL y XP',s:`Puedes ganar todas las medallas de un desafío, y cada una suma sus ${g('PL')} y ${g('XP')}.`,
+ {g:'Lo básico',id:'jugar',i:'🎮',k:'#73dbe4',t:'Cómo jugar',s:`Juegas un desafío, mandas tu ${g('Evidencia')} y el admin te da un núcleo.`,
+  v:flow([['📂','Abre','el desafío','#73dbe4'],['🎥','Graba','tu partida','#b57bff'],['▶','Sube','a YouTube','#ff7772'],['📎','Envía','el enlace'],['🏅','Núcleo','en tu perfil','#4fd6b8']]),
+  p:[['🙌','Es voluntario: faltar una semana no te quita puntos.'],['🔁','Puedes intentarlo varias veces e ir sumando núcleos.'],['▶','Solo se aceptan enlaces de YouTube.']],
+  m:`<ol><li>Inicia sesión y abre el desafío.</li><li>Despliega <b>Enviar evidencia</b>.</li><li>Elige el núcleo que pides y pega el enlace.</li><li>El admin la revisa y te la registra.</li></ol>`},
+ {g:'Lo básico',id:'medallas',i:'🏅',k:'#ffc266',t:'Núcleos, PL y XP',s:`Puedes ganar todos los núcleos de un desafío, y cada una suma sus ${g('PL')} y ${g('XP')}.`,
   v:`<div class="gmt">${MED.map(([n,c,pl,xp])=>`<div style="--k:${c}"><i>✦</i><b>${n}</b><span>+${pl} PL</span><small>+${xp} XP</small></div>`).join('')}</div>`,
-  p:[['➕','Se acumulan: Bronce + Plata + Oro + Platino = +100 PL.'],['🔄','Los PL vuelven a cero cada temporada.'],['♾️','La XP y tus medallas son para siempre.']],
-  m:`<p>Cada medalla tiene su propio objetivo: Bronce es el principal y Plata, Oro y Platino piden más. Puedes conseguir todas en el mismo desafío, en un intento o en varios. Si lo intentas y no consigues ninguna, recibes Participación.</p>`},
+  p:[['➕','Se acumulan: Bronce + Plata + Oro + Platino = +100 PL.'],['🔄','Los PL vuelven a cero cada temporada.'],['♾️','La XP y tus núcleos son para siempre.']],
+  m:`<p>Cada núcleo tiene su propio objetivo: Bronce es el principal y Plata, Oro y Platino piden más. Puedes conseguir todas en el mismo desafío, en un intento o en varios. Si lo intentas y no consigues ninguna, recibes Participación.</p>`},
  {g:'Lo básico',id:'protocolos',i:'◆',k:'#ffc266',t:'Protocolos y dificultad',s:`Algunos desafíos son especiales: los ${g('Protocolo')}s. Los demás solo muestran su dificultad.`,
-  v:`<div class="pc3"><div style="--k:#ffc266"><b>◆ Nexus</b><small>El desafío estrella. Dura toda la temporada y da PL extra.</small></div><div style="--k:#4fd6b8"><b>∞ Atemporal</b><small>Sin fecha límite y muy difícil. No da PL: da un título y Medalla Atemporal.</small></div><div style="--k:#ff5c8a"><b>⚠ Anomalía</b><small>Cupo limitado: solo los primeros X jugadores pueden conseguirlo.</small></div></div>
+  v:`<div class="pc3"><div style="--k:#ffc266"><b>◆ Nexus</b><small>El desafío estrella. Dura toda la temporada y da PL extra.</small></div><div style="--k:#4fd6b8"><b>∞ Atemporal</b><small>Sin fecha límite y muy difícil. No da PL: da un título y Núcleo Atemporal.</small></div><div style="--k:#ff5c8a"><b>⚠ Anomalía</b><small>Cupo limitado: solo los primeros X jugadores pueden conseguirlo.</small></div></div>
    <div class="difs">${[['Fácil','#4fd6b8',1],['Normal','#73dbe4',2],['Difícil','#ffc266',3],['Extrema','#ff7772',4]].map(([n,c,v])=>`<span style="--k:${c}"><u>${[1,2,3,4].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</u>${n}</span>`).join('')}</div>`,
   p:[['📚','La biblioteca no dice qué tan difícil es cada juego: descúbrelo.'],['🏷','Las rarezas (Común, Rara, Épica…) son solo para objetos y logros.']],m:''},
- {g:'Progreso',id:'rangos',i:'⭐',k:'#5aa9ff',t:'Rangos y Prestigio',s:`Tu ${g('XP')} te sube de rango. Al llegar a Leyenda puedes ascender a ${g('Prestigio')}.`,
-  v:`<div class="lad">${RK.map(([n,x,c],i)=>`<div style="--k:${c}"><b>${n}</b><u style="height:${20+i*20}px"></u><small>${x} XP</small></div>`).join('')}</div>`,
+ {g:'Progreso',id:'rangos',i:'⭐',k:'#5aa9ff',t:'Rangos y Prestigio',s:`Todo el ${g('PL')} que has acumulado te sube de rango. Con 2000 ${g('XP')} puedes ascender a ${g('Prestigio')}.`,
+  v:`<div class="lad">${RK.map(([n,x,c],i)=>`<div style="--k:${c}"><b>${n}</b><u style="height:${20+i*20}px"></u><small>${x} PL</small></div>`).join('')}</div>`,
   p:[['🎖','Cada rango te da su insignia automáticamente.'],['✦','Prestigio: reinicias XP y ganas un número romano dorado junto a tu nombre.']],m:''},
  {g:'Progreso',id:'logros',i:'🎯',k:'#ff7772',t:'Logros',s:'Los logros son hazañas especiales. Algunos desafíos traen logros propios que dan PL extra.',
   v:`<div class="chips"><span><b>🎯</b>Logros del desafío: metas extra como «sin recibir daño»</span><span><b>🏅</b>Logros generales: se quedan en tu Colección</span></div>`,
-  p:[['➕','Cada logro del desafío da PL aparte de tus medallas.'],['⚠','Los logros Anomalía tienen cupo limitado.']],m:''},
+  p:[['➕','Cada logro del desafío da PL aparte de tus núcleos.'],['⚠','Los logros Anomalía tienen cupo limitado.']],m:''},
  {g:'Progreso',id:'sincronia',i:'⬡',k:'#73dbe4',t:'Sincronía (racha diaria)',s:`Consigue al menos un logro al día. Al llegar a 7 días seguidos ganas una ${g('Sincronía')}.`,
   v:`<div class="eq">${[1,2,3,4,5,6].map(d=>`<span class="tk" style="padding:10px 12px">${d}</span>`).join('')}<span class="tk res">⬡ Día 7</span></div>
    <div class="chips" style="justify-content:center;margin-top:14px"><span><b>I</b>7 días</span><span><b>II</b>14 días</span><span><b>III</b>30 días</span></div>`,
-  p:[['⬡','Al día 7: una Medalla de Sincronía y +10 PL.'],['🔥','Si un día no consigues ningún logro, la racha vuelve a empezar.'],['🛒','Se acumulan y no se gastan: abren objetos exclusivos en la Tienda.']],m:''},
+  p:[['⬡','Al día 7: un Núcleo de Sincronía y +10 PL.'],['🔥','Si un día no consigues ningún logro, la racha vuelve a empezar.'],['🛒','Se acumulan y no se gastan: abren objetos exclusivos en la Tienda.']],m:''},
  {g:'Progreso',id:'triunfos',i:'🛡',k:'#e8c66a',t:'Triunfos y títulos',s:`Cumple un grupo de tareas y ganas un sello con su ${g('Título')}.`,
   v:flow([['📋','Tareas','completa el grupo','#a3adb5'],['🛡','Sello','dorado en tu colección','#e8c66a'],['🏷','Título','equípalo en tu perfil','#ffc266']]),
   p:[['🥇','Los sellos activos son dorados.'],['🥈','Los de legado son plateados: ya no se pueden conseguir.'],['🚫','Los títulos no se compran, solo se ganan.']],m:''},
  {g:'Progreso',id:'pase',i:'🎟',k:'#ffc266',t:'Pase de temporada',s:'Gratis para todos: juega, gana XP del pase y reclama un premio por nivel.',
   v:`<div class="chips"><span><b>10</b>niveles</span><span><b>150</b>XP por nivel</span><span><b>🎁</b>premio en cada nivel</span><span><b>⚜</b>insignia final de temporada</span></div>`,
-  p:[['📈','Ganas XP del pase con medallas, retos, logros y misiones.'],['🎯','Las misiones del pase dan XP extra.'],['⏳','Al terminar la temporada, el pase se guarda en «Pases anteriores».']],m:''},
+  p:[['📈','Ganas XP del pase con núcleos, retos, logros y misiones.'],['🎯','Las misiones del pase dan XP extra.'],['⏳','Al terminar la temporada, el pase se guarda en «Pases anteriores».']],m:''},
  {g:'Competencia',id:'retos',i:'⚔️',k:'#ff7772',t:'Retos entre jugadores',s:'Alguien te reta a cumplir algo en un juego. Si aceptas, mandas tu video.',
-  v:flow([['📨','Te retan','con sus condiciones','#ff7772'],['✅','Aceptas','o rechazas'],['🎥','Envía','tu video','#b57bff'],['🏅','Cumplido','medalla y PL','#4fd6b8']]),
+  v:flow([['📨','Te retan','con sus condiciones','#ff7772'],['✅','Aceptas','o rechazas'],['🎥','Envía','tu video','#b57bff'],['🏅','Cumplido','núcleo y PL','#4fd6b8']]),
   p:[['⚠️','La respuesta es definitiva.'],['➖','Rechazar o no entregar a tiempo resta PL.'],['🔁','Al cerrar la ronda se arman retos nuevos.']],m:''},
  {g:'Competencia',id:'rankings',i:'🏆',k:'#ffc266',t:'Rankings y temporadas',s:`El ranking general ordena por ${g('PL')} de la ${g('Temporada')} actual.`,
   v:`<div class="chips"><span><b>1</b>General (PL)</span><span><b>2</b>Histórico</span><span><b>3</b>Coleccionistas</span><span><b>4</b>Experiencia</span></div><p style="font-size:12px;color:var(--muted);margin:12px 0 0">Empate: más platinos → oros → platas → resultados → quién llegó antes.</p>`,
@@ -503,7 +503,7 @@ const T=[
   v:flow([['🎉','Únete','al evento','#b57bff'],['✅','Complétalo','en grupo'],['🃏','Holocarta','te llega cifrada','#73dbe4'],['🔓','Descífrala','y revela tu premio','#ff5c8a']]),
   p:[['⏳','Solo duran un tiempo: revisa la cuenta regresiva.'],['🃏','La Holocarta cambia de color según la rareza del premio.']],m:''},
  {g:'Extras',id:'ra',i:'🕹️',k:'#4fd6b8',t:'Desafíos con RetroAchievements',s:'Los desafíos con etiqueta RA se validan solos: no mandas video.',
-  v:flow([['🌐','Cuenta','en retroachievements.org','#4fd6b8'],['🕹','RetroArch','activa logros y hardcore'],['✎','Tu usuario','en Mi cuenta','#73dbe4'],['⚡','Automático','medalla en minutos']]),
+  v:flow([['🌐','Cuenta','en retroachievements.org','#4fd6b8'],['🕹','RetroArch','activa logros y hardcore'],['✎','Tu usuario','en Mi cuenta','#73dbe4'],['⚡','Automático','núcleo en minutos']]),
   p:[['📅','Solo cuentan logros conseguidos mientras el desafío está abierto.']],m:''},
  {g:'Ayuda',id:'cuenta',i:'👤',k:'#73dbe4',t:'Tu perfil y cuenta',s:'Crea tu cuenta, espera a que el admin la active y personaliza tu perfil.',
   v:flow([['📝','Regístrate','usuario y contraseña'],['✅','Activación','la hace el admin','#4fd6b8'],['🤖','Personaliza','avatar y estilo','#b57bff']]),
@@ -511,7 +511,7 @@ const T=[
  {g:'Ayuda',id:'app',i:'📲',k:'#5aa9ff',t:'Avisos e instalar la app',s:'Activa los avisos y ten Nexus Arena como app en tu celular.',
   v:`<div class="pc3"><div style="--k:#ffc266"><b>🔔 Avisos</b><small>Menú → Activar avisos. Rondas nuevas, fechas límite y eventos.</small></div><div style="--k:#4fd6b8"><b>🤖 Android</b><small>Chrome → «Instalar app» o ⋮ → Añadir a pantalla de inicio.</small></div><div style="--k:#c6d2da"><b>🍎 iPhone</b><small>Safari → Compartir → Añadir a pantalla de inicio.</small></div></div>`,p:[],m:''},
  {g:'Ayuda',id:'faq',i:'❓',k:'#a3adb5',t:'Preguntas rápidas',s:'Lo que más se pregunta, en una línea.',
-  v:[['¿Tengo que jugar todas las semanas?','No. Es voluntario.'],['¿Pierdo mis medallas al terminar la temporada?','No. Solo los PL vuelven a cero.'],['¿Puedo comprar títulos?','No, solo se ganan.'],['¿Dónde mando ideas?','En Recomendaciones; solo las lee el admin.'],['¿Cómo apago la música?','Botón 🔊 en la esquina inferior derecha.']].map(([q,a])=>`<details class="qa"><summary>${q}</summary><p>${a}</p></details>`).join(''),p:[],m:''}];
+  v:[['¿Tengo que jugar todas las semanas?','No. Es voluntario.'],['¿Pierdo mis núcleos al terminar la temporada?','No. Solo los PL vuelven a cero.'],['¿Puedo comprar títulos?','No, solo se ganan.'],['¿Dónde mando ideas?','En Recomendaciones; solo las lee el admin.'],['¿Cómo apago la música?','Botón 🔊 en la esquina inferior derecha.']].map(([q,a])=>`<details class="qa"><summary>${q}</summary><p>${a}</p></details>`).join(''),p:[],m:''}];
 let CUR=T[0].id,SEEN=new Set([T[0].id]),Q='';
 function nav(){const q=Q.toLowerCase(),L=T.filter(x=>!q||(x.t+' '+x.s+' '+x.p.map(p=>p[1]).join(' ')).toLowerCase().includes(q));let last='';
  $('lst').innerHTML=L.map(x=>{const h=x.g!==last?`<div class="grp">${x.g}</div>`:'';last=x.g;return h+`<button class="tp${x.id===CUR?' on':''}" data-t="${x.id}"><i>${x.i}</i>${x.t}${SEEN.has(x.id)?'<em>✓</em>':''}</button>`}).join('')||'<p style="color:var(--muted);font-size:12px">Nada coincide. Prueba con otra palabra.</p>';

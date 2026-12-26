@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1798800001"><script src="nx/perf.js?v=1798800001"></script><script src="nx/bossbar.js?v=1798800001"></script><script src="nx/nx-pixel.js?v=1798800001"></script><script src="nx/datos.js?v=1798800001"></script><script src="nx/logros.js?v=1798800001"></script><script src="nx/tema.js?v=1798800001"></script><script src="nx/cosr.js?v=1798800001"></script><script src="nx/trn.js?v=1798800001"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1798900001"><script src="nx/perf.js?v=1798900001"></script><script src="nx/bossbar.js?v=1798900001"></script><script src="nx/nx-pixel.js?v=1798900001"></script><script src="nx/datos.js?v=1798900001"></script><script src="nx/logros.js?v=1798900001"></script><script src="nx/tema.js?v=1798900001"></script><script src="nx/cosr.js?v=1798900001"></script><script src="nx/trn.js?v=1798900001"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Panel de admin</title>
@@ -405,7 +405,7 @@ body.calm .scene{display:none}
 .fl.vck input{width:18px;height:18px;flex:none;padding:0;accent-color:var(--amber)}
 .fl.vck span{margin:0!important;font-weight:600}
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1798800001">
+<link rel="stylesheet" href="nx/ds.css?v=1798900001">
 </head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <div class="scene" id="scene">
@@ -531,20 +531,20 @@ const IT=[
  ['trofeos','temporada','🏆','Trofeos de temporada','Qué trofeo recibe el 1.°, 2.° y 3.° lugar al cerrar la temporada.','trofeo campeon podio','form','3 configurados'],
  ['tiempo','temporada','🧭','Línea de tiempo','Pines de temporadas pasadas, la actual y spoilers de las que vienen.','linea tiempo pines spoiler','form','4 pines'],
  ['tarde','temporada','🔄','Sumar retos calificados tarde','Agrega al ranking final los retos que calificaste después de cerrar una temporada.','tarde retos ranking final','run','Nada pendiente'],
- ['cerrar','temporada','🔒','Cerrar temporada','Guarda el ranking final y reinicia los PL. La XP, medallas y logros se conservan.','cerrar terminar reiniciar','danger',''],
+ ['cerrar','temporada','🔒','Cerrar temporada','Guarda el ranking final y reinicia los PL. La XP, núcleos y logros se conservan.','cerrar terminar reiniciar','danger',''],
  // jugadores
  ['nuevoj','jugadores','➕','Agregar jugador','Crea un jugador nuevo (normalmente al aprobar su cuenta).','nuevo alta jugador','form',''],
- ['editj','jugadores','✏️','Editar jugadores','Nombre, foto, PL extra, títulos y medallas a mano.','editar jugador pl bonus titulo','list','8 jugadores'],
+ ['editj','jugadores','✏️','Editar jugadores','Nombre, foto, PL extra, títulos y núcleos a mano.','editar jugador pl bonus titulo','list','8 jugadores'],
  ['cuentas','jugadores','🔑','Cuentas y coadministradores','Aprueba cuentas nuevas y da permisos de admin a otras personas.','cuentas login aprobar admin','list','1 por aprobar'],
  ['rangos','jugadores','⬢','Rangos y prestigio','XP de cada rango, sus insignias y recompensas por ascender a prestigio.','rango prestigio recluta leyenda xp','form','6 rangos',1],
  ['titulos','jugadores','🏷️','Títulos','Lista de títulos que se ganan como recompensa (no se venden).','titulo recompensa','list','12 títulos'],
  // desafíos
- ['nuevod','desafios','➕','Nuevo desafío','Crea el desafío de la semana: juego, objetivos por medalla y fechas.','nuevo desafio semanal','form',''],
+ ['nuevod','desafios','➕','Nuevo desafío','Crea el desafío de la semana: juego, objetivos por núcleo y fechas.','nuevo desafio semanal','form',''],
  ['listad','desafios','📋','Desafíos activos','Edita o elimina los desafíos publicados.','editar eliminar desafios','list','5 activos'],
- ['biblio','desafios','📚','Biblioteca RetroAchievements','Elige los juegos destacados (dan PL doble y medallas).','retroachievements biblioteca destacados juegos','form','3 destacados',1],
+ ['biblio','desafios','📚','Biblioteca RetroAchievements','Elige los juegos destacados (dan PL doble y núcleos).','retroachievements biblioteca destacados juegos','form','3 destacados',1],
  ['tope','desafios','📈','PL por logro','Cuántos PL da cada logro según qué tan raro es.','pl dificultad puntos rareza','form','Sin tope',1],
  ['sinc','desafios','◈','Sincronías y rachas','Premios por días seguidos de racha diaria.','sincronia racha dias premio','form','',1],
- ['montos','desafios','💰','Montos de PL por medalla','PL de bronce, plata, oro y platino.','montos pl medalla bronce plata oro','form','25 / 50 / 80 / 120'],
+ ['montos','desafios','💰','Montos de PL por núcleo','PL de bronce, plata, oro y platino.','montos pl núcleo bronce plata oro','form','25 / 50 / 80 / 120'],
  ['penal','desafios','⚖️','Aplicar penalizaciones','Resta PL por evidencia falsa o reglas rotas.','penalizacion castigo restar','form',''],
  ['nuevol','desafios','🏅','Nuevo logro','Crea un logro con su rareza, emblema de la Forja y recompensa.','nuevo logro emblema','form',''],
  ['predef','desafios','⚙️','Logros predefinidos','Logros automáticos (primer oro, 10 retos, etc.).','predefinidos automaticos logros','list','18 activos'],
@@ -581,12 +581,12 @@ const IT=[
  ['arts','economia','🛒','Artículos de la tienda','Marcos, fondos, insignias, colores de nombre y paquetes.','articulos tienda precio','list','25 artículos'],
  ['rota','economia','🔁','Rotación diaria y ofertas','Cuántos salen en la rotación, de dónde y con cuánto descuento.','rotacion oferta descuento destacado','form','',1],
  ['pase','economia','🎟️','Pase de temporada','Niveles, XP por nivel, recompensas y misiones del pase.','pase niveles recompensas xp','list','10 niveles'],
- ['xp','economia','✨','XP por actividad','Cuánta XP da cada medalla, reto y logro.','xp experiencia','form',''],
+ ['xp','economia','✨','XP por actividad','Cuánta XP da cada núcleo, reto y logro.','xp experiencia','form',''],
  ['rel','economia','💎','Reliquias por actividad','Cuántas Reliquias da cada cosa.','reliquias moneda','form','5 por defecto'],
  ['cosm','economia','🎨','Catálogo de cosméticos','Todos los cosméticos que existen y su rareza.','cosmeticos marcos catalogo','list','40 cosméticos'],
  ['loot','economia','🎁','Probar apertura de núcleo','Ve la animación como la ve un jugador.','probar nucleo animacion','run',''],
  // herramientas
- ['forja','herramientas','⚒️','Forja de emblemas','Crea insignias, medallas y trofeos para usarlos en todo el sitio.','forja insignia medalla trofeo emblema','nav','9 en biblioteca',1],
+ ['forja','herramientas','⚒️','Forja de emblemas','Crea insignias, medallas y trofeos para usarlos en todo el sitio.','forja insignia núcleo trofeo emblema','nav','9 en biblioteca',1],
  ['ra','herramientas','🕹️','RetroAchievements y Steam','Conexión con las cuentas (la clave vive en el script de Google).','retroachievements steam conexion','form','Conectado'],
  ['mc','herramientas','⛏️','Servidor de Minecraft (Nexus Link)','Estado de la conexión, misiones de FTB Quests y jugadores vinculados.','minecraft servidor nexus link ftb','form',''],
  ['arcade','herramientas','🕹','Reiniciar tabla del juego secreto','Borra todas las puntuaciones del juego secreto.','juego secreto arcade reiniciar','danger',''],
@@ -616,7 +616,7 @@ const FORMS={
  sinc:[['Días seguidos para una Sincronía','number',7],['¿La racha se rompe si fallas un día?','select','Sí',null,['Sí','Permitir 1 día de gracia']]],
  montos:[['Participación','number',10],['Bronce','number',25],['Plata','number',50],['Oro','number',80],['Platino','number',120]],
  plazo:[['Días para aceptar un reto','number',3],['Días para mandar evidencia','number',7]],
- push:[['Título','text','¡Nuevo desafío!'],['Mensaje','textarea','Ya está el desafío de la semana. ¡Entra y gana tu medalla!'],['Abrir al tocar','select','Desafíos',null,['Inicio','Desafíos','Retos','Torneos','Tienda','Pase']]],
+ push:[['Título','text','¡Nuevo desafío!'],['Mensaje','textarea','Ya está el desafío de la semana. ¡Entra y gana tu núcleo!'],['Abrir al tocar','select','Desafíos',null,['Inicio','Desafíos','Retos','Torneos','Tienda','Pase']]],
  tema:[['Color principal','color','#ffc266'],['Color secundario','color','#73dbe4'],['Partículas de fondo','select','Nieve',null,['Ninguna','Brasas','Nieve','Hojas']],['Escarcha en los bordes','select','Sí',null,['No','Sí']]],
  rel:[['Por desafío','number',5],['Por reto cumplido','number',5],['Por logro','number',5],['Por logro Reliquia','number',20],['Por racha de 7 días','number',3]],
  rota:[['Objetos en la rotación diaria','number',4],['Descuento máximo (%)','number',30],['Destacado de la semana','select','Marco Infierno',null,['Marco Infierno','Fondo Núcleo','Paquete Invierno']]],
@@ -786,7 +786,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/admin.js?v=1798800001"></script>
+<script src="nx/real/admin.js?v=1798900001"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1798800001"><script src="nx/perf.js?v=1798800001"></script><script src="nx/bossbar.js?v=1798800001"></script><script src="nx/nx-pixel.js?v=1798800001"></script><script src="nx/datos.js?v=1798800001"></script><script src="nx/logros.js?v=1798800001"></script><script src="nx/tema.js?v=1798800001"></script><script src="nx/cosr.js?v=1798800001"></script><script src="nx/trn.js?v=1798800001"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1798900001"><script src="nx/perf.js?v=1798900001"></script><script src="nx/bossbar.js?v=1798900001"></script><script src="nx/nx-pixel.js?v=1798900001"></script><script src="nx/datos.js?v=1798900001"></script><script src="nx/logros.js?v=1798900001"></script><script src="nx/tema.js?v=1798900001"></script><script src="nx/cosr.js?v=1798900001"></script><script src="nx/trn.js?v=1798900001"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Perfil</title>
@@ -689,7 +689,7 @@ body{overflow:hidden}
 .vfb{margin-top:6px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px}
 .vfb:hover{color:#d9b95b;border-color:#d9b95b}
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1798800001">
+<link rel="stylesheet" href="nx/ds.css?v=1798900001">
 </head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <div class="scene" id="scene">
@@ -773,7 +773,7 @@ body{overflow:hidden}
  </div>
 </main>
 
-<div class="pop" id="pop"><div class="ph2"><input id="pq" placeholder="Buscar jugador"><select class="sel" id="ps"><option value="pl">Por PL</option><option value="name">A → Z</option><option value="med">Medallas</option><option value="ach">Logros</option></select></div><div class="pl2" id="pll"></div></div>
+<div class="pop" id="pop"><div class="ph2"><input id="pq" placeholder="Buscar jugador"><select class="sel" id="ps"><option value="pl">Por PL</option><option value="name">A → Z</option><option value="med">Núcleos</option><option value="ach">Logros</option></select></div><div class="pl2" id="pll"></div></div>
 <div class="scrim" id="scrim"></div>
 <aside class="drw" id="drw"><div class="dh"><h3 id="dt"></h3><button id="dx">✕</button></div><div class="db2" id="dbd"></div></aside>
 <div class="toast" id="toast"></div>
@@ -950,7 +950,7 @@ const CHEST=[
  ['Bufanda',k=>`<path d="M146 318C170 342 230 342 254 318L262 346C232 366 168 366 138 346Z" fill="${k.L}"/><path d="M146 318C170 342 230 342 254 318" fill="none" stroke="${sh(k.L,18)}" stroke-width="4" opacity=".6"/><path d="M228 350L242 414L262 410L250 348Z" fill="${sh(k.L,-10)}"/>`],
  ['Moño',k=>`<path d="M200 338L172 324L172 352Z" fill="${k.L}"/><path d="M200 338L228 324L228 352Z" fill="${k.L}"/><rect x="192" y="330" width="16" height="16" rx="4" fill="${sh(k.L,-14)}"/>`],
  ['Corbata',k=>`<path d="M190 330L210 330L206 346L194 346Z" fill="${k.L}"/><path d="M194 346L206 346L214 408L200 424L186 408Z" fill="${k.L}"/><path d="M196 360L210 376M192 384L212 404" stroke="${sh(k.L,-18)}" stroke-width="3"/>`],
- ['Medalla',k=>`<path d="M180 330L196 380M220 330L204 380" stroke="${k.L}" stroke-width="8"/><circle cx="200" cy="392" r="16" fill="#ffd36b" stroke="#c8902e" stroke-width="3"/><path d="${starD(9,4)}" transform="translate(200 392)" fill="#c8902e"/>`],
+ ['Núcleo',k=>`<path d="M180 330L196 380M220 330L204 380" stroke="${k.L}" stroke-width="8"/><circle cx="200" cy="392" r="16" fill="#ffd36b" stroke="#c8902e" stroke-width="3"/><path d="${starD(9,4)}" transform="translate(200 392)" fill="#c8902e"/>`],
  ['Mochila',k=>k.sl2('M132 334C140 360 144 390 146 430',k.Bd,12)+`<rect x="128" y="380" width="22" height="12" rx="3" fill="url(#§mt)"/><rect x="250" y="380" width="22" height="12" rx="3" fill="url(#§mt)"/>`],
  ['Insignia',k=>`<g transform="translate(130 372)"><path d="M0 -16L14 -8L14 8L0 16L-14 8L-14 -8Z" fill="${k.Bd}" stroke="url(#§mt)" stroke-width="2.5"/>${k.glow(`<path d="M0 -8L6 0L0 8L-6 0Z" fill="${k.L}"/>`)}</g>`],
  ['Cadena gruesa',k=>`<path d="M164 328C172 360 186 378 200 384C214 378 228 360 236 328" fill="none" stroke="#ffd36b" stroke-width="7" stroke-dasharray="9 4" stroke-linecap="round"/>`],
@@ -1107,7 +1107,7 @@ const roman=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||n;
 function rankOf(xp){let i=0;RANKS.forEach((r,k)=>{if(xp>=r[1])i=k});const nx=RANKS[i+1];return{name:RANKS[i][0],c:RANKS[i][2],from:RANKS[i][1],next:nx?[nx[1],nx[0]]:null,lvl:i}}
 
 // ================= datos de ejemplo =================
-const ACH=[['Primer paso','Completa tu primer desafío','Común','🎯'],['Racha de 3','Tres desafíos seguidos','Rara','🔥'],['Coleccionista','10 medallas en una temporada','Épica','💠'],['Sincronizado','Gana tu primera Sincronía (7 días de racha)','Rara','⬡'],['Sin morir','Termina un desafío sin morir','Épica','💀'],['Pirata','Gana el reto del parche','Nexus','🏴‍☠️'],['Madrugador','Primero en entregar evidencia','Común','🌅'],['Debugger','Reporta 3 bugs del sitio','Rara','🐞'],['Frío extremo','Sobrevive al WinterFest','Anomalía','❄️'],['Explorador','Visita todas las secciones','Común','🧭'],['Velocista','Speedrun bajo el tiempo','Épica','⚡'],['Atemporal','Completa un desafío atemporal','Atemporal','∞'],['Veterano','Llega al rango Veterano','Rara','🎖'],['En equipo','Gana un torneo por equipos','Épica','🤝']];
+const ACH=[['Primer paso','Completa tu primer desafío','Común','🎯'],['Racha de 3','Tres desafíos seguidos','Rara','🔥'],['Coleccionista','10 núcleos en una temporada','Épica','💠'],['Sincronizado','Gana tu primera Sincronía (7 días de racha)','Rara','⬡'],['Sin morir','Termina un desafío sin morir','Épica','💀'],['Pirata','Gana el reto del parche','Nexus','🏴‍☠️'],['Madrugador','Primero en entregar evidencia','Común','🌅'],['Debugger','Reporta 3 bugs del sitio','Rara','🐞'],['Frío extremo','Sobrevive al WinterFest','Anomalía','❄️'],['Explorador','Visita todas las secciones','Común','🧭'],['Velocista','Speedrun bajo el tiempo','Épica','⚡'],['Atemporal','Completa un desafío atemporal','Atemporal','∞'],['Veterano','Llega al rango Veterano','Rara','🎖'],['En equipo','Gana un torneo por equipos','Épica','🤝']];
 const GAMES=['Crash Bandicoot','Spyro the Dragon','Biome Spiral Parkour','Silent Hill','Metal Slug X','Tony Hawk 2','Resident Evil 2','Castlevania SOTN','Minecraft · Supervivencia','Tekken 3','Ape Escape','Medievil'];
 const NAMES=[['DarkPlayer',820],['Draksis',260,1],['Elramasan',540],['TheroggerxD',150],['Itzy0w0',330],['Akiaseru',95],['PAROXTINE',60],['Shadoms',2150]];
 function rng(seed){let h=7;for(const ch of seed)h=(h*31+ch.charCodeAt(0))%2147483647;return()=>(h=h*48271%2147483647)/2147483647}
@@ -1163,7 +1163,7 @@ function card(){const p=P(),rk=p.rk||rankOf(p.xp),pos=posOf(p),own=p.me,nc=p.cos
   ${tt?`<span class="tt" style="--k:${RARC[tt.rar]||'#a3adb5'}"><span>${esc(tt.n)}</span></span>`:''}
   <p>${own?esc(SLOGAN):'Jugador de Nexus Arena'}</p></div>
  <div class="xpb" style="--k:${rk.c}"><div class="r1"><span class="gem"></span><div><b>${rk.name} · Nivel ${rk.lvl+1}</b><small>${rk.next?`${p.xp} / ${rk.next[0]} XP para ${rk.next[1]}`:`${p.xp} XP · nivel máximo`}${p.bonus?` · ajuste ${p.bonus>0?'+':''}${p.bonus} PL`:''}</small></div></div><u><i style="width:${pct.toFixed(1)}%"></i></u></div>
- <div class="cur3"><button class="cu3" id="crq">💎 ${p.bal}<small>Reliquias</small></button><button class="cu3" id="csy" title="Medallas de Sincronía: tu pase para objetos exclusivos de la tienda (no se gastan)">✦ ${p.sync}<small>Sincronía</small></button>
+ <div class="cur3"><button class="cu3" id="crq">💎 ${p.bal}<small>Reliquias</small></button><button class="cu3" id="csy" title="Núcleos de Sincronía: tu pase para objetos exclusivos de la tienda (no se gastan)">✦ ${p.sync}<small>Sincronía</small></button>
   ${p.ra?`<a class="cu3 ra" href="https://retroachievements.org/user/${encodeURIComponent(p.ra)}" target="_blank" rel="noopener">🕹️ ${esc(p.ra)}<small>RetroAchievements ↗</small></a>`:''}</div>
  <div class="acts">${own?`<button class="bt y" id="bedit">🤖 Editar avatar</button><button class="bt" id="bsty">🎨 Estilo</button>`:`<button class="bt" id="bcmp">⚔ Comparar</button><button class="bt" id="bshr">📤 Compartir</button>`}
   ${own?`<button class="bt w" id="bshr">📤 Compartir perfil</button>`:''}</div>
@@ -1171,7 +1171,7 @@ function card(){const p=P(),rk=p.rk||rankOf(p.xp),pos=posOf(p),own=p.me,nc=p.cos
  ${p.pens.length?`<div class="note" id="bpen">⚠ ${p.pens.length} ${p.pens.length===1?'penalización':'penalizaciones'} · −${p.pens.reduce((s,x)=>s+x.v,0)} PL <span style="margin-left:auto">›</span></div>`:''}
  ${ADMIN?'<button class="adm" id="badm">⚙ Acciones de admin</button>':''}`;
  $('bav').onclick=()=>own?openEd():react();
- $('crq').onclick=rqPop;$('csy').onclick=()=>toast('Medallas de Sincronía: no se gastan, desbloquean objetos exclusivos.');
+ $('crq').onclick=rqPop;$('csy').onclick=()=>toast('Núcleos de Sincronía: no se gastan, desbloquean objetos exclusivos.');
  if($('bedit'))$('bedit').onclick=openEd;if($('bsty'))$('bsty').onclick=()=>{TAB='Estilo';render()};
  if($('bcmp'))$('bcmp').onclick=cmpOpen;if($('bshr'))$('bshr').onclick=()=>toast('Enlace del perfil copiado');
  if($('bpen'))$('bpen').onclick=penOpen;if($('badm'))$('badm').onclick=admOpen;
@@ -1190,7 +1190,7 @@ const mdl=(k,v,l,ic)=>`<div class="md ${v?'':'z'}" style="--k:${k}"><i>${ic}</i>
 const hrow=r=>`<div class="row" style="--k:${r.bt==='Reto'?'var(--red)':'var(--cyan)'}"><span class="dt"></span><span class="tx"><b>${esc(r.t)}</b><small>${r.bt} · ${fmt(r.at)}</small></span>${r.pl?`<span class="pl">+${r.pl} PL</span>`:''}</div>`;
 
 function vResumen(p){const vs=[...new Set([SEASON,...p.vids.map(v=>v.s)])],sv=F.vs||SEASON,V=p.vids.filter(v=>sv==='ALL'||v.s===sv);
- return`<div class="sec"><div class="kp4">${kp(p.pl,'PL de temporada','var(--amber)')}${kp(p.plAll,'PL totales','#d9b95b')}${kp(p.medals,'Medallas','var(--cyan)')}${kp(p.achs.length,'Logros','var(--red)')}</div>
+ return`<div class="sec"><div class="kp4">${kp(p.pl,'PL de temporada','var(--amber)')}${kp(p.plAll,'PL totales','#d9b95b')}${kp(p.medals,'Núcleos','var(--cyan)')}${kp(p.achs.length,'Logros','var(--red)')}</div>
  <div class="kpsub"><span>Títulos <b>${p.titles.length}</b></span><span>Sincronías <b>${p.sync}</b></span><span>Atemporales <b>${p.atm}</b></span><span>Participaciones <b>${p.n.participacion}</b></span></div></div>
  ${p.me?`<div class="sec"><button class="pass" id="gpass"><span class="lv"><small>PASE</small>${p.pass.lv}</span><span class="mid2"><b>Pase de temporada</b><p>${p.pass.claim?`🎁 ${p.pass.claim} ${p.pass.claim===1?'recompensa':'recompensas'} por reclamar · `:''}${Math.round(150-p.pass.pct*1.5)} XP para el nivel ${p.pass.lv+1}</p><u><i style="width:${p.pass.pct.toFixed(0)}%"></i></u></span><span class="go">›</span></button></div>`:''}
  <div class="sec"><div class="sh"><h3>Medallero</h3><small>${SEASON}</small></div><div class="med6">${['platino','oro','plata','bronce'].map(k=>mdl(MED[k].c,p.n[k],MED[k].n,'✦')).join('')}${mdl('#73dbe4',p.sync,'Sincronía','⬡')}${mdl('#4fd6b8',p.atm,'Atemporal','∞')}</div></div>
@@ -1215,7 +1215,7 @@ function vColeccion(p){const s=SUB.col,seg=`<div class="seg" id="sgc">${[['Logro
 function vDesafios(p){const s=SUB.des,seg=`<div class="seg" id="sgd">${[['Completados',p.chal.length],['Historial',p.hist.length]].map(([n,c])=>`<button data-s="${n}" class="${s===n?'on':''}">${n}<em>${c}</em></button>`).join('')}</div>`;
  if(s==='Historial')return seg+(p.hist.map(hrow).join('')||'<p class="empty">Sin actividad todavía.</p>');
  const q=F.cq.toLowerCase(),ss=[...new Set(p.chal.map(c=>c.season))],L=p.chal.filter(c=>(!q||c.t.toLowerCase().includes(q))&&(!F.cm||(F.cm==='atem'?c.at:c.m.includes(F.cm)))&&(!F.cy||(F.cy==='sy'?c.sy:!c.sy))&&(!F.cse||c.season===F.cse)),sh=L.slice(0,F.cn);
- return seg+`<div class="fb"><input id="cq" placeholder="Buscar desafío" value="${esc(F.cq)}"><select class="sel" id="cm"><option value="">Todas las medallas</option>${['platino','oro','plata','bronce','participacion'].map(k=>`<option value="${k}" ${F.cm===k?'selected':''}>${MED[k].n}</option>`).join('')}<option value="atem" ${F.cm==='atem'?'selected':''}>Atemporal</option></select>
+ return seg+`<div class="fb"><input id="cq" placeholder="Buscar desafío" value="${esc(F.cq)}"><select class="sel" id="cm"><option value="">Todos los núcleos</option>${['platino','oro','plata','bronce','participacion'].map(k=>`<option value="${k}" ${F.cm===k?'selected':''}>${MED[k].n}</option>`).join('')}<option value="atem" ${F.cm==='atem'?'selected':''}>Atemporal</option></select>
  <select class="sel" id="cy"><option value="">Sincronizados y completados</option><option value="sy" ${F.cy==='sy'?'selected':''}>Solo sincronizados</option><option value="no" ${F.cy==='no'?'selected':''}>Solo completados</option></select>${ss.length>1?`<select class="sel" id="cse"><option value="">Todas las temporadas</option>${ss.map(x=>`<option ${F.cse===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`:''}</div>
  <p class="cnt">Mostrando ${sh.length} de ${L.length} · toca uno para ver sus logros</p>
  ${sh.map((c,i)=>{const m=MED[c.m[0]],ok=c.goals.filter(g=>g.ok).length;return`<div class="ch ${c.sy?'sy':''}"><button data-ci="${i}"><span class="cm" style="--k:${m.c}">✦</span><span class="ct"><b>${esc(c.t)}</b><small>${m.n} · ${c.season} · ${fmt(c.when)} · logros ${ok}/${c.goals.length}</small></span>
@@ -1235,7 +1235,7 @@ function vStats(p){const mx=Object.fromEntries(CATS.map(c=>[c,Math.max(.1,...PL.
   ${radar([{v:avg,c:'#a3adb5',o:.06,w:1,d:1},...(riv?[{v:pc(riv),c:'#73dbe4',o:.12,w:1.5,dots:1}]:[]),{v:me,c:p.col,o:.22,w:2,dots:1}])}
   <div class="tags">${strong.map(x=>`<span style="color:var(--teal);border-color:#4fd6b866">▲ ${x.c}</span>`).join('')}${weak.map(x=>`<span style="color:var(--muted);border-color:var(--line)">◎ ${x.c}</span>`).join('')}</div></div>
  <div>${CATS.map((c,i)=>`<div class="sb"><span>${c}</span><u><i style="width:${me[i].toFixed(1)}%"></i>${riv?`<i class="rv" style="width:${pc(riv)[i].toFixed(1)}%"></i>`:''}</u><b>${p.stats[c].v} pts</b><small>${p.stats[c].d}D · ${p.stats[c].r}R</small></div>`).join('')}
- <p class="help">Cada desafío o reto suma puntos a su categoría según la medalla: Bronce 1, Plata 2, Oro 3, Platino 4 (las cuatro juntas = 10). El 100 % de cada eje es el mejor jugador de la liga en esa categoría.</p></div></div>`}
+ <p class="help">Cada desafío o reto suma puntos a su categoría según el núcleo: Bronce 1, Plata 2, Oro 3, Platino 4 (las cuatro juntas = 10). El 100 % de cada eje es el mejor jugador de la liga en esa categoría.</p></div></div>`}
 
 const STY=[['marco','Marco','🖼'],['borde','Margen de perfil','▣'],['color','Color de nombre','🎨'],['emblema','Emblema','✦'],['fx2','Fondo y efecto','🌄'],['titulo','Título','🏷']];
 function vEstilo(p){const v=k=>k==='titulo'?(p.title?p.title.n:''):k==='fx2'?[p.cos.fondo,p.cos.efecto].filter(Boolean).join(' · '):(p.cos[k]||[])[0]||'';
@@ -1277,7 +1277,7 @@ function listView(){const q=LQ.toLowerCase(),O=ord(),L=[...PL].sort((a,b)=>LS===
   <div class="pos" title="Puesto ${pos} del ranking"><span>${pos}</span></div></button>`}).join('')||'<p class="empty">Nadie con ese nombre.</p>'}</div>`;
  const i=$('lq');i.oninput=()=>{LQ=i.value;const c=i.selectionStart;listView();$('lq').focus();$('lq').setSelectionRange(c,c)};
  document.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{LS=b.dataset.ls;listView();SND.open()});
- document.querySelectorAll('.pcd').forEach(b=>{b.onclick=()=>{TAB='Muro';go(b.dataset.id)};b.onmouseenter=()=>SND.hover()})}
+ document.querySelectorAll('.pcd').forEach(b=>{b.onclick=()=>{TAB='Perfil';go(b.dataset.id)};b.onmouseenter=()=>SND.hover()})}
 
 // ================= CABECERA DEL PERFIL =================
 function hero(){const p=P(),rk=p.rk||rankOf(p.xp),pos=posOf(p),own=p.me,nc=p.cos.color?p.cos.color[1]:'var(--txt)',tt=p.title;
@@ -1285,7 +1285,7 @@ function hero(){const p=P(),rk=p.rk||rankOf(p.xp),pos=posOf(p),own=p.me,nc=p.cos
  const pct=rk.next?(p.xp-rk.from)/(rk.next[0]-rk.from):1,per=4*Math.hypot(100,100);
  $('hero').innerHTML=`<div class="hban ${p.cos.fondo?'f-'+{Aurora:'aurora',Nieve:'nieve',Brasas:'brasas'}[p.cos.fondo]:''}"${p.fondoImg?` style="background:url(${p.fondoImg}) center/cover"`:''}>${p.cos.efecto?'<canvas class="snowc" id="snow"></canvas>':''}<span class="big2">${esc(p.name)}</span></div>
  <div class="hbar">
-  <div class="hst">${[[p.pl,'PL temporada','var(--amber)'],[p.medals,'Medallas','var(--cyan)'],[p.achs.length,'Logros','var(--red)'],['🔥 '+(p.racha||0),'Racha diaria','#ff9a3d']].map(([v,l,k])=>`<div style="--k:${k}"><b>${v}</b><small>${l}</small></div>`).join('')}</div>
+  <div class="hst">${[[p.pl,'PL temporada','var(--amber)'],[p.medals,'Núcleos','var(--cyan)'],[p.achs.length,'Logros','var(--red)'],['🔥 '+(p.racha||0),'Racha diaria','#ff9a3d']].map(([v,l,k])=>`<div style="--k:${k}"><b>${v}</b><small>${l}</small></div>`).join('')}</div>
   <div class="hctr"><div class="rmb" id="bav" style="--k:${rk.c}" title="${own?'Editar avatar':'Tócalo'}">
     <svg class="ring" viewBox="0 0 200 200"><polygon points="100,2 198,100 100,198 2,100" fill="none" stroke="#ffffff1a" stroke-width="4"/><polygon points="100,2 198,100 100,198 2,100" fill="none" stroke="${rk.c}" stroke-width="4" style="filter:drop-shadow(0 0 6px ${rk.c})"/></svg>
     <div class="fr"></div><div class="fi nxpxa" data-seed="${esc(p.id)}"></div></div>
@@ -1313,7 +1313,7 @@ function postsOf(p){if(p.posts)return p.posts;const L=[];
  return p.posts=L.sort((a,b)=>b.at-a.at)}
 function postBody(x){const k=PT[x.k][2];
  if(x.k==='logro')return`<div class="pb" style="--k:${RARC[x.rar]||k}"><span class="bi"><span>${x.ic}</span></span><div class="bt2"><small>${esc(x.rar)}</small><b>${esc(x.t)}</b><p>${esc(x.d||'')}${x.title?` · 🎁 Título «${esc(x.title)}»`:''}</p></div></div>`;
- if(x.k==='desafio'||x.k==='sync'){const m=MED[x.m]||MED.bronce,ok=(x.goals||[]).filter(g=>g.ok).length;return`<div class="pb" style="--k:${m.c}"><span class="bi"><span style="color:${m.c}">✦</span></span><div class="bt2"><small>Medalla de ${m.n}${x.k==='sync'?' · ✦ Todo completado':''}</small><b>${esc(x.t)}</b><p>${x.goals&&x.goals.length?`Logros del desafío ${ok}/${x.goals.length} · `:''}${esc(x.season||'')}</p></div><span class="pl3">+${x.pl}</span></div>`}
+ if(x.k==='desafio'||x.k==='sync'){const m=MED[x.m]||MED.bronce,ok=(x.goals||[]).filter(g=>g.ok).length;return`<div class="pb" style="--k:${m.c}"><span class="bi"><span style="color:${m.c}">✦</span></span><div class="bt2"><small>Núcleo de ${m.n}${x.k==='sync'?' · ✦ Todo completado':''}</small><b>${esc(x.t)}</b><p>${x.goals&&x.goals.length?`Logros del desafío ${ok}/${x.goals.length} · `:''}${esc(x.season||'')}</p></div><span class="pl3">+${x.pl}</span></div>`}
  if(x.k==='bib'){const r=x.rar.split(' · ')[0],rc={Común:'#a3adb5',Rara:'#5aa9ff',Épica:'#b57bff',Legendaria:'#ffc266'}[r]||'#5aa9ff',pp=x.t.split(' · ');return`<div class="pb" style="--k:${rc}"><span class="bi"><span>🕹️</span></span><div class="bt2"><small>Biblioteca · Logro ${esc(x.rar)}</small><b>${esc(pp.slice(1).join(' · ')||x.t)}</b><p>${esc(pp[0]||'')}</p></div><span class="pl3">+${x.pl||0}</span></div>`}
  if(x.k==='reto')return`<div class="pb" style="--k:#ff7772"><span class="bi"><span>⚔️</span></span><div class="bt2"><small>Contrato cumplido</small><b>${esc(x.t)}</b></div><span class="pl3">+${x.pl||0}</span></div>`;
  if(x.k==='video')return`<a class="pb vid" style="--k:${k};text-decoration:none;color:inherit" ${x.url?`href="${esc(x.url)}" target="_blank" rel="noopener"`:''}><div class="th">${x.yt?`<img src="https://img.youtube.com/vi/${x.yt}/hqdefault.jpg" alt="">`:''}▶</div><p>${esc(x.t)}</p></a>`;
@@ -1363,7 +1363,7 @@ function cmpOpen(){const p=P(),q=PL.find(x=>x.id===F.cmp)||ME();const pick=`<sel
  const rows=[['PL de temporada',p.pl,q.pl],['PL totales',p.plAll,q.plAll],['Platino',p.n.platino,q.n.platino],['Oro',p.n.oro,q.n.oro],['Plata',p.n.plata,q.n.plata],['Bronce',p.n.bronce,q.n.bronce],['Sincronías',p.sync,q.sync],['Atemporales',p.atm,q.atm]];
  const com=p.chal.filter(c=>q.chal.some(d=>d.t===c.t));
  drw(esc(p.name)+' vs '+esc(q.name),pick+`<div class="vs" style="border:0"><b style="color:var(--c)">${esc(p.name)}</b><span></span><b style="color:var(--cyan)">${esc(q.name)}</b></div>${rows.map(([l,a,b])=>`<div class="vs"><b class="${a>b?'w':''}">${a}</b><span>${l}</span><b class="${b>a?'w2':''}">${b}</b></div>`).join('')}
- <h4 style="font:700 12px Space Mono;text-transform:uppercase;margin:20px 0 8px">Desafíos en común (${com.length})</h4>${com.map(c=>{const d=q.chal.find(x=>x.t===c.t);return`<div class="vs"><span style="color:${MED[c.m[0]].c};text-align:left">${MED[c.m[0]].n}</span><span>${esc(c.t)}</span><span style="color:${MED[d.m[0]].c};text-align:right">${MED[d.m[0]].n}</span></div>`}).join('')||'<p class="empty">Aún no comparten desafíos con medalla.</p>'}`);
+ <h4 style="font:700 12px Space Mono;text-transform:uppercase;margin:20px 0 8px">Desafíos en común (${com.length})</h4>${com.map(c=>{const d=q.chal.find(x=>x.t===c.t);return`<div class="vs"><span style="color:${MED[c.m[0]].c};text-align:left">${MED[c.m[0]].n}</span><span>${esc(c.t)}</span><span style="color:${MED[d.m[0]].c};text-align:right">${MED[d.m[0]].n}</span></div>`}).join('')||'<p class="empty">Aún no comparten desafíos con núcleo.</p>'}`);
  $('cmps').onchange=e=>{F.cmp=e.target.value;cmpOpen()}}
 function admOpen(){const p=P();drw('Admin · '+esc(p.name),`<div class="al">${[['⏸',p.paused?'Reanudar retos':'Suspender retos'],['✎','Renombrar'],['📷','Cambiar foto'],['±','Sumar / restar PL'],['💎','± Reliquias'],['▶','Agregar video'],['🎖','Otorgar o quitar logros'],['✦','Ascender a Prestigio']].map(([i,t])=>`<button data-t="${t}"><i>${i}</i>${t}</button>`).join('')}<button class="dg" data-t="Eliminar jugador"><i>🗑</i>Eliminar jugador</button></div><p class="help">Las acciones de admin quedaron juntas aquí en lugar de ocupar espacio en el perfil.</p>`);
  $('dbd').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>toast(b.dataset.t+' (demo)'))}
@@ -1476,8 +1476,8 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/nx-pixel.js?v=1798800001"></script>
-<script src="nx/real/players.js?v=1798800001"></script>
+<script src="nx/nx-pixel.js?v=1798900001"></script>
+<script src="nx/real/players.js?v=1798900001"></script><script src="nx/real/perfil.js?v=1798900001"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';

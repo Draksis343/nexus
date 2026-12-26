@@ -24,12 +24,12 @@ function render(){if(OBSQ){if(!render.obs){render.obs=1;obsBoot()}else obsDraw()
 {const m=$('#modal');let dn=false;m.addEventListener('mousedown',e=>{dn=e.target===m},true);m.addEventListener('touchstart',e=>{dn=e.target===m},true);const mk=()=>{const f=$('#mform');if(f&&!f.nd)f.dirty=true;clearTimeout(openForm.t);openForm.t=setTimeout(()=>draftSave(f),250)};m.addEventListener('input',mk);m.addEventListener('change',mk);m._dn=()=>dn}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').classList.contains('hidden')&&$('#mform').querySelector('.field,.rte'))askClose()});
 const NOSNAP=['amp','lite','mvpopen','rbedit','ramark','rasetup','ratest','evopen','evlist','evplace','rwopen','lootdemo','coscat','cct','ccs','nav','publish','dl','logout','undo','vers','tlopen','login','sel','openc','closeM','logm','gochal','dzx','dzclose','dzat','dzemu','emuopen','dzemi','dzltab','dzach','dzachx'];
-const LOGD={ramk:e=>'Marcó a mano un logro de RetroAchievements',medal:e=>`${D.results.some(r=>r.p===e.p&&r.c===e.c&&r.m===e.m)?'Quitó':'Dio'} medalla ${MED[e.m]?MED[e.m].n:e.m} a ${_pn(e.p)} en «${_cn(e.c)}»`,
- dmedal:e=>{const d=D.duels.find(x=>x.id===e.id);return`${d&&dms(d).includes(e.m)?'Quitó':'Dio'} medalla ${MED[e.m]?MED[e.m].n:e.m} en un reto (${d?_pn(d.b):'?'})`},
- atem:e=>`${D.atem.some(x=>x.p===e.p&&x.c===e.c)?'Quitó':'Dio'} Medalla Atemporal a ${_pn(e.p)} («${_cn(e.c)}»)`,
+const LOGD={ramk:e=>'Marcó a mano un logro de RetroAchievements',medal:e=>`${D.results.some(r=>r.p===e.p&&r.c===e.c&&r.m===e.m)?'Quitó':'Dio'} núcleo ${MED[e.m]?MED[e.m].n:e.m} a ${_pn(e.p)} en «${_cn(e.c)}»`,
+ dmedal:e=>{const d=D.duels.find(x=>x.id===e.id);return`${d&&dms(d).includes(e.m)?'Quitó':'Dio'} núcleo ${MED[e.m]?MED[e.m].n:e.m} en un reto (${d?_pn(d.b):'?'})`},
+ atem:e=>`${D.atem.some(x=>x.p===e.p&&x.c===e.c)?'Quitó':'Dio'} Núcleo Atemporal a ${_pn(e.p)} («${_cn(e.c)}»)`,
  goal:e=>{const c=C(e.c),g=c&&(c.goals||[]).find(x=>x.id===e.g);return`${D.cg.some(x=>x.p===e.p&&x.c===e.c&&x.g===e.g)?'Quitó':'Dio'} logro «${g?g.name:'?'}» a ${_pn(e.p)} en «${_cn(e.c)}»`},
  grant:e=>{const a=D.achs.find(x=>x.id===e.g);return`${D.grants.some(g=>g.p===e.p&&g.a===e.g)?'Quitó':'Dio'} el logro «${a?a.name:'?'}» a ${_pn(e.p)}`},
- evok:e=>`Dio medalla ${MED[e.m]?MED[e.m].n:e.m} a ${_pn(e.p)} desde una evidencia`,regdel:e=>`Quitó el resultado de ${_pn(e.p)} en «${_cn(e.c)}»`,newc:()=>'Creó un desafío',editc:e=>`Editó el desafío «${_cn(e.id)}»`,delc:e=>`Eliminó el desafío «${_cn(e.id)}»`,
+ evok:e=>`Dio núcleo ${MED[e.m]?MED[e.m].n:e.m} a ${_pn(e.p)} desde una evidencia`,regdel:e=>`Quitó el resultado de ${_pn(e.p)} en «${_cn(e.c)}»`,newc:()=>'Creó un desafío',editc:e=>`Editó el desafío «${_cn(e.id)}»`,delc:e=>`Eliminó el desafío «${_cn(e.id)}»`,
  newp:()=>'Agregó un jugador',delp:e=>`Eliminó al jugador ${_pn(e.id)}`,newd:()=>'Creó un reto',editd:()=>'Editó un reto',endround:()=>'Cerró la ronda de retos',
  closes:()=>'Cerró la temporada',newt:()=>'Agregó un pin a la línea de tiempo',editt:()=>'Editó un pin de la línea de tiempo',delt:()=>'Quitó un pin de la línea de tiempo',theme:()=>'Cambió el tema'};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

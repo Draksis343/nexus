@@ -1,7 +1,7 @@
 // NEXUS ARENA · Sección: biblioteca
 // Biblioteca de RetroAchievements abierta: cualquier juego que jueguen cuenta (desde D.lib.start). El servidor guarda cada logro con su rareza.
 // Cada logro que consigas en Hardcore suma PL según su rareza (común 1, rara 2, épica 4, legendaria 8).
-// Los juegos destacados valen el doble y dan medallas por % del juego. (Desde v31 no hay tope semanal.)
+// Los juegos destacados valen el doble y dan núcleos por % del juego. (Desde v31 no hay tope semanal.)
 // Se carga en orden desde index.html; comparte variables globales con los demás archivos.
 let RATES=[];
 const LIBT=[['Común','#a3adb5',1,'Lo desbloquea mucha gente'],['Rara','#5aa9ff',2,'Requiere habilidad'],['Épica','#b57bff',4,'Muy pocos lo tienen'],['Nexus','#ffc266',8,'Casi imposible']];
@@ -17,7 +17,7 @@ const libCfg=()=>D.lib||{};
 const libStart=()=>libCfg().all===false?0:+libCfg().start||0;
 // v31: ya no hay tope semanal de PL en la Biblioteca
 const libCap=()=>Infinity;
-// destacados que elige el admin (valen ×2, sin tope y con medallas)
+// destacados que elige el admin (valen ×2, sin tope y con núcleos)
 const libFeat=()=>(libCfg().games||[]).filter(g=>g&&g.ft&&!g.off);
 // semana que empieza el lunes 00:00 (hora local)
 function libWeek(t){const d=new Date(+t);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
@@ -32,11 +32,11 @@ function libCache(){const LS=libStart(),k=(typeof PASSC!=='undefined'?PASSC.leng
   (got[p+'|'+g]=got[p+'|'+g]||{})[a]={at,pt:+pt||0,t:+t||0,n};
   const gt=(M[g]||F[g]||{}).t||'Juego';
   feed.push({p,at,s:D.season,pl,g,a,t:'Biblioteca · '+gt+' · «'+n+'»',bt:LIBT[+t||0][0]+(f?' · ★ ×2':''),lib:1,cut:pl<full,tr:+t||0,f:!!f})});
- // medallas de los destacados por % de puntos
+ // núcleos de los destacados por % de puntos
  Object.values(F).forEach(g=>{const L=g.L||[],tot=L.reduce((s,a)=>s+(+a.p||0),0)||(M[g.id]||{}).tp||1,win=L.filter(a=>/win/i.test(a.ty||'')).map(a=>+a.id),since=+g.since||0;
   D.players.forEach(p=>{const m=got[p.id+'|'+g.id];if(!m)return;const E=Object.entries(m).map(([a,v])=>({a:+a,...v})).filter(x=>x.at>=since).sort((x,y)=>x.at-y.at);let pts=0;const hit={};
    E.forEach(x=>{pts+=x.pt;const pc=pts/tot;if(!hit.plata&&pc>=.4)hit.plata=x.at;if(!hit.oro&&pc>=.75)hit.oro=x.at;if(!hit.platino&&pc>=.999)hit.platino=x.at;if(!hit.bronce&&(win.length?win.includes(x.a):pc>=.2))hit.bronce=x.at});
-   LIBM.forEach(([k,n,,v])=>{if(hit[k])feed.push({p:p.id,at:hit[k],s:D.season,pl:v*2,g:+g.id,t:'Biblioteca · '+g.t,bt:'Medalla '+n+' · ★ Destacado',lib:1,med:k})})})});
+   LIBM.forEach(([k,n,,v])=>{if(hit[k])feed.push({p:p.id,at:hit[k],s:D.season,pl:v*2,g:+g.id,t:'Biblioteca · '+g.t,bt:'Núcleo '+n+' · ★ Destacado',lib:1,med:k})})})});
  LIBC={feed,got,wk,M,F};return LIBC}
 function libFeed(){return libCache().feed}
 // juegos de la biblioteca: los que alguien de la liga ha jugado + los destacados

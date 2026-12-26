@@ -19,7 +19,7 @@ NXD.then(X=>{if(!X)return;const D=X.D;
  // récords (ya no hay tarjeta «Tu posición»)
  const L=X.players;
  const best=(k)=>L.slice().sort((a,b)=>b[k]-a[k])[0];const rec=document.querySelector('.recs');
- if(rec){const R=[['Más medallas','medals',v=>v+' medallas'],['Más logros','ach',v=>v+' logros'],['Racha diaria','dstreak',v=>'🔥 '+v+(v===1?' día':' días')],['Más PL','pl',v=>v+' PL']];
+ if(rec){const R=[['Más núcleos','medals',v=>v+' núcleos'],['Más logros','ach',v=>v+' logros'],['Racha diaria','dstreak',v=>'🔥 '+v+(v===1?' día':' días')],['Más PL','pl',v=>v+' PL']];
   rec.innerHTML=R.map(([t,k,f])=>{const b=best(k);return`<div class="rec"><span>${t}</span><b>${b&&b[k]?esc(b.name):'—'}<small>${b&&b[k]?f(b[k]):'Aún nadie'}</small></b></div>`}).join('')}
  draw()});
 // 🏆 Trofeos: ventana con los trofeos de la temporada actual y los ya entregados
@@ -59,7 +59,7 @@ NXD.then(X=>{if(!X)return;const b=document.querySelector('.share');if(!b)return;
    let ok=false;if(p.svg){const im=await ld('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(p.svg));if(im){try{g.drawImage(im,160,y+8,64,64);ok=true}catch(e){}}}
    if(!ok){g.fillStyle=p.color||'#555';g.fillRect(160,y+8,64,64);g.fillStyle='#0d1216';g.font="800 26px 'Fira Sans',sans-serif";g.textAlign='center';g.fillText(String(p.name).slice(0,2).toUpperCase(),192,y+50);g.textAlign='left'}
    g.fillStyle='#eef0ec';g.font="700 32px 'Fira Sans',sans-serif";g.fillText(String(p.name).slice(0,20),248,y+44);
-   g.fillStyle='#a3adb5';g.font="500 20px 'Fira Sans',sans-serif";g.fillText(p.rank+' · '+p.medals+(p.medals===1?' medalla':' medallas')+' · '+p.ach+(p.ach===1?' logro':' logros'),248,y+70);
+   g.fillStyle='#a3adb5';g.font="500 20px 'Fira Sans',sans-serif";g.fillText(p.rank+' · '+p.medals+(p.medals===1?' núcleo':' núcleos')+' · '+p.ach+(p.ach===1?' logro':' logros'),248,y+70);
    g.fillStyle=med[i]||'#ffc266';g.font="800 38px 'Space Mono',monospace";g.textAlign='right';g.fillText(p.pl+' PL',W-80,y+54);g.textAlign='left'}
   g.fillStyle='#73dbe4';g.font="600 22px 'Space Mono',monospace";g.fillText('draksis343.github.io/nexus',64,H-64);
   return new Promise(r=>c.toBlob(r,'image/png'))}

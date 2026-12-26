@@ -1,5 +1,5 @@
 // NEXUS ARENA · nucleo
-// Base compartida: estado global (D, S, A), utilidades, medallas, rarezas, textos de páginas, historial de cambios (touch/undo).
+// Base compartida: estado global (D, S, A), utilidades, núcleos, rarezas, textos de páginas, historial de cambios (touch/undo).
 // Se carga en orden desde index.html; comparte variables globales con los demás archivos.
 // las imágenes dentro de variables CSS se resuelven desde la carpeta css/: se pasan como URL completa
 const absU=u=>{try{return /^(https?:|data:|blob:)/.test(u)?u:new URL(u,document.baseURI).href}catch(e){return u}};
@@ -12,7 +12,7 @@ const rbadge=r=>r==='Nexus'?'<span class="badge nexus">Nexus</span>':`<span clas
 const DIFF=['Fácil','Medio','Difícil'];
 const DR={Extrema:0,'Difícil':1,Medio:2,'Fácil':3};
 const RO={Reliquia:0,Nexus:1,'Épica':2,Rara:3,'Común':4};
-const SYNC={name:'Sincronía Total',medal:'Medalla de Sincronía'};
+const SYNC={name:'Sincronía Total',medal:'Núcleo de Sincronía'};
 const pr=n=>n?`<span class="prs" title="Prestigio ${roman(n)}">${roman(n)}</span>`:'';
 const roman=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||String(n);
 const CATS=['Habilidad','Supervivencia','Velocidad','Resistencia','Exploración','Creatividad','Cooperación','Combate','Sigilo','Caos'];

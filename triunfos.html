@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1798800001"><script src="nx/perf.js?v=1798800001"></script><script src="nx/bossbar.js?v=1798800001"></script><script src="nx/nx-pixel.js?v=1798800001"></script><script src="nx/datos.js?v=1798800001"></script><script src="nx/logros.js?v=1798800001"></script><script src="nx/tema.js?v=1798800001"></script><script src="nx/cosr.js?v=1798800001"></script><script src="nx/trn.js?v=1798800001"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1798900001"><script src="nx/perf.js?v=1798900001"></script><script src="nx/bossbar.js?v=1798900001"></script><script src="nx/nx-pixel.js?v=1798900001"></script><script src="nx/datos.js?v=1798900001"></script><script src="nx/logros.js?v=1798900001"></script><script src="nx/tema.js?v=1798900001"></script><script src="nx/cosr.js?v=1798900001"></script><script src="nx/trn.js?v=1798900001"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Triunfos y Sellos</title>
@@ -431,7 +431,7 @@ body:not(.list) .right{min-height:0;overflow:auto;padding:4px}
 @media(max-width:900px){.tgrid{grid-template-columns:1fr}.intro{min-height:0}.intro .top3{height:150px}.intro .nxlogo{width:90px;height:90px}.tgrid .sg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}.lgx{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
  body:not(.list) .left{border:0;padding:0;overflow:visible}.left .prg{margin-top:0}body:not(.list) .right{overflow:visible;padding:0}}
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1798800001">
+<link rel="stylesheet" href="nx/ds.css?v=1798900001">
 </head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <div class="scene" id="scene">
@@ -658,11 +658,11 @@ const SEALS=[
  {id:'duel',n:'Duelista',d:'Domina los retos 1 contra 1. Reta, acepta y gana.',title:'Duelista',type:'Permanente',ic:'espada',t:[
   ['Primer duelo','Gana tu primer reto.',1,1,'Retos','espada'],['Sin miedo','Acepta 5 retos.',5,5,'Retos','escudo'],['Racha de duelos','Gana 3 retos seguidos.',2,3,'Retos','rayo'],['Retador','Reta a 5 jugadores distintos.',3,5,'Retos','diana'],['Invicto','Termina una ronda sin perder retos.',1,1,'Retos','corona'],['Revancha','Gana un reto contra alguien que te ganó.',0,1,'Retos','llama']]},
  {id:'arq',n:'Arqueólogo',d:'Excava la biblioteca de RetroAchievements: juegos viejos, logros nuevos.',title:'Arqueólogo',type:'Permanente',ic:'pocion',t:[
-  ['Primeras ruinas','Consigue 10 logros de RetroAchievements.',10,10,'RetroAchievements','cima'],['Coleccionista','Consigue 50 logros.',34,50,'RetroAchievements','copa'],['Destacado','Logra 20 logros en juegos destacados.',12,20,'RetroAchievements','estrella'],['Difícil de verdad','Consigue 5 logros difíciles.',2,5,'RetroAchievements','calavera'],['Maestría','Completa un juego al 100%.',0,1,'RetroAchievements','corona'],['Cinco consolas','Juega en 5 consolas distintas.',3,5,'RetroAchievements','mando'],['Medalla de oro','Gana una medalla de oro en un desafío destacado.',1,1,'Desafíos','rango'],['Gran semana','Consigue 100 PL de la Biblioteca en una semana.',1,1,'Desafíos','rayo']]},
+  ['Primeras ruinas','Consigue 10 logros de RetroAchievements.',10,10,'RetroAchievements','cima'],['Coleccionista','Consigue 50 logros.',34,50,'RetroAchievements','copa'],['Destacado','Logra 20 logros en juegos destacados.',12,20,'RetroAchievements','estrella'],['Difícil de verdad','Consigue 5 logros difíciles.',2,5,'RetroAchievements','calavera'],['Maestría','Completa un juego al 100%.',0,1,'RetroAchievements','corona'],['Cinco consolas','Juega en 5 consolas distintas.',3,5,'RetroAchievements','mando'],['Núcleo de oro','Gana un núcleo de oro en un desafío destacado.',1,1,'Desafíos','rango'],['Gran semana','Consigue 100 PL de la Biblioteca en una semana.',1,1,'Desafíos','rayo']]},
  {id:'inq',n:'Inquebrantable',d:'Constancia ante todo: rachas, sincronías y días perfectos.',title:'Inquebrantable',type:'Permanente',gild:2,ic:'reloj',t:[
-  ['Sincronizado','Gana una medalla de Sincronía.',1,1,'Desafíos','reloj'],['Doble sincronía','Gana 3 medallas de Sincronía.',3,3,'Desafíos','reloj'],['Día perfecto','Completa las 3 misiones del día.',1,1,'Misiones','estrella'],['Semana perfecta','7 días perfectos seguidos.',7,7,'Misiones','corazon'],['Sin faltar','Participa en todos los desafíos de un mes.',4,4,'Desafíos','escudo'],['Madrugador','Reclama el regalo del adviento 10 días seguidos.',10,10,'Eventos','copo']]},
+  ['Sincronizado','Gana un núcleo de Sincronía.',1,1,'Desafíos','reloj'],['Doble sincronía','Gana 3 núcleos de Sincronía.',3,3,'Desafíos','reloj'],['Día perfecto','Completa las 3 misiones del día.',1,1,'Misiones','estrella'],['Semana perfecta','7 días perfectos seguidos.',7,7,'Misiones','corazon'],['Sin faltar','Participa en todos los desafíos de un mes.',4,4,'Desafíos','escudo'],['Madrugador','Reclama el regalo del adviento 10 días seguidos.',10,10,'Eventos','copo']]},
  {id:'rey',n:'Rey del Invierno',d:'Solo durante WinterFest. Al terminar la temporada queda como Legado.',title:'Rey del Invierno',type:'Temporada 1',ic:'copo',t:[
-  ['Copos','Reclama 15 regalos del calendario de adviento.',3,15,'Eventos','copo'],['Fogata','Prende la caldera en el servidor de Minecraft.',1,1,'Minecraft','llama'],['Misiones de nieve','Completa 10 misiones de FTB Quests del evento.',4,10,'Minecraft','cima'],['Desafío helado','Gana una medalla en un desafío de WinterFest.',0,1,'Desafíos','rango'],['Holocartas de temporada','Descifra 5 Holocartas.',2,5,'Holocartas','rombo'],['Pase invernal','Llega al nivel 10 del pase.',6,10,'Pase','estrella']]},
+  ['Copos','Reclama 15 regalos del calendario de adviento.',3,15,'Eventos','copo'],['Fogata','Prende la caldera en el servidor de Minecraft.',1,1,'Minecraft','llama'],['Misiones de nieve','Completa 10 misiones de FTB Quests del evento.',4,10,'Minecraft','cima'],['Desafío helado','Gana un núcleo en un desafío de WinterFest.',0,1,'Desafíos','rango'],['Holocartas de temporada','Descifra 5 Holocartas.',2,5,'Holocartas','rombo'],['Pase invernal','Llega al nivel 10 del pase.',6,10,'Pase','estrella']]},
  {id:'camp',n:'Campeón',d:'Gloria en los torneos de la liga.',title:'Campeón',type:'Permanente',ic:'copa',t:[
   ['Primer torneo','Juega un torneo.',1,1,'Torneos','copa'],['Semifinal','Llega a semifinales.',1,1,'Torneos','rango'],['Final','Juega una final.',0,1,'Torneos','corona'],['Capitán','Sé capitán de tu equipo.',0,1,'Torneos','escudo'],['Destructor','Destruye el Nexus enemigo en un torneo por equipos.',0,1,'Minecraft','cristal']]},
  {id:'col',n:'Coleccionista',d:'Holocartas, cosméticos y más: llena tu vitrina.',title:'Coleccionista',type:'Permanente',ic:'rombo',t:[
@@ -670,7 +670,7 @@ const SEALS=[
  {id:'exp',n:'Explorador',d:'Aventuras en el servidor de Minecraft.',title:'Explorador',type:'Permanente',ic:'cima',t:[
   ['Primeros pasos','Completa 5 misiones de FTB Quests.',5,5,'Minecraft','cima'],['Calor de hogar','Construye la caldera.',1,1,'Minecraft','llama'],['Supervivencia','Sobrevive 10 noches de invierno.',6,10,'Minecraft','copo']]},
  {id:'zero',n:'Protocolo Zero',d:'Sello de la temporada de prueba. Ya no se puede conseguir.',title:'Pionero',type:'Legado',legacy:true,ic:'cristal',t:[
-  ['Fundador','Participa en la temporada de prueba.',1,1,'Temporada','cristal'],['Primeras medallas','Gana 3 medallas.',3,3,'Desafíos','rango'],['Primer reto','Cumple un reto.',0,1,'Retos','espada']]},
+  ['Fundador','Participa en la temporada de prueba.',1,1,'Temporada','cristal'],['Primeros núcleos','Gana 3 núcleos.',3,3,'Desafíos','rango'],['Primer reto','Cumple un reto.',0,1,'Retos','espada']]},
  {id:'fund',n:'Fundador',d:'Estuviste desde el primer día de la liga.',title:'Fundador',type:'Legado',legacy:true,ic:'estrella',t:[['Día uno','Únete en la temporada de prueba.',1,1,'Temporada','estrella']]},
  {id:'beta',n:'Beta Tester',d:'Ayudaste a probar el sitio antes del lanzamiento.',title:'Beta Tester',type:'Legado',legacy:true,ic:'ojo',t:[['Reportero','Manda una recomendación en la beta.',0,1,'Buzón','ojo']]},
  {id:'sec',n:'???',d:'Un sello secreto. Sus triunfos se revelan cuando cumples el primero.',title:'???',type:'Secreto',secret:true,ic:'ojo',t:[
@@ -756,7 +756,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/triunfos.js?v=1798800001"></script>
+<script src="nx/real/triunfos.js?v=1798900001"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';

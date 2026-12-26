@@ -17,11 +17,11 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,now=Date.now();
    g:(c.img||(c.ra&&c.ra.im))?`linear-gradient(180deg,transparent 40%,#0b0d10cc),url('${X.url(c.img||c.ra.im)}') center/cover`:`linear-gradient(135deg,${RC[c.rarity]||'#ffc266'}55,#0b0d10 70%),#11161a`,real:c})});
  const PR={Nexus:'nexus',Reliquia:'anom'};FEAT.length=0;live.forEach((c,i)=>{const id=+Object.keys(realIdx).find(k=>realIdx[k]===c);const best=Math.max(-1,...mine(c).map(medIdx)),cup=+c.slots||+c.limit||+c.cupos||0,used=(D.results||[]).filter(r=>r.c===c.id).length;FEAT.push({g:id,end:fd(c.end),my:best+1,mys:mySet(c),dif:c.difficulty||'Normal',pro:PR[c.rarity],cup:[Math.max(0,cup-used),cup||'?']})});FEAT.sort((a,b)=>(b.pro==='nexus')-(a.pro==='nexus'));
  const MIS=c=>`<section class="pnl"><h3>Misión <small>${esc(c.mode||'')} · ${esc(c.category||'')}</small></h3><div style="color:#cfd6da;font-size:13px;line-height:1.5">${X.strip(c.desc)}</div>${c.rules?`<p style="color:var(--muted);font-size:12px;margin:10px 0 0"><b>Reglas:</b> ${esc(X.strip(c.rules))}</p>`:''}</section>`;
- // detalle de un desafío real: misión, objetivos por medalla y quién lo ha hecho
+ // detalle de un desafío real: misión, objetivos por núcleo y quién lo ha hecho
  const og=openGame;window.openGame=function(id,feat){const g=LIB[id];og(id,feat||!!g.real);if(!g.real)return;const c=g.real;$('det').querySelectorAll('.ach .win').forEach(e=>e.remove());
   const mi=Math.max(-1,...mine(c).map(medIdx)),ms=$('det').querySelector('.ms');
   if(ms){ms.innerHTML=MK.map((k,i)=>{const t=c['ob_'+k];if(!t)return'';return`<div class="mrow${i<=mi?' on':''}" style="--mc:${MED[i][1]}"><div class="gm2"></div><div><b>${MED[i][0]}</b><p>${esc(X.strip(t))}</p></div><em>+${(W.MED&&W.MED[k]?W.MED[k].pl:MPL[i])+(c.rarity==='Nexus'?' +'+(+c.bonus||0):'')} PL</em></div>`}).join('');
-   const h=ms.parentElement.querySelector('h3');if(h)h.innerHTML=`Medallas del desafío <small>${esc({Nexus:'Protocolo Nexus',Reliquia:'Anomalía',Atemporal:'Atemporal'}[c.rarity]||'Desafío')} · ${esc(c.difficulty||'')}</small>`;
+   const h=ms.parentElement.querySelector('h3');if(h)h.innerHTML=`Núcleos del desafío <small>${esc({Nexus:'Protocolo Nexus',Reliquia:'Anomalía',Atemporal:'Atemporal'}[c.rarity]||'Desafío')} · ${esc(c.difficulty||'')}</small>`;
    ms.parentElement.querySelectorAll('.ptb,.ptl').forEach(e=>e.remove());
    ms.parentElement.insertAdjacentHTML('afterend',MIS(c))}
   else{const col=$('det').querySelector('.dbody>div:last-child')||$('det').querySelector('.dbody');if(col)col.insertAdjacentHTML('afterbegin',MIS(c))}
@@ -29,7 +29,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,now=Date.now();
   const who=$('det').querySelector('.who');if(who)who.innerHTML=rows||'<span style="color:var(--muted)">Nadie lo ha completado todavía. ¡Sé el primero!</span>';
   const a=$('det').querySelector('.rab');if(a){const ra=(c.goals||[]).find(x=>x.ra);a.href=c.link||(ra?'https://retroachievements.org/achievement/'+ra.ra:'#');a.target='_blank';a.textContent=c.link?'▶ Enlace del juego':'▶ Ver en RetroAchievements'}
   const lg=$('det').querySelector('.pnl h3 small');if(lg&&!(c.goals||[]).length)lg.textContent='OBJETIVO GENERAL'};
- // desafíos con RetroAchievements: lista real de logros por medalla (sirve aunque no tengan textos de objetivos)
+ // desafíos con RetroAchievements: lista real de logros por núcleo (sirve aunque no tengan textos de objetivos)
  const BADGE=b=>!b?'':/^https?:/.test(b)?b:'https://media.retroachievements.org/Badge/'+encodeURIComponent(b)+'.png';
  const MKN={bronce:'Bronce',plata:'Plata',oro:'Oro',platino:'Platino',goal:'Objetivo extra'};
  const raFix=c=>{const ra=c.ra;if(!ra||!Array.isArray(ra.L)||!ra.as)return;const AS=ra.as,L=ra.L.filter(a=>AS[a.id]);if(!L.length)return;
@@ -39,16 +39,16 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,now=Date.now();
   const gpl=id=>{const g=(c.goals||[]).find(x=>+x.ra===+id);return g?+g.pl||0:(+((ra.gpl||{})[id])||0)};
   const plOf=k=>(W.MED&&W.MED[k]?W.MED[k].pl:[10,20,35,50][MK.indexOf(k)]||0);
   const rows=L.map(a=>{const k=AS[a.id],i=MK.indexOf(k),col=i>=0?MED[i][1]:'#73dbe4',ok=got.has(+a.id);
-   return`<div class="ach${ok?'':' lk'}" style="--k:${col}"><div class="ic">${a.b?`<img src="${BADGE(a.b)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:(ok?'✔':'◆')}</div><div><b>${esc(a.t||'Logro')}${ok?'<span class="ok">✔</span>':''}</b><p>${esc(a.d||'')}</p></div><div class="v"><b style="color:${col}">${k==='goal'?(gpl(a.id)?'+'+gpl(a.id)+' PL':'Extra'):MKN[k]}</b><small>${k==='goal'?'Objetivo extra':'Medalla · +'+plOf(k)+' PL'}</small></div></div>`}).join('');
+   return`<div class="ach${ok?'':' lk'}" style="--k:${col}"><div class="ic">${a.b?`<img src="${BADGE(a.b)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:(ok?'✔':'◆')}</div><div><b>${esc(a.t||'Logro')}${ok?'<span class="ok">✔</span>':''}</b><p>${esc(a.d||'')}</p></div><div class="v"><b style="color:${col}">${k==='goal'?(gpl(a.id)?'+'+gpl(a.id)+' PL':'Extra'):MKN[k]}</b><small>${k==='goal'?'Objetivo extra':'Núcleo · +'+plOf(k)+' PL'}</small></div></div>`}).join('');
   const sec=[...$('det').querySelectorAll('.pnl')].find(p=>/^\s*Logros/i.test((p.querySelector('h3')||{}).textContent||''));
   if(sec)sec.innerHTML=`<h3>Logros <small>${L.filter(a=>got.has(+a.id)).length} / ${L.length} TUYOS · ${hc?'SOLO HARDCORE':'HARDCORE O SOFTCORE'}</small></h3>${rows}`;
-  // medallas sin texto: decir qué logros piden
+  // núcleos sin texto: decir qué logros piden
   const ms=$('det').querySelector('.ms');if(ms){const mi=Math.max(-1,...mine(c).map(medIdx));ms.innerHTML=MK.map((k,i)=>{const ids=L.filter(a=>AS[a.id]===k);if(!c['ob_'+k]&&!ids.length)return'';
     const need=Math.min(ids.length,Math.max(1,+((ra.need||{})[k])||ids.length)),txt=c['ob_'+k]?X.strip(c['ob_'+k]):(need<ids.length?`Consigue ${need} de estos: `:'Consigue ')+ids.map(a=>'«'+a.t+'»').join(', ');
     return`<div class="mrow${i<=mi?' on':''}" style="--mc:${MED[i][1]}"><div class="gm2"></div><div><b>${MED[i][0]}</b><p>${esc(txt)}</p></div><em>+${plOf(k)+(c.rarity==='Nexus'?+c.bonus||0:0)} PL</em></div>`}).join('')}
   // misión sin texto
   const mis=[...$('det').querySelectorAll('.pnl')].find(p=>/^\s*Misi/i.test((p.querySelector('h3')||{}).textContent||''));const md=mis&&mis.querySelector('div');
-  if(md&&!md.textContent.trim()){const g=ra.g||{};md.textContent=`Desafío automático de RetroAchievements${g.t?' en '+g.t+(g.cn?' ('+g.cn+')':''):''}. Cada medalla se gana sola al desbloquear sus logros${hc?' en Hardcore':''}${lo?' desde el '+new Date(lo).toLocaleDateString('es-MX',{day:'numeric',month:'long'}):''}.`}
+  if(md&&!md.textContent.trim()){const g=ra.g||{};md.textContent=`Desafío automático de RetroAchievements${g.t?' en '+g.t+(g.cn?' ('+g.cn+')':''):''}. Cada núcleo se gana solo al desbloquear sus logros${hc?' en Hardcore':''}${lo?' desde el '+new Date(lo).toLocaleDateString('es-MX',{day:'numeric',month:'long'}):''}.`}
   const a2=$('det').querySelector('.rab');if(a2&&ra.g&&ra.g.id&&!c.link){a2.href='https://retroachievements.org/game/'+ra.g.id}
   [...$('det').querySelectorAll('.dhero .bg2')].forEach(e=>{if(/LOGROS?$/i.test(e.textContent.trim()))e.textContent=L.length+(L.length===1?' logro':' logros')})};
  window.NXRAFIX=raFix;
@@ -87,11 +87,11 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me;
   let inn=false,open=true;try{inn=W.partIds(c).includes(me.id);open=W.cOpen(c)}catch(e){}
   const jb=c.rarity==='Atemporal'?'':inn?(open?`<button class="nxjb t" id="nxleave">✔ Participando · Salir</button>`:'<span class="nxjb t">✔ Participas</span>'):open?`<button class="nxjb y" id="nxjoin">⚔ Participar</button>`:'';
   box.insertAdjacentHTML('beforeend',jb+`<button class="nxjb" id="nxevb">📎 Enviar evidencia</button>`);
-  box.insertAdjacentHTML('afterend',`<form class="nxev" id="nxev" hidden><label>Medalla que pides<select id="nxevm"><option value="">— Elige —</option>${(c.rarity==='Atemporal'?[['atemporal','Atemporal']]:Object.entries(MEDN)).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label><label>Enlace del video de YouTube<input id="nxevu" placeholder="https://youtu.be/…" required></label><label>Comentario (opcional)<input id="nxevc" maxlength="300"></label><div><button class="nxjb y">Enviar evidencia</button></div><p>El admin la revisa y, si es válida, te da la medalla.</p></form>`);
+  box.insertAdjacentHTML('afterend',`<form class="nxev" id="nxev" hidden><label>Núcleo que pides<select id="nxevm"><option value="">— Elige —</option>${(c.rarity==='Atemporal'?[['atemporal','Atemporal']]:Object.entries(MEDN)).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label><label>Enlace del video de YouTube<input id="nxevu" placeholder="https://youtu.be/…" required></label><label>Comentario (opcional)<input id="nxevc" maxlength="300"></label><div><button class="nxjb y">Enviar evidencia</button></div><p>El admin la revisa y, si es válida, te da el núcleo.</p></form>`);
   const on=(i,fn)=>{const e=$(i);if(e)e.onclick=fn};
   on('nxjoin',()=>NXACT('join',{id:c.id}));on('nxleave',()=>NXACT('leave',{id:c.id}));on('nxevb',()=>{const f=$('nxev');f.hidden=!f.hidden;SND.open()});
   $('nxev').onsubmit=async e=>{e.preventDefault();const m=$('nxevm').value,u=$('nxevu').value.trim(),cm=$('nxevc').value.trim();
-   if(!m)return NXTOAST('Elige la medalla que pides.');if(!/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u))return NXTOAST('El enlace debe ser de un video de YouTube.');
+   if(!m)return NXTOAST('Elige el núcleo que pides.');if(!/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u))return NXTOAST('El enlace debe ser de un video de YouTube.');
    const pn=X.U.nombre||X.U.mostrar||me.name,mn=MEDN[m]||'Atemporal';
    const j=await NXAPI({action:'add',etiqueta:'Evidencia',titulo:(pn+' · '+c.title+' · '+mn).slice(0,120),mensaje:'[c:'+c.id+']\nJugador: '+pn+'\nDesafío: '+c.title+'\nMedalla solicitada: '+mn+'\nVideo: '+u+'\nComentario: '+cm});
    if(j&&j.ok){$('nxev').hidden=true;$('nxevu').value='';$('nxevc').value='';NXTOAST('¡Evidencia enviada! El admin la revisará.')}else NXTOAST('No se pudo enviar. '+((j&&j.error)||''))}};
@@ -101,7 +101,7 @@ NXD.then(X=>{if(!X)return;let CG=null;const og=window.openGame;window.openGame=f
  const dx=()=>{const b=$('dx');if(b&&!b._nx){b._nx=1;b.addEventListener('click',()=>{CG=null})}};new MutationObserver(dx).observe($('det'),{childList:true});
  window.NXKEEP={get:()=>{const g=CG!=null&&LIB[CG];return g&&g.real?{c:g.real.id}:null},set:o=>{if(!o||!o.c)return;const i=LIB.findIndex(g=>g.real&&g.real.id===o.c);if(i>=0)openGame(i,FEAT.some(f=>f.g===i))}}});
 // admin: acciones sobre el desafío abierto
-NXD.then(X=>{if(!X)return;window.NXADMX=()=>{const k=window.NXKEEP&&NXKEEP.get();const c=k&&k.c&&(X.W.D.challenges||[]).find(x=>x.id===k.c);if(!c)return[];return[['✏️ Editar «'+c.title+'»','editc',{id:c.id}],['🏅 Resultados / medallas','reg',{c:c.id}],['➕ Logro del desafío','newgoal',{c:c.id}],['🗑 Borrar desafío','delc',{id:c.id}]]}});
+NXD.then(X=>{if(!X)return;window.NXADMX=()=>{const k=window.NXKEEP&&NXKEEP.get();const c=k&&k.c&&(X.W.D.challenges||[]).find(x=>x.id===k.c);if(!c)return[];return[['✏️ Editar «'+c.title+'»','editc',{id:c.id}],['🏅 Resultados / núcleos','reg',{c:c.id}],['➕ Logro del desafío','newgoal',{c:c.id}],['🗑 Borrar desafío','delc',{id:c.id}]]}});
 // ===== Biblioteca RetroAchievements abierta: cualquier juego que juegue la liga =====
 NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me,T=(f,d)=>{try{return f()}catch(e){return d}};
  const LS=T(()=>W.libStart(),0),G=LS?T(()=>W.libGames(),[])||[]:[],LT=T(()=>W.LIBT,null)||[['Común','#a3adb5',1],['Rara','#5aa9ff',2],['Épica','#b57bff',4],['Nexus','#ffc266',8]],LM=T(()=>W.LIBM,null)||[],cap=T(()=>W.libCap(),100);
@@ -185,7 +185,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,me=X.me,T=(f,d)=>{try{return f()}cat
   <div class="dbody"><section class="pnl"><h3>Logros <small>${got} / ${A.length} TUYOS · SOLO HARDCORE</small></h3>${rows||`<p style="color:#ff9f8f">${j&&j.error?esc(j.error):'No se pudieron leer los logros (falta actualizar el servidor a la v23).'}</p>`}</section>
    <div style="display:grid;gap:18px;align-content:start">
    <section class="pnl"><h3>La liga en este juego</h3>${g.players.length?`<table class="lbt">${g.players.map(x=>`<tr class="${x.id===me.id?'me':''}"><td>${esc(x.p)}</td><td>${x.n}${A.length?' / '+A.length:''} logros${x.ms.length?' · '+x.ms.map(k=>({bronce:'🥉',plata:'🥈',oro:'🥇',platino:'💎'})[k]).join(''):''}</td><td>${x.pl?'+'+x.pl+' PL':'—'}</td></tr>`).join('')}</table>`:'<p style="margin:0;color:var(--muted)">Nadie lo ha jugado todavía.</p>'}</section>
-   ${F?`<section class="pnl"><h3>Medallas del destacado <small>PL ×2</small></h3><div class="ms">${LM.map((x,k)=>`<div class="mrow${m.ms.includes(x[0])?' on':''}" style="--mc:${MED[k][1]}"><div class="gm2"></div><div><b>${x[1]}</b><p>${x[2]}</p></div><em>+${x[3]*2} PL<br><span style="color:#ffc4ba">+${T(()=>W.libRqM()[x[0]],0)} 💎</span></em></div>`).join('')}</div>
+   ${F?`<section class="pnl"><h3>Núcleos del destacado <small>PL ×2</small></h3><div class="ms">${LM.map((x,k)=>`<div class="mrow${m.ms.includes(x[0])?' on':''}" style="--mc:${MED[k][1]}"><div class="gm2"></div><div><b>${x[1]}</b><p>${x[2]}</p></div><em>+${x[3]*2} PL<br><span style="color:#ffc4ba">+${T(()=>W.libRqM()[x[0]],0)} 💎</span></em></div>`).join('')}</div>
     <div class="ptb"><i style="width:${Math.min(100,m.pc*100)}%"></i><u style="left:40%;--mc:#c9d1d8"></u><u style="left:75%;--mc:#ffc266"></u></div><div class="ptl"><span>TUS PUNTOS: ${m.pts||0} / ${L.tp||m.tot||0}</span><span>${Math.round((m.pc||0)*100)}%</span></div></section>`
    :`<section class="pnl"><h3>Cómo suma</h3><p style="margin:0;color:#cfd6da;font-size:13px">Cada logro Hardcore suma PL según qué tan raro es (la rareza se guarda al momento de conseguirlo). Llevas <b style="color:var(--amber)">+${m.pl||0} PL</b> aquí.</p></section>`}
    <a class="rab" href="https://retroachievements.org/game/${+L.id}" target="_blank" rel="noopener" style="justify-self:start">Ver en RetroAchievements ↗</a>
@@ -220,7 +220,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{return f()}catch(e){return d
   if(T(()=>W.mOn('jefe'),false)){const B=T(()=>W.bossOf(w),null);if(B){const top=Object.entries(B.by).sort((a,b)=>b[1]-a[1]).slice(0,3),mine=me?B.by[me.id]||0:0,pct=Math.round((B.hp-B.dmg)/B.hp*100);
    const B2=Object.assign({},B,{img:B.img?(X.url?X.url(B.img):B.img):''});
    h+=`<section class="box nxmc nxbossb"><div class="bh"><span>⚔ Jefe de la comunidad</span><small>${B.dead?'Derrotado':'Huye en '+left(B.end-now)}</small></div><div style="padding:16px 16px 14px">${window.NXBOSS?NXBOSS.html(B2,{sm:1}):''}
-    <p style="margin:12px 0 0;font-size:11.5px;color:#8a959c;line-height:1.45">Cada logro, medalla y reto de cualquiera de la liga le hace daño. Si cae antes del lunes, todos los que le pegaron ganan <b style="color:#ffc4ba">+${B.rq} 💎</b>.<br>Tu daño esta semana: <b style="color:#ff8a8a">${mine}</b> · Común 1 · Rara 2 · Épica 4 · Legendaria 8 (×2 en Destacados) · medalla 10 · reto 10</p>
+    <p style="margin:12px 0 0;font-size:11.5px;color:#8a959c;line-height:1.45">Cada logro, núcleo y reto de cualquiera de la liga le hace daño. Si cae antes del lunes, todos los que le pegaron ganan <b style="color:#ffc4ba">+${B.rq} 💎</b>.<br>Tu daño esta semana: <b style="color:#ff8a8a">${mine}</b> · Común 1 · Rara 2 · Épica 4 · Legendaria 8 (×2 en Destacados) · núcleo 10 · reto 10</p>
     ${top.length?`<div style="display:grid;gap:3px;margin-top:8px">${top.map(([p,v],i)=>`<div style="display:flex;justify-content:space-between;font-size:12px;color:#cfd6da"><span>${['🥇','🥈','🥉'][i]} ${E(T(()=>W.pname(p),'?'))}</span><b style="font:700 11px 'Space Mono',monospace;color:#ff8a8a">${v}</b></div>`).join('')}</div>`:''}
     ${B.dead?`<div style="margin-top:8px;padding:8px 10px;border:1px solid #4fd6b866;background:#4fd6b812;font-size:12.5px;color:#bff3e6">💥 ¡Derrotado! ${mine?`Ganaste <b>+${B.rq} 💎</b>.`:'No le pegaste esta vez: la próxima semana llega otro.'}</div>`:''}</div></section>`}}
   if(T(()=>W.mOn('pred'),false)){const M=T(()=>W.mktList(),[]),bets=T(()=>W.betsAll(),[]),mineB=me?bets.filter(b=>b.p===me.id):[];

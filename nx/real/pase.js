@@ -18,7 +18,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,P=W.PS?W.PS():D.pass;if(!P||!(P.rewa
  const ms=(P.missions||[]).map(m=>{let v=0;try{v=W.misDone(m,X.me.raw)?Math.max(1,+m.n||1):(W.misAuto(m)?W.misCount(m,X.me.raw):0)}catch(e){}return[m.t,m.desc||'',+m.xp||0,v,Math.max(1,+m.n||1)]});
  $('ms').innerHTML=ms.map(([t,d,x,v,n])=>`<div class="ps-m${v>=n?' ok':''}"><b>${esc(t)}</b><em>+${x} XP</em><p>${esc(d)}</p><div class="pb"><i style="width:${Math.min(100,v/n*100)}%"></i></div><div class="n"><span>${v>=n?'✔ Completada':Math.min(v,n)+' / '+n}</span></div></div>`).join('')||'<p style="color:var(--muted)">Sin misiones por ahora.</p>';
  $('msum').textContent=ms.filter(m=>m[3]>=m[4]).length+' / '+ms.length;
- const XL={participacion:'Participar en un desafío',bronce:'Medalla de bronce',plata:'Medalla de plata',oro:'Medalla de oro',platino:'Medalla de platino',reto:'Cumplir un reto',logro:'Obtener un logro'};
+ const XL={participacion:'Participar en un desafío',bronce:'Núcleo de bronce',plata:'Núcleo de plata',oro:'Núcleo de oro',platino:'Núcleo de platino',reto:'Cumplir un reto',logro:'Obtener un logro'};
  $('xpl').innerHTML=Object.entries(P.xp||{}).filter(([k])=>XL[k]).map(([kk,v])=>`<div><span>${XL[kk]}</span><b>+${v} XP</b></div>`).join('');
  // si el pase usa otra XP por nivel, se muestran los números reales
  const od=draw;window.draw=function(){od();$('xpt').textContent=`${q.xp.toLocaleString('es-MX')} / ${(N*per).toLocaleString('es-MX')} XP`;const L=Math.min(N,Math.floor(q.xp/per));$('nxt').textContent=L>=N?'¡Pase completo!':`${q.xp%per} / ${per} XP para el nivel ${L+1}`;

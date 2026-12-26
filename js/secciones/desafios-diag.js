@@ -92,7 +92,7 @@ function challenges() {
 const dzX = a => `<button class="dzx" data-a="${a}" aria-label="Cerrar">✕</button>`;
 function dzOv() {
     let h = '';
-    if (S.dov === 'at') { const L = dzAt(); h += `<section class="dzov" id="dzo-at" style="--k:${rc('Atemporal')}">${dzX('dzclose')}<div class="dzoh"><span class="eyebrow" style="color:var(--k)">Sin fecha límite · Medalla Atemporal</span><h2 class="mono">∞ Atemporales</h2></div><div class="dz dzin">${L.length ? dzStrips(L) : `<div class="dzempty">${empty('No hay desafíos atemporales.')}</div>`}</div></section>` }
+    if (S.dov === 'at') { const L = dzAt(); h += `<section class="dzov" id="dzo-at" style="--k:${rc('Atemporal')}">${dzX('dzclose')}<div class="dzoh"><span class="eyebrow" style="color:var(--k)">Sin fecha límite · Núcleo Atemporal</span><h2 class="mono">∞ Atemporales</h2></div><div class="dz dzin">${L.length ? dzStrips(L) : `<div class="dzempty">${empty('No hay desafíos atemporales.')}</div>`}</div></section>` }
     if (S.dov === 'log') h += dzLog();
     if (S.dov === 'emu') h += dzEmu();
     const c = S.page === 'desafios' && S.sel && C(S.sel); if (c) h += dzDet(c);
@@ -100,7 +100,7 @@ function dzOv() {
 }
 function dzDet(c) {
     const at = c.rarity === 'Atemporal', im = cimg(c), k = dzCol(c);
-    const meds = `<div class="mg mb mt">${at ? `<span class="badge" style="color:#4fd6b8">∞ Medalla Atemporal</span>${c.rtitle ? `<span>🎁 ${ttag({ name: c.rtitle, rar: c.rtrar || 'Atemporal' }, 1)}</span>` : ''}<span class="badge muted">No da PL</span>` : (raOn(c) ? raRoles(c) : OBM).map(m => `<span class="badge" style="color:${MED[m].c}">${MED[m].n} ${MED[m].pl} PL</span>`).join('')}${c.rarity === 'Nexus' ? `<span class="badge amber">Nexus: +${+c.bonus || 0} PL al completar</span>` : ''}${rqChip(c, 1)}${relicNote(c)}</div>`;
+    const meds = `<div class="mg mb mt">${at ? `<span class="badge" style="color:#4fd6b8">∞ Núcleo Atemporal</span>${c.rtitle ? `<span>🎁 ${ttag({ name: c.rtitle, rar: c.rtrar || 'Atemporal' }, 1)}</span>` : ''}<span class="badge muted">No da PL</span>` : (raOn(c) ? raRoles(c) : OBM).map(m => `<span class="badge" style="color:${MED[m].c}">${MED[m].n} ${MED[m].pl} PL</span>`).join('')}${c.rarity === 'Nexus' ? `<span class="badge amber">Nexus: +${+c.bonus || 0} PL al completar</span>` : ''}${rqChip(c, 1)}${relicNote(c)}</div>`;
     const mis = `${c.desc ? `<h3>Misión</h3><div class="rt">${sani(c.desc)}</div>` : ''}${objHTML(c, 1) ? `<h3>Objetivos</h3>${objHTML(c, 1)}` : ''}${c.rules ? `<h3>${objHTML(c, 1) ? 'Notas' : 'Objetivos'}</h3><div class="rt muted">${sani(c.rules)}</div>` : ''}<h3>Recompensas</h3>${meds}`;
     const side = `${raPanel(c)}${raOn(c) ? '' : evid(c) + partblock(c) + resblock(c)}${at || raOn(c) ? '' : goalsHTML(c)}`;
     return `<section class="dzov dzdet" id="dzo-det" style="--k:${k}">${dzX('dzx')}

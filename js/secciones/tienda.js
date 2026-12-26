@@ -6,7 +6,7 @@
 //               t: 'Tienda de Reliquias',          // nombre
 //               d: 'texto',                 // descripción corta
 //               items: [ { id, rw:{recompensa}, price, sync, stock, until, feat, at } ] }
-//      price = Reliquias que cuesta        sync  = Medallas de Sincronía necesarias (no se gastan)
+//      price = Reliquias que cuesta        sync  = Núcleos de Sincronía necesarios (no se gastan)
 //      stock = cupo total (0 = sin límite) until = fecha límite en ms (0 = siempre)
 //      feat  = destacado (aparece arriba)
 //
@@ -99,7 +99,7 @@ function tienda() {
   return `${A ? `<section class="panel pad shadm${sh.on ? ' on' : ''}"><div><b>${sh.on ? '🟢 Tienda abierta' : '🔒 Tienda oculta'}</b><span class="subtle">${sh.on ? 'Los jugadores la ven en el menú.' : 'Solo tú la ves. Ábrela cuando esté lista.'} · ${sh.items.length} artículos</span></div><div class="mg"><button class="btn small" data-a="shopnew">＋ Nuevo artículo</button><button class="btn small secondary" data-a="shopseed">📦 Agregar catálogo</button><button class="btn small secondary" data-a="shopcfg">⚙ Ajustes</button><button class="btn small ${sh.on ? 'danger' : 'secondary'}" data-a="shopon">${sh.on ? 'Ocultar tienda' : 'Abrir tienda'}</button></div></section>` : ''}
   <section class="shop">
    <header class="shop-hd"><div><h2>${esc(sh.t || 'Tienda de Reliquias')}</h2>${sh.d ? `<p>${esc(sh.d)}</p>` : ''}</div>
-    <div class="shop-pills">${p ? `<span class="shpill" title="Reliquias disponibles">${RQI} <b>${rqBal(p)}</b><button type="button" class="shplus" data-a="shopinfo" aria-label="Cómo conseguir Reliquias">+</button></span><span class="shpill" title="Medallas de Sincronía (no se gastan)">✦ <b>${syncOf(p)}</b></span><span class="shpill">🎒 <b>${own}</b> obtenidos</span>` : A ? '' : '<span class="shpill">Inicia sesión para comprar</span>'}</div></header>
+    <div class="shop-pills">${p ? `<span class="shpill" title="Reliquias disponibles">${RQI} <b>${rqBal(p)}</b><button type="button" class="shplus" data-a="shopinfo" aria-label="Cómo conseguir Reliquias">+</button></span><span class="shpill" title="Núcleos de Sincronía (no se gastan)">✦ <b>${syncOf(p)}</b></span><span class="shpill">🎒 <b>${own}</b> obtenidos</span>` : A ? '' : '<span class="shpill">Inicia sesión para comprar</span>'}</div></header>
    <div class="shop-body">
     <nav class="shop-side" aria-label="Categorías">${side}</nav>
     <div class="shop-main">
@@ -137,7 +137,7 @@ function shopForm(it) {
       pend = (it ? 'Editó' : 'Agregó') + ' «' + (n.name || PT[n.type][0]) + '» en la tienda'; touch();
     },
     rw: it ? it.rw : null, types: shopTypes(), title: it ? 'Editar artículo de la tienda' : '🛒 Nuevo artículo de la tienda',
-    pre: [['', 'Precio y condiciones', 'sec'], ['price', 'Precio en Reliquias', 'number', { min: 0 }], ['old', 'Precio anterior, para mostrarlo en oferta (0 = sin oferta)', 'number', { min: 0 }], ['sync', 'Medallas de Sincronía necesarias (no se gastan; 0 = ninguna)', 'number', { min: 0 }], ['stock', 'Cupo total (0 = sin límite)', 'number', { min: 0 }], ['until', 'Disponible hasta (opcional)', 'dt'], ['feat', '¿Destacado?', 'select', [['0', 'No'], ['1', 'Sí, mostrarlo primero']]], ['', 'Qué se lleva el jugador', 'sec']],
+    pre: [['', 'Precio y condiciones', 'sec'], ['price', 'Precio en Reliquias', 'number', { min: 0 }], ['old', 'Precio anterior, para mostrarlo en oferta (0 = sin oferta)', 'number', { min: 0 }], ['sync', 'Núcleos de Sincronía necesarios (no se gastan; 0 = ninguna)', 'number', { min: 0 }], ['stock', 'Cupo total (0 = sin límite)', 'number', { min: 0 }], ['until', 'Disponible hasta (opcional)', 'dt'], ['feat', '¿Destacado?', 'select', [['0', 'No'], ['1', 'Sí, mostrarlo primero']]], ['', 'Qué se lleva el jugador', 'sec']],
     pv: { price: it ? it.price : 100, old: it ? it.old || 0 : 0, sync: it ? it.sync || 0 : 0, stock: it ? it.stock || 0 : 0, until: it ? dt(it.until) : '', feat: it && it.feat ? '1' : '0', ...(it ? {} : { rwt: 'marco' }) }
   });
 }

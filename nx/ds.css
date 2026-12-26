@@ -70,3 +70,6 @@ html body :focus-visible{outline:2px solid var(--cyan,#73dbe4);outline-offset:2p
 /* rayado para lo vacío o bloqueado */
 html body .empty{background:var(--ray)}
 @media(max-width:900px){html body .ttl{padding-left:10px}html body .ttl h1{font-size:21px}html body .tabs2{gap:6px}html body .tabs2 .tb{font-size:12px;padding:9px 2px}}
+/* resto de secciones */
+html body .mid{background:none!important;clip-path:none!important;border:0!important;border-left:1px solid #343c43!important;box-shadow:none!important}
+html body .mid::before,html body .mid::after{display:none!important}

@@ -25,7 +25,7 @@
   // escuadrón
   const squad=X.players.map(p=>{const r=RAP.find(x=>x.p===p.id)||{},n=r.n||null,at=n&&+n.at||0,dt=now-at,st=!n||!n.g?'off':dt<20*6e4?'on':dt<3*36e5?'idle':'off';const gm=n&&n.g?GM[+n.g]:null;
    return{p,st,at,g:n&&n.g?+n.g:0,t:n&&n.t||'',cn:n&&n.cn||'',rp:n&&n.rp||'',earned:gm?(gm.pl[p.id]||0):0,tot:gm?gm.tot:0}}).sort((a,b)=>({on:0,idle:1,off:2}[a.st]-{on:0,idle:1,off:2}[b.st])||b.at-a.at);
-  // hazañas (logros RA + medallas + contratos + maestrías)
+  // hazañas (logros RA + núcleos + contratos + maestrías)
   const H=[];
   RAU.forEach(a=>{if(!a||!a.at)return;const rz=RZ[a.p+'|'+a.a];H.push({k:'ach',p:a.p,at:+a.at,t:a.t||'Logro',g:+a.g||0,gt:gname(a.g),hc:!!a.h,rar:rz!=null?RNAME[rz]||'Común':'Común'})});
   T(()=>W.feed(),[]).forEach(f=>{if(!f||!f.at)return;if(f.lib)return;const t=String(f.t||'').replace(/^Auto · /,'');H.push({k:/^Reto|contrato/i.test(t)?'win':'med',p:f.p,at:+f.at,t:t.replace(/^Reto:\s*/,''),bt:f.bt||'',pl:+f.pl||0})});

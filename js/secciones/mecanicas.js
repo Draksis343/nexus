@@ -1,7 +1,7 @@
 // NEXUS ARENA · Sección: mecánicas extra (contratos semanales, jefe de la comunidad y predicciones)
 // Se activan o apagan en el panel de admin (D.mech). Todo se calcula con los datos que ya existen:
 //  - Contratos: 3 objetivos por semana (fácil, medio, difícil), iguales para todos; al cumplirlos dan Reliquias solas.
-//  - Jefe: cada semana un jefe con vida; los logros, medallas y retos de toda la liga le hacen daño.
+//  - Jefe: cada semana un jefe con vida; los logros, núcleos y retos de toda la liga le hacen daño.
 //    Si cae antes del lunes, cada quien que le pegó gana Reliquias.
 //  - Predicciones: apostar Reliquias a quién gana un torneo o si un reto se cumple. Se guardan como reclamos 'bet:…'.
 // Se carga en orden desde index.html; comparte variables globales con los demás archivos.
@@ -22,8 +22,8 @@ function mAct(pid,a,b){const inR=t=>(+t||0)>=a&&(+t||0)<b,L=(typeof libFeed==='f
 // ---- contratos ----
 // [clave, dificultad 0-2, texto, métrica, metas posibles]. Solo se agregan al final para no cambiar semanas pasadas.
 const CTP=[['lib',0,n=>`Consigue ${n} logros en la Biblioteca`,'lib',[3,5]],['games',0,n=>`Consigue logros en ${n} juegos distintos`,'games',[2]],['site',0,()=>'Desbloquea un logro del sitio','site',[1]],['retar',0,()=>'Reta a otro jugador','retar',[1]],
- ['lib2',1,n=>`Consigue ${n} logros en la Biblioteca`,'lib',[10,12]],['epi',1,n=>n>1?`Consigue ${n} logros Épicos o Legendarios`:'Consigue un logro Épico o Legendario','epi',[1,2]],['dest',1,n=>`Consigue ${n} logros en juegos Destacados`,'dest',[3,5]],['days',1,n=>`Consigue logros en ${n} días distintos`,'days',[3,4]],['med',1,()=>'Gana una medalla en un desafío','med',[1]],['reto',1,()=>'Cumple un reto','reto',[1]],
- ['leg',2,()=>'Consigue un logro Legendario','leg',[1]],['lib3',2,n=>`Consigue ${n} logros en la Biblioteca`,'lib',[20,25]],['days2',2,n=>`Consigue logros ${n} días de la semana`,'days',[6]],['med2',2,n=>`Gana ${n} medallas en desafíos`,'med',[3]],['games2',2,n=>`Consigue logros en ${n} juegos distintos`,'games',[4]]];
+ ['lib2',1,n=>`Consigue ${n} logros en la Biblioteca`,'lib',[10,12]],['epi',1,n=>n>1?`Consigue ${n} logros Épicos o Legendarios`:'Consigue un logro Épico o Legendario','epi',[1,2]],['dest',1,n=>`Consigue ${n} logros en juegos Destacados`,'dest',[3,5]],['days',1,n=>`Consigue logros en ${n} días distintos`,'days',[3,4]],['med',1,()=>'Gana un núcleo en un desafío','med',[1]],['reto',1,()=>'Cumple un reto','reto',[1]],
+ ['leg',2,()=>'Consigue un logro Legendario','leg',[1]],['lib3',2,n=>`Consigue ${n} logros en la Biblioteca`,'lib',[20,25]],['days2',2,n=>`Consigue logros ${n} días de la semana`,'days',[6]],['med2',2,n=>`Gana ${n} núcleos en desafíos`,'med',[3]],['games2',2,n=>`Consigue logros en ${n} juegos distintos`,'games',[4]]];
 const CTRQ=()=>{const r=mCfg('contratos','rq',null);return Array.isArray(r)&&r.length===3?r.map(Number):[40,80,150]};
 function ctOf(w){const R=mRng(Math.floor(w/864e5)*7919+13),out=[];[0,1,2].forEach(d=>{const P0=CTP.filter(x=>x[1]===d),P=P0.filter(x=>!out.some(o=>o.m===x[3])),x=(P.length?P:P0)[Math.floor(R()*(P.length?P:P0).length)],n=x[4][Math.floor(R()*x[4].length)];out.push({id:x[0]+'@'+w,d,t:x[2](n),m:x[3],goal:n,rq:CTRQ()[d]})});return out}
 function ctProg(p,w){const A=mAct(p.id,w,w+WKMS);return ctOf(w).map(c=>({...c,v:Math.min(c.goal,A[c.m]||0),ok:(A[c.m]||0)>=c.goal}))}

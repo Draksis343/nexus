@@ -3,9 +3,9 @@
 //
 //  Cada desafío y cada reto tiene una categoría (CATS: Habilidad,
 //  Supervivencia, Velocidad...). Cada resultado suma puntos de estadística
-//  en su categoría según las medallas obtenidas:
+//  en su categoría según los núcleos obtenidas:
 //     Participación 0.5 · Bronce 1 · Plata 2 · Oro 3 · Platino 4
-//  (con las 4 medallas de un desafío: 1+2+3+4 = 10 puntos).
+//  (con los 4 núcleos de un desafío: 1+2+3+4 = 10 puntos).
 //  Los logros de desafío NO suman. La gráfica muestra cada categoría como
 //  % del mejor jugador de la liga en esa categoría.
 // =====================================================================
@@ -73,7 +73,7 @@ function statsTab(p) {
   <div class="st-chart">${stRadar(cats, series)}</div>
   ${strong.length ? `<div class="st-tags">${strong.map(x => `<span class="st-tag up">▲ ${esc(x.k)}</span>`).join('')}${weak.map(x => `<span class="st-tag dn">◎ ${esc(x.k)}</span>`).join('')}</div>` : ''}
   <div class="st-rows">${cats.map((k, i) => { const q = cnt[k] || { d: 0, r: 0 }, v = mine[k] || 0; return `<div class="st-row"><span class="st-k">${esc(k)}</span><span class="st-bar"><b style="width:${me[i].toFixed(1)}%"></b>${rival ? `<b class="riv" style="width:${pct(rival.id)[i].toFixed(1)}%"></b>` : ''}</span><span class="st-v">${Math.round(v * 10) / 10} pts</span><span class="st-n" title="Desafíos y retos">${q.d}D · ${q.r}R</span></div>` }).join('')}</div>
-  <p class="st-help">Cada desafío o reto suma puntos a su categoría según las medallas: Bronce 1, Plata 2, Oro 3 y Platino 4. Con las cuatro medallas son 10 puntos. El 100 % de cada eje es el mejor jugador de la liga en esa categoría.</p>
+  <p class="st-help">Cada desafío o reto suma puntos a su categoría según los núcleos: Bronce 1, Plata 2, Oro 3 y Platino 4. Con las cuatro núcleos son 10 puntos. El 100 % de cada eje es el mejor jugador de la liga en esa categoría.</p>
   ${orphan.length ? `<div class="st-orph"><b>Retos sin categoría (solo tú lo ves)</b><span class="subtle">Asígnales una para que cuenten en las estadísticas.</span>${orphan.map(({ r, i }) => `<label class="st-orow"><span>${esc(r.t || 'Reto')} · ${esc(MED[r.m] ? MED[r.m].n : '')}</span><select class="field" data-stcat="${i}"><option value="">Elegir…</option>${cats.map(k => `<option>${esc(k)}</option>`).join('')}</select></label>`).join('')}</div>` : ''}
   </div>`;
 }

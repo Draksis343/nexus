@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="nx/cos.css?v=1798800001"><script src="nx/perf.js?v=1798800001"></script><script src="nx/nx-pixel.js?v=1798800001"></script><script src="nx/datos.js?v=1798800001"></script><script src="nx/cosr.js?v=1798800001"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1798900001"><script src="nx/perf.js?v=1798900001"></script><script src="nx/nx-pixel.js?v=1798900001"></script><script src="nx/datos.js?v=1798900001"></script><script src="nx/cosr.js?v=1798900001"></script>
 <title>NEXUS ARENA · Muro</title>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -111,7 +111,7 @@ a{color:var(--cyan)}
 .sv .own{flex:1;display:flex;align-items:center;gap:10px;color:#fff;font-size:13px}.sv .own button{padding:8px 12px;border-radius:10px;background:#ffffff1c;font-size:13px;font-weight:700}
 @media(max-width:900px){#nxadm.min{bottom:calc(86px + env(safe-area-inset-bottom))!important}}
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1798800001">
+<link rel="stylesheet" href="nx/ds.css?v=1798900001">
 </head>
 <body>
 <div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
@@ -168,10 +168,10 @@ function body(it){let h='';
  if(it.k==='post'){if(it.txt)h+=`<div class="pt">${esc(it.txt)}</div>`;const u=it.x.url;if(u){const y=ytId(u);h+=y?`<a class="media" href="${esc(u)}" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/${y}/hqdefault.jpg')"><span class="play">▶</span><span class="gt">Clip</span></a>`:`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">🔗 ${esc(u)}</a>`}
   if(it.x.poll){const V=S.rows.filter(r=>r.k==='vote'&&r.ref===it.id),mine=V.find(r=>r.p===S.me),T=V.length,cnt=it.x.poll.map((_,i)=>V.filter(r=>+r.t===i).length);
    h+=`<div class="poll ${mine?'voted':''}">${it.x.poll.map((o,i)=>{const pc=T?Math.round(cnt[i]/T*100):0;return`<button class="op ${mine&&+mine.t===i?'me':''}" data-poll="${esc(it.id)}" data-o="${i}"><span class="bar" style="width:${mine?pc:0}%"></span><span>${esc(o)}</span><b>${pc}%</b></button>`}).join('')}<small>${T} voto${T===1?'':'s'} · ${mine?'Ya votaste':'Toca para votar'}</small></div>`}}
- else if(it.k==='logro'){const f=it.f;h+=`<div class="ach"><div class="bd">${/Medalla|Bronce|Plata|Oro|Platino/.test(f.bt||'')?'🏅':'🏆'}</div><div><b>${esc(String(f.t||'').replace(/^Auto · /,''))}</b><small>${esc(f.bt||'')}</small></div>${f.pl?`<div class="pl">+${f.pl}<small>PL</small></div>`:''}</div>`}
+ else if(it.k==='logro'){const f=it.f;h+=`<div class="ach"><div class="bd">${/Núcleo|Medalla|Bronce|Plata|Oro|Platino/.test(f.bt||'')?'🏅':'🏆'}</div><div><b>${esc(String(f.t||'').replace(/^Auto · /,''))}</b><small>${esc(f.bt||'')}</small></div>${f.pl?`<div class="pl">+${f.pl}<small>PL</small></div>`:''}</div>`}
  else if(it.k==='clip'){const v=it.v,y=ytId(v.url);h+=`<div class="pt">${esc(v.title||'Clip')}</div><a class="media" href="${esc(v.url||'#')}" target="_blank" rel="noopener" style="${y?`background-image:url('https://i.ytimg.com/vi/${y}/hqdefault.jpg')`:'background:linear-gradient(135deg,#2a2236,#11161a)'}"><span class="play">▶</span><span class="gt">${esc(v.tag||'Clip')}</span></a>`}
  return h}
-function postHTML(it){const p=P(it.p),c=comOf(it.key),what=it.k==='clip'?' · subió un clip':it.k==='logro'?' · '+(/Logro|Medalla|Bronce|Plata|Oro|Platino/.test(it.f.bt||'')?'ganó medalla':'logro'):'';
+function postHTML(it){const p=P(it.p),c=comOf(it.key),what=it.k==='clip'?' · subió un clip':it.k==='logro'?' · '+(/Logro|Núcleo|Medalla|Bronce|Plata|Oro|Platino/.test(it.f.bt||'')?'ganó un núcleo':'logro'):'';
  return`<article class="post" data-key="${esc(it.key)}">${''}<div class="ph">${avEl(it.p,'s')}<div><span class="nm" data-prof="${esc(it.p)}">${esc(p.name)}</span>${p.lvl?`<span class="lv">LV ${p.lvl}</span>`:''}<small>${ago(it.at)}${what}</small></div>${it.own||(X.me&&X.W.U&&X.W.U.admin)?`<button class="more" data-del="${esc(it.id||'')}" ${it.id?'':'hidden'} aria-label="Opciones">⋯</button>`:''}</div>
  ${body(it)}<div class="rx">${rxHTML(it.key)}</div>
  ${c.length?`<div class="cprev">${c.slice(-2).map(r=>`<p><b>${esc(P(r.p).name)}</b>${esc(r.t)}</p>`).join('')}${c.length>2?`<button data-com="${esc(it.key)}">Ver los ${c.length} comentarios</button>`:''}</div>`:''}
@@ -211,7 +211,7 @@ function drawBell(){const L=notifs(),last=ls('nx_mnot',0),n=L.filter(x=>x.ts>las
 function openNot(){const L=notifs(),last=ls('nx_mnot',0);$('nlist').innerHTML=L.length?L.map(x=>`<button class="nt ${x.ts>last?'new':''}" data-nref="${esc(x.ref)}"><div style="width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#ffffff0a;font-size:18px;flex:none">${x.e}</div><p>${x.t}<small>${ago(x.ts)}</small></p></button>`).join(''):'<p class="empty">Aún no tienes notificaciones.</p>';openSheet('sh-not');lset('nx_mnot',Date.now());setTimeout(drawBell,400)}
 // ---------- avisos ----------
 function drawAlerts(){const D=X.D,me=X.me&&X.me.id,now=Date.now(),A=[];
- try{(D.duels||[]).filter(d=>d.b===me).forEach(d=>{let st='';try{st=X.W.dst(d)}catch(e){st=d.status||''}if(!/Pendiente|Aceptado|curso/i.test(st))return;let g=d.game||'';try{g=X.W.edf(d).game||g}catch(e){}A.push(`<div class="al" style="--c:#ffc266"><div class="ic">⚔️</div><div><b>Reto pendiente${g?': '+esc(g):''}</b><small>De ${esc(P(d.a).name)} · ${esc(st)}</small></div><button class="go" data-go="retos.html">Ver</button></div>`)})}catch(e){}
+ try{(D.duels||[]).filter(d=>d.b===me).forEach(d=>{let st='';try{st=X.W.dst(d)}catch(e){st=d.status||''}if(!/Pendiente|Aceptado|curso/i.test(st))return;let g=d.game||'';try{g=X.W.edf(d).game||g}catch(e){}A.push(`<div class="al" style="--c:#ffc266"><div class="ic">⚔️</div><div><b>Contrato pendiente${g?': '+esc(g):''}</b><small>De ${esc(P(d.a).name)} · ${esc(st)}</small></div><button class="go" data-go="retos.html">Ver</button></div>`)})}catch(e){}
  try{const e=(D.events||[]).find(x=>+x.start<=now&&(!+x.end||+x.end>now));if(e)A.push(`<div class="al" style="--c:#ff7772"><div class="ic">🎉</div><div><b>${esc(e.title||e.name||'Evento activo')}</b><small>Ábrelo desde tu PC 🖥️</small></div></div>`)}catch(e){}
  try{const m=X.me;if(m&&m.next&&m.max)A.push(`<div class="al" style="--c:#73dbe4"><div class="ic">🎟️</div><div><b>Nivel ${m.lvl} del pase</b><small>Te faltan ${Math.max(0,Math.round((m.max-(m.xp-(m.from||0)))))} XP para el siguiente</small></div></div>`)}catch(e){}
  $('alerts').innerHTML=A.join('')}

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1798800001"><script src="nx/perf.js?v=1798800001"></script><script src="nx/bossbar.js?v=1798800001"></script><script src="nx/nx-pixel.js?v=1798800001"></script><script src="nx/datos.js?v=1798800001"></script><script src="nx/logros.js?v=1798800001"></script><script src="nx/tema.js?v=1798800001"></script><script src="nx/cosr.js?v=1798800001"></script><script src="nx/trn.js?v=1798800001"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1798900001"><script src="nx/perf.js?v=1798900001"></script><script src="nx/bossbar.js?v=1798900001"></script><script src="nx/nx-pixel.js?v=1798900001"></script><script src="nx/datos.js?v=1798900001"></script><script src="nx/logros.js?v=1798900001"></script><script src="nx/tema.js?v=1798900001"></script><script src="nx/cosr.js?v=1798900001"></script><script src="nx/trn.js?v=1798900001"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Rankings</title>
@@ -342,7 +342,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffc266,#73dbe4)}
 ::-webkit-scrollbar-corner{background:#0b0d10}
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1798800001">
+<link rel="stylesheet" href="nx/ds.css?v=1798900001"><style>@media(max-width:900px){html body .ttl small{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}html body .ssel{clip-path:none!important}html body .rw{background:#14191dcc!important;box-shadow:none!important}html body .rw.me{background:#1c2228!important;border-color:#ffc266!important}html body .base{clip-path:none!important}html body .hc{background:#14191de6!important}</style>
 </head>
 <body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <div class="scene" id="scene">
@@ -435,7 +435,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
    <div class="hc"><div class="cup">🏆</div><div><small>Temporada 0 · Protocolo Zero</small><b>DarkPlayer</b><p>Rival (Nivel 2) · 210 PL</p></div></div>
   </div></section>
   <section class="box"><div class="bh"><span>Récords de la temporada</span></div><div class="recs">
-   <div class="rec"><span>Más medallas</span><b>DarkPlayer<small>6 medallas</small></b></div>
+   <div class="rec"><span>Más núcleos</span><b>DarkPlayer<small>6 núcleos</small></b></div>
    <div class="rec"><span>Más logros</span><b>Draksis<small>11 logros</small></b></div>
    <div class="rec"><span>Mayor racha</span><b>Itzy0w0<small>🔥 9 días</small></b></div>
    <div class="rec"><span>Más Sincronías</span><b>Elramasan<small>◈ 2</small></b></div>
@@ -467,7 +467,7 @@ let key='pl';
 function draw(){const k=K[key][0],L=P.slice().sort((a,b)=>b[k]-a[k]),max=L[0][k]||1,ini=n=>esc(n.slice(0,2).toUpperCase());
  const pd=(x,i)=>`<button class="pd p${i+1}" style="--c:${['var(--g1)','var(--g2)','var(--g3)'][i]}">${i===0?'<span class="crown">👑</span>':''}<div class="av"><span>${ini(x[0])}</span></div><b>${esc(x[0])}</b>${x[2]?`<span class="tt">${esc(x[2])}</span>`:''}<div class="base"><div class="n">${i+1}</div><div class="pl">${x[k]} <small>${K[key][1]}</small></div></div></button>`;
  $('pod').innerHTML=[1,0,2].map(i=>L[i]?pd(L[i],i):'').join('');
- $('tbl').innerHTML=`<div class="th2"><span>Pos.</span><span>Jugador</span><span>Rango</span><span class="${key==='pl'||key==='hist'?'on':''}" style="text-align:right">${key==='hist'?'PL tot.':'PL'}</span><span style="text-align:right">Medallas</span><span style="text-align:right">Logros</span><span style="text-align:right">Semana</span></div>`+
+ $('tbl').innerHTML=`<div class="th2"><span>Pos.</span><span>Jugador</span><span>Rango</span><span class="${key==='pl'||key==='hist'?'on':''}" style="text-align:right">${key==='hist'?'PL tot.':'PL'}</span><span style="text-align:right">Núcleos</span><span style="text-align:right">Logros</span><span style="text-align:right">Semana</span></div>`+
  L.map((x,i)=>`<div class="rw${x[0]==='Draksis'?' me':''}" style="--c:${x[1]}"><div class="pos"><small>#</small>${i+1}</div><div class="who"><div class="mav"><span>${ini(x[0])}</span></div><b>${esc(x[0])}</b>${x[2]?`<em style="--k:${x[3]}">${esc(x[2])}</em>`:''}</div><div class="rank"><i></i>${x[4]}</div>
   <div class="v ${key==='pl'||key==='hist'?'main':'x'}">${key==='hist'?x[9]:x[5]}</div><div class="v x">${x[6]}</div><div class="v x">${x[7]}</div>
   <div class="trend ${x[10]>0?'up':x[10]<0?'dn':'eq'}">${x[10]>0?'▲ '+x[10]:x[10]<0?'▼ '+(-x[10]):'—'}</div><i class="bar" style="width:${100*x[k]/max}%"></i></div>`).join('');
@@ -525,7 +525,7 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/real/rankings.js?v=1798800001"></script>
+<script src="nx/real/rankings.js?v=1798900001"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';

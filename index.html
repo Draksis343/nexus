@@ -24,7 +24,7 @@ html,body{margin:0;height:100%;background:#0b0d10;overflow:hidden}
 @keyframes nxgl{0%,60%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 #nxtoast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:60;max-width:min(560px,92vw);padding:12px 18px;border:1px solid #ffc266;background:#11161af7;color:#eef0ec;font:600 13px/1.45 'Fira Sans',sans-serif;box-shadow:0 12px 40px #000c;opacity:0;transition:.3s;pointer-events:none;text-align:center}
 #nxtoast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:900px){#nxsnd{bottom:96px;right:12px}#nxtl{bottom:96px;left:10px}}
+@media(max-width:900px){#nxsnd{bottom:92px;right:8px;opacity:.65}#nxsnd button{width:32px;height:32px;font-size:13px}#nxtl{bottom:96px;left:10px}}
 body[data-pg="login"] #nxtl,body[data-pg="admin"] #nxsnd{display:none}
 /* barra inferior (PC): accesos, estado de la liga y sonido */
 #nxft{position:fixed;left:0;right:0;bottom:0;height:44px;z-index:45;display:none;align-items:stretch;gap:2px;padding:0 14px;background:#0b0d10;border-top:1px solid #343c43;color:#a3adb5;font:700 12px 'Space Mono','Courier New',monospace;white-space:nowrap}
@@ -47,5 +47,5 @@ body[data-pg="login"] #nxtl,body[data-pg="admin"] #nxsnd{display:none}
 <div id="nxsnd" hidden><button aria-label="Música">🔊</button><input type="range" min="0" max="100" aria-label="Volumen"></div>
 <nav id="nxft" aria-label="Accesos"></nav><div id="ftmas"></div>
 <button id="nxtl" title="Línea de tiempo" aria-label="Línea de tiempo" hidden><span class="d"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><i>Línea de tiempo</i></button>
-<script src="nx/perf.js?v=1798800001"></script><script src="nx/shell.js?v=1798800001"></script>
+<script src="nx/perf.js?v=1798900001"></script><script src="nx/shell.js?v=1798900001"></script>
 </body></html>

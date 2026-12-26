@@ -4263,8 +4263,8 @@
   "missions": [
    {
     "id": "pmmx3ilqv0ldl",
-    "t": "Obtén 2 medallas",
-    "desc": "Gana al menos 2 medallas de desafíos o retos",
+    "t": "Obtén 2 núcleos",
+    "desc": "Gana al menos 2 núcleos de desafíos o retos",
     "xp": 150,
     "kind": "medallas",
     "n": 2,
