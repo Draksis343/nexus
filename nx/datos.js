@@ -20,8 +20,14 @@
  if(!LOGIN&&!ADMP&&!tok()){window.NXD=new Promise(()=>{});window.NXON=()=>{};window.NXACT=()=>{};window.NXAV=()=>{};location.replace('login.html?next='+encodeURIComponent(here+location.search));return}
  let W=null,X=null;
  const unload=ok=>{const l=document.getElementById('nxload');if(!l)return;if(ok){setTimeout(()=>{l.style.opacity='0';setTimeout(()=>l.remove(),300)},40)}else{const t=document.getElementById('nxlt');if(t)t.innerHTML='No se pudo conectar con el Nexus.<br>Revisa tu conexión.<br><button onclick="parent.location.reload()">Reintentar</button>'}};
+ // sitio abierto desde antes de una actualización: el contenedor y el motor siguen en la versión vieja y la sección ya es la nueva.
+ // Se recarga todo como mucho cada 2 minutos (por si la copia nueva tarda en llegar), y nunca con cambios de admin sin publicar o algo enviándose.
+ const viejo=G=>{try{const num=s=>+((/[?&]v=(\d+)/.exec(s||'')||[])[1]||0),s=parent.document.querySelector('script[src*="nx/shell.js"]'),mia=num(CS&&CS.src),suya=num(s&&s.src);
+  if(!mia||!suya||mia<=suya||G.dirty||G.PEND||Date.now()-(+sessionStorage.getItem('nx_act')||0)<12e4)return false;
+  sessionStorage.setItem('nx_act',String(Date.now()));parent.history.replaceState(null,'','#/'+here+location.search);parent.location.reload();return true}catch(e){return false}};
  const domReady=new Promise(r=>document.readyState!=='loading'?r():addEventListener('DOMContentLoaded',()=>r()));
  window.NXD=Promise.all([SH.ready,domReady]).then(([G])=>{if(!G){unload(false);return null}W=G;
+  if(viejo(G))return new Promise(()=>{});
   const U=G.U;if(!LOGIN&&!ADMP){if(!U){location.replace('login.html?next='+encodeURIComponent(here+location.search));return null}if(!G.myP()&&!G.A){location.replace('login.html?pend=1');return null}}
   try{X=build(G)}catch(e){console.warn('NXD',e);X=null}unload(!!X);return X});
  function build(W){const D=W.D,now=Date.now();
