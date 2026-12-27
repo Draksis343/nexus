@@ -37,7 +37,7 @@ if(window.__TAURI__){const s=document.createElement('script');s.src='nx/avisos-a
  const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
  const M={a:null,src:'',muted:ls('nx_mute','0')==='1',vol:Math.max(0,Math.min(1,+ls('nx_vol','0.5'))),tv:1,cur:null,page:'',fadeT:null};
  const snd=document.getElementById('nxsnd'),sbt=snd.querySelector('button'),srg=snd.querySelector('input');srg.value=Math.round(M.vol*100);
- const ui=()=>{sbt.textContent=M.muted||M.vol===0?'🔇':'🔊';snd.hidden=!M.cur;sbt.title=M.cur?'Música: '+String(M.cur.name||'').replace(/\.[a-z0-9]+$/i,''):'Música'};
+ const ui=()=>{sbt.innerHTML=NXIC(M.muted||M.vol===0?'mudo':'sonido',18);snd.hidden=!M.cur;sbt.title=M.cur?'Música: '+String(M.cur.name||'').replace(/\.[a-z0-9]+$/i,''):'Música'};
  const level=()=>M.vol*M.tv;
  const ALL=new Set();
  const fade=(a,to,ms,done)=>{const from=a.volume,t0=performance.now(),id=a._f=(a._f||0)+1;const st=()=>{if(a._f!==id)return;const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(st);else done&&done()};st()};
@@ -89,11 +89,11 @@ if(window.__TAURI__){const s=document.createElement('script');s.src='nx/avisos-a
  let mnav=null;
  function mobPage(pgn,path){
   try{const d=pg.contentDocument;if(d&&!d.getElementById('nxmobcss')){const st=d.createElement('style');st.id='nxmobcss';st.textContent='nav.dock,.dock,#nxmore,.more{display:none!important}body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}';(d.head||d.documentElement).appendChild(st)}}catch(e){}
-  if(!mnav){const st=document.createElement('style');st.textContent=`#nxmnav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#0b0d10f2;border-top:1px solid #ffffff14;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-#nxmnav[hidden]{display:none}#nxmnav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#9aa5ad;font:700 10px 'Fira Sans',sans-serif;letter-spacing:.04em;cursor:pointer;padding:2px 0}
-#nxmnav button i{font-style:normal;font-size:21px;line-height:1;filter:grayscale(1) brightness(1.4);opacity:.75}#nxmnav button.on{color:#eef0ec}#nxmnav button.on i{filter:none;opacity:1}
-#nxmnav .pl i{width:48px;height:48px;margin-top:-24px;border-radius:15px;display:grid;place-items:center;background:#ffc266;color:#0b0d10;font:800 26px 'Fira Sans',sans-serif;filter:none;opacity:1;box-shadow:0 8px 20px #ffc26655,0 0 0 4px #0b0d10;transform:rotate(45deg)}#nxmnav .pl i b{transform:rotate(-45deg)}`;document.head.appendChild(st);
-   mnav=document.createElement('nav');mnav.id='nxmnav';mnav.innerHTML='<button data-u="muro.html"><i>🏠</i>Muro</button><button data-u="videos.html"><i>🎬</i>Videos</button><button class="pl" data-u="+" aria-label="Crear" aria-haspopup="true"><i><b>+</b></i></button><button data-u="retos.html"><i>📜</i>Contratos</button><button data-u="players.html?p=me"><i>👤</i>Perfil</button>';document.body.appendChild(mnav);
+  if(!mnav){const st=document.createElement('style');st.textContent=`#nxmnav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,1fr);align-items:stretch;padding:0 4px env(safe-area-inset-bottom);background:#0b0d10;border-top:1px solid #343c43}
+#nxmnav[hidden]{display:none}#nxmnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:66px;border:0;background:none;color:#a3adb5;font:500 13px/1 'Fira Sans',sans-serif;cursor:pointer;padding:0}#nxmnav svg{display:block}
+#nxmnav button.on{color:#ffc266}#nxmnav button.on::before{content:'';position:absolute;top:-1px;left:22%;right:22%;height:3px;background:#ffc266}#nxmnav button:focus-visible{outline:2px solid #73dbe4;outline-offset:-3px}
+#nxmnav .pl i{width:46px;height:46px;display:grid;place-items:center;background:#ffc266;color:#1a1306;transform:rotate(45deg);margin-top:-20px;outline:5px solid #0b0d10}#nxmnav .pl i svg{transform:rotate(-45deg)}`;document.head.appendChild(st);
+   mnav=document.createElement('nav');mnav.id='nxmnav';mnav.innerHTML=[['muro.html','casa','Muro'],['videos.html','video','Videos'],['+'],['retos.html','contrato','Contratos'],['players.html?p=me','perfil','Perfil']].map(([u,k,n])=>k?`<button data-u="${u}">${NXIC(k,26)}${n}</button>`:`<button class="pl" data-u="+" aria-label="Crear" aria-haspopup="true"><i>${NXIC('mas',20)}</i></button>`).join('');document.body.appendChild(mnav);
    mnav.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;const u=b.dataset.u;SFX('open');let cur='';try{cur=pg.contentWindow.location.pathname.split('/').pop()}catch(x){}
     if(u==='+'){mas();return}cierra();
     pg.contentWindow.location.href=u})}
@@ -119,6 +119,8 @@ if(window.__TAURI__){const s=document.createElement('script');s.src='nx/avisos-a
   async resess(){const g=await ready;if(!g)return;try{await g.sessLoad();await g.syncAll();g.ovlApply()}catch(e){}},
   music:()=>{if(M.page)play(pick(M.page))},
   go:u=>{pg.contentWindow.location.href=u},
+  // música desde el menú ⚙ (celular): null si la sección no tiene
+  musica:t=>{if(t){if(!M.vol)M.vol=.5;sbt.click()}return M.cur?!M.muted&&M.vol>0:null},
   sfx:k=>SFX(k)};
  // ---- sonidos de botones del sitio nuevo (D.sfx2; por defecto los dos sonidos nuevos) ----
  const SFX0={hover:'snd/nx-cursor.mp3',tick:'snd/nx-cursor.mp3',open:'snd/nx-clic.mp3',close:'',ok:'snd/nx-clic.mp3',back:''},SP={},SLT={};
