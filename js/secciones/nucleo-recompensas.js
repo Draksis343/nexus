@@ -119,7 +119,7 @@ function lootPlay(items,p){return new Promise(async done=>{if(!items||!items.len
 
 function visSet(p){const L=String((EQ[p.id]||{}).visto||'').split(',').filter(Boolean);try{L.push(...JSON.parse(localStorage.getItem('nx_vis_'+p.id)||'[]'))}catch(e){}return new Set(L)}
 const SEALCUT=Date.parse('2026-12-05T06:00:00Z');
-function isSealed(p,r){if(!p||!r)return false;const id=String(r.id||'');if(!(/^(ach|hall|ev)-/.test(id)||(/^(adv-|pr|trc-|trp-)/.test(id)&&(+r.at||0)>=SEALCUT)))return false;const e=EQ[p.id]||{};if(Object.values(e).includes(r.id))return false;return!visSet(p).has(r.id)}
+function isSealed(p,r){if(!p||!r)return false;const id=String(r.id||'');if(!(/^(ach|hall|ev|reg)-/.test(id)||(/^(adv-|pr|trc-|trp-)/.test(id)&&(+r.at||0)>=SEALCUT)))return false;const e=EQ[p.id]||{};if(Object.values(e).includes(r.id))return false;return!visSet(p).has(r.id)}
 const sealedOf=p=>p?rwOwned(p).filter(r=>isSealed(p,r)):[];
 // la rareza Reliquia/Anomalía es solo de desafíos y logros: en una recompensa cuenta como Nexus
 const RWRS=()=>Object.keys(RAR).filter(k=>k!=='Reliquia');

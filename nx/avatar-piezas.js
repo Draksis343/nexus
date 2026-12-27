@@ -1,4 +1,4 @@
-// NEXUS ARENA · Avatares de píxeles (NXAV2): personaje de 32×32, accesorios, disfraces y premios. Todo dibujado por código.
+// NEXUS ARENA · Avatares de píxeles (NXAV2): personaje de 32×32, accesorios y disfraces. Todo dibujado por código.
 // Configuración de un jugador (se guarda en estilo → av.px): { c:color del cuerpo, e:color de ojos, h:pieza de cabeza, b:pieza de cuerpo, f:disfraz }
 // Para agregar una pieza: una línea en PIEZAS. Se dibuja con R(x,y,ancho,alto,color), P(x,y,color) y M(x,y,[filas],{letra:color}).
 //   'c' = color del cuerpo, 's' = su sombra, 'k' = contorno. El contorno de afuera se pone solo.
@@ -17,12 +17,12 @@
  const D=(n,g,s,d,o)=>Object.assign({n,g,s,d},o);
  // g: grupo · s: h cabeza, b cuerpo, f disfraz completo · p: detrás del cuerpo · oj: color de ojos encima (0 = tapados) · pr: solo recompensa · v: clave de premio anterior
  const PIEZAS={
-  // regalo de invierno (para todos)
-  orejeras:D('Orejeras polares','inv','h',({R,P})=>{R(11,6,9,2,te);R(9,7,3,2,te);R(19,7,3,2,te);R(8,9,2,4,te);R(21,9,2,4,te);R(16,6,3,1,me);R(5,12,5,6,te);R(6,11,3,8,te);R(21,12,5,6,te2);R(22,11,3,8,te2);R(6,13,2,2,me);R(23,13,2,2,te)}),
-  polar:D('Gorro polar','inv','h',({R})=>{R(10,4,11,1,te);R(9,5,13,5,te);R(9,8,13,1,te2);R(8,9,15,4,'#e6eaf5');R(8,12,15,1,gr);R(13,10,5,1,te);R(6,11,3,8,'#e6eaf5');R(22,11,3,8,gr);R(6,18,3,1,te);R(22,18,3,1,te);R(9,13,13,1,'k')}),
-  chamarra:D('Chamarra polar','inv','b',({R})=>{R(9,21,13,6,te);R(9,21,2,6,te2);R(20,21,2,6,te2);R(10,20,11,2,'#e6eaf5');R(15,22,1,5,me);R(9,26,13,1,te2);R(12,24,2,1,me);R(17,24,2,1,me)}),
-  aureola:D('Aureola de hielo','inv','h',({R})=>{R(10,2,11,1,me);R(9,3,2,2,te);R(20,3,2,2,bl);R(10,5,11,1,te);R(14,2,3,1,bl);R(11,3,9,2,'k')}),
-  astas:D('Astas heladas','inv','h',g=>{asta(me,bl)(g);g.R(6,11,3,3,bl);g.R(22,11,3,3,gr);g.R(7,12,1,1,te);g.R(23,12,1,1,te);g.R(14,9,3,2,me);g.R(20,17,3,2,te2);g.P(20,17,me)}),
+  // regalo de WinterFest: se desbloquean al descifrar su holocarta (LOTES)
+  orejeras:D('Orejeras polares','acc','h',({R,P})=>{R(11,6,9,2,te);R(9,7,3,2,te);R(19,7,3,2,te);R(8,9,2,4,te);R(21,9,2,4,te);R(16,6,3,1,me);R(5,12,5,6,te);R(6,11,3,8,te);R(21,12,5,6,te2);R(22,11,3,8,te2);R(6,13,2,2,me);R(23,13,2,2,te)}),
+  polar:D('Gorro polar','som','h',({R})=>{R(10,4,11,1,te);R(9,5,13,5,te);R(9,8,13,1,te2);R(8,9,15,4,'#e6eaf5');R(8,12,15,1,gr);R(13,10,5,1,te);R(6,11,3,8,'#e6eaf5');R(22,11,3,8,gr);R(6,18,3,1,te);R(22,18,3,1,te);R(9,13,13,1,'k')}),
+  chamarra:D('Chamarra polar','cue','b',({R})=>{R(9,21,13,6,te);R(9,21,2,6,te2);R(20,21,2,6,te2);R(10,20,11,2,'#e6eaf5');R(15,22,1,5,me);R(9,26,13,1,te2);R(12,24,2,1,me);R(17,24,2,1,me)}),
+  aureola:D('Aureola de hielo','acc','h',({R})=>{R(10,2,11,1,me);R(9,3,2,2,te);R(20,3,2,2,bl);R(10,5,11,1,te);R(14,2,3,1,bl);R(11,3,9,2,'k')}),
+  astas:D('Astas heladas','ore','h',g=>{asta(me,bl)(g);g.R(6,11,3,3,bl);g.R(22,11,3,3,gr);g.R(7,12,1,1,te);g.R(23,12,1,1,te);g.R(14,9,3,2,me);g.R(20,17,3,2,te2);g.P(20,17,me)}),
   // sombreros y gorros
   gorra1:D('Gorra coral','som','h',gorra('#ff8b8b',ro)),gorra2:D('Gorra lima','som','h',gorra('#a7d64f',ve2)),gorra3:D('Gorra celeste','som','h',gorra(ci,te2)),gorra4:D('Gorra naranja','som','h',gorra(am,na)),
   rescate:D('Gorra de rescate','som','h',({R})=>{R(11,5,9,1,ro);R(10,6,11,2,ro);R(9,8,13,4,ro);R(9,12,16,1,ro2);R(9,13,13,1,'k');R(15,6,2,5,bl);R(14,7,4,3,ro);R(15,6,2,5,bl);R(13,8,6,1,bl)}),
@@ -40,27 +40,27 @@
   vikingo:D('Casco vikingo','som','h',({R})=>{R(11,4,9,1,gr);R(9,5,13,5,gr);R(15,4,1,6,am);R(9,10,13,2,am2);R(18,5,3,5,gr2);for(const[x,d]of[[7,-1],[22,1]]){R(x,7,2,3,cr);R(x+d,5,2,3,cr);R(x+2*d,2,2,4,cr);R(x+2*d,2,1,1,bl)}R(9,12,13,1,'k')}),
   aviador:D('Gorro de aviador','som','h',({R})=>{R(11,5,9,1,ca);R(9,6,13,7,ca);R(7,10,2,9,ca);R(22,10,2,9,ca2);R(9,8,13,1,ne);R(9,9,6,4,am2);R(16,9,6,4,am2);R(10,10,4,2,ci);R(17,10,4,2,ci);R(10,10,1,1,bl);R(17,10,1,1,bl);R(9,13,13,1,'k')}),
   // naturaleza y orejas
-  brote:D('Brote','nat','h',({M})=>M(11,3,['gg.....gg','gGgg.gGgg','.gGg.gGg.','...gGg...','....G....','....G....'],{g:ve,G:ve2})),
-  flores:D('Corona de flores','nat','h',({R,M})=>{R(8,10,15,2,ve2);R(9,9,13,1,ve);const f=(x,y,a)=>M(x,y,['.aa.','ayya','ayya','.aa.'],{a,y:am});f(6,7,rs);f(11,5,bl);f(16,5,ci);f(21,7,mo);R(10,10,1,1,ve);R(15,10,2,1,rs);R(20,10,1,1,ve)}),
-  laurel:D('Laurel','nat','h',({R,P})=>{for(const[x,d]of[[8,1],[22,-1]]){for(let i=0;i<5;i++){R(d>0?x+i:x-i-1,12-i*2,2,2,i%2?ve:'#9bd45c');P(x+(d>0?i+2:-i-2),12-i*2,ve2)}}P(15,6,am);P(14,7,am);P(16,7,am)}),
-  gato:D('Orejas de gato','nat','h',oreja('c',rs)),
-  zorro:D('Orejas de zorro','nat','h',g=>{oreja(na,cr)(g);g.R(9,3,1,3,ne);g.R(21,3,1,3,ne);g.R(10,5,1,1,ne);g.R(20,5,1,1,ne)}),
-  conejo:D('Orejas de conejo','nat','h',({R})=>{for(const x of[10,17]){R(x,1,4,8,'c');R(x+1,0,2,1,'c');R(x+1,2,2,6,rs)}}),
-  elfo:D('Orejas de elfo','nat','h',({R})=>{R(6,13,3,3,'c');R(4,12,3,2,'c');R(3,11,1,1,'c');R(22,13,3,3,'s');R(24,12,3,2,'s');R(27,11,1,1,'s');R(6,14,2,1,rs);R(23,14,2,1,rs)}),
-  cuernos:D('Cuernitos','nat','h',({R})=>{R(10,6,3,3,ro);R(9,3,2,4,ro);R(9,3,1,1,'#ff9aa0');R(18,6,3,3,ro);R(20,3,2,4,ro2)}),
-  carnero:D('Cuernos de carnero','nat','h',({R})=>{for(const[x,d]of[[4,1],[22,-1]]){R(x,8,5,9,cr2);R(x+1,7,4,1,cr2);R(x+(d>0?2:0),10,3,5,cr);R(x+2,11,1,3,ca2);R(x+(d>0?3:1),12,1,1,ca2)}R(8,7,3,3,cr);R(20,7,3,3,cr2)}),
-  ajolote:D('Branquias de ajolote','nat','h',({R})=>{for(const[y,l]of[[9,4],[13,5],[17,4]]){R(9-l,y,l,2,rs);R(9-l,y-1,2,2,rs2);R(22,y,l,2,rs);R(20+l,y-1,2,2,rs2)}}),
+  brote:D('Brote','acc','h',({M})=>M(11,3,['gg.....gg','gGgg.gGgg','.gGg.gGg.','...gGg...','....G....','....G....'],{g:ve,G:ve2})),
+  flores:D('Corona de flores','acc','h',({R,M})=>{R(8,10,15,2,ve2);R(9,9,13,1,ve);const f=(x,y,a)=>M(x,y,['.aa.','ayya','ayya','.aa.'],{a,y:am});f(6,7,rs);f(11,5,bl);f(16,5,ci);f(21,7,mo);R(10,10,1,1,ve);R(15,10,2,1,rs);R(20,10,1,1,ve)}),
+  laurel:D('Laurel','acc','h',({R,P})=>{for(const[x,d]of[[8,1],[22,-1]]){for(let i=0;i<5;i++){R(d>0?x+i:x-i-1,12-i*2,2,2,i%2?ve:'#9bd45c');P(x+(d>0?i+2:-i-2),12-i*2,ve2)}}P(15,6,am);P(14,7,am);P(16,7,am)}),
+  gato:D('Orejas de gato','ore','h',oreja('c',rs)),
+  zorro:D('Orejas de zorro','ore','h',g=>{oreja(na,cr)(g);g.R(9,3,1,3,ne);g.R(21,3,1,3,ne);g.R(10,5,1,1,ne);g.R(20,5,1,1,ne)}),
+  conejo:D('Orejas de conejo','ore','h',({R})=>{for(const x of[10,17]){R(x,1,4,8,'c');R(x+1,0,2,1,'c');R(x+1,2,2,6,rs)}}),
+  elfo:D('Orejas de elfo','ore','h',({R})=>{R(6,13,3,3,'c');R(4,12,3,2,'c');R(3,11,1,1,'c');R(22,13,3,3,'s');R(24,12,3,2,'s');R(27,11,1,1,'s');R(6,14,2,1,rs);R(23,14,2,1,rs)}),
+  cuernos:D('Cuernitos','ore','h',({R})=>{R(10,6,3,3,ro);R(9,3,2,4,ro);R(9,3,1,1,'#ff9aa0');R(18,6,3,3,ro);R(20,3,2,4,ro2)}),
+  carnero:D('Cuernos de carnero','ore','h',({R})=>{for(const[x,d]of[[4,1],[22,-1]]){R(x,8,5,9,cr2);R(x+1,7,4,1,cr2);R(x+(d>0?2:0),10,3,5,cr);R(x+2,11,1,3,ca2);R(x+(d>0?3:1),12,1,1,ca2)}R(8,7,3,3,cr);R(20,7,3,3,cr2)}),
+  ajolote:D('Branquias de ajolote','ore','h',({R})=>{for(const[y,l]of[[9,4],[13,5],[17,4]]){R(9-l,y,l,2,rs);R(9-l,y-1,2,2,rs2);R(22,y,l,2,rs);R(20+l,y-1,2,2,rs2)}}),
   // tecnología y curiosidades
-  audifonos:D('Audífonos gamer','tec','h',({R})=>{R(11,5,9,2,ne);R(9,6,2,3,ne);R(20,6,2,3,ne);R(8,8,2,4,ne);R(21,8,2,4,ne);R(6,11,4,7,gr3);R(21,11,4,7,ne);R(6,13,2,3,am);R(23,13,2,3,am);R(9,18,2,1,gr3);R(10,19,3,1,gr3);R(12,18,2,1,am)}),
-  visor:D('Visor VR','tec','h',({R})=>{R(8,14,15,5,ne);R(10,13,12,7,gr3);R(11,14,10,5,ne);R(12,15,8,2,ci);R(12,15,3,1,bl);R(8,15,2,2,gr2)},{oj:0}),
-  pixeles:D('Lentes de píxel','tec','h',({R,P})=>{R(8,14,15,2,'k');R(10,16,5,2,'k');R(16,16,5,2,'k');R(11,18,3,1,'k');R(17,18,3,1,'k');P(11,15,bl);P(12,16,bl);P(17,15,bl);P(18,16,bl)},{oj:0}),
-  astronauta:D('Casco de astronauta','tec','h',({R})=>{casco(R,'#eef1fa',gr);R(10,9,11,10,ne);R(9,11,13,7,ne);R(10,10,11,8,'#27335f');R(11,11,3,1,ci);R(11,12,1,2,ci);R(6,12,2,4,ro);R(20,5,1,2,gr2);R(20,3,2,2,am)},{oj:'#ffffff'}),
-  buzo:D('Casco de buzo','tec','h',({R,P})=>{casco(R,'#d98645','#a85a2c');R(10,10,11,9,'#7a3f22');R(11,11,9,7,'#16323f');R(12,12,2,1,ci);R(13,4,5,2,'#a85a2c');P(9,8,am);P(21,8,am);P(9,18,am);P(21,18,am);R(5,12,3,4,'#a85a2c')},{oj:'#aef3ff'}),
-  tele:D('Televisión','tec','h',({R,P})=>{R(7,8,17,13,gr2);R(8,7,15,1,gr2);R(7,19,17,2,gr3);R(9,10,11,8,'k');R(10,11,9,6,'#1c4a52');P(21,11,ro);P(21,13,am);R(21,15,2,1,gr3);R(21,17,2,1,gr3);R(13,5,1,2,gr3);R(12,3,1,2,gr3);R(11,2,1,1,gr);R(17,5,1,2,gr3);R(18,3,1,2,gr3);R(19,2,1,1,gr)},{oj:'#8ff5ea',ox:-1.5}),
-  snorkel:D('Esnórquel','tec','h',({R})=>{R(8,14,15,1,na);R(10,13,12,6,na);R(11,14,10,4,'#a9ecf5');R(12,14,3,1,bl);R(23,5,2,13,na);R(23,5,2,2,ro);R(20,19,4,1,na)},{oj:'e'}),
-  arcoiris:D('Peluca arcoíris','tec','h',({R})=>{const C=[ro,na,am,ve,az,mo];C.forEach((q,i)=>{const x=6+i*3;R(x,i%5?4:6,4,i%5?6:7,q)});R(5,10,4,4,ro);R(4,12,5,4,na);R(22,10,4,4,az);R(22,12,5,4,mo);R(9,3,5,2,na);R(17,3,5,2,ve);R(12,2,6,2,am);R(9,10,13,1,'k');R(15,17,3,2,ro)}),
-  estrellas:D('Diadema de estrellas','tec','h',({R,M})=>{R(10,8,11,1,mo);R(9,9,1,2,mo);R(21,9,1,2,mo);R(12,6,1,2,gr2);R(18,6,1,2,gr2);const e=['..y..','yyyyy','.yyy.','.y.y.'];M(9,2,e,{y:am});M(17,2,e,{y:am})}),
-  mono:D('Moño grande','tec','h',({R})=>{R(8,4,5,6,rs);R(7,5,1,4,rs);R(18,4,5,6,rs);R(23,5,1,4,rs);R(13,5,5,4,rs2);R(14,6,3,2,rs);R(9,6,3,1,rs2);R(19,6,3,1,rs2)}),
+  audifonos:D('Audífonos gamer','acc','h',({R})=>{R(11,5,9,2,ne);R(9,6,2,3,ne);R(20,6,2,3,ne);R(8,8,2,4,ne);R(21,8,2,4,ne);R(6,11,4,7,gr3);R(21,11,4,7,ne);R(6,13,2,3,am);R(23,13,2,3,am);R(9,18,2,1,gr3);R(10,19,3,1,gr3);R(12,18,2,1,am)}),
+  visor:D('Visor VR','acc','h',({R})=>{R(8,14,15,5,ne);R(10,13,12,7,gr3);R(11,14,10,5,ne);R(12,15,8,2,ci);R(12,15,3,1,bl);R(8,15,2,2,gr2)},{oj:0}),
+  pixeles:D('Lentes de píxel','acc','h',({R,P})=>{R(8,14,15,2,'k');R(10,16,5,2,'k');R(16,16,5,2,'k');R(11,18,3,1,'k');R(17,18,3,1,'k');P(11,15,bl);P(12,16,bl);P(17,15,bl);P(18,16,bl)},{oj:0}),
+  astronauta:D('Casco de astronauta','acc','h',({R})=>{casco(R,'#eef1fa',gr);R(10,9,11,10,ne);R(9,11,13,7,ne);R(10,10,11,8,'#27335f');R(11,11,3,1,ci);R(11,12,1,2,ci);R(6,12,2,4,ro);R(20,5,1,2,gr2);R(20,3,2,2,am)},{oj:'#ffffff'}),
+  buzo:D('Casco de buzo','acc','h',({R,P})=>{casco(R,'#d98645','#a85a2c');R(10,10,11,9,'#7a3f22');R(11,11,9,7,'#16323f');R(12,12,2,1,ci);R(13,4,5,2,'#a85a2c');P(9,8,am);P(21,8,am);P(9,18,am);P(21,18,am);R(5,12,3,4,'#a85a2c')},{oj:'#aef3ff'}),
+  tele:D('Televisión','acc','h',({R,P})=>{R(7,8,17,13,gr2);R(8,7,15,1,gr2);R(7,19,17,2,gr3);R(9,10,11,8,'k');R(10,11,9,6,'#1c4a52');P(21,11,ro);P(21,13,am);R(21,15,2,1,gr3);R(21,17,2,1,gr3);R(13,5,1,2,gr3);R(12,3,1,2,gr3);R(11,2,1,1,gr);R(17,5,1,2,gr3);R(18,3,1,2,gr3);R(19,2,1,1,gr)},{oj:'#8ff5ea',ox:-1.5}),
+  snorkel:D('Esnórquel','acc','h',({R})=>{R(8,14,15,1,na);R(10,13,12,6,na);R(11,14,10,4,'#a9ecf5');R(12,14,3,1,bl);R(23,5,2,13,na);R(23,5,2,2,ro);R(20,19,4,1,na)},{oj:'e'}),
+  arcoiris:D('Peluca arcoíris','acc','h',({R})=>{const C=[ro,na,am,ve,az,mo];C.forEach((q,i)=>{const x=6+i*3;R(x,i%5?4:6,4,i%5?6:7,q)});R(5,10,4,4,ro);R(4,12,5,4,na);R(22,10,4,4,az);R(22,12,5,4,mo);R(9,3,5,2,na);R(17,3,5,2,ve);R(12,2,6,2,am);R(9,10,13,1,'k');R(15,17,3,2,ro)}),
+  estrellas:D('Diadema de estrellas','acc','h',({R,M})=>{R(10,8,11,1,mo);R(9,9,1,2,mo);R(21,9,1,2,mo);R(12,6,1,2,gr2);R(18,6,1,2,gr2);const e=['..y..','yyyyy','.yyy.','.y.y.'];M(9,2,e,{y:am});M(17,2,e,{y:am})}),
+  mono:D('Moño grande','acc','h',({R})=>{R(8,4,5,6,rs);R(7,5,1,4,rs);R(18,4,5,6,rs);R(23,5,1,4,rs);R(13,5,5,4,rs2);R(14,6,3,2,rs);R(9,6,3,1,rs2);R(19,6,3,1,rs2)}),
   // cuerpo
   bufanda:D('Bufanda','cue','b',({R})=>{R(9,20,13,3,ro);R(10,22,11,1,ro2);R(11,23,3,5,ro);R(11,27,1,1,cr);R(13,27,1,1,cr);R(11,25,3,1,ro2)},{fr:1}),
   paliacate:D('Paliacate','cue','b',({R,P})=>{R(9,18,13,2,ro);R(10,20,11,1,ro);R(12,21,7,1,ro);R(14,22,3,1,ro);P(11,19,bl);P(14,20,bl);P(17,19,bl);P(20,18,bl)},{fr:1}),
@@ -70,13 +70,13 @@
   alas:D('Alas','cue','b',()=>{},{p:({R})=>{for(const[x,d]of[[2,1],[22,-1]]){R(d>0?x+2:x,20,6,5,bl);R(d>0?x:x+2,18,6,4,bl);R(d>0?x+3:x+1,25,4,2,gr);R(d>0?x:x+5,22,3,1,gr)}}}),
   mochila:D('Mochila','cue','b',({R})=>{R(11,21,1,5,am2);R(19,21,1,5,am2)},{p:({R})=>{R(6,20,6,8,az);R(5,22,2,5,az2);R(7,20,4,1,az2);R(19,20,5,8,az2)}}),
   // premios que ya da el evento o el pase (mismas claves de antes)
-  santa:D('Gorro navideño','pre','h',({R})=>{R(12,4,8,1,ro);R(10,5,12,2,ro);R(9,7,14,3,ro);R(20,6,4,3,ro2);R(23,9,3,4,bl);R(22,8,3,2,ro2);R(8,10,15,3,bl);R(8,12,15,1,gr);R(9,13,13,1,'k')},{pr:1,v:'head:18'}),
-  reno:D('Diadema de reno','pre','h',g=>{asta(ca,'#c98a52')(g);g.R(10,8,11,1,ro);g.R(6,11,3,3,ca);g.R(22,11,3,3,ca2);g.R(15,17,3,2,ro);g.P(15,17,bl)},{pr:1,v:'head:19'}),
-  regalo:D('Caja de regalo','pre','h',({R})=>{R(9,4,13,7,ve);R(8,3,15,2,ve2);R(14,3,3,8,ro);R(11,1,3,2,ro);R(17,1,3,2,ro);R(14,2,3,1,ro2);R(9,11,13,1,'k')},{pr:1,v:'eyes:21'}),
-  copito:D('Copo de nieve','pre','h',({M})=>M(11,1,['....a....','.a..a..a.','..a.a.a..','...aba...','aaab.baaa','...aba...','..a.a.a..'],{a:ci,b:bl}),{pr:1,v:'eyes:18'}),
-  arbolito:D('Arbolito','pre','h',({R,P})=>{arr(R,1,[1,3,5,3,7,9,5,11],ve2);R(14,3,2,1,ve);R(12,5,3,1,ve);R(12,8,4,1,ve);P(15,0,am);P(15,1,am);P(14,1,am);P(16,1,am);P(17,3,ro);P(13,6,am);P(18,6,ci);P(11,8,ro);P(18,8,am)},{pr:1,v:'top:19'}),
-  abrigado:D('Abrigo navideño','pre','b',({R})=>{R(9,21,13,7,ro);R(9,21,2,7,ro2);R(20,21,2,7,ro2);R(10,20,11,2,bl);R(9,27,13,1,bl);R(15,22,1,5,bl);R(10,25,11,1,ne);R(14,25,3,1,am)},{pr:1,v:'jacket:12'}),
-  luces:D('Luces parpadeantes','pre','b',({R,P,t})=>{R(9,21,13,1,ve2);R(10,24,11,1,ve2);R(11,27,9,1,ve2);const C=[ro,am,ci,rs];[[10,22],[13,22],[17,22],[20,22],[11,25],[15,25],[19,25],[12,28],[17,28]].forEach(([x,y],i)=>P(x,y,C[(i+t)%4]))},{fr:1,pr:1,v:'bg:14'}),
+  santa:D('Gorro navideño','som','h',({R})=>{R(12,4,8,1,ro);R(10,5,12,2,ro);R(9,7,14,3,ro);R(20,6,4,3,ro2);R(23,9,3,4,bl);R(22,8,3,2,ro2);R(8,10,15,3,bl);R(8,12,15,1,gr);R(9,13,13,1,'k')},{pr:1,v:'head:18'}),
+  reno:D('Diadema de reno','ore','h',g=>{asta(ca,'#c98a52')(g);g.R(10,8,11,1,ro);g.R(6,11,3,3,ca);g.R(22,11,3,3,ca2);g.R(15,17,3,2,ro);g.P(15,17,bl)},{pr:1,v:'head:19'}),
+  regalo:D('Caja de regalo','acc','h',({R})=>{R(9,4,13,7,ve);R(8,3,15,2,ve2);R(14,3,3,8,ro);R(11,1,3,2,ro);R(17,1,3,2,ro);R(14,2,3,1,ro2);R(9,11,13,1,'k')},{pr:1,v:'eyes:21'}),
+  copito:D('Copo de nieve','acc','h',({M})=>M(11,1,['....a....','.a..a..a.','..a.a.a..','...aba...','aaab.baaa','...aba...','..a.a.a..'],{a:ci,b:bl}),{pr:1,v:'eyes:18'}),
+  arbolito:D('Arbolito','acc','h',({R,P})=>{arr(R,1,[1,3,5,3,7,9,5,11],ve2);R(14,3,2,1,ve);R(12,5,3,1,ve);R(12,8,4,1,ve);P(15,0,am);P(15,1,am);P(14,1,am);P(16,1,am);P(17,3,ro);P(13,6,am);P(18,6,ci);P(11,8,ro);P(18,8,am)},{pr:1,v:'top:19'}),
+  abrigado:D('Abrigo navideño','cue','b',({R})=>{R(9,21,13,7,ro);R(9,21,2,7,ro2);R(20,21,2,7,ro2);R(10,20,11,2,bl);R(9,27,13,1,bl);R(15,22,1,5,bl);R(10,25,11,1,ne);R(14,25,3,1,am)},{pr:1,v:'jacket:12'}),
+  luces:D('Luces parpadeantes','cue','b',({R,P,t})=>{R(9,21,13,1,ve2);R(10,24,11,1,ve2);R(11,27,9,1,ve2);const C=[ro,am,ci,rs];[[10,22],[13,22],[17,22],[20,22],[11,25],[15,25],[19,25],[12,28],[17,28]].forEach(([x,y],i)=>P(x,y,C[(i+t)%4]))},{fr:1,pr:1,v:'bg:14'}),
   // disfraces: solo como recompensa
   abeja:D('Abeja','dis','f',({R})=>{R(9,9,13,2,ne);R(9,13,2,2,ne);R(20,13,2,2,ne);R(11,23,9,2,ne);R(11,27,9,1,ne);R(11,5,1,4,ne);R(10,4,2,2,ne);R(19,5,1,4,ne);R(19,4,2,2,ne);R(11,18,1,1,na);R(20,18,1,1,na)},{c:am,p:({R})=>{R(4,20,7,3,'#d8f3fa');R(3,21,6,3,'#d8f3fa');R(6,25,4,1,ne)}}),
   girasol:D('Girasol','dis','f',({R})=>{R(9,9,13,2,ca2);R(9,18,2,2,ca2);R(20,18,2,2,ca2);R(9,22,2,3,ve2);R(20,22,2,3,ve2);R(7,21,3,2,ve);R(21,21,3,2,ve)},{c:cr,cu:ve,p2:({R})=>{for(const[x,y]of[[13,4],[8,5],[18,5],[5,9],[23,9],[4,13],[24,13],[6,18],[22,18]])R(x,y,5,4,am);for(const[x,y]of[[10,7],[17,7],[7,12],[22,12],[8,17],[21,17]])R(x,y,2,2,am2)}}),
@@ -92,15 +92,18 @@
   buho:D('Búho','dis','f',({R,P})=>{R(8,6,3,4,'c');R(20,6,3,4,'c');R(10,12,5,7,cr);R(16,12,5,7,cr);R(15,17,2,2,na);R(12,23,7,5,cr);for(const[x,y]of[[13,24],[16,24],[14,26],[17,26]])P(x,y,cr2);R(8,22,3,5,ca2);R(20,22,3,5,ca2)},{c:ca}),
   panda:D('Panda','dis','f',({R,P,par})=>{R(8,6,4,4,ne);R(19,6,4,4,ne);R(12,14,3,5,ne);R(11,15,5,3,ne);R(18,14,3,5,ne);R(17,15,5,3,ne);if(!par){R(13,15,1,2,bl);R(18,15,1,2,bl)}R(15,18,3,1,'k');R(9,22,2,4,ne);R(20,22,2,4,ne);R(11,21,9,2,ne);R(11,27,4,3,ne);R(16,27,4,3,ne)},{c:'#ffffff',oj:0}),
   dino:D('Dinosaurio','dis','f',({R,P})=>{for(const[x,y]of[[10,6],[14,5],[18,6]]){R(x,y+1,3,2,na);R(x+1,y,1,1,na)}R(11,18,9,2,cr);for(let x=12;x<20;x+=2)P(x,18,bl);R(13,22,5,6,cr)},{c:'#46a99c',p:({R,P})=>{R(4,25,7,3,'#46a99c');R(3,23,3,3,'#46a99c');P(5,24,na);P(7,24,na)}}),
-  // Halloween: guardados para otra temporada
-  calabaza:D('Calabaza','hal','f',({R})=>{R(7,10,17,9,na);R(9,8,13,12,na);R(12,8,1,12,'#cf6a24');R(18,8,1,12,'#cf6a24');R(14,5,3,3,ve2);R(11,13,3,3,'k');R(17,13,3,3,'k');R(11,17,9,2,'k');R(13,17,1,1,na);R(16,18,1,1,na)},{c:'#ffffff',oj:0}),
-  parca:D('Parca','hal','f',({R,par})=>{R(12,3,7,1,ne);R(10,4,11,1,ne);R(8,5,15,2,ne);R(7,7,17,13,ne);R(8,20,15,2,ne);R(8,22,15,8,ne);R(7,25,17,5,ne);R(11,8,9,1,'k');R(10,9,11,10,'k');R(12,10,7,1,'#eef1fa');R(11,11,9,5,'#eef1fa');R(12,16,7,3,'#eef1fa');R(12,12,3,par?1:3,'k');R(16,12,3,par?1:3,'k');R(15,15,1,1,'k');for(const x of[13,15,17])R(x,17,1,2,'k');R(9,7,1,5,gr3);R(8,24,1,5,gr3)},{c:'#2c3148',oj:0}),
-  fantasma:D('Fantasma','hal','f',({R})=>{R(9,21,13,7,'c');R(9,28,3,2,'c');R(14,28,3,2,'c');R(19,28,3,2,'c');R(12,28,2,2,0);R(17,28,2,2,0);R(15,19,2,2,'k')},{c:'#ffffff'})
+  // disfraces de Halloween: también son solo recompensa
+  calabaza:D('Calabaza','dis','f',({R})=>{R(7,10,17,9,na);R(9,8,13,12,na);R(12,8,1,12,'#cf6a24');R(18,8,1,12,'#cf6a24');R(14,5,3,3,ve2);R(11,13,3,3,'k');R(17,13,3,3,'k');R(11,17,9,2,'k');R(13,17,1,1,na);R(16,18,1,1,na)},{c:'#ffffff',oj:0}),
+  parca:D('Parca','dis','f',({R,par})=>{R(12,3,7,1,ne);R(10,4,11,1,ne);R(8,5,15,2,ne);R(7,7,17,13,ne);R(8,20,15,2,ne);R(8,22,15,8,ne);R(7,25,17,5,ne);R(11,8,9,1,'k');R(10,9,11,10,'k');R(12,10,7,1,'#eef1fa');R(11,11,9,5,'#eef1fa');R(12,16,7,3,'#eef1fa');R(12,12,3,par?1:3,'k');R(16,12,3,par?1:3,'k');R(15,15,1,1,'k');for(const x of[13,15,17])R(x,17,1,2,'k');R(9,7,1,5,gr3);R(8,24,1,5,gr3)},{c:'#2c3148',oj:0}),
+  fantasma:D('Fantasma','dis','f',({R})=>{R(9,21,13,7,'c');R(9,28,3,2,'c');R(14,28,3,2,'c');R(19,28,3,2,'c');R(12,28,2,2,0);R(17,28,2,2,0);R(15,19,2,2,'k')},{c:'#ffffff'})
  };
- const GRUPOS=[['inv','Regalo de invierno'],['som','Sombreros'],['nat','Orejas y naturaleza'],['tec','Tecnología y curiosidades'],['cue','Cuerpo'],['pre','Mis premios'],['dis','Mis disfraces'],['hal','Mis disfraces de Halloween']];
+ // secciones del editor: [clave, nombre, [grupos: clave y subtítulo]]
+ const GRUPOS=[['cab','Cabeza',[['som','Sombreros y gorros'],['acc','Accesorios']]],['ore','Orejas y cuernos',[['ore','']]],['cue','Cuerpo',[['cue','']]],['dis','Disfraces',[['dis','']]]];
+ // lotes: varias piezas que llegan juntas en una sola holocarta (quién los recibe se define en REGALOS, js/secciones/pase.js)
+ const LOTES={winterfest1:['orejeras','polar','chamarra','aureola','astas']};
  const CUERPO=['#ffffff','#c4c9d8','#5b6280','#2f3550','#f6d2b0','#c98d62','#7d4d30','#ff8b8b','#ff9ec0','#f5a14b','#ffd45c','#9bd45c','#58c9a4','#73dbe4','#6fa4f5','#a98bec'];
  const OJOS=['#1b1f33','#7a4629','#2f5fb8','#2f8f9b','#3b9455','#6f45b0','#c93a56','#d97a1f','#73dbe4','#ffc266'];
- const porV={};Object.entries(PIEZAS).forEach(([id,p])=>{p.id=id;if(['dis','hal'].includes(p.g))p.pr=1;porV['px:'+id]=id;if(p.v)porV[p.v]=id});
+ const porV={};Object.entries(PIEZAS).forEach(([id,p])=>{p.id=id;if(p.g==='dis')p.pr=1;porV['px:'+id]=id;if(p.v)porV[p.v]=id});Object.values(LOTES).flat().forEach(id=>{PIEZAS[id].pr=1});
  // configuración segura: nada raro y nada que no sea suyo (tiene: true = todo, o Set de claves de premio)
  function limpia(o,tiene){o=o&&typeof o==='object'?o:{};const ok=(k,s)=>{const p=Object.hasOwn(PIEZAS,k)?PIEZAS[k]:null;return p&&p.s===s&&(!p.pr||tiene===true||(tiene&&(tiene.has('px:'+k)||(p.v&&tiene.has(p.v)))))?k:''};
   return{c:HEX.test(o.c||'')?o.c.toLowerCase():'#ffffff',e:HEX.test(o.e||'')?o.e.toLowerCase():K,h:ok(o.h,'h'),b:ok(o.b,'b'),f:ok(o.f,'f')}}
@@ -122,7 +125,7 @@
   if(pb&&pb.fr)pb.d(me);
   // contorno
   const o=g.map(f=>f.slice());for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!g[y][x]&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>g[y+b]&&g[y+b][x+a]&&g[y+b][x+a]!==K))o[y][x]=K;return o}
- G.NXAV2={PIEZAS,GRUPOS,CUERPO,OJOS,limpia,cuadro,pieza:v=>porV[v]||null,
+ G.NXAV2={PIEZAS,GRUPOS,LOTES,CUERPO,OJOS,limpia,cuadro,pieza:v=>porV[v]||null,
   // lo que el admin puede dar como recompensa: [clave, nombre]
-  premios:()=>Object.values(PIEZAS).filter(p=>p.pr).map(p=>[p.v||'px:'+p.id,({pre:'Accesorio',dis:'Disfraz',hal:'Halloween'})[p.g]+' · '+p.n])};
+  premios:()=>Object.values(PIEZAS).filter(p=>p.pr).map(p=>[p.v||'px:'+p.id,(p.s==='f'?'Disfraz':p.s==='b'?'Cuerpo':p.g==='ore'?'Orejas':'Cabeza')+' · '+p.n])};
 })(typeof window!=='undefined'?window:globalThis);

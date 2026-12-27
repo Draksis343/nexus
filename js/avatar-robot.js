@@ -301,7 +301,8 @@ return{get LITE(){return LITE},setLite(v){LITE=!!v;TPL.clear()},CAT,CATN,DETS,XM
 // avatares de píxeles: lo que se puede dar como recompensa (la lista vive en nx/avatar-piezas.js)
 const AVPR=()=>typeof NXAV2!=='undefined'?NXAV2.premios():RB.XMAS;
 const avCfg=p=>{const e=p&&(EQ[p.id]||{}).av;if(!e)return null;try{return typeof e==='string'?JSON.parse(e):e}catch(x){return null}};
-const avOwn=p=>{if(A&&U&&U.pid===p.id)return true;return new Set(rwOwned(p).filter(r=>r.type==='avatar'&&!isSealed(p,r)).map(r=>String(r.v)))};
+// solo lo que de verdad desbloqueó (también el admin: para ver todo está «Todas las piezas» en el panel)
+const avOwn=p=>new Set(rwOwned(p).filter(r=>(r.type==='avatar'||r.type==='lote')&&!isSealed(p,r)).flatMap(r=>r.type==='lote'?((typeof NXAV2!=='undefined'&&NXAV2.LOTES[r.v])||[]).map(k=>'px:'+k):[String(r.v)]));
 const avSt=p=>{const s=RB.clean(avCfg(p),p.id);return RB.KEYS.some(k=>RB.isX(k,s[k]))?RB.allow(s,avOwn(p)):s};
 const av=(p,c='')=>{const ph=p.img&&/^data:image\//.test(p.img)&&!avCfg(p);return`<div class="avatar ${ph?'':'rbav '}${c}${frm(p)}">${ph?`<img src="${esc(p.img)}" alt="">`:`<span class="rbcl">${RB.svg(avSt(p),{thumb:!/rb-live/.test(c)})}</span>`}</div>`};
 // ===== CREADOR DE AVATARES =====

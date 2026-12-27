@@ -16,7 +16,7 @@ if(window.__TAURI__){const s=document.createElement('script');s.src='nx/avisos-a
  if(/[?&]obs=/.test(q)){const p=new URLSearchParams(q);location.replace('obs.html?t='+encodeURIComponent(p.get('obs'))+'&v='+encodeURIComponent(p.get('v')||'llave'));return}
  const LEG={desafios:'desafios.html',retos:'retos.html',rankings:'rankings.html',cuenta:'players.html?p=me',pase:'pase.html',tienda:'tienda.html',torneos:'torneos.html',videos:'videos.html',evento:'eventos.html',tiempo:'linea-tiempo.html',guia:'guia.html',recomendaciones:'recomendaciones.html',muro:'muro.html',logros:'desafios.html',panel:'admin.html',registro:'admin.html',accs:'admin.html',historial:'admin.html'};
  // celular: versión tipo red social (muro, videos, ranking y perfil); lo pesado queda para PC
- const MOB=matchMedia('(max-width:900px)').matches,MOK=['muro.html','videos.html','rankings.html','players.html','login.html','retos.html','goty.html','quiniela.html','obs.html'];
+ const MOB=matchMedia('(max-width:900px)').matches,MOK=['muro.html','videos.html','rankings.html','players.html','login.html','retos.html','goty.html','quiniela.html','holocartas.html','obs.html'];
  const route=()=>{const h=decodeURIComponent((location.hash||'').replace(/^#\/?/,''));if(!h)return MOB?'muro.html':'inicio.html';if(/^[a-z0-9-]+\.html/i.test(h))return h;const[k,id]=h.split('/');if(k==='jugadores')return'players.html'+(id?'?p='+encodeURIComponent(id):'');return LEG[k]||'inicio.html'};
  const pg=document.getElementById('pg');
  // ---- motor (un solo motor para todo el sitio) ----

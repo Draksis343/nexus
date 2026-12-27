@@ -1,6 +1,6 @@
 // Holocartas reales: las recompensas cifradas de tu cuenta (eventos y logros) se descifran aquí.
 NXD.then(X=>{if(!X)return;const W=X.W,raw=X.me.raw;
- const IC={marco:'🖼️',fondo:'🌌',efecto:'✨',emblema:'🔰',color:'🎨',borde:'⭕',avatar:'🤖',reliquias:'💎',titulo:'🏷️',trofeo:'🏆',insignia:'🎖️'},TN={booster:'Booster',objeto:'Objeto',marco:'Marco de perfil',fondo:'Fondo de tarjeta',efecto:'Efecto de perfil',emblema:'Emblema',color:'Color de nombre',borde:'Marco de perfil',avatar:'Pieza de robot',reliquias:'Reliquias',titulo:'Título',trofeo:'Trofeo',insignia:'Insignia'};
+ const IC={marco:'🖼️',fondo:'🌌',efecto:'✨',emblema:'🔰',color:'🎨',borde:'⭕',avatar:'🤖',reliquias:'💎',titulo:'🏷️',trofeo:'🏆',insignia:'🎖️',lote:'🎁'},TN={booster:'Booster',objeto:'Objeto',marco:'Marco de perfil',fondo:'Fondo de tarjeta',efecto:'Efecto de perfil',emblema:'Emblema',color:'Color de nombre',borde:'Marco de perfil',avatar:'Pieza de robot',reliquias:'Reliquias',titulo:'Título',trofeo:'Trofeo',insignia:'Insignia',lote:'Lote de 5 piezas'};
  const RMAP=r=>({'Común':'Común','Rara':'Rara','Épica':'Épica','Legendaria':'Nexus','Nexus':'Nexus','Reliquia':'Nexus','Anomalía':'Nexus','Mítica':'Nexus'}[r]||'Rara');
  let Q=[];try{Q=W.sealedOf(raw)}catch(e){}
  const DEMO=/[?&]demo=1/.test(location.search);
@@ -25,8 +25,8 @@ NXD.then(X=>{if(!X)return;const W=X.W,raw=X.me.raw;
    const save=LOOT[rr];LOOT[rr]=[[CURR.type==='emblema'&&CURR.v?CURR.v:IC[CURR.type]||'🎁',CURR.type==='reliquias'?(CURR.v||'')+' Reliquias':CURR.name||TN[CURR.type],TN[CURR.type]||CURR.type]];
    PICKED=rr;od();LOOT[rr]=save;{const L=LOOTNOW[1],v=window.NXRW?NXRW(CURR):'';if(v)$('ff').innerHTML=card(rr,[L[0],L[1],L[2],v])}N=Q.length;$('ncnt').textContent=N;
    if(!DEMO)try{W.markSeen(raw,[CURR.id])}catch(x){}
-   setTimeout(()=>{const eq=!DEMO&&['marco','fondo','efecto','emblema','color','borde','titulo'].includes(CURR.type);$('req').style.display=eq?'':'none'},3200);return}
-  if(t.closest('#req')){e.stopPropagation();e.preventDefault();if(!CURR)return;if(CURR.type==='titulo')NXACT('ttlset',{n:CURR.name});else NXACT('equip',{t:CURR.type,id:CURR.id});$('req').textContent='✔ Equipado';return}
+   setTimeout(()=>{const eq=!DEMO&&['marco','fondo','efecto','emblema','color','borde','titulo','lote'].includes(CURR.type);$('req').style.display=eq?'':'none'},3200);return}
+  if(t.closest('#req')){e.stopPropagation();e.preventDefault();if(!CURR)return;if(CURR.type==='lote')return NXAVED.open({sec:'cab'});if(CURR.type==='titulo')NXACT('ttlset',{n:CURR.name});else NXACT('equip',{t:CURR.type,id:CURR.id});$('req').textContent='✔ Equipado';return}
   if(t.closest('#ragain')){e.stopPropagation();e.preventDefault();fresh(true);try{SND.open()}catch(x){}if(!Q.length)NXTOAST('Ya descifraste todas tus holocartas.');return}
  },true);
 });
