@@ -21,19 +21,21 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
   return`<div class="lvd"><div class="dm"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 21 79 50 50 79 21 50Z" fill="#ffffff08"/><path d="${P1}" stroke="#343c43" stroke-width="5"/><clipPath id="pmr"><path d="M50 0h50v100H50Z"/></clipPath><clipPath id="pml"><path d="M0 0h50v100H0Z"/></clipPath><g stroke="#ffc266" stroke-width="5">${pc>0?`<path clip-path="url(#pmr)" d="M28.5 28.5 50 7 93 50 50 93 7 50 28.5 28.5" pathLength="112.5" stroke-dasharray="${pc+12.5} 200"/>`:''}${pc>50?(pc>=100?`<path clip-path="url(#pml)" d="${P1}"/>`:`<path clip-path="url(#pml)" d="${P1}" pathLength="100" stroke-dasharray="${pc} 100"/>`):''}</g></svg>
    <div class="c"><small>XP</small><b class="${big}">${xp}</b><em>${nx?`Faltan <u>${nx[0]-xp} XP</u><br>para <u>${esc(nx[1])}</u>`:`Rango máximo<br><u>${esc(RKS[i][1])}</u>`}</em></div></div>
    <div class="esr">${RKS.map((r,k)=>`<div class="${k<=i?'ya':''}${k===i?' hoy':''}"><i></i>${esc(r[1])}<small>${r[0]}</small></div>`).join('')}</div></div>`}
- const V=window.NXEVL;let CO='Eventos',FM='Todo',NM=12,JG=false;
+ const V=window.NXEVL;const R=window.NXCR;let CO='Cromos',FM='Todo',NM=12,JG=false;
  const evs=()=>V.leer(X).filter(e=>e.st!=='Próximamente').sort((a,b)=>b.f-a.f);
  function vPerfil(p){const m=['platino','oro','plata','bronce'],L=evs(),D=V.dest(p.id);
   return`<div class="pfp">${rombo(p)}<div class="pfr">
    <div class="wbox"><h4>Destacados <small>${D.length} de 5</small></h4><div class="wb"><div class="d5">${D.map(d=>`<button data-ir="${esc(d.key)}" title="${esc(d.it.ve?d.it.n:'Logro secreto')} · ${esc(d.e.n)}">${d.it.ve?V.img(d.it.ic):V.SEC}</button>`).join('')}${(p.me?'<button class="mas" data-ir="" title="Elegir un logro" aria-label="Elegir un logro">+</button>':'<span class="mas"></span>').repeat(5-D.length)}</div></div></div>
+   ${R.perfil(p)}
    ${L.length?`<div class="wbox"><h4>Eventos <small>${L.filter(e=>V.full(e,p.id)).length} ${L.filter(e=>V.full(e,p.id)).length===1?'completo':'completos'}</small></h4><div class="wb se3">${L.slice(0,4).map(e=>{const k=V.full(e,p.id);return`<button class="${k?'ok':''}" data-ir="${e.id}|">${V.img(k?e.seOk:e.se)}<span>${esc(e.n)}</span><b>${V.got(e,p.id)}/${e.L.length}</b></button>`}).join('')}</div></div>`:''}
    <div class="wbox"><h4>Núcleos <small>${p.medals} en total</small></h4><div class="wb"><div class="nu">${m.map(k=>`<div class="${p.n[k]?'':'z'}" style="--k:${MED[k].c}"><i></i><b>${p.n[k]}</b><small>${MED[k].n}</small></div>`).join('')}</div></div></div></div></div>`}
  // ---- Colección: lo que el jugador tiene ----
  const RO=['Anomalía','Nexus','Épica','Rara','Común'],por=L=>[...L].sort((a,b)=>RO.indexOf(a.rar)-RO.indexOf(b.rar));
  const tar=(L,f)=>L.length?`<div class="lgs">${L.map(x=>`<div style="--k:${RARC[x.rar]||'#a3adb5'}"><i>${esc(x.rar||'')}</i><b>${esc(x.n)}</b>${f(x)}</div>`).join('')}</div>`:'<p class="empty">Todavía no hay nada aquí.</p>';
- function vCol(p){const L=evs(),c=p.title,N=[['Eventos',L.length],['Logros',p.achs.length],['Títulos',p.titles.length],['Trofeos',p.tro.length],['Emblemas',(p.embs||[]).length]];
+ function vCol(p){const L=evs(),c=p.title,N=[['Cromos',R.n(p.id)],['Eventos',L.length],['Logros',p.achs.length],['Títulos',p.titles.length],['Trofeos',p.tro.length],['Emblemas',(p.embs||[]).length]];
   return`<div class="cole"><div class="cmn">${N.map(([n,k])=>`<button data-co="${n}" class="${CO===n?'on':''}"><span>${n}</span><em>${k}</em></button>`).join('')}</div><div class="cbd">${
-   CO==='Eventos'?(L.length?L.map(e=>V.franja(e,p.id)).join(''):'<p class="empty">Todavía no hay eventos.</p>')
+   CO==='Cromos'?R.coleccion(p)
+   :CO==='Eventos'?(L.length?L.map(e=>V.franja(e,p.id)).join(''):'<p class="empty">Todavía no hay eventos.</p>')
    :CO==='Logros'?tar(por(p.achs),x=>`${x.d?`<small>${esc(x.d)}</small>`:''}${x.title?`<small>Da el título «${esc(x.title)}»</small>`:''}`)
    :CO==='Títulos'?tar(por(p.titles),x=>{const on=c&&c.n===x.n;return`<small>${esc(x.from||'')}</small>${p.me?`<button class="evbt" data-eq="${esc(x.n)}|${esc(x.rar)}">${on?'Quitármelo':'Ponérmelo'}</button>`:on?'<small>Lo lleva puesto</small>':''}`})
    :CO==='Trofeos'?vitGrid(p):embGrid(p)}</div></div>`}
@@ -60,8 +62,8 @@ NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d
  const TB=['Perfil','Colección','Muro','Estadísticas'],VW={Perfil:vPerfil,'Colección':vCol,Muro:vMur,'Estadísticas':vEst};let ini=!sessionStorage.getItem('nx_keep');
  window.tabs=function(){if(!TB.includes(TAB)&&TAB!=='Estilo')TAB='Perfil';$('tabs').innerHTML='<span class="nxqe">Q</span>'+TB.map(t=>`<button class="ptab ${TAB===t?'on':''}" data-t="${t}">${t}</button>`).join('')+'<span class="nxqe">E</span>';$('tabs').querySelectorAll('.ptab').forEach(b=>{b.onclick=()=>{TAB=b.dataset.t;render();SND.open()};b.onmouseenter=()=>SND.hover()});$('vprof').dataset.t=TAB==='Perfil'?'p':TAB==='Colección'?'c':TAB==='Muro'?'m':'e'};
  const ov=window.view;window.view=function(){if(!VW[TAB])return ov.apply(this,arguments);const el=$('view');el.innerHTML=VW[TAB](P());el.scrollTop=0};
- const quieto=f=>{const y=$('scr').scrollTop,w=scrollY;f();$('scr').scrollTop=y;scrollTo(0,w)};V.pinta(()=>quieto(view));
- $('view').addEventListener('click',e=>{const b=e.target.closest('[data-ir],[data-co],[data-fm],[data-nm],[data-jg],[data-emb],[data-fv]');if(!b)return;const d=b.dataset,p=P();
+ const quieto=f=>{const y=$('scr').scrollTop,w=scrollY;f();$('scr').scrollTop=y;scrollTo(0,w)};V.pinta(()=>quieto(view));R.usa(X);R.pinta(()=>quieto(view));
+ $('view').addEventListener('click',e=>{const c=R.clic(e);if(c){if(c==='ir'){TAB='Colección';CO='Cromos';render();$('scr').scrollTop=0}T(()=>SND.open());return}const b=e.target.closest('[data-ir],[data-co],[data-fm],[data-nm],[data-jg],[data-emb],[data-fv]');if(!b)return;const d=b.dataset,p=P();
   if(d.ir!=null){if(d.ir)V.ir(d.ir);else{const v=evs().find(q=>V.got(q,p.id));if(v)V.ir(v.id+'|')}TAB='Colección';CO='Eventos';render();$('scr').scrollTop=0}
   else if(d.co){CO=d.co;view()}else if(d.fm){FM=d.fm;NM=12;view()}else if(d.nm){NM+=12;quieto(view)}else if(d.jg){JG=!JG;quieto(view)}
   else if(d.emb)return NXEQ({emblema:d.emb});else if(d.fv)return setFav(p,+d.fv);T(()=>SND.open())});

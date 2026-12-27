@@ -37,7 +37,7 @@
  // destacados: «evento|c:id» separados por comas, guardados con el estilo del jugador
  const dest=p=>String((T(()=>X.W.EQ[p],null)||{}).dest||'').split(',').map(k=>{const i=k.indexOf('|'),e=ALL.find(q=>q.id===k.slice(0,i)),it=e&&e.L.find(q=>q.k===k.slice(i+1));return it&&p in it.by?{key:k,e,it}:null}).filter(Boolean).slice(0,5);
  async function destacar(key){const p=X.me&&X.me.id;if(!p)return;const L=dest(p).map(d=>d.key),on=L.includes(key);if(!on&&L.length>=5)return NXTOAST('Ya tienes 5 destacados. Quita uno para poner este.');
-  const N=on?L.filter(k=>k!==key):[...L,key],prv={...(X.W.EQ[p]||{})},nx={...prv,dest:N.join(',')};X.W.EQ[p]=nx;pinta();
+  const N=on?L.filter(k=>k!==key):[...L,key],prv={...(X.W.EQ[p]||{})},nx={...prv,dest:[...N,...String(prv.dest||'').split(',').filter(k=>/^c\|/.test(k))].join(',')};X.W.EQ[p]=nx;pinta();
   const j=await NXAPI({action:'equip',eq:nx});if(j&&j.ok)NXTOAST(on?'Quitado de tus destacados.':'Listo, ya aparece en tu perfil.');else{X.W.EQ[p]=prv;pinta();NXTOAST(j&&j.error==='sesion'?'Tu sesión venció. Vuelve a entrar.':'No se pudo guardar. Inténtalo de nuevo.')}}
  // ---- dibujo ----
  const ST={op:{},sel:{}};let pinta=()=>{};
