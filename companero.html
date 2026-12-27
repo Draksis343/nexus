@@ -6,7 +6,7 @@
 <title>NEXUS · Compañero</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<script src="nx/nx-pixel.js?v=1799200013"></script>
+<script src="nx/avatar-piezas.js?v=1799200014"></script><script src="nx/nx-pixel.js?v=1799200014"></script>
 <style>
 :root{--bg:#0b0d10;--line:#343c43;--txt:#eef0ec;--muted:#a3adb5;--amber:#ffc266;--cyan:#73dbe4;--teal:#4fd6b8;--red:#ff7772}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.4 'Fira Sans',system-ui,sans-serif;overflow-x:hidden}
@@ -46,6 +46,7 @@ async function load(){
  try{me=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'me',token:tok})})).json()}catch(e){}
  try{all=await (await fetch(API+'?action=all')).json()}catch(e){}
  if(!me||!me.ok||!me.pid){$('in').innerHTML='<p class="empty">Tu sesión venció. Vuelve a entrar en NEXUS ARENA.</p>';return}
+ window.NXPXF=id=>{try{const e=(all.eqs||[]).find(x=>x.p===id),v=e&&e.e&&e.e.av;return v?(typeof v==='string'?JSON.parse(v):v).px||null:null}catch(x){return null}};
  const pid=me.pid,P=(D.players||[]),pn=id=>{const p=(all.profiles||[]).find(x=>x.pid===id);return(p&&p.n)||((P.find(x=>x.id===id)||{}).name)||'—'};
  const RAP=all.rap||[],RAU=(all.ra||[]).filter(a=>a.p===pid).sort((a,b)=>b.at-a.at),mine=RAP.find(r=>r.p===pid)||{},n=mine.n||null;
  const games={};RAP.forEach(r=>(r.h||[]).forEach(a=>{games[+a[0]]=games[+a[0]]||{t:a[1],tot:+a[3]||0}}));
@@ -54,7 +55,7 @@ async function load(){
  if(n&&n.g){const tot=(games[+n.g]||{}).tot||0,e=earned(n.g),live=Date.now()-(+n.at||0)<20*6e4;
   h+=`<div class="gc" style="--gc:${gcol(n.t)}"><small>${live?'Jugando ahora':'Último juego · '+ago(+n.at)}${n.cn?' · '+esc(n.cn):''}</small><b>${esc(n.t)}</b>${n.rp?`<p>“${esc(n.rp)}”</p>`:''}${tot?`<div class="big">${e}<small>/ ${tot} logros</small></div><div class="pg"><u style="width:${Math.min(100,e/tot*100)}%"></u></div>`:''}</div>`}
  else h+='<div class="gc" style="--gc:#343c43"><small>RetroAchievements</small><b>Sin juego activo</b><p>Cuando juegues con RetroAchievements aparecerá aquí tu avance.</p></div>';
- const la=RAU[0];if(la)h+=`<div class="row"><img src="${px('avatar','logro'+la.a)}" alt=""><div><b>${esc(la.t||'Logro')}</b>Tu último logro · ${ago(la.at)}</div></div>`;
+ const la=RAU[0];if(la)h+=`<div class="row"><img src="${px('pet','logro'+la.a)}" alt=""><div><b>${esc(la.t||'Logro')}</b>Tu último logro · ${ago(la.at)}</div></div>`;
  // contrato activo
  const L=(all.libres||[]).filter(c=>(c.a===pid||c.b===pid)&&!c.r&&(!c.v||c.v>Date.now()));
  if(L.length){const c=L.sort((a,b)=>(a.v||9e15)-(b.v||9e15))[0],o=c.o||{},rival=c.a===pid?c.b:c.a,goal=o.bronce||c.n||c.g;

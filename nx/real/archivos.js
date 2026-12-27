@@ -16,6 +16,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,T=(f,d)=>{try{const v=f();return v==
  const icon=(r,sm)=>{const t=r.type,sz=sm?64:92;
   if(t==='mascota')return`<div class="pc" data-pet="${esc(r.v||r.id)}" style="width:${sz}px;height:${sz}px"></div>`;
   if(r.img&&/^img\//.test(r.img))return`<img src="${esc(X.url(r.img))}" alt="" style="width:${sz}px;height:${sz}px;object-fit:contain;filter:drop-shadow(0 8px 16px #000a)">`;
+  if(t==='avatar'&&window.NXAV2&&NXAV2.pieza(r.v))return`<div style="width:${sz}px;height:${sz}px">${NXRW(r)}</div>`;
   if(t==='reliquias')return`<div class="q">💎${+r.v||0}</div>`;
   if(t==='booster')return`<div class="q">⚡${r.v==='pl'?'×'+(+r.bm||2):''}</div>`;
   const g=G[t==='trofeo'||t==='emblema'?'insignia':t]||G.insignia;return`<div class="g">${g}</div>`};

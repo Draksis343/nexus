@@ -23,7 +23,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D;
   const mar=c('marco'),bor=c('borde'),col=c('color'),emb=c('emblema'),fon=c('fondo'),efe=c('efecto');
   const embs=T(()=>{const seen=new Set();return W.rwOwned(p).filter(r=>r.type==='emblema'&&!W.isSealed(p,r)).filter(r=>{const k=r.img||r.v;if(!k||seen.has(k))return false;seen.add(k);return true}).map(r=>({id:r.id,n:r.name||'Emblema',season:r.season||'',on:!!emb&&(emb.img||emb.v)===(r.img||r.v),ic:!r.v&&/^img\//.test(r.img||'')?`<img src="${X.url(r.img)}" alt="" style="width:44px;height:44px;object-fit:contain">`:`<span style="font-size:32px">${String(r.v||'✦').slice(0,4).replace(/[<>&]/g,'')}</span>`}))},[]);
   let pass={lv:0,pct:0,claim:0};if(own)T(()=>{const q=W.passXP(p);pass={lv:q.lv,pct:q.pct,claim:W.passCanClaim(p,q).length}});
-  return{id:x.id,name:x.name,me:own,xp:x.xp,prest:x.prest,av:T(()=>W.avSt(p),RB.def(x.id)),col:x.color,
+  return{id:x.id,name:x.name,me:own,xp:x.xp,prest:x.prest,av:{...T(()=>W.avSt(p),RB.def(x.id)),pid:x.id},col:x.color,
    rk:{name:x.rank,c:RKC[x.rank]||'#73dbe4',from:fr,next:Array.isArray(s.next)?s.next:null,lvl:x.lvl},
    title:eq?{n:eq.name,rar:ren(eq.rar)}:null,pl:x.pl,plAll:x.plAll,bonus:+p.bonus||0,n:{platino:0,oro:0,plata:0,bronce:0,participacion:0,...(s.n||{})},medals:x.medals,
    sync:syncs.filter(y=>y.p===p.id).length,atm:+s.atm||0,bal:x.bal,ra:T(()=>W.raU(p),''),achs,titles,chal,hist,stats,tro,embs,vids,
@@ -40,13 +40,15 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D;
  if(X.me)T(()=>{const o=W.avOwn(X.me.raw);if(o===true)Object.keys(RB.CAT).forEach(k=>RB.CAT[k].forEach((_,i)=>OWNX.add(k+':'+i)));else o.forEach(v=>OWNX.add(v))});
  PL=L;const qp=new URLSearchParams(location.search).get('p'),qq=qp&&L.find(x=>x.name===qp||x.id===qp);cur=qq?qq.id:(X.me&&X.me.id)||L[0].id;render();
 });
+// el perfil todavía pide el dibujo del robot en varios lugares: si es de un jugador, se entrega su avatar de píxeles
+{const o=RB.svg;RB.svg=(a,q)=>a&&a.pid&&window.NXPX?NXPX.html('avatar',a.pid):o(a,q)}
 // ===== sitio real: avatar, estilo, títulos, cuenta =====
 NXD.then(X=>{if(!X)return;
  const vm=document.getElementById('vmode');if(vm)vm.style.display='none';ADMIN=false;
  const st=document.createElement('style');st.textContent='.pf2{display:none!important}';document.head.appendChild(st);
  document.addEventListener('click',async e=>{const t=e.target;let b;
   const stop=()=>{e.preventDefault();e.stopPropagation()};
-  if(b=t.closest('#bedit,#sav')){stop();return NXACT('rbedit')}
+  if((b=t.closest('#bedit,#sav,#bav'))&&(b.id!=='bav'||P().me)){stop();return NXAVED.open()}
   if(t.closest('#nxsty'))return;
   if(b=t.closest('[data-eq]')){stop();const[n,r]=b.dataset.eq.split('|'),c=P().title,off=c&&c.n===n&&c.rar===r;return NXACT('ttlset',{n:off?'':n})}
   if(b=t.closest('#aed')){stop();return NXACT('accedit')}
@@ -99,7 +101,7 @@ NXD.then(X=>{if(!X)return;const W=X.W;
    const tt=e.target.closest('[data-tt]');if(tt){NXACT('ttlset',{n:tt.dataset.tt});o.remove();return}
    const b=e.target.closest('[data-eq]');if(!b)return;if(b.dataset.sealed){location.href='holocartas.html';return}const t=b.dataset.eq,id=b.dataset.id,u={};
    if(k==='marco'){u.marco=id||'none';u.borde='none'}else u[t]=id||'none';NXEQ(u);o.remove()}}
- function tabs(k){return`<div class="tabs">${Object.entries(TYP).map(([kk,v])=>`<button data-tab="${kk}" class="${kk===k?'on':''}">${v[0]}</button>`).join('')}<button data-tab2="av" onclick="NXACT('rbedit');document.getElementById('nxsty').remove()">🤖 Avatar</button><button onclick="NXACT('accedit');document.getElementById('nxsty').remove()">⚙ Cuenta</button></div>`}
+ function tabs(k){return`<div class="tabs">${Object.entries(TYP).map(([kk,v])=>`<button data-tab="${kk}" class="${kk===k?'on':''}">${v[0]}</button>`).join('')}<button data-tab2="av" onclick="NXAVED.open();document.getElementById('nxsty').remove()">🤖 Avatar</button><button onclick="NXACT('accedit');document.getElementById('nxsty').remove()">⚙ Cuenta</button></div>`}
  window.NXSTY=sty;
  {const qs=new URLSearchParams(location.search).get('sty');if(qs&&X.me&&cur===X.me.id)setTimeout(()=>{try{sty(qs)}catch(e){}},300)}
  document.addEventListener('click',e=>{if(!e.target.closest('#bedp'))return;e.preventDefault();e.stopImmediatePropagation();sty('fx2')},true);

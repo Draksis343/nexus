@@ -122,7 +122,7 @@ function shopCatalog() {
   [['⚡', 'Rayo', ''], ['🔥', 'Flama', 'latido'], ['❄', 'Copo', 'giro'], ['🌙', 'Luna', ''], ['⭐', 'Estrella', 'brillo'], ['👑', 'Corona', 'brillo'], ['🎮', 'Control', ''], ['🐉', 'Dragón', 'flotar'], ['🦊', 'Zorro', ''], ['💀', 'Calavera', 'latido'], ['🍀', 'Trébol', 'giro'], ['🎯', 'Diana', ''], ['🛡', 'Escudo', ''], ['☄', 'Cometa', 'flotar'], ['🕹', 'Arcade', ''], ['👾', 'Invasor', 'flotar']].forEach(([v, n, a], i) => add('emblema', v, 'Emblema ' + n, i < 8 ? 'Común' : 'Rara', { a }));
   [['Coleccionista de Reliquias', 'Épica'], ['Cazador de logros', 'Rara'], ['Leyenda retro', 'Épica'], ['Maestro del pixel', 'Rara'], ['Sin miedo al jefe final', 'Rara'], ['Speedrunner', 'Rara'], ['Completista', 'Épica'], ['Rey del arcade', 'Nexus']].forEach(([n, r]) => add('titulo', '', n, r));
   FBG.forEach(([v, n], i) => add('fondo', v, 'Fondo ' + n.toLowerCase(), rar(v, i)));
-  RB.XMAS.forEach(([v, n]) => add('avatar', v, n, 'Épica'));
+  AVPR().forEach(([v, n]) => add('avatar', v, n, 'Épica'));
   return L.filter(x => !['marco','borde','emblema','avatar'].includes(x.type)); // v31: la tienda solo vende efectos, colores de nombre y fondos
 }
 

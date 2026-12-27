@@ -298,6 +298,8 @@ function tick(now){requestAnimationFrame(tick);if(LITE||document.hidden||now-(ti
   if(a.scan&&!red){const q=((now+a.ph*500)%5200)/5200;a.scan.setAttribute('y',(140+q*160).toFixed(1));a.scan.setAttribute('opacity',q<.6?(.16*Math.sin(q/.6*Math.PI)).toFixed(3):0)}})}
 if(typeof requestAnimationFrame!=='undefined')requestAnimationFrame(tick);
 return{get LITE(){return LITE},setLite(v){LITE=!!v;TPL.clear()},CAT,CATN,DETS,XMAS,KEYS,BASEC,LIGHTC,SCRC,CLOTH,BGC,PAL,def,clean,allow,isX,svg:svgOf,hash:hashN,mouthArt:(i,c)=>(MOUTHS[i]||MOUTHS[0])[1](c)}})();
+// avatares de píxeles: lo que se puede dar como recompensa (la lista vive en nx/avatar-piezas.js)
+const AVPR=()=>typeof NXAV2!=='undefined'?NXAV2.premios():RB.XMAS;
 const avCfg=p=>{const e=p&&(EQ[p.id]||{}).av;if(!e)return null;try{return typeof e==='string'?JSON.parse(e):e}catch(x){return null}};
 const avOwn=p=>{if(A&&U&&U.pid===p.id)return true;return new Set(rwOwned(p).filter(r=>r.type==='avatar'&&!isSealed(p,r)).map(r=>String(r.v)))};
 const avSt=p=>{const s=RB.clean(avCfg(p),p.id);return RB.KEYS.some(k=>RB.isX(k,s[k]))?RB.allow(s,avOwn(p)):s};
@@ -349,5 +351,5 @@ async function rbClick(e){const t=e.target.closest('[data-rt],[data-rk],[data-rd
 
 // ---- acciones de esta sección ----
 Object.assign(act,{
- rbedit(e){const p=e&&e.pv?null:myP();if(!p&&!A)return;try{if(!$('#modal').classList.contains('hidden'))closeM()}catch(x){}const pid=p?p.id:'nexus';RBE={pid,w:p?avSt(p):RB.def(pid),tab:0,hist:[],preview:!p};rbDraw()}
+ rbedit(e){if(!(e&&e.pv)&&parent!==window&&parent.NXAVOPEN){try{closeM()}catch(x){}return parent.NXAVOPEN()}const p=e&&e.pv?null:myP();if(!p&&!A)return;try{if(!$('#modal').classList.contains('hidden'))closeM()}catch(x){}const pid=p?p.id:'nexus';RBE={pid,w:p?avSt(p):RB.def(pid),tab:0,hist:[],preview:!p};rbDraw()}
 });
