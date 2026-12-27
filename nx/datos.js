@@ -57,9 +57,9 @@
  window.NXON=fn=>{NXD.then(x=>{if(x)try{fn(x)}catch(e){console.warn('NXON',e)}})};
  // regalos sin descifrar: aviso animado, una sola vez
  NXD.then(x=>{if(!x||!x.me||['login.html','holocartas.html','obs.html','companero.html','admin.html','forja.html','fondos.html','articulos.html'].includes(here))return;let r=null;try{r=x.W.sealedOf(x.me.raw).find(q=>/^reg-/.test(q.id))}catch(e){}if(!r)return;try{if(localStorage.getItem('nx_'+r.id+'_'+x.me.id))return}catch(e){}
-  const s=document.createElement('script');s.src='nx/regalo.js?v=1799200016';s.onload=()=>NXREGALO(r,x);document.head.appendChild(s)});
+  const s=document.createElement('script');s.src='nx/regalo.js?v=1799200017';s.onload=()=>NXREGALO(r,x);document.head.appendChild(s)});
  // editor de avatar: se carga la primera vez que se abre
- window.NXAVED={open:o=>{const s=document.createElement('script');s.src='nx/avatar-editor.js?v=1799200016';s.onload=()=>NXAVED.open(o);s.onerror=()=>NXTOAST('No se pudo abrir el editor. Revisa tu conexión.');document.head.appendChild(s)}};
+ window.NXAVED={open:o=>{const s=document.createElement('script');s.src='nx/avatar-editor.js?v=1799200017';s.onload=()=>NXAVED.open(o);s.onerror=()=>NXTOAST('No se pudo abrir el editor. Revisa tu conexión.');document.head.appendChild(s)}};
  window.NXREFRESH=()=>{keepSave();location.reload()};
  NXD.then(x=>{if(x)setTimeout(keepLoad,60)});
  // ---- acciones reales ----
@@ -173,9 +173,9 @@
  // ---- avisos ----
  window.NXTOAST=t=>{try{parent.NXTOAST(t)}catch(e){}};
  // coloca el avatar real dentro de un rombo/círculo
- window.NXAV=(el,svg,shape,cara)=>{if(!el||!svg)return;if(shape!=='sq')el.classList.add('nxavc');const cp=shape==='sq'?'none':'circle(46% at 50% 50%)';el.querySelectorAll('.nxav').forEach(x=>x.remove());const sp=document.createElement('span');sp.className='nxav';sp.style.cssText=`position:absolute;inset:${shape==='sq'?0:'7%'};clip-path:${cp};display:block;z-index:1;pointer-events:none`;sp.innerHTML=svg;const v=sp.querySelector('img');if(v&&(shape!=='sq'||cara))v.style.transform='scale(1.52) translate(1.6%,10.5%)';el.appendChild(sp);el.querySelectorAll(':scope>span:not(.nxav)').forEach(x=>x.style.visibility='hidden')};
+ window.NXAV=(el,svg,shape,cara)=>{if(!el||!svg)return;if(shape!=='sq')el.classList.add('nxavc');const cp=shape==='sq'?'none':'circle(46% at 50% 50%)';el.querySelectorAll('.nxav').forEach(x=>x.remove());const sp=document.createElement('span');sp.className='nxav';sp.style.cssText=`position:absolute;inset:${shape==='sq'?0:'7%'};clip-path:${cp};display:block;z-index:1;pointer-events:none`;sp.innerHTML=svg;const v=sp.querySelector('img');if(v&&(shape!=='sq'||cara))v.style.transform='scale(1.2) translate(1.6%,14%)';el.appendChild(sp);el.querySelectorAll(':scope>span:not(.nxav)').forEach(x=>x.style.visibility='hidden')};
  // tarjeta del jugador (arriba a la derecha) en todas las pantallas
- function chip(){if(!X||!X.me)return;if(!window.NXPX&&!chip.ld){chip.ld=1;const s1=document.createElement('script'),sc=document.createElement('script');s1.src='nx/avatar-piezas.js?v=1799200016';s1.onload=()=>document.head.appendChild(sc);sc.src='nx/nx-pixel.js?v=1799200016';sc.onload=()=>chip();document.head.appendChild(s1)}const me=X.me;const pxa=window.NXPX?(()=>{try{return'<img src="'+NXPX.png('avatar',me.id)+'" alt="" style="width:100%;height:100%;image-rendering:pixelated">'}catch(e){return''}})():'';let pet=null;try{if(X.W.petVisible())pet=X.W.petEq(me.raw)}catch(e){}let fb='';try{const u=X.W.pfondo(me.raw);if(u)fb=url(u)}catch(e){}
+ function chip(){if(!X||!X.me)return;if(!window.NXPX&&!chip.ld){chip.ld=1;const s1=document.createElement('script'),sc=document.createElement('script');s1.src='nx/avatar-piezas.js?v=1799200017';s1.onload=()=>document.head.appendChild(sc);sc.src='nx/nx-pixel.js?v=1799200017';sc.onload=()=>chip();document.head.appendChild(s1)}const me=X.me;const pxa=window.NXPX?(()=>{try{return'<img src="'+NXPX.png('avatar',me.id)+'" alt="" style="width:100%;height:100%;image-rendering:pixelated">'}catch(e){return''}})():'';let pet=null;try{if(X.W.petVisible())pet=X.W.petEq(me.raw)}catch(e){}let fb='';try{const u=X.W.pfondo(me.raw);if(u)fb=url(u)}catch(e){}
   document.querySelectorAll('.top .chip').forEach(c=>{const b=c.querySelector('b'),sm=c.querySelector('small'),av=c.querySelector('.av');const E=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
    if(b)b.innerHTML=`${E(me.name)} <i>#${me.pos}</i>`;
    if(sm&&sm.querySelector('#reln')){sm.querySelector('#reln').textContent=me.bal;if(sm.firstChild&&sm.firstChild.nodeType===3)sm.firstChild.textContent=me.rank+' · '}else if(sm)sm.innerHTML=`${me.rank} · <em>💎 ${me.bal}</em>`;
