@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1799200012"><script src="nx/perf.js?v=1799200012"></script><script src="nx/bossbar.js?v=1799200012"></script><script src="nx/nx-pixel.js?v=1799200012"></script><script src="nx/datos.js?v=1799200012"></script><script src="nx/logros.js?v=1799200012"></script><script src="nx/tema.js?v=1799200012"></script><script src="nx/cosr.js?v=1799200012"></script><script src="nx/trn.js?v=1799200012"></script>
+<link rel="stylesheet" href="nx/cos.css?v=1799200013"><script src="nx/perf.js?v=1799200013"></script><script src="nx/bossbar.js?v=1799200013"></script><script src="nx/nx-pixel.js?v=1799200013"></script><script src="nx/datos.js?v=1799200013"></script><script src="nx/logros.js?v=1799200013"></script><script src="nx/tema.js?v=1799200013"></script><script src="nx/cosr.js?v=1799200013"></script><script src="nx/trn.js?v=1799200013"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS ARENA · Expedientes</title>
@@ -433,7 +433,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 @media (max-width:900px){.ar{position:relative;inset:auto;padding:14px 12px 90px;min-height:100vh}.ar-body{grid-template-columns:1fr}.ar-side{border-right:0;border-bottom:1px solid #ffffff14}.ar-scr{height:440px}.ar-col{flex-basis:160px}.ar-col .n{font-size:48px}.ar .hd .top{display:none}.ar-tabs{flex-wrap:wrap}}
 
 </style>
-<link rel="stylesheet" href="nx/ds.css?v=1799200012"><style>html body .tb{clip-path:none!important;background:none!important;border:0!important;border-bottom:2px dotted transparent!important;box-shadow:none!important;color:#a3adb5!important;padding:7px 4px!important;margin-right:18px;font:700 15px 'Space Mono',monospace!important;letter-spacing:-.03em!important;text-shadow:none!important}html body .tb::before,html body .tb::after{display:none!important}html body .tb.on{color:#eef0ec!important;border-bottom-color:#eef0ec!important}html body .tb:hover{color:#eef0ec!important}@media(max-width:900px){html body .tb{font-size:12.5px!important;margin-right:8px}}</style>
+<link rel="stylesheet" href="nx/ds.css?v=1799200013"><style>html body .tb{clip-path:none!important;background:none!important;border:0!important;border-bottom:2px dotted transparent!important;box-shadow:none!important;color:#a3adb5!important;padding:7px 4px!important;margin-right:18px;font:700 15px 'Space Mono',monospace!important;letter-spacing:-.03em!important;text-shadow:none!important}html body .tb::before,html body .tb::after{display:none!important}html body .tb.on{color:#eef0ec!important;border-bottom-color:#eef0ec!important}html body .tb:hover{color:#eef0ec!important}@media(max-width:900px){html body .tb{font-size:12.5px!important;margin-right:8px}}</style>
 
 <style>
 .ar-body.one{grid-template-columns:1fr}
@@ -455,14 +455,8 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 .holo.med .big{display:grid;place-items:center;aspect-ratio:1;font-size:58px;margin:6px 0 8px;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 40%,transparent),transparent 70%)}
 .more{display:block;margin:6px 0 30px 28px;padding:10px 18px;border:1px solid #343c43;background:#14191dcc;color:#cfd6da;font:700 11px 'Space Mono',monospace;text-transform:uppercase;cursor:pointer}
 /* expedientes */
-.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
-.cov{position:relative;aspect-ratio:3/4;padding:12px;text-align:left;border:1px solid #ffffff22;background:linear-gradient(160deg,var(--gc),#0b0d10 85%);overflow:hidden;transition:.25s;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);cursor:pointer;color:#eef0ec}
-.cov::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff07 0 2px,transparent 2px 7px);pointer-events:none}
-.cov:hover{transform:translateY(-4px);box-shadow:0 10px 30px #000a,0 0 0 1px var(--gc)}
-.cov small{position:absolute;left:12px;top:12px;font:800 9px 'Fira Sans',sans-serif;letter-spacing:.16em;color:#ffffffbb;right:60px}.cov b{position:absolute;left:12px;right:12px;bottom:40px;font:700 17px/1.1 'Space Mono',monospace;text-transform:uppercase;letter-spacing:-.03em;text-shadow:0 2px 10px #000}
-.cov .pp{position:absolute;left:12px;right:12px;bottom:14px;display:flex;gap:6px;align-items:center;font:700 10px 'Space Mono',monospace;color:#ffffffcc}.cov .pp .pg{flex:1;height:4px;background:#00000066}.cov .pp .pg u{display:block;height:100%;background:var(--amber)}
-.cov .lv{position:absolute;right:10px;top:10px;font:800 8px 'Fira Sans',sans-serif;letter-spacing:.14em;background:var(--teal);color:#0b0d10;padding:2px 6px}.cov .im{position:absolute;right:12px;bottom:64px;display:flex;gap:3px}.cov .im img{width:20px;height:20px;image-rendering:pixelated;border:1px solid #0b0d10}
-.exp{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;max-width:1100px}.exp .cov{cursor:default;width:100%}.exp .cov:hover{transform:none}
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(182px,1fr));gap:20px 18px;padding-top:7px}
+.exp{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;max-width:1100px}
 .ttl3{font:700 11px 'Space Mono',monospace;text-transform:uppercase;color:#8a959c;margin:0 0 10px}
 .race .r{display:grid;grid-template-columns:30px 130px 1fr 80px;gap:12px;align-items:center;padding:9px 12px;margin-bottom:6px;background:#14191dcc;border:1px solid #ffffff0d;cursor:pointer}
 .race .r img{width:30px;height:30px;image-rendering:pixelated}.race .r b{font:700 12px 'Space Mono',monospace}.race .r em{font:700 12px 'Space Mono',monospace;font-style:normal;text-align:right;color:#8a959c}.race .r.done em{color:var(--amber)}.race .r.me{border-color:#ffc26655}
@@ -619,9 +613,9 @@ const SND=(()=>{let ctx,master,NB;
 
 addEventListener('pointerdown',()=>SND.unlock(),{once:true});
 </script>
-<script src="nx/nx-pixel.js?v=1799200012"></script>
-<script src="nx/nxra.js?v=1799200012"></script>
-<script src="nx/real/expedientes.js?v=1799200012"></script>
+<script src="nx/nx-pixel.js?v=1799200013"></script>
+<script src="nx/nxra.js?v=1799200013"></script><script src="nx/cartucho.js?v=1799200013"></script>
+<script src="nx/real/expedientes.js?v=1799200013"></script>
 <script>
 // Navegación entre pantallas del sitio
 (()=>{const here=location.pathname.split('/').pop()||'inicio.html';
