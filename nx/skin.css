@@ -38,3 +38,4 @@
 #modal .btn:not(.secondary):not(.ghost):not(.danger){background:#ffc266!important}#modal .btn:not(.secondary):not(.ghost):not(.danger):hover{background:#ffd394!important}
 #modal .btn.secondary,#modal .btn.ghost{background:none!important;border:2px solid #8a959c!important}#modal .btn.secondary:hover,#modal .btn.ghost:hover{border-color:#eef0ec!important}
 #modal .field:focus,#modal input:focus,#modal select:focus,#modal textarea:focus{box-shadow:none!important}#modal ::-webkit-scrollbar-thumb{background:#56616a}
+@media(max-width:600px){.rag{flex-wrap:wrap}.rag>div{flex:1 1 62%;min-width:0}.rag>.btn{flex:1}}

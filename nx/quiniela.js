@@ -28,7 +28,7 @@
  // ---- modo admin ----
  const todas=()=>((D.quin||{}).L||[]),J=o=>JSON.stringify(o).replace(/</g,'\\u003c');
  const edit=(code,msg)=>T(()=>X.W.win.NXG(`(()=>{pre=JSON.stringify(D);D.quin=D.quin||{on:true,L:[]};${code};pend=${JSON.stringify(msg)};touch()})()`));
- const srv=async(q,o)=>{const key=KEY();if(!key){toast('Falta tu clave de admin en este equipo para avisar al servidor.');return{ok:false}}const j=await api({action:'qcfg',key,q:q.id,...o});if(!j.ok)toast(j.error==='clave'?'Tu clave de admin no es válida.':'No se pudo guardar en el servidor.');return j};
+ const srv=async(q,o)=>{const key=KEY();if(!key){toast('Falta la clave del servidor en este equipo. Escríbela en ⚙ → Acceso de administrador.');return{ok:false}}const j=await api({action:'qcfg',key,q:q.id,...o});if(!j.ok)toast(j.error==='clave'?'Tu clave de admin no es válida.':'No se pudo guardar en el servidor.');return j};
  function vGan(){const W=WIN(),U={};L.forEach(x=>((x.p&&x.p._an)||[]).forEach(a=>{const k=ANK(a);if(k&&!U[k])U[k]=a}));const A=CFG.an||[];
   return`<div class="ed"><div class="pan"><h3>Marcar ganadores</h3><p class="lb" style="margin:-6px 0 14px">Se guardan al momento y todos los ven en segundos, sin publicar.</p><div class="wn">${CATS.map(c=>`<label>${E(c.n)}<select class="in" data-w="${c.id}"><option value="">Sin anunciar</option>${c.o.map((o,i)=>`<option value="${i}" ${W[c.id]===i?'selected':''}>${E(o)}</option>`).join('')}</select></label>`).join('')}</div></div>${FON()?`<div class="pan"><h3>${E(Q.free.col||'Predicciones')} cumplidas</h3><div class="wn">${Object.keys(U).sort().map(k=>`<label class="chk"><input type="checkbox" data-ank="${k}" ${A.includes(k)?'checked':''}>${E(U[k])}</label>`).join('')||'<span class="lb">Nadie ha escrito predicciones todavía.</span>'}</div></div>`:''}</div>`}
  const vacia=()=>({id:'q'+Date.now().toString(36),title:'',tag:'',sub:'',place:'',desc:'',foot:'',cierre:0,on:false,cats:[{n:'',pts:1,o:[]},{n:'',pts:1,o:[]}],free:{on:false},nueva:1});
@@ -92,6 +92,6 @@
  (async()=>{const srvUrl=()=>T(()=>localStorage.getItem('nx_api'),'')||(D.fb&&D.fb.url)||'';
   if(window.QSHELL&&window.NXD){X=await NXD;if(!X)return;D=X.D}
   else{$('htop').remove();document.querySelector('.back span').textContent='Nexus Arena';window.NXPLANO&&NXPLANO.render($('scene'),NXPLANO.DEF);D=await fetch('data.json?t='+Date.now()).then(r=>r.json()).catch(()=>({}))}
-  URL0=srvUrl();LISTO=true;lista();pinta();setInterval(reloj,1000);setInterval(()=>{if(!document.hidden&&Q)trae()},20000);
+  URL0=srvUrl();LISTO=true;lista();{const q=new URLSearchParams(location.search);if(q.get('do')==='nueva'&&ADM()){history.replaceState(null,'',location.pathname);ED=vacia();TAB='admin'}}pinta();setInterval(reloj,1000);setInterval(()=>{if(!document.hidden&&Q)trae()},20000);
   // el sitio trae cambios nuevos (por ejemplo, otra quiniela activa)
   if(X&&window.NXON)NXON(x=>{X=x;D=x.D})})()})();

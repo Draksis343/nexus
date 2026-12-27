@@ -47,7 +47,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,esc=s=>String(s??'').replace(/[&<>"]
   let act='';if(x.ab)act=mio?`<button class="bt" data-nx="ccan">Retirar contrato</button>`:ya?'<button class="bt" disabled>✔ Lo firmaste</button>':'<button class="bt y" data-nx="cacc">Firmar contrato</button>';
   else if(pend)act=listo?'<button class="bt y" data-nx="duelok">Firmar contrato</button><button class="bt" data-nx="duelno">Rechazar</button>':'<span class="wt">Falta que se definan los objetivos</span>';
   else act=`<span class="wt">${esc(est(x))}</span>`;
-  box.innerHTML=`<article class="doc"><header><span>Contrato · ${folio(d.id)}</span><span>${x.ab?'Abierto':d.lb?'Personal':'En cadena'}${e.cat?' · '+esc(e.cat):''}</span></header><div class="bdy"><h2>${esc(e.game||'Juego por definir')}</h2>
+  box.innerHTML=`<article class="doc"><header><span>Contrato · ${folio(d.id)}</span><span>${x.ab?'Abierto':d.lb?'Personal':'En cadena'}${gen(e)?' · '+esc(gen(e)):''}</span></header><div class="bdy"><h2>${esc(e.game||'Juego por definir')}</h2>
    <div class="par"><div class="pa" data-p="${esc(d.a)}">${av(d.a)}<div><span class="lb">Publicado por</span><b>${esc(X.pname(d.a))}</b></div></div><span class="fl2x">→</span><div class="pa" ${x.ab?'':`data-p="${esc(d.b)}"`}>${x.ab?LOCKQ:av(d.b)}<div><span class="lb">Dirigido a</span><b>${x.ab?'Quien quiera':esc(X.pname(d.b))}</b>${x.ab?'<small>Sin límite de participantes</small>':''}</div></div></div>
    ${nucleos(x)||(canD?'':'<p class="nt">Aún no se definen los objetivos.</p>')}
    <div class="dos">${e.rules?`<div><span class="lb">Condición extra</span><p>${esc(X.strip(e.rules))}</p></div>`:''}<div><span class="lb">Vence</span><p>${esc(vf(x))}${v?` <small>${'· '+esc(v.replace(/^[^ ]+ /,'').toLowerCase())}</small>`:''}</p></div></div>
@@ -75,6 +75,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,esc=s=>String(s??'').replace(/[&<>"]
   return`<div class="ring${gira?' gira':''}"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="24" stroke="#343c43" stroke-width=".4"/><circle cx="50" cy="50" r="46.5" stroke="#343c43" stroke-width=".3"/>${arcos}</svg>${Array.from({length:n},(_,i)=>{const[x,y]=pos(i),o=O[i],st=`left:${x}%;top:${y}%;width:${tam}%`;return o?`<button class="nd${o===cs?' on':''}${o.d.a===meId?' yo':''}" style="${st}" data-cd="${esc(o.d.id)}" title="${esc(X.pname(o.d.a))} reta a ${esc(X.pname(o.d.b))}">${av(o.d.a)}<b>${esc(X.pname(o.d.a))}</b></button>`:`<span class="nd va" style="${st}"><i>?</i></span>`}).join('')}
    <div class="cen">${O.length?`<small>${tot?'Ronda':'Cadena'}</small><b>${tot?cur:+D.cadn||1}</b><em>${['','Definiendo','Jugando','Por calificar'][fase]}</em>`:'<small>Sin cadena</small><b>—</b>'}</div></div>`}
  // lo que te toca a ti: definir el contrato de quien te asignó la ruleta
+ function gen(e){return e.ra&&e.ra.g?T0(()=>W.raGen(e.ra.g),''):''}
  function tuyo(){const m=cad.find(x=>x.d.a===meId&&!fin(x.s));if(!m)return'';const ok=T0(()=>W.dready(m.d),false),can=T0(()=>W.canDef(m.d),false),n=esc(X.pname(m.d.b)),q=+D.rdf>Date.now()?'Te quedan '+cuenta(+D.rdf):'';
   if(!can&&ok)return'';if(!can)return`<div class="tuy no"><div><small>Tu contrato para</small><b>${n}</b><p>El plazo para definirlo ya terminó.</p></div></div>`;
   return`<div class="tuy${ok?' ok':''}">${av(m.d.b)}<div><small>${ok?'Ya definiste tu contrato para':'Te tocó retar a'}</small><b>${n}</b><p>${ok?esc(m.e.game||'')+' · lo puedes cambiar hasta que lo firme':'Elige el juego y qué debe lograr. '+q}</p></div><button class="tuyb" data-ca="defreto" data-id="${esc(m.d.id)}">${ok?'Editar contrato':'Definir contrato'}</button></div>`}
@@ -85,7 +86,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D,esc=s=>String(s??'').replace(/[&<>"]
    :`<div class="vac2"><h3>No hay cadena en curso</h3><p>Cuando empiece una ronda, la ruleta pondrá a todos en un círculo y cada quien le hará un contrato al siguiente.</p><ol><li>La ruleta reparte: nadie elige rival.</li><li>Defines el juego y los núcleos para quien te tocó.</li><li>Cumples el contrato que te hicieron a ti.</li></ol></div>`}</div></div>`;
   if(cs)doc(cs,$('cdoc'));
   vr.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{cs=cad.find(x=>x.d.id===b.dataset.cd);cadena();try{SND.open()}catch(e){}});
-  vr.querySelectorAll('[data-ca]').forEach(b=>b.onclick=()=>b.dataset.ca==='gira'?cadena(1):NXACT(b.dataset.ca,b.dataset.id?{id:b.dataset.id}:undefined))}
+  vr.querySelectorAll('[data-ca]').forEach(b=>b.onclick=()=>{if(b.dataset.ca==='cadena')try{sessionStorage.setItem('nx_vcad','1')}catch(e){}b.dataset.ca==='gira'?cadena(1):NXACT(b.dataset.ca,b.dataset.id?{id:b.dataset.id}:undefined)})}
  // la ruleta se ve sola la primera vez que entras a una cadena nueva
  const kCad='nx_cad_'+(cad[0]?cad[0].d.at||cad[0].d.id:'');
  tCad.addEventListener('click',()=>{let nue=false;try{nue=cad.length&&!localStorage.getItem(kCad);if(nue)localStorage.setItem(kCad,'1')}catch(e){}cadena(nue)});
@@ -128,3 +129,7 @@ NXD.then(X=>{if(!X)return;const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':
 
 // desde el Escuadrón del Command Center: abrir directo «Nuevo contrato»
 NXD.then(X=>{if(!X)return;try{if(sessionStorage.getItem('nx_cnew')){sessionStorage.removeItem('nx_cnew');setTimeout(()=>NXACT('cnew'),300)}}catch(e){}});
+// atajos: ?v=ronda abre «En cadena»; ?do=cnew o ?do=cadena abre ese formulario
+NXD.then(X=>{if(!X)return;const q=new URLSearchParams(location.search),v=q.get('v'),d=q.get('do');if(!v&&!d)return;history.replaceState(null,'',location.pathname);setTimeout(()=>{if(v==='ronda'||d==='cadena'){const t=document.querySelector('.tb[data-v=ronda]');if(t)t.click()}if(d==='cadena')try{sessionStorage.setItem('nx_vcad','1')}catch(e){}if(d==='cnew'||d==='cadena')NXACT(d)},300)});
+// recién girada la ruleta: al recargar la sección se queda en «En cadena»
+NXD.then(X=>{if(!X)return;try{if(sessionStorage.getItem('nx_vcad')&&(X.D.duels||[]).some(d=>!d.lb)){sessionStorage.removeItem('nx_vcad');setTimeout(()=>{const t=document.querySelector('.tb[data-v=ronda]');if(t)t.click()},250)}}catch(e){}});

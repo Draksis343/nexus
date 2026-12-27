@@ -3,9 +3,8 @@
 NXD.then(X=>{if(!X)return;const W=X.W,T=(f,d)=>{try{const v=f();return v==null?d:v}catch(e){return d}},px=id=>T(()=>NXPX.png('avatar',id),'');
  const RKS=T(()=>W.RANKS,[[0,'Recluta'],[200,'Rival'],[500,'Veterano'],[900,'Élite'],[1400,'Maestro'],[2000,'Leyenda']]),LOCK='<svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h2v11H5V10Zm2 0h6V8a3 3 0 0 0-6 0Z"/></svg>';
  // ---- géneros ----
- // RA los da en inglés (a veces varios por juego o ninguno): se agrupan en pocos nombres en español
- const GR=[[/platform/i,'Plataformas'],[/beat|brawl|hack/i,'Beat ’em up'],[/fight|wrestl/i,'Peleas'],[/strateg|tactic|tower/i,'Estrategia'],[/rpg|role/i,'RPG'],[/rac|driv|kart/i,'Carreras'],[/puzzle|match/i,'Puzzle'],[/rhythm|music|danc/i,'Ritmo'],[/shoot|gun|shmup|fps/i,'Disparos'],[/sport|soccer|football|basket|baseball|golf|tennis/i,'Deportes'],[/runner/i,'Carrera sin fin'],[/card|board|casino|mahjong/i,'Cartas y mesa'],[/horror/i,'Terror'],[/simul|manag|life/i,'Simulación'],[/stealth/i,'Sigilo'],[/adventure|metroid|visual novel/i,'Aventura'],[/action/i,'Acción'],[/arcade/i,'Arcade'],[/party|mini/i,'Party']];
- const gname=s=>{s=String(s||'').trim();if(!s)return'Sin género';const f=GR.find(([r])=>r.test(s));return f?f[1]:s.split(',')[0].slice(0,24)};
+ // RA los da en inglés (a veces varios por juego o ninguno): se agrupan en pocos nombres en español (raGenN, en js/secciones/retroachievements.js)
+ const gname=s=>T(()=>W.raGenN(s),'')||'Sin género';
  const cons=c=>String(c||'').replace('SNES/Super Famicom','SNES').replace('NES/Famicom','NES').replace('Genesis/Mega Drive','Mega Drive').replace('PlayStation Portable','PSP');
  const datos=id=>{const G=T(()=>W.GENR,{})||{},h=(T(()=>W.raProg(id),{h:[]})||{}).h||[],L=h.map(([gid,t,cn,na,hc,ls,tot])=>({id:gid,t:String(t||''),cn:cons(cn),na:+na||0,n:Math.max(+hc||0,+tot||0),g:gname(G[gid]),sub:/\[/.test(t||'')})).filter(g=>g.n>0);
   const by=k=>{const o={};L.forEach(g=>{const x=o[g[k]]=o[g[k]]||{a:0,j:0};x.a+=g.n;if(!g.sub)x.j++});return Object.entries(o).sort((a,b)=>b[1].a-a[1].a)};return{L,tot:L.reduce((s,g)=>s+g.n,0),ge:by('g'),co:by('cn')}};
