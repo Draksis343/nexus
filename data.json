@@ -63,6 +63,40 @@
      "aid": "mwcirv6qbn4",
      "at": 1796024524871,
      "season": "¿Invierno o infierno?"
+    },
+    {
+     "name": "Sincronización",
+     "desc": "Consigue tu primer sincronización en cualquier desafio.",
+     "rar": "Épica",
+     "title": "",
+     "trar": "Común",
+     "icon": "",
+     "rw": null,
+     "rq": 10,
+     "aid": "mwrmf5k6oq0",
+     "at": 1795943784560,
+     "season": "¿Invierno o infierno?"
+    },
+    {
+     "name": "El rey de los piratas",
+     "desc": "Encuentra el Token de Fornite >:V",
+     "rar": "Reliquia",
+     "title": "El rey de los piratas",
+     "trar": "Reliquia",
+     "icon": "img/ach-1794533617203.png",
+     "rw": {
+      "type": "marco",
+      "name": "Brújula Dorada",
+      "desc": "Fue difícil pero lo conseguiste",
+      "v": "brujula",
+      "a": "",
+      "c": "",
+      "img": ""
+     },
+     "rq": 20,
+     "aid": "mwciwzeiee8",
+     "at": 1795926098638,
+     "season": "¿Invierno o infierno?"
     }
    ],
    "rqAdj": 260
@@ -127,6 +161,27 @@
      "rq": 50,
      "aid": "mwcirv6qbn4",
      "at": 1796024546633,
+     "season": "¿Invierno o infierno?"
+    },
+    {
+     "name": "El rey de los piratas",
+     "desc": "Encuentra el Token de Fornite >:V",
+     "rar": "Reliquia",
+     "title": "El rey de los piratas",
+     "trar": "Reliquia",
+     "icon": "img/ach-1794533617203.png",
+     "rw": {
+      "type": "marco",
+      "name": "Brújula Dorada",
+      "desc": "Fue difícil pero lo conseguiste",
+      "v": "brujula",
+      "a": "",
+      "c": "",
+      "img": ""
+     },
+     "rq": 20,
+     "aid": "mwciwzeiee8",
+     "at": 1795926107778,
      "season": "¿Invierno o infierno?"
     }
    ],
@@ -376,6 +431,27 @@
      "aid": "mwcirv6qbn4",
      "at": 1796024562714,
      "season": "¿Invierno o infierno?"
+    },
+    {
+     "name": "El rey de los piratas",
+     "desc": "Encuentra el Token de Fornite >:V",
+     "rar": "Reliquia",
+     "title": "El rey de los piratas",
+     "trar": "Reliquia",
+     "icon": "img/ach-1794533617203.png",
+     "rw": {
+      "type": "marco",
+      "name": "Brújula Dorada",
+      "desc": "Fue difícil pero lo conseguiste",
+      "v": "brujula",
+      "a": "",
+      "c": "",
+      "img": ""
+     },
+     "rq": 20,
+     "aid": "mwciwzeiee8",
+     "at": 1797261696901,
+     "season": "¿Invierno o infierno?"
     }
    ]
   }
@@ -446,384 +522,6 @@
    "ob_platino": "Completa la misión «The Great Journey» en dificultad Legendaria sin morir.",
    "rq": 100,
    "syncrq": 0
-  },
-  {
-   "id": "mwb5hnvjf26",
-   "start": 1794342994975,
-   "title": "Biome Spiral Parkour",
-   "game": "Minecraft",
-   "mode": "Solo",
-   "category": "Velocidad",
-   "rarity": "Reliquia",
-   "difficulty": "Difícil",
-   "bonus": "20",
-   "slots": 5,
-   "status": "Finalizado",
-   "round": "1",
-   "end": 1796536740000,
-   "desc": "<b><font color=\"#f9bd62\">Biome Spiral Parkour</font></b> te lleva a un increíble recorrido de parkour a través de todos los biomas de Minecraft. ¿Podrás llegar a la cima de la Torre Espiral superando los desafíos de parkour y derrotar al Dragón del End al final? ¡Ven a descubrirlo y pon a prueba tus habilidades de parkour!<br><br>Versión de Minecraft 26.40",
-   "rules": "",
-   "link": "https://www.curseforge.com/minecraft-bedrock/maps/biome-spiral-parkour/download/8690321",
-   "_img": null,
-   "_ups": {},
-   "img": "img/ch-1794532975735.jpg",
-   "rtitle": "",
-   "rtrar": "Común",
-   "ob_bronce": "Termina el parkour",
-   "ob_plata": "Termina con un rango superior al <b>B</b>",
-   "ob_oro": "No uses los checkpoint del bioma<b><font color=\"#66a1ff\"> Ice Peaks</font></b>",
-   "ob_platino": "<font color=\"#ffffff\">Vence a la dragona en el </font><b><font color=\"#f3bb6d\">primer intento</font></b>",
-   "rq": 10,
-   "goals": [],
-   "syncrq": 0
-  },
-  {
-   "id": "mwb5nw6ht13",
-   "start": 1794343285673,
-   "title": "Guerra sin cuartel",
-   "game": "Metal Slug 3",
-   "mode": "Solo",
-   "category": "Supervivencia",
-   "rarity": "Épica",
-   "difficulty": "Difícil",
-   "bonus": "20",
-   "slots": 5,
-   "status": "Finalizado",
-   "round": "1",
-   "end": 1797141540000,
-   "rules": "",
-   "_ups": {},
-   "_img": null,
-   "rtitle": "",
-   "rtrar": "Común",
-   "img": "",
-   "goals": [
-    {
-     "id": "ra64756",
-     "name": "Marine Diver",
-     "desc": "Complete Mission 1 via the Ocean Depths path on Level-3 difficulty",
-     "pl": 10,
-     "rq": 0,
-     "ra": 64756
-    },
-    {
-     "id": "ra64759",
-     "name": "Devil's Snow Cave",
-     "desc": "Complete Mission 2 via the Cave of Ice path on Level-3 difficulty",
-     "pl": 10,
-     "rq": 0,
-     "ra": 64759
-    },
-    {
-     "id": "ra64761",
-     "name": "Hard Water",
-     "desc": "Complete Mission 3 via the Underground Channel path on Level-3 difficulty",
-     "pl": 10,
-     "rq": 0,
-     "ra": 64761
-    },
-    {
-     "id": "ra64764",
-     "name": "The Japanese Army",
-     "desc": "Complete Mission 4 via the Ex-Military Hideout path on Level-3 difficulty",
-     "pl": 10,
-     "rq": 0,
-     "ra": 64764
-    }
-   ],
-   "rq": 10,
-   "ra": {
-    "g": {
-     "id": 11771,
-     "t": "Metal Slug 3",
-     "cn": "Arcade",
-     "ic": "/Images/049654.png",
-     "ti": "/Images/016013.png",
-     "ig": "/Images/131457.png",
-     "bx": "/Images/021974.png",
-     "np": 4922,
-     "nph": 4922
-    },
-    "L": [
-     {
-      "id": 64755,
-      "t": "Blue Water Fangs: The Island of Dr. Moreau",
-      "d": "Complete Mission 1 without taking any side paths on Level-3 difficulty",
-      "p": 4,
-      "b": "69839",
-      "n": 3466,
-      "nh": 997
-     },
-     {
-      "id": 64756,
-      "t": "Marine Diver",
-      "d": "Complete Mission 1 via the Ocean Depths path on Level-3 difficulty",
-      "p": 5,
-      "b": "69840",
-      "n": 1642,
-      "nh": 561
-     },
-     {
-      "id": 64759,
-      "t": "Devil's Snow Cave",
-      "d": "Complete Mission 2 via the Cave of Ice path on Level-3 difficulty",
-      "p": 5,
-      "b": "69843",
-      "n": 1018,
-      "nh": 443
-     },
-     {
-      "id": 64761,
-      "t": "Hard Water",
-      "d": "Complete Mission 3 via the Underground Channel path on Level-3 difficulty",
-      "p": 5,
-      "b": "69845",
-      "n": 1022,
-      "nh": 425
-     },
-     {
-      "id": 64764,
-      "t": "The Japanese Army",
-      "d": "Complete Mission 4 via the Ex-Military Hideout path on Level-3 difficulty",
-      "p": 5,
-      "b": "69848",
-      "n": 832,
-      "nh": 335
-     },
-     {
-      "id": 64766,
-      "t": "Pyramid",
-      "d": "Complete Mission 4 via the Pyramid path on Level-3 difficulty",
-      "p": 5,
-      "b": "69850",
-      "n": 529,
-      "nh": 258
-     },
-     {
-      "id": 64796,
-      "t": "Humid Humanitarian",
-      "d": "Rescue 22 prisoners in Mission 1 without taking any side paths on Level-3 difficulty",
-      "p": 10,
-      "b": "69806",
-      "n": 230,
-      "nh": 108
-     },
-     {
-      "id": 66425,
-      "t": "Stick to Your Gut",
-      "d": "Complete Mission 1 on Level-3 difficulty and a timer of 60 while fat",
-      "p": 3,
-      "b": "69890",
-      "n": 1321,
-      "nh": 484
-     }
-    ],
-    "as": {
-     "64755": "bronce",
-     "64756": "goal",
-     "64759": "goal",
-     "64761": "goal",
-     "64764": "goal",
-     "64766": "plata",
-     "64796": "oro",
-     "66425": "platino"
-    },
-    "need": {
-     "bronce": 1,
-     "plata": 1,
-     "oro": 1,
-     "platino": 1
-    },
-    "gpl": {
-     "64756": 10,
-     "64759": 10,
-     "64761": 10,
-     "64764": 10
-    },
-    "grq": {
-     "64756": 0,
-     "64759": 0,
-     "64761": 0,
-     "64764": 0
-    },
-    "hc": true,
-    "since": 1795142463566,
-    "s": "Temporada 0 - PROTOCOLO ZERO",
-    "im": "https://media.retroachievements.org/Images/131457.png"
-   },
-   "syncrq": 50
-  },
-  {
-   "id": "mwx97wqloy7",
-   "start": 1795679514237,
-   "cs": "Temporada 0 - PROTOCOLO ZERO",
-   "goals": [
-    {
-     "id": "rast:945360:wins_mira",
-     "name": "AISLAMIENTO LABORAL",
-     "desc": "Gana 3 partidas en MIRA HQ.",
-     "pl": 10,
-     "rq": 0,
-     "ra": "st:945360:wins_mira"
-    },
-    {
-     "id": "rast:945360:win_sabotage",
-     "name": "SABOTAJE CRÍTICO",
-     "desc": "Gana una partida saboteando un sistema crítico como impostor.",
-     "pl": 10,
-     "rq": 0,
-     "ra": "st:945360:win_sabotage"
-    },
-    {
-     "id": "rast:945360:win_kills",
-     "name": "PSICÓPATA",
-     "desc": "Gana una partida matando a todos los tripulantes como impostor.",
-     "pl": 10,
-     "rq": 0,
-     "ra": "st:945360:win_kills"
-    },
-    {
-     "id": "rast:945360:hns_crewmate_wins_easy",
-     "name": "NO PUEDES CORRER",
-     "desc": "Escóndete y gana 10 veces en el modo Escondite.",
-     "pl": 10,
-     "rq": 0,
-     "ra": "st:945360:hns_crewmate_wins_easy"
-    }
-   ],
-   "title": "Amongus",
-   "game": "Among Us",
-   "mode": "Multijugador",
-   "category": "Cooperación",
-   "difficulty": "Medio",
-   "status": "Finalizado",
-   "round": "",
-   "ra": {
-    "g": {
-     "id": 945360,
-     "src": "steam",
-     "t": "Among Us",
-     "cn": "Steam",
-     "ic": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/945360/30be09a0c90199828534da8df9701dc17c2a15e9/capsule_184x69.jpg?t=1793821899",
-     "ti": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/945360/d611f3f87743b5121532023b1d3ee2dd0e96e772/header.jpg?t=1793821899",
-     "ig": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/945360/ss_b7374128e5b786a302a716bca038d604b00ffe46.1920x1080.jpg?t=1793821899",
-     "bx": "https://steamcdn-a.akamaihd.net/steam/apps/945360/library_600x900.jpg",
-     "np": 1000,
-     "nph": 0
-    },
-    "L": [
-     {
-      "id": "st:945360:task_complete_easy",
-      "t": "EN PRÁCTICAS",
-      "d": "Completa 10 tareas.",
-      "p": 0,
-      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/11d6a7da14eaa7036982b4375ea7caba288339ce.jpg",
-      "n": 451,
-      "nh": 0
-     },
-     {
-      "id": "st:945360:wins_skeld",
-      "t": "NAVE A LA DERIVA",
-      "d": "Gana 3 partidas en The Skeld.",
-      "p": 0,
-      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/1c1b96b03b075eb3b42e368ebbdf257e19ef9087.jpg",
-      "n": 417,
-      "nh": 0
-     },
-     {
-      "id": "st:945360:wins_mira",
-      "t": "AISLAMIENTO LABORAL",
-      "d": "Gana 3 partidas en MIRA HQ.",
-      "p": 0,
-      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/144c10dcf276eaffe8a7c03553c7d8a63c0de116.jpg",
-      "n": 92,
-      "nh": 0
-     },
-     {
-      "id": "st:945360:win_sabotage",
-      "t": "SABOTAJE CRÍTICO",
-      "d": "Gana una partida saboteando un sistema crítico como impostor.",
-      "p": 0,
-      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/6062188e86a7cf3c7ef46f0b3e575861a26bbb46.jpg",
-      "n": 127,
-      "nh": 0
-     },
-     {
-      "id": "st:945360:win_kills",
-      "t": "PSICÓPATA",
-      "d": "Gana una partida matando a todos los tripulantes como impostor.",
-      "p": 0,
-      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/cbf1cacf0178c63aa2f8545030d53b5f9891aeb0.jpg",
-      "n": 340,
-      "nh": 0
-     },
-     {
-      "id": "st:945360:win_always_correct_votes",
-      "t": "SHERLOCK",
-      "d": "Gana una partida como tripulante votando solo a impostores.",
-      "p": 0,
-      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/970151abaa23e371daaea0423122126184346103.jpg",
-      "n": 442,
-      "nh": 0
-     },
-     {
-      "id": "st:945360:hns_crewmate_wins_easy",
-      "t": "NO PUEDES CORRER",
-      "d": "Escóndete y gana 10 veces en el modo Escondite.",
-      "p": 0,
-      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/12a62b22955b0aeac6f250a7e736dc0e82e1d5e7.jpg",
-      "n": 33,
-      "nh": 0
-     },
-     {
-      "id": "st:945360:hns_impostor_kills_easy",
-      "t": "PUEDES CORRER",
-      "d": "Mata 100 veces en el modo Escondite.",
-      "p": 0,
-      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/bef1f16697da915b6edb6546ef86a48ef461b19d.jpg",
-      "n": 7,
-      "nh": 0
-     }
-    ],
-    "as": {
-     "st:945360:task_complete_easy": "bronce",
-     "st:945360:wins_skeld": "plata",
-     "st:945360:wins_mira": "goal",
-     "st:945360:win_sabotage": "goal",
-     "st:945360:win_kills": "goal",
-     "st:945360:win_always_correct_votes": "oro",
-     "st:945360:hns_crewmate_wins_easy": "goal",
-     "st:945360:hns_impostor_kills_easy": "platino"
-    },
-    "need": {
-     "bronce": 1,
-     "plata": 1,
-     "oro": 1,
-     "platino": 1
-    },
-    "gpl": {
-     "st:945360:wins_mira": 10,
-     "st:945360:win_sabotage": 10,
-     "st:945360:win_kills": 10,
-     "st:945360:hns_crewmate_wins_easy": 10
-    },
-    "grq": {
-     "st:945360:wins_mira": 0,
-     "st:945360:win_sabotage": 0,
-     "st:945360:win_kills": 0,
-     "st:945360:hns_crewmate_wins_easy": 0
-    },
-    "hc": true,
-    "since": 1795944868552,
-    "s": "Temporada 0 - PROTOCOLO ZERO",
-    "im": "https://steamcdn-a.akamaihd.net/steam/apps/945360/library_600x900.jpg"
-   },
-   "rq": 0,
-   "syncrq": 0,
-   "rules": "",
-   "rarity": "Rara",
-   "end": 1797141540000,
-   "slots": 5
   },
   {
    "id": "mx3kcgvowrb",
@@ -1303,33 +1001,16 @@
    "ms": [
     "bronce",
     "platino"
-   ]
+   ],
+   "nb": 0,
+   "rel": false,
+   "t": "Guerra sin cuartel",
+   "cat": "Supervivencia"
   }
  ],
  "duels": [],
  "event": null,
  "achs": [
-  {
-   "id": "mwb5l1efstb",
-   "name": "Implacable",
-   "desc": "Se uno de los primeros 5 en culminar el evento nexus",
-   "rar": "Reliquia",
-   "max": 5,
-   "rq": 20,
-   "title": "",
-   "trar": "Común"
-  },
-  {
-   "id": "mwcb57usi5j",
-   "name": "Traceur",
-   "desc": "¿Te crees merecedor de este logro? Bueno demuéstralo sacando Rango S en el Biome Spiral Parkour",
-   "rar": "Épica",
-   "max": 5,
-   "_img": null,
-   "rq": 10,
-   "title": "",
-   "trar": "Común"
-  },
   {
    "id": "mwlt0ijynmy",
    "icon": "",
@@ -1352,26 +1033,6 @@
    "egg": false,
    "secret": false,
    "hid": true
-  },
-  {
-   "id": "mwrmf5k6oq0",
-   "icon": "",
-   "am": {
-    "k": "sync",
-    "n": 1,
-    "sc": "temporada",
-    "s": "Temporada 0 - PROTOCOLO ZERO"
-   },
-   "egg": false,
-   "secret": false,
-   "hid": false,
-   "name": "Sincronización",
-   "desc": "Consigue tu primer sincronización en cualquier desafio.",
-   "rar": "Épica",
-   "rq": 10,
-   "max": 5,
-   "title": "",
-   "trar": "Común"
   },
   {
    "id": "mx3kwcjwb03",
@@ -1472,29 +1133,6 @@
    "max": 5,
    "title": "",
    "trar": "Común"
-  },
-  {
-   "id": "mwciwzeiee8",
-   "name": "El rey de los piratas",
-   "desc": "Encuentra el Token de Fornite >:V",
-   "rar": "Reliquia",
-   "max": 3,
-   "title": "El rey de los piratas",
-   "trar": "Reliquia",
-   "icon": "img/ach-1794533617203.png",
-   "rq": 20,
-   "egg": false,
-   "secret": false,
-   "hid": false,
-   "rw": {
-    "type": "marco",
-    "name": "Brújula Dorada",
-    "desc": "Fue difícil pero lo conseguiste",
-    "v": "brujula",
-    "a": "",
-    "c": "",
-    "img": ""
-   }
   }
  ],
  "grants": [
@@ -1517,11 +1155,6 @@
    "p": "mwhg9w6crs5",
    "a": "mwlt0ijynmy",
    "at": 1795245512479
-  },
-  {
-   "p": "mwen9cex36h",
-   "a": "mwrmf5k6oq0",
-   "at": 1795943784560
   },
   {
    "p": "mwen9cex36h",
@@ -1567,21 +1200,6 @@
    "p": "mwicujdshcq",
    "a": "mx3l1k544pd",
    "at": 1796196347326
-  },
-  {
-   "p": "mwen9cex36h",
-   "a": "mwciwzeiee8",
-   "at": 1795926098638
-  },
-  {
-   "p": "mwhd448ih4p",
-   "a": "mwciwzeiee8",
-   "at": 1795926107778
-  },
-  {
-   "p": "mwicujdshcq",
-   "a": "mwciwzeiee8",
-   "at": 1797261696901
   },
   {
    "p": "mwen9cex36h",
@@ -2040,38 +1658,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795540977846,
-   "t": "Editó «Fondo nevada» en la tienda"
-  },
-  {
-   "at": 1795542097954,
-   "t": "Editó «Boca · Glaseado» en la tienda"
-  },
-  {
-   "at": 1795542136503,
-   "t": "Editó «Ojos · Regalos» en la tienda"
-  },
-  {
-   "at": 1795542163676,
-   "t": "Editó «Ojos · Bastones» en la tienda"
-  },
-  {
-   "at": 1795542177696,
-   "t": "Editó «Ojos · Esferas» en la tienda"
-  },
-  {
-   "at": 1795542191236,
-   "t": "Editó «Boca · Bigote navideño» en la tienda"
-  },
-  {
-   "at": 1795542205353,
-   "t": "Editó «Boca · Carbones» en la tienda"
-  },
-  {
-   "at": 1795542270564,
-   "t": "Editó «Módulos · Antena de copo» en la tienda"
-  },
   {
    "at": 1795542293197,
    "t": "Editó «Módulos · Orejas de elfo» en la tienda"
@@ -3638,6 +3224,38 @@
   },
   {
    "at": 1798069256607,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1798351186060,
+   "t": "Eliminó el desafío «Amongus»"
+  },
+  {
+   "at": 1798351188239,
+   "t": "Eliminó el desafío «Guerra sin cuartel»"
+  },
+  {
+   "at": 1798351190614,
+   "t": "Eliminó el desafío «Biome Spiral Parkour»"
+  },
+  {
+   "at": 1798351244706,
+   "t": "Cambio (dela)"
+  },
+  {
+   "at": 1798351257027,
+   "t": "Cambio (dela)"
+  },
+  {
+   "at": 1798351265121,
+   "t": "Cambio (dela)"
+  },
+  {
+   "at": 1798351289406,
+   "t": "Cambio (dela)"
+  },
+  {
+   "at": 1798351293722,
    "t": "Publicó cambios"
   }
  ],
@@ -6447,6 +6065,351 @@
     "s": "Temporada 0 - PROTOCOLO ZERO",
     "im": "https://media.retroachievements.org/Images/026646.png"
    }
+  },
+  {
+   "id": "mwx97wqloy7",
+   "start": 1795679514237,
+   "cs": "Temporada 0 - PROTOCOLO ZERO",
+   "goals": [
+    {
+     "id": "rast:945360:wins_mira",
+     "name": "AISLAMIENTO LABORAL",
+     "desc": "Gana 3 partidas en MIRA HQ.",
+     "pl": 10,
+     "rq": 0,
+     "ra": "st:945360:wins_mira"
+    },
+    {
+     "id": "rast:945360:win_sabotage",
+     "name": "SABOTAJE CRÍTICO",
+     "desc": "Gana una partida saboteando un sistema crítico como impostor.",
+     "pl": 10,
+     "rq": 0,
+     "ra": "st:945360:win_sabotage"
+    },
+    {
+     "id": "rast:945360:win_kills",
+     "name": "PSICÓPATA",
+     "desc": "Gana una partida matando a todos los tripulantes como impostor.",
+     "pl": 10,
+     "rq": 0,
+     "ra": "st:945360:win_kills"
+    },
+    {
+     "id": "rast:945360:hns_crewmate_wins_easy",
+     "name": "NO PUEDES CORRER",
+     "desc": "Escóndete y gana 10 veces en el modo Escondite.",
+     "pl": 10,
+     "rq": 0,
+     "ra": "st:945360:hns_crewmate_wins_easy"
+    }
+   ],
+   "title": "Amongus",
+   "game": "Among Us",
+   "mode": "Multijugador",
+   "category": "Cooperación",
+   "difficulty": "Medio",
+   "status": "Finalizado",
+   "round": "",
+   "ra": {
+    "g": {
+     "id": 945360,
+     "src": "steam",
+     "t": "Among Us",
+     "cn": "Steam",
+     "ic": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/945360/30be09a0c90199828534da8df9701dc17c2a15e9/capsule_184x69.jpg?t=1793821899",
+     "ti": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/945360/d611f3f87743b5121532023b1d3ee2dd0e96e772/header.jpg?t=1793821899",
+     "ig": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/945360/ss_b7374128e5b786a302a716bca038d604b00ffe46.1920x1080.jpg?t=1793821899",
+     "bx": "https://steamcdn-a.akamaihd.net/steam/apps/945360/library_600x900.jpg",
+     "np": 1000,
+     "nph": 0
+    },
+    "L": [
+     {
+      "id": "st:945360:task_complete_easy",
+      "t": "EN PRÁCTICAS",
+      "d": "Completa 10 tareas.",
+      "p": 0,
+      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/11d6a7da14eaa7036982b4375ea7caba288339ce.jpg",
+      "n": 451,
+      "nh": 0
+     },
+     {
+      "id": "st:945360:wins_skeld",
+      "t": "NAVE A LA DERIVA",
+      "d": "Gana 3 partidas en The Skeld.",
+      "p": 0,
+      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/1c1b96b03b075eb3b42e368ebbdf257e19ef9087.jpg",
+      "n": 417,
+      "nh": 0
+     },
+     {
+      "id": "st:945360:wins_mira",
+      "t": "AISLAMIENTO LABORAL",
+      "d": "Gana 3 partidas en MIRA HQ.",
+      "p": 0,
+      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/144c10dcf276eaffe8a7c03553c7d8a63c0de116.jpg",
+      "n": 92,
+      "nh": 0
+     },
+     {
+      "id": "st:945360:win_sabotage",
+      "t": "SABOTAJE CRÍTICO",
+      "d": "Gana una partida saboteando un sistema crítico como impostor.",
+      "p": 0,
+      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/6062188e86a7cf3c7ef46f0b3e575861a26bbb46.jpg",
+      "n": 127,
+      "nh": 0
+     },
+     {
+      "id": "st:945360:win_kills",
+      "t": "PSICÓPATA",
+      "d": "Gana una partida matando a todos los tripulantes como impostor.",
+      "p": 0,
+      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/cbf1cacf0178c63aa2f8545030d53b5f9891aeb0.jpg",
+      "n": 340,
+      "nh": 0
+     },
+     {
+      "id": "st:945360:win_always_correct_votes",
+      "t": "SHERLOCK",
+      "d": "Gana una partida como tripulante votando solo a impostores.",
+      "p": 0,
+      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/970151abaa23e371daaea0423122126184346103.jpg",
+      "n": 442,
+      "nh": 0
+     },
+     {
+      "id": "st:945360:hns_crewmate_wins_easy",
+      "t": "NO PUEDES CORRER",
+      "d": "Escóndete y gana 10 veces en el modo Escondite.",
+      "p": 0,
+      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/12a62b22955b0aeac6f250a7e736dc0e82e1d5e7.jpg",
+      "n": 33,
+      "nh": 0
+     },
+     {
+      "id": "st:945360:hns_impostor_kills_easy",
+      "t": "PUEDES CORRER",
+      "d": "Mata 100 veces en el modo Escondite.",
+      "p": 0,
+      "b": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/945360/bef1f16697da915b6edb6546ef86a48ef461b19d.jpg",
+      "n": 7,
+      "nh": 0
+     }
+    ],
+    "as": {
+     "st:945360:task_complete_easy": "bronce",
+     "st:945360:wins_skeld": "plata",
+     "st:945360:wins_mira": "goal",
+     "st:945360:win_sabotage": "goal",
+     "st:945360:win_kills": "goal",
+     "st:945360:win_always_correct_votes": "oro",
+     "st:945360:hns_crewmate_wins_easy": "goal",
+     "st:945360:hns_impostor_kills_easy": "platino"
+    },
+    "need": {
+     "bronce": 1,
+     "plata": 1,
+     "oro": 1,
+     "platino": 1
+    },
+    "gpl": {
+     "st:945360:wins_mira": 10,
+     "st:945360:win_sabotage": 10,
+     "st:945360:win_kills": 10,
+     "st:945360:hns_crewmate_wins_easy": 10
+    },
+    "grq": {
+     "st:945360:wins_mira": 0,
+     "st:945360:win_sabotage": 0,
+     "st:945360:win_kills": 0,
+     "st:945360:hns_crewmate_wins_easy": 0
+    },
+    "hc": true,
+    "since": 1795944868552,
+    "s": "Temporada 0 - PROTOCOLO ZERO",
+    "im": "https://steamcdn-a.akamaihd.net/steam/apps/945360/library_600x900.jpg"
+   },
+   "rq": 0,
+   "syncrq": 0,
+   "rules": "",
+   "rarity": "Rara",
+   "end": 1797141540000,
+   "slots": 5
+  },
+  {
+   "id": "mwb5nw6ht13",
+   "start": 1794343285673,
+   "title": "Guerra sin cuartel",
+   "game": "Metal Slug 3",
+   "mode": "Solo",
+   "category": "Supervivencia",
+   "rarity": "Épica",
+   "difficulty": "Difícil",
+   "bonus": "20",
+   "slots": 5,
+   "status": "Finalizado",
+   "round": "1",
+   "end": 1797141540000,
+   "rules": "",
+   "rtitle": "",
+   "rtrar": "Común",
+   "goals": [
+    {
+     "id": "ra64756",
+     "name": "Marine Diver",
+     "desc": "Complete Mission 1 via the Ocean Depths path on Level-3 difficulty",
+     "pl": 10,
+     "rq": 0,
+     "ra": 64756
+    },
+    {
+     "id": "ra64759",
+     "name": "Devil's Snow Cave",
+     "desc": "Complete Mission 2 via the Cave of Ice path on Level-3 difficulty",
+     "pl": 10,
+     "rq": 0,
+     "ra": 64759
+    },
+    {
+     "id": "ra64761",
+     "name": "Hard Water",
+     "desc": "Complete Mission 3 via the Underground Channel path on Level-3 difficulty",
+     "pl": 10,
+     "rq": 0,
+     "ra": 64761
+    },
+    {
+     "id": "ra64764",
+     "name": "The Japanese Army",
+     "desc": "Complete Mission 4 via the Ex-Military Hideout path on Level-3 difficulty",
+     "pl": 10,
+     "rq": 0,
+     "ra": 64764
+    }
+   ],
+   "rq": 10,
+   "ra": {
+    "g": {
+     "id": 11771,
+     "t": "Metal Slug 3",
+     "cn": "Arcade",
+     "ic": "/Images/049654.png",
+     "ti": "/Images/016013.png",
+     "ig": "/Images/131457.png",
+     "bx": "/Images/021974.png",
+     "np": 4922,
+     "nph": 4922
+    },
+    "L": [
+     {
+      "id": 64755,
+      "t": "Blue Water Fangs: The Island of Dr. Moreau",
+      "d": "Complete Mission 1 without taking any side paths on Level-3 difficulty",
+      "p": 4,
+      "b": "69839",
+      "n": 3466,
+      "nh": 997
+     },
+     {
+      "id": 64756,
+      "t": "Marine Diver",
+      "d": "Complete Mission 1 via the Ocean Depths path on Level-3 difficulty",
+      "p": 5,
+      "b": "69840",
+      "n": 1642,
+      "nh": 561
+     },
+     {
+      "id": 64759,
+      "t": "Devil's Snow Cave",
+      "d": "Complete Mission 2 via the Cave of Ice path on Level-3 difficulty",
+      "p": 5,
+      "b": "69843",
+      "n": 1018,
+      "nh": 443
+     },
+     {
+      "id": 64761,
+      "t": "Hard Water",
+      "d": "Complete Mission 3 via the Underground Channel path on Level-3 difficulty",
+      "p": 5,
+      "b": "69845",
+      "n": 1022,
+      "nh": 425
+     },
+     {
+      "id": 64764,
+      "t": "The Japanese Army",
+      "d": "Complete Mission 4 via the Ex-Military Hideout path on Level-3 difficulty",
+      "p": 5,
+      "b": "69848",
+      "n": 832,
+      "nh": 335
+     },
+     {
+      "id": 64766,
+      "t": "Pyramid",
+      "d": "Complete Mission 4 via the Pyramid path on Level-3 difficulty",
+      "p": 5,
+      "b": "69850",
+      "n": 529,
+      "nh": 258
+     },
+     {
+      "id": 64796,
+      "t": "Humid Humanitarian",
+      "d": "Rescue 22 prisoners in Mission 1 without taking any side paths on Level-3 difficulty",
+      "p": 10,
+      "b": "69806",
+      "n": 230,
+      "nh": 108
+     },
+     {
+      "id": 66425,
+      "t": "Stick to Your Gut",
+      "d": "Complete Mission 1 on Level-3 difficulty and a timer of 60 while fat",
+      "p": 3,
+      "b": "69890",
+      "n": 1321,
+      "nh": 484
+     }
+    ],
+    "as": {
+     "64755": "bronce",
+     "64756": "goal",
+     "64759": "goal",
+     "64761": "goal",
+     "64764": "goal",
+     "64766": "plata",
+     "64796": "oro",
+     "66425": "platino"
+    },
+    "need": {
+     "bronce": 1,
+     "plata": 1,
+     "oro": 1,
+     "platino": 1
+    },
+    "gpl": {
+     "64756": 10,
+     "64759": 10,
+     "64761": 10,
+     "64764": 10
+    },
+    "grq": {
+     "64756": 0,
+     "64759": 0,
+     "64761": 0,
+     "64764": 0
+    },
+    "hc": true,
+    "since": 1795142463566,
+    "s": "Temporada 0 - PROTOCOLO ZERO",
+    "im": "https://media.retroachievements.org/Images/131457.png"
+   },
+   "syncrq": 50
   }
  ],
  "theme2": {
