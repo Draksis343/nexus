@@ -23,7 +23,7 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D;
   const mar=c('marco'),bor=c('borde'),col=c('color'),emb=c('emblema'),fon=c('fondo'),efe=c('efecto');
   const embs=T(()=>{const seen=new Set();return W.rwOwned(p).filter(r=>r.type==='emblema'&&!W.isSealed(p,r)).filter(r=>{const k=r.img||r.v;if(!k||seen.has(k))return false;seen.add(k);return true}).map(r=>({id:r.id,n:r.name||'Emblema',season:r.season||'',on:!!emb&&(emb.img||emb.v)===(r.img||r.v),ic:!r.v&&/^img\//.test(r.img||'')?`<img src="${X.url(r.img)}" alt="" style="width:44px;height:44px;object-fit:contain">`:`<span style="font-size:32px">${String(r.v||'✦').slice(0,4).replace(/[<>&]/g,'')}</span>`}))},[]);
   let pass={lv:0,pct:0,claim:0};if(own)T(()=>{const q=W.passXP(p);pass={lv:q.lv,pct:q.pct,claim:W.passCanClaim(p,q).length}});
-  return{id:x.id,name:x.name,me:own,xp:x.xp,prest:x.prest,av:{...T(()=>W.avSt(p),RB.def(x.id)),pid:x.id},col:x.color,
+  return{id:x.id,name:x.name,me:own,xp:x.xp,prest:x.prest,av:{pid:x.id},col:x.color,
    rk:{name:x.rank,c:RKC[x.rank]||'#73dbe4',from:fr,next:Array.isArray(s.next)?s.next:null,lvl:x.lvl},
    title:eq?{n:eq.name,rar:ren(eq.rar)}:null,pl:x.pl,plAll:x.plAll,bonus:+p.bonus||0,n:{platino:0,oro:0,plata:0,bronce:0,participacion:0,...(s.n||{})},medals:x.medals,
    sync:syncs.filter(y=>y.p===p.id).length,atm:+s.atm||0,bal:x.bal,ra:T(()=>W.raU(p),''),achs,titles,chal,hist,stats,tro,embs,vids,
@@ -37,11 +37,8 @@ NXD.then(X=>{if(!X)return;const W=X.W,D=X.D;
     return L.sort((a,b)=>b.at-a.at)})(),
    rc:{marco:mar,borde:bor,color:col,emblema:emb,fondo:fon,efecto:efe},
    fondoImg:T(()=>{const u=W.pfondo(p);return u?X.url(u):''},''),pass}});
- if(X.me)T(()=>{const o=W.avOwn(X.me.raw);if(o===true)Object.keys(RB.CAT).forEach(k=>RB.CAT[k].forEach((_,i)=>OWNX.add(k+':'+i)));else o.forEach(v=>OWNX.add(v))});
  PL=L;const qp=new URLSearchParams(location.search).get('p'),qq=qp&&L.find(x=>x.name===qp||x.id===qp);cur=qq?qq.id:(X.me&&X.me.id)||L[0].id;render();
 });
-// el perfil todavía pide el dibujo del robot en varios lugares: si es de un jugador, se entrega su avatar de píxeles
-{const o=RB.svg;RB.svg=(a,q)=>a&&a.pid&&window.NXPX?NXPX.html('avatar',a.pid):o(a,q)}
 // ===== sitio real: avatar, estilo, títulos, cuenta =====
 NXD.then(X=>{if(!X)return;
  const vm=document.getElementById('vmode');if(vm)vm.style.display='none';ADMIN=false;
@@ -67,13 +64,13 @@ NXD.then(X=>{if(!X)return;
  window.NXKEEP={get:()=>({cur,TAB,MODE}),set:o=>{if(o.cur&&PL.find(p=>p.id===o.cur)){cur=o.cur;TAB=o.TAB||TAB;MODE=o.MODE||MODE;render()}}};
 });
 // admin: acciones sobre el jugador que estás viendo
-NXD.then(X=>{if(!X)return;window.NXADMX=()=>{if(MODE!=='prof')return[];const p=X.W.D.players.find(x=>x.id===cur);if(!p)return[];const n=p.name;return[['🏅 Logros de '+n,'grantsheet',{id:p.id}],['± PL','plp',{id:p.id}],['± Reliquias','rqadj',{id:p.id}],['± XP de pase','passadj',{id:p.id}],['✏️ Renombrar','editp',{id:p.id}],['📷 Foto','foto',{id:p.id}],[p.paused?'▶ Reanudar retos':'⏸ Suspender retos','pausep',{id:p.id}],['⬆ Ascender a prestigio','presti',{id:p.id}],['🗑 Borrar jugador','delp',{id:p.id}]]}});
+NXD.then(X=>{if(!X)return;window.NXADMX=()=>{if(MODE!=='prof')return[];const p=X.W.D.players.find(x=>x.id===cur);if(!p)return[];const n=p.name;return[['🏅 Logros de '+n,'grantsheet',{id:p.id}],['± PL','plp',{id:p.id}],['± Reliquias','rqadj',{id:p.id}],['± XP de pase','passadj',{id:p.id}],['✏️ Renombrar','editp',{id:p.id}],[p.paused?'▶ Reanudar retos':'⏸ Suspender retos','pausep',{id:p.id}],['⬆ Ascender a prestigio','presti',{id:p.id}],['🗑 Borrar jugador','delp',{id:p.id}]]}});
 
 // ===== cosméticos en rombo: avatar, fondo, nombre y emblema del perfil =====
 NXD.then(X=>{if(!X)return;const W=X.W;
  document.head.insertAdjacentHTML('beforeend','<style>.rmb .nxhav{position:absolute;inset:0;z-index:1;display:grid;place-items:center}.rmb>.fr,.rmb>.fi,.rmb>.ring{display:none!important}.rmb .lv{display:none!important}#bpen{display:none!important}.hban.nxcos{background-size:cover!important}.pcd .nxemb{margin-left:4px}</style>');
  const oh=window.hero;window.hero=function(){oh.apply(this,arguments);const p=P();if(!p||!p.rc)return;const r=p.rc,b=document.getElementById('bav');
-  if(b){b.insertAdjacentHTML('afterbegin',`<div class="nxhav">${NXCOS.avatar({svg:'<div class="nxpxh" style="width:100%;height:100%"></div>',marco:r.marco,efecto:r.efecto,size:Math.round(b.offsetWidth*1.05)||170})}</div>`);const ph=b.querySelector('.nxpxh');if(ph&&window.NXPX){ph.style.display='grid';ph.style.placeItems='center';NXPX.avatar(ph,{seed:p.id,size:Math.round((ph.clientWidth||140)*.9)})}}
+  if(b){b.insertAdjacentHTML('afterbegin',`<div class="nxhav">${NXCOS.avatar({svg:'<div class="nxpxh" style="width:100%;height:100%"></div>',marco:r.marco,efecto:r.efecto,size:Math.round(b.offsetWidth*1.05)||170})}</div>`);const ph=b.querySelector('.nxpxh');if(ph&&window.NXPX){ph.style.display='grid';ph.style.placeItems='center';NXPX.avatar(ph,{seed:p.id,size:ph.clientWidth||140})}}
   const bn=document.querySelector('#hero .hban');if(bn&&r.fondo&&!p.fondoImg){bn.className='hban';bn.style.position='relative';bn.insertAdjacentHTML('afterbegin',NXCOS.bgEl(r.fondo))}
   const h=document.querySelector('#hero h2');if(h){const sup=h.querySelector('sup');h.style.color='';h.innerHTML=NXCOS.name(p.name,r.color)+NXCOS.emblem(r.emblema)+(sup?sup.outerHTML:'')}
   const sn=document.getElementById('snow');if(sn)sn.remove()};

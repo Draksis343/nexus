@@ -29,19 +29,18 @@
  window.NXD=Promise.all([SH.ready,domReady]).then(([G])=>{if(!G){unload(false);return null}W=G;
   if(viejo(G))return new Promise(()=>{});
   const U=G.U;if(!LOGIN&&!ADMP){if(!U){location.replace('login.html?next='+encodeURIComponent(here+location.search));return null}if(!G.myP()&&!G.A){location.replace('login.html?pend=1');return null}}
-  // qué trae puesto cada avatar (los premios solo si de verdad los tiene)
-  const PXC=new Map();window.NXPXF=id=>{const e=(G.EQ||{})[id],v=e&&e.av;if(!v||!window.NXAV2)return null;const k=id+'|'+(typeof v==='string'?v:JSON.stringify(v));if(PXC.has(k))return PXC.get(k);let r=null;try{const s=(typeof v==='string'?JSON.parse(v):v).px;if(s){const p=G.D.players.find(x=>x.id===id),pr=[s.h,s.b,s.f].some(q=>q&&Object.hasOwn(NXAV2.PIEZAS,q)&&NXAV2.PIEZAS[q].pr);r=NXAV2.limpia(s,pr&&p?G.avOwn(p):null)}}catch(x){}PXC.set(k,r);return r};
+  // qué trae puesto cada avatar (lo decide el motor, js/avatar-robot.js)
+  window.NXPXF=id=>G.win.NXPXF(id);
   try{X=build(G)}catch(e){console.warn('NXD',e);X=null}unload(!!X);return X});
  function build(W){const D=W.D,now=Date.now();
   const R=(()=>{try{return W.ranking()}catch(e){return D.players.map(p=>({p,s:W.stats(p),g:0}))}})();
-  const players=R.map((x,i)=>{const p=x.p,s=x.s;let svg='',col=PALS[i%PALS.length];
-   try{svg=W.RB.svg(W.avSt(p),{thumb:true});const m=svg.match(/data-c="(#[0-9a-fA-F]{3,8})"/);if(m)col=m[1]}catch(e){}if(window.NXPX){try{svg=NXPX.html('avatar',p.id)}catch(e){}}
-   const photo=p.img&&/^data:image\//.test(p.img)?p.img:'';
+  const players=R.map((x,i)=>{const p=x.p,s=x.s;let svg='',col=PALS[[...String(p.id)].reduce((h,c)=>(h*31+c.charCodeAt(0))%9973,7)%PALS.length];
+   try{svg=W.RB.svg(W.avSt(p));const c=(NXPXF(p.id)||{}).c;if(c&&!['#ffffff','#c4c9d8','#5b6280','#2f3550'].includes(c))col=c}catch(e){}
    let bal=0;try{bal=W.rqBal(p)}catch(e){bal=+s.rp||0}
    let tt=p.title;try{tt=W.ttlOf(p)}catch(e){}
    return{id:p.id,name:p.name,bal,pos:i+1,title:tt&&tt.name||'',titleRar:tt&&tt.rar||'',titleCol:RARC[tt&&tt.rar]||'#a3adb5',
     rank:s.rank||'Recluta',pl:+s.pl||0,plAll:+s.plAll||0,xp:+s.xp||0,medals:+s.medals||0,ach:+x.g||0,rp:+s.rp||0,lvl:+s.lvl||0,prest:+s.prest||0,
-    streak:+s.streak||0,dstreak:+s.dstreak||0,next:s.next,from:s.from,max:s.max,n:s.n||{},sync:+(s.sync&&s.sync.length||s.sync)||0,paused:!!p.paused,color:col,svg,photo,raw:p,s}});
+    streak:+s.streak||0,dstreak:+s.dstreak||0,next:s.next,from:s.from,max:s.max,n:s.n||{},sync:+(s.sync&&s.sync.length||s.sync)||0,paused:!!p.paused,color:col,svg,raw:p,s}});
   const byId=Object.fromEntries(players.map(p=>[p.id,p]));
   const pname=id=>(byId[id]||{}).name||'—';
   const left=D.sEnd?Math.max(0,Math.ceil((D.sEnd-now)/864e5)):null;
@@ -58,9 +57,9 @@
  window.NXON=fn=>{NXD.then(x=>{if(x)try{fn(x)}catch(e){console.warn('NXON',e)}})};
  // regalos sin descifrar: aviso animado, una sola vez
  NXD.then(x=>{if(!x||!x.me||['login.html','holocartas.html','obs.html','companero.html','admin.html','forja.html','fondos.html','articulos.html'].includes(here))return;let r=null;try{r=x.W.sealedOf(x.me.raw).find(q=>/^reg-/.test(q.id))}catch(e){}if(!r)return;try{if(localStorage.getItem('nx_'+r.id+'_'+x.me.id))return}catch(e){}
-  const s=document.createElement('script');s.src='nx/regalo.js?v=1799200015';s.onload=()=>NXREGALO(r,x);document.head.appendChild(s)});
+  const s=document.createElement('script');s.src='nx/regalo.js?v=1799200016';s.onload=()=>NXREGALO(r,x);document.head.appendChild(s)});
  // editor de avatar: se carga la primera vez que se abre
- window.NXAVED={open:o=>{const s=document.createElement('script');s.src='nx/avatar-editor.js?v=1799200015';s.onload=()=>NXAVED.open(o);s.onerror=()=>NXTOAST('No se pudo abrir el editor. Revisa tu conexión.');document.head.appendChild(s)}};
+ window.NXAVED={open:o=>{const s=document.createElement('script');s.src='nx/avatar-editor.js?v=1799200016';s.onload=()=>NXAVED.open(o);s.onerror=()=>NXTOAST('No se pudo abrir el editor. Revisa tu conexión.');document.head.appendChild(s)}};
  window.NXREFRESH=()=>{keepSave();location.reload()};
  NXD.then(x=>{if(x)setTimeout(keepLoad,60)});
  // ---- acciones reales ----
@@ -117,8 +116,8 @@
   if(r.type==='titulo')return`<div class="nxcos"><span style="font:800 12px 'Fira Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border:1px solid #ffc266;color:#ffc266;text-align:center">${E(r.name||'Título')}</span></div>`;
   if(r.type==='lote'&&window.NXAV2){let m={};try{m=X.me&&NXPXF(X.me.id)||{}}catch(e){}const L=NXAV2.LOTES[r.v]||[];return`<div style="display:flex;flex-wrap:wrap;justify-content:center;align-content:center;width:100%;height:100%">${L.map(k=>{const q=NXAV2.PIEZAS[k];return`<img src="${NXPX.spec({c:m.c,e:m.e,[q.s]:k})}" alt="${q.n}" title="${q.n}" style="width:33.3%;max-width:none;max-height:none;object-fit:contain;image-rendering:pixelated">`}).join('')}</div>`}
   if(r.type==='avatar'&&window.NXAV2&&NXAV2.pieza(r.v)){const q=NXAV2.PIEZAS[NXAV2.pieza(r.v)];let m={};try{m=X.me&&NXPXF(X.me.id)||{}}catch(e){}return`<div style="width:82%;aspect-ratio:1;margin:auto"><img src="${NXPX.spec(q.s==='f'?{f:q.id}:{c:m.c,e:m.e,[q.s]:q.id})}" alt="" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated"></div>`}
-  if(r.type==='avatar'){const[k,i]=String(r.v||'').split(':');if(k&&X&&X.me){const a={...W.avSt(X.me.raw),[k]:+i};return`<div style="width:78%;aspect-ratio:1;margin:auto;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#0b0d10;overflow:hidden">${W.RB.svg(a,{thumb:true})}</div>`}return''}
-  if(['marco','borde','color','fondo','emblema','efecto'].includes(r.type)&&window.NXCOS){let svg='';try{svg=window.NXPX?NXPX.html('avatar',X.me.id):W.RB.svg(W.avSt(X.me.raw),{thumb:true})}catch(e){}return`<div style="display:grid;place-items:center;width:100%;height:100%">${NXCOS.thumb(r,svg,{size:90,name:X.me?X.me.name:'Aa'})}</div>`}
+  if(r.type==='avatar')return'<div style="font-size:40px;display:grid;place-items:center">🎁</div>';
+  if(['marco','borde','color','fondo','emblema','efecto'].includes(r.type)&&window.NXCOS){let svg='';try{svg=W.RB.svg(W.avSt(X.me.raw))}catch(e){}return`<div style="display:grid;place-items:center;width:100%;height:100%">${NXCOS.thumb(r,svg,{size:90,name:X.me?X.me.name:'Aa'})}</div>`}
   return''}catch(e){return''}};
  // ---- acceso rápido a tus Holocartas por descifrar ----
  function holoBadge(){if(!X||!X.me||here==='holocartas.html')return;let n=0;try{n=W.sealedOf(X.me.raw).length}catch(e){}const old=document.getElementById('nxholo');if(old)old.remove();
@@ -174,13 +173,13 @@
  // ---- avisos ----
  window.NXTOAST=t=>{try{parent.NXTOAST(t)}catch(e){}};
  // coloca el avatar real dentro de un rombo/círculo
- window.NXAV=(el,svg,shape)=>{if(!el||!svg)return;if(shape!=='sq')el.classList.add('nxavc');const cp=shape==='sq'?'none':'circle(46% at 50% 50%)';el.querySelectorAll('.nxav').forEach(x=>x.remove());const sp=document.createElement('span');sp.className='nxav';sp.style.cssText=`position:absolute;inset:${shape==='sq'?0:'7%'};clip-path:${cp};display:block;z-index:1;pointer-events:none`;sp.innerHTML=svg;const v=sp.querySelector('svg');if(v){v.style.cssText='width:100%;height:100%;display:block'}el.appendChild(sp);el.querySelectorAll(':scope>span:not(.nxav)').forEach(x=>x.style.visibility='hidden')};
+ window.NXAV=(el,svg,shape,cara)=>{if(!el||!svg)return;if(shape!=='sq')el.classList.add('nxavc');const cp=shape==='sq'?'none':'circle(46% at 50% 50%)';el.querySelectorAll('.nxav').forEach(x=>x.remove());const sp=document.createElement('span');sp.className='nxav';sp.style.cssText=`position:absolute;inset:${shape==='sq'?0:'7%'};clip-path:${cp};display:block;z-index:1;pointer-events:none`;sp.innerHTML=svg;const v=sp.querySelector('img');if(v&&(shape!=='sq'||cara))v.style.transform='scale(1.52) translate(1.6%,10.5%)';el.appendChild(sp);el.querySelectorAll(':scope>span:not(.nxav)').forEach(x=>x.style.visibility='hidden')};
  // tarjeta del jugador (arriba a la derecha) en todas las pantallas
- function chip(){if(!X||!X.me)return;if(!window.NXPX&&!chip.ld){chip.ld=1;const s1=document.createElement('script'),sc=document.createElement('script');s1.src='nx/avatar-piezas.js?v=1799200015';s1.onload=()=>document.head.appendChild(sc);sc.src='nx/nx-pixel.js?v=1799200015';sc.onload=()=>chip();document.head.appendChild(s1)}const me=X.me;const pxa=window.NXPX?(()=>{try{return'<img src="'+NXPX.png('avatar',me.id)+'" alt="" style="width:100%;height:100%;image-rendering:pixelated">'}catch(e){return''}})():'';let pet=null;try{if(X.W.petVisible())pet=X.W.petEq(me.raw)}catch(e){}let fb='';try{const u=X.W.pfondo(me.raw);if(u)fb=url(u)}catch(e){}
+ function chip(){if(!X||!X.me)return;if(!window.NXPX&&!chip.ld){chip.ld=1;const s1=document.createElement('script'),sc=document.createElement('script');s1.src='nx/avatar-piezas.js?v=1799200016';s1.onload=()=>document.head.appendChild(sc);sc.src='nx/nx-pixel.js?v=1799200016';sc.onload=()=>chip();document.head.appendChild(s1)}const me=X.me;const pxa=window.NXPX?(()=>{try{return'<img src="'+NXPX.png('avatar',me.id)+'" alt="" style="width:100%;height:100%;image-rendering:pixelated">'}catch(e){return''}})():'';let pet=null;try{if(X.W.petVisible())pet=X.W.petEq(me.raw)}catch(e){}let fb='';try{const u=X.W.pfondo(me.raw);if(u)fb=url(u)}catch(e){}
   document.querySelectorAll('.top .chip').forEach(c=>{const b=c.querySelector('b'),sm=c.querySelector('small'),av=c.querySelector('.av');const E=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
    if(b)b.innerHTML=`${E(me.name)} <i>#${me.pos}</i>`;
    if(sm&&sm.querySelector('#reln')){sm.querySelector('#reln').textContent=me.bal;if(sm.firstChild&&sm.firstChild.nodeType===3)sm.firstChild.textContent=me.rank+' · '}else if(sm)sm.innerHTML=`${me.rank} · <em>💎 ${me.bal}</em>`;
-   if(av&&me.svg){av.style.position='relative';av.style.overflow='visible';av.style.color='transparent';av.style.border='0';av.style.background='none';if(window.NXCOS){const c=NXCOS.of(X.W,me.raw);av.innerHTML=NXCOS.avatar({svg:pxa||me.svg,marco:c.marco,size:Math.max(30,av.offsetWidth||34)})}else NXAV(av,me.svg,'sq')}
+   if(av&&me.svg){av.style.position='relative';av.style.overflow='visible';av.style.color='transparent';av.style.border='0';av.style.background='none';if(window.NXCOS){const c=NXCOS.of(X.W,me.raw);av.innerHTML=NXCOS.avatar({svg:pxa||me.svg,marco:c.marco,size:Math.max(30,av.offsetWidth||34)})}else NXAV(av,me.svg)}
    {const o=c.querySelector('.nxpetc');if(o)o.remove();if(pet&&window.NXPX){const i=document.createElement('img');i.className='nxpetc';i.title=pet.name;try{i.src=NXPX.png('pet',pet.v||pet.id)}catch(e){}i.style.cssText='width:30px;height:30px;image-rendering:pixelated;margin-left:8px;align-self:center;filter:drop-shadow(0 0 6px #4fd6b866)';c.appendChild(i)}}
    if(fb)c.style.background=`linear-gradient(90deg,#0b0d10e6,#0b0d1077),url('${fb}') center/cover`;c.style.cursor='pointer';c.title='Ir a mi perfil';c.onclick=()=>location.href='players.html?p=me'})}
  NXD.then(()=>chip());
@@ -194,7 +193,7 @@
  // botón de ajustes ⚙: cuenta, avisos y salir
  function gear(b){let m=document.getElementById('nxgear');if(m){m.remove();return}m=document.createElement('div');m.id='nxgear';const r=b.getBoundingClientRect();
   m.style.cssText=`position:fixed;top:${r.bottom+8}px;right:${Math.max(8,innerWidth-r.right)}px;z-index:2147482000;min-width:230px;background:#0b0d10f7;border:1px solid #343c43;box-shadow:0 20px 50px #000c;padding:6px;font:600 13px 'Fira Sans',sans-serif`;
-  let adm=false;try{adm=!!localStorage.getItem('nx_admin')}catch(e){}const L=[['🎒','Mi inventario y estilo','inv'],['🎴','Holocartas','holo'],['👤','Datos de mi cuenta','acc'],['🤖','Editar mi avatar','av'],['⧉','Modo compañero','comp'],...(adm?[['⚙','Panel de admin','adm'],['🎮','Cambiar a Player','aplayer']]:vista()?[['🛡','Cambiar a Admin','aadmin']]:[]),['⚡','Modo rendimiento: '+(window.NXPERF?NXPERF.label():'Automático'),'perf'],['🛟','Sitio clásico','cl'],...(MOBD&&!adm&&!vista()?[['🛡','Acceso de administrador','alog']]:[]),['🚪','Cerrar sesión','out']].filter(x=>!MOBD||!['comp','adm','cl'].includes(x[2]));
+  let adm=false;try{adm=!!localStorage.getItem('nx_admin')}catch(e){}const L=[['🎒','Mi inventario y estilo','inv'],['🎴','Holocartas','holo'],['👤','Datos de mi cuenta','acc'],['👾','Editar mi avatar','av'],['⧉','Modo compañero','comp'],...(adm?[['⚙','Panel de admin','adm'],['🎮','Cambiar a Player','aplayer']]:vista()?[['🛡','Cambiar a Admin','aadmin']]:[]),['⚡','Modo rendimiento: '+(window.NXPERF?NXPERF.label():'Automático'),'perf'],['🛟','Sitio clásico','cl'],...(MOBD&&!adm&&!vista()?[['🛡','Acceso de administrador','alog']]:[]),['🚪','Cerrar sesión','out']].filter(x=>!MOBD||!['comp','adm','cl'].includes(x[2]));
   m.innerHTML=L.map(([i,t,k])=>`<button data-g="${k}" style="display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;color:#eef0ec;cursor:pointer;padding:10px;text-align:left;font:inherit">${i} ${t}</button>`).join('');
   m.onclick=async e=>{const k=(e.target.closest('[data-g]')||{}).dataset;if(!k||!k.g)return;m.remove();
    if(k.g==='perf'&&window.NXPERF){const v=NXPERF.mode(),n=v==='auto'?'1':v==='1'?'0':'auto';NXPERF.set(n);NXTOAST('⚡ Modo rendimiento: '+NXPERF.label()+(n!=='0'?'. Menos efectos, más fluidez.':'.'));setTimeout(()=>location.reload(),1100);return}if(k.g==='inv')location.href='players.html?p=me&sty=marco';if(k.g==='holo')location.href='holocartas.html';if(k.g==='acc')NXACT('accedit');if(k.g==='av')NXAVED.open();if(k.g==='comp'){if(window.NXCOMP)NXCOMP.open();else{const w=open('companero.html','nxcomp','width=340,height=500,menubar=no,toolbar=no,location=no');if(!w)location.href='companero.html'}}if(k.g==='cl')top.location.href='clasico/';if(k.g==='adm')location.href='admin.html';if(k.g==='alog'){NXACT('login');let n=0;const t=setInterval(()=>{let a=null;try{a=W.win.NXG('A')}catch(x){}if(a&&a.sha&&localStorage.getItem('nx_admin')){clearInterval(t);setTimeout(()=>top.location.reload(),900)}else if(++n>600)clearInterval(t)},500)}if(k.g==='aplayer')cambiar(false);if(k.g==='aadmin')cambiar(true);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1799200015"><script src="nx/perf.js?v=1799200015"></script><script src="nx/bossbar.js?v=1799200015"></script><script src="nx/avatar-piezas.js?v=1799200015"></script><script src="nx/nx-pixel.js?v=1799200015"></script><script src="nx/datos.js?v=1799200015"></script><script src="nx/logros.js?v=1799200015"></script><script src="nx/tema.js?v=1799200015"></script><script src="nx/cosr.js?v=1799200015"></script><script src="nx/trn.js?v=1799200015"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="nx/cos.css?v=1799200016"><script src="nx/perf.js?v=1799200016"></script><script src="nx/bossbar.js?v=1799200016"></script><script src="nx/avatar-piezas.js?v=1799200016"></script><script src="nx/nx-pixel.js?v=1799200016"></script><script src="nx/datos.js?v=1799200016"></script><script src="nx/logros.js?v=1799200016"></script><script src="nx/tema.js?v=1799200016"></script><script src="nx/cosr.js?v=1799200016"></script><script src="nx/trn.js?v=1799200016"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Forja de artículos · NEXUS ARENA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Fira+Sans:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -46,44 +46,29 @@ button,input,select,textarea{font:inherit;color:inherit}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
 .empty{padding:40px 10px;text-align:center;color:var(--muted)}
 .warn{padding:10px 12px;border:1px solid #ff777266;background:#ff77720f;color:#ffd0cc;font-size:12.5px;margin-bottom:12px}
-/* robot */
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
-.pc{position:relative;display:grid;justify-items:center;gap:4px;padding:8px 6px;background:#0b0d10;border:1px solid #262d33;cursor:pointer}.pc:hover{border-color:#4a5560}.pc.on{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
-.pc .pv{width:96px;height:96px}.pc .pv svg{width:100%;height:100%}.pc b{font:700 11.5px 'Fira Sans',sans-serif;text-align:center}.pc.del{opacity:.35}
-.own{position:absolute;bottom:30px;right:6px;font:800 8.5px 'Fira Sans',sans-serif;letter-spacing:.08em;background:#b57bff;color:#160830;padding:1px 5px;text-transform:uppercase}
-/* editor de piezas */
-#pe{position:fixed;inset:0;z-index:20;display:none;grid-template-columns:1fr 400px;background:#07090cf7}
-#pe.on{display:grid}
-#pe .st{position:relative;display:grid;place-items:center;padding:20px}
-#pe .st .cv{width:min(78vh,92%);aspect-ratio:1;border:1px solid var(--line);background:#0b0d10;position:relative;touch-action:none;cursor:grab}#pe .st .cv svg{width:100%;height:100%;display:block}
-#pe .st .hint{position:absolute;bottom:14px;left:20px;right:20px;text-align:center;font-size:12px;color:var(--muted)}
-#pe .pp{border-left:1px solid var(--line);background:linear-gradient(180deg,#141a1f,#0b0d10);overflow:auto;padding:16px 16px 30px}
-.lay{display:grid;gap:4px;margin-bottom:8px}.lay div{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #262d33;background:#0b0d10;cursor:pointer;font-size:12.5px}.lay div.on{border-color:var(--amber)}.lay div span{flex:1}.lay div button{border:0;background:#14191d;cursor:pointer;padding:3px 7px;color:#cfd6da}
-.lay div i{width:22px;height:22px;display:grid;place-items:center;font-style:normal}.lay div i svg{width:100%;height:100%}
-.shp{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:8px}.shp button{aspect-ratio:1;border:1px solid #262d33;background:#0b0d10;cursor:pointer;padding:6px}.shp button:hover{border-color:var(--amber)}.shp button svg{width:100%;height:100%}
-.sw{display:flex;flex-wrap:wrap;gap:5px}.sw button{border:1px solid var(--line);background:#0b0d10;cursor:pointer;padding:5px 8px;font:700 11px 'Fira Sans',sans-serif;color:#cfd6da}.sw button.on{border-color:var(--amber);color:var(--amber)}
+.big>div:has(>img[style*=pixelated]){width:auto!important;height:100%}
 .chk{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#cfd6da;margin:4px 0}
 @media(max-width:900px){body{overflow:auto}.wrap{position:static;display:block;margin-top:64px}.side{border-left:0;border-top:1px solid var(--line)}.ahd{flex-wrap:wrap;height:auto;padding:10px 14px;position:sticky}.tabs{margin-left:0}#pe{grid-template-columns:1fr;overflow:auto}#pe .st .cv{width:100%}}
-</style><link rel="stylesheet" href="nx/ds.css?v=1799200015">
+</style><link rel="stylesheet" href="nx/ds.css?v=1799200016">
 </head><body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <header class="ahd"><div><small>Panel de admin · Herramientas</small><h1>Forja de artículos</h1></div>
- <div class="tabs"><button data-tab="arts" class="on">🧰 Artículos</button><button data-tab="robot">🤖 Piezas del robot</button></div>
+ <div class="tabs"><button data-tab="arts" class="on">🧰 Artículos</button></div>
  <div class="sp"></div><button class="bt" id="bpub">☁ Publicar</button><button id="fx" title="Salir (Esc)">✕<small>ESC</small></button></header>
 <div class="wrap"><main class="main" id="main"></main><aside class="side" id="side"></aside></div>
-<div id="pe"><div class="st"><div class="cv" id="pcv"></div><div class="hint">Arrastra sobre el robot para mover la capa elegida. Usa la rueda del mouse para cambiar su tamaño.</div></div><div class="pp" id="pp"></div></div>
 <input type="file" id="fimg" accept="image/*" hidden>
 <script>
 const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const J=o=>JSON.stringify(o).replace(/</g,'\\u003c');
 let X0=null,W=null;
-const TT={marco:'Marco de avatar',color:'Color de nombre',fondo:'Fondo de perfil',efecto:'Efecto de perfil',emblema:'Emblema',avatar:'Pieza del robot',titulo:'Título',booster:'Booster',objeto:'Objeto',descarga:'Descarga',trofeo:'Trofeo',tarjeta:'Tarjeta',borde:'Margen (sin uso)'};
+const TT={marco:'Marco de avatar',color:'Color de nombre',fondo:'Fondo de perfil',efecto:'Efecto de perfil',emblema:'Emblema',avatar:'Pieza de avatar',titulo:'Título',booster:'Booster',objeto:'Objeto',descarga:'Descarga',trofeo:'Trofeo',tarjeta:'Tarjeta',borde:'Margen (sin uso)'};
 const TORD=['marco','color','fondo','efecto','emblema','avatar','titulo','booster','objeto','descarga','trofeo'];
 const RARS=['Común','Rara','Épica','Nexus','Atemporal'];
 const ST={tab:'arts',ty:'',ds:'',q:'',sel:null,new:null,cat:'top',psel:null};
 const D=()=>X0.W.D;
 const edit=(code,msg)=>{try{X0.W.win.NXG(`(()=>{window.__artok=1;pre=JSON.stringify(D);${code};pend=${JSON.stringify(msg)};touch()})()`);return true}catch(e){NXTOAST('No se pudo guardar.');return false}};
 const uidJ=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const arts=()=>(D().arts||[]);
+// las piezas de los robots viejos no tienen dibujo nuevo: no se muestran
+const arts=()=>(D().arts||[]).filter(a=>a.type!=='avatar'||NXAV2.pieza(a.v));
 const usesOf=a=>{const K=W.artK(a);return W.artUses(D()).filter(u=>(u.r.aid&&u.r.aid===a.id)||(!u.r.aid&&W.artK(u.r)===K)||(u.r.aid&&!arts().some(z=>z.id===u.r.aid)&&W.artK(u.r)===K))};
 const stOf=a=>{const U=usesOf(a);if(!a.dest)return U.some(u=>u.where==='tienda')&&U.some(u=>u.where==='recompensa')?'c':'n';return U.some(u=>u.where!==a.dest)?'c':a.dest==='tienda'?'t':'r'};
 const STN={t:'🛒 Tienda',r:'🎁 Recompensa',c:'⚠ Conflicto',n:'Sin asignar',l:'Libre'};
@@ -106,7 +91,7 @@ function valFields(a){const t=a.type;
  if(t==='efecto')return`<div class="two"><label class="f">Efecto<select data-k="v">${W.EFX.map(([v,n])=>`<option value="${v}" ${a.v===v?'selected':''}>${E(n)}</option>`).join('')}</select></label><label class="f">Color propio (opcional)<input type="color" data-k="c" value="${/^#[0-9a-f]{6}$/i.test(a.c||'')?a.c:'#ffc266'}"></label></div><label class="chk"><input type="checkbox" data-k="nc" ${a.c?'':'checked'}> Usar los colores normales del efecto</label>`;
  if(t==='color')return`<div class="two"><label class="f">Color<input type="color" data-k="v" value="${/^#[0-9a-f]{6}$/i.test(a.v||'')?a.v:'#ffc266'}"></label><label class="f">Segundo color (degradado, opcional)<input type="color" data-k="c" value="${/^#[0-9a-f]{6}$/i.test(a.c||'')?a.c:'#73dbe4'}"></label></div><label class="chk"><input type="checkbox" data-k="nc" ${a.c?'':'checked'}> Un solo color (sin degradado)</label>`;
  if(t==='emblema')return`<label class="f">Emoji o símbolo (si no subes imagen)<input type="text" data-k="v" value="${E(a.img?'':a.v||'')}" maxlength="8"></label><div class="row"><button class="bt" data-up="img">🖼 ${a.img?'Cambiar':'Subir'} imagen</button>${a.img?'<button class="bt r" data-noimg="1">Quitar imagen</button>':''}</div>`;
- if(t==='avatar'){const C=W.RB.CAT,N=W.RB.CATN;return`<label class="f">Pieza del robot<select data-k="v">${Object.keys(C).map(c=>`<optgroup label="${E(N[c])}">${C[c].map((it,i)=>i?`<option value="${c}:${i}" ${a.v===c+':'+i?'selected':''}>${E(it[0])}</option>`:'').join('')}</optgroup>`).join('')}</select></label><p class="note">Las piezas también se organizan en la pestaña <b>🤖 Piezas del robot</b>.</p>`}
+ if(t==='avatar'){const k0=NXAV2.pieza(a.v);return`<label class="f">Pieza de avatar<select data-k="v">${NXAV2.premios().map(([v,n])=>`<option value="${E(v)}" ${NXAV2.pieza(v)===k0?'selected':''}>${E(n)}</option>`).join('')}</select></label>`}
  if(t==='booster'){const B=W.BKT;return`<label class="f">Clase de booster<select data-k="v">${Object.keys(B).map(k=>`<option value="${k}" ${a.v===k?'selected':''}>${B[k][1]} ${E(B[k][0])}</option>`).join('')}</select></label><div class="two"><label class="f">Multiplicador (PL)<select data-k="bm">${[2,3].map(n=>`<option value="${n}" ${+a.bm===n?'selected':''}>×${n}</option>`).join('')}</select></label><label class="f">Horas<input type="number" min="1" data-k="bh" value="${+a.bh||24}"></label></div><div class="row"><button class="bt" data-up="img">🖼 ${a.img?'Cambiar':'Subir'} imagen</button>${a.img?'<button class="bt r" data-noimg="1">Quitar imagen</button>':''}</div>`}
  if(t==='titulo')return`<p class="note">El nombre del artículo es el título que se equipa.</p>`;
  return`<div class="row"><button class="bt" data-up="img">🖼 ${a.img?'Cambiar':'Subir'} imagen</button>${a.img?'<button class="bt r" data-noimg="1">Quitar imagen</button>':''}</div>`}
@@ -151,62 +136,10 @@ function importAll(){const U=W.artUses(D()),G=new Map();U.forEach(u=>{const k=W.
  const nc=add.filter(a=>!a.dest).length;
  edit(`D.arts=(D.arts||[]).concat(${J(add)});${J(links)}.forEach(([rf,id])=>{const r=artRef(rf);if(r)r.aid=id})`,'Importó '+add.length+' artículos al catálogo');
  NXTOAST(`Listo: ${add.length} artículo${add.length===1?'':'s'} importado${add.length===1?'':'s'}.`+(nc?` ${nc} están en los dos lados: revísalos en «⚠ Conflictos».`:''));if(nc)ST.ds='c';drawArts()}
-// ================= PIEZAS DEL ROBOT =================
-const PCATS=[['top','Módulos de la cabeza','20 8 360 250'],['head','Accesorio de cabeza','40 30 320 300'],['eyes','Ojos','104 160 192 124'],['mouth','Boca','104 160 192 124'],['shirt','Camisa','20 268 360 132'],['jacket','Chaqueta','20 268 360 132'],['chest','Pecho','20 268 360 132'],['bg','Fondo','']];
-const CUSTOMOK=['top','head','chest','shirt','jacket','bg'];
-const baseAv=()=>{try{return{...W.RB.def('nexus'),...(X0.me?W.avSt(X0.me.raw):{})}}catch(e){return W.RB.def('nexus')}};
-const partSvg=(c,i,vb)=>{try{return W.RB.svg({...baseAv(),[c]:i},{thumb:1,vb:vb||undefined})}catch(e){return''}};
-function partDest(c,i){const id=c+':'+i,a=arts().find(x=>x.type==='avatar'&&String(x.v)===id&&x.dest);if(a)return a.dest==='tienda'?'t':'r';const n0=W.RBN0[c];if(i<n0)return W.RBX0[id]&&!(D().rbfree||[]).includes(id)?'r':'l';return'l'}
-function customOf(c,i){const n0=W.RBN0[c];if(i<n0)return null;let n=0;for(const p of(D().rparts||[])){if(p.cat===c){if(n0+n===i)return p;n++}}return null}
-function drawRobot(){try{W.rbxSync(true)}catch(e){}const C=W.RB.CAT,pc=PCATS.find(x=>x[0]===ST.cat);
- $('main').innerHTML=`<p class="note">Aquí decides qué piezas del robot son <b style="color:var(--teal)">libres</b> (todos las pueden usar), <b style="color:var(--cyan)">de la tienda</b> o <b style="color:var(--amber)">de recompensas</b>. También puedes crear piezas nuevas con figuras o con tus imágenes.</p>
- <div class="bar">${PCATS.map(([k,n])=>`<button class="ch ${ST.cat===k?'on':''}" data-cat="${k}">${E(n)}<em>${C[k].length-1}</em></button>`).join('')}<span style="flex:1"></span>${CUSTOMOK.includes(ST.cat)?'<button class="bt y" id="pnew">＋ Crear pieza</button>':''}</div>
- <div class="pgrid">${C[ST.cat].map((it,i)=>{if(!i)return'';const cp=customOf(ST.cat,i),d=partDest(ST.cat,i);return`<div class="pc ${ST.psel===i?'on':''} ${cp&&cp.del?'del':''}" data-p="${i}"><span class="dst ${d}">${STN[d]}</span>${cp?`<span class="own">${cp.del?'Borrada':'Propia'}</span>`:''}<div class="pv">${partSvg(ST.cat,i,pc[2])}</div><b>${E(it[0])}</b></div>`}).join('')}</div>`;
- drawPSide()}
-function drawPSide(){const s=$('side'),i=ST.psel,C=W.RB.CAT[ST.cat];if(i==null||!C[i]){s.innerHTML=`<h2>Elige una pieza</h2><p class="note">Las piezas <b>libres</b> las puede usar cualquiera en «Mi avatar». Las de <b>tienda</b> o <b>recompensa</b> solo quien la tenga.</p>`;return}
- const id=ST.cat+':'+i,d=partDest(ST.cat,i),cp=customOf(ST.cat,i),a=arts().find(x=>x.type==='avatar'&&String(x.v)===id);
- s.innerHTML=`<h2>${E(C[i][0])}</h2><small style="color:var(--muted)">${E(W.RB.CATN[ST.cat])}${cp?' · pieza propia':''}</small><div class="big" style="height:240px">${partSvg(ST.cat,i)}</div>
- <h4>¿Quién la puede usar?</h4><div class="dsel"><button class="l ${d==='l'?'on':''}" data-pd="l">✓ Libre<small>Todos</small></button><button class="t ${d==='t'?'on':''}" data-pd="t">🛒 Tienda<small>Se compra</small></button><button class="r ${d==='r'?'on':''}" data-pd="r">🎁 Recompensa<small>Se gana</small></button></div>
- ${a?`<p class="note" style="margin-top:10px">Es el artículo «${E(a.name)}». <a href="#" data-goart="${a.id}" style="color:var(--amber)">Ver en Artículos</a> para ponerlo en la tienda o darlo como recompensa.</p>`:''}
- ${cp?`<div class="row" style="margin-top:14px">${cp.del?'<button class="bt" id="pundel">↺ Recuperar pieza</button>':'<button class="bt y" id="pedit">✏ Editar pieza</button><button class="bt r" id="pdel">🗑 Borrar</button>'}</div><p class="note" style="margin-top:8px">Si la borras, los que la traen puesta vuelven a la pieza básica.</p>`:''}`}
-function setPartDest(c,i,d){const id=c+':'+i,nm=W.RB.CATN[c]+' · '+W.RB.CAT[c][i][0],a=arts().find(x=>x.type==='avatar'&&String(x.v)===id);
- let code='';if(d==='l'){code=`D.arts=(D.arts||[]).filter(x=>!(x.type==='avatar'&&String(x.v)===${J(id)}));D.rbfree=(D.rbfree||[]).filter(x=>x!==${J(id)});if(${!!W.RBX0[id]})D.rbfree.push(${J(id)})`}
- else{const dest=d==='t'?'tienda':'recompensa';code=a?`const a=(D.arts||[]).find(x=>x.id===${J(a.id)});if(a)a.dest=${J(dest)};D.rbfree=(D.rbfree||[]).filter(x=>x!==${J(id)})`:`D.arts=(D.arts||[]).concat([${J({id:'art'+uidJ(),type:'avatar',v:id,name:nm,desc:'',rar:'Épica',dest,c:'',img:''})}]);D.rbfree=(D.rbfree||[]).filter(x=>x!==${J(id)})`}
- edit(code,'Cambió quién puede usar la pieza «'+nm+'»');NXTOAST(d==='l'?'Ahora es libre para todos.':d==='t'?'Ahora es de la tienda.':'Ahora es de recompensas.');drawRobot()}
-// ---- editor de piezas (capas) ----
-let PE=null;
-const SHP=()=>W.RPSH;
-const shpIcon=k=>{const q=SHP()[k];if(!q)return'';return`<svg viewBox="0 0 100 100"><path d="${q[1]}" ${q[2]?'fill="none" stroke="#cfd6da" stroke-width="8" stroke-linecap="round"':'fill="#cfd6da" fill-rule="evenodd"'}/></svg>`};
-function peOpen(p){PE={p:p?JSON.parse(JSON.stringify(p)):{id:'rp'+uidJ(),cat:CUSTOMOK.includes(ST.cat)?ST.cat:'top',name:'',L:[]},sel:0,dest:'r',isNew:!p,imgs:{}};if(p){const i=W.rpIndex(p.id),d=partDest(p.cat,i);PE.dest=d}if(!PE.p.L.length)PE.p.L.push({sh:'rombo',x:200,y:PE.p.cat==='bg'?200:PE.p.cat==='chest'?380:PE.p.cat==='head'?90:60,s:.6,r:0,c:'light',o:1,gl:1});$('pe').classList.add('on');peDraw()}
-function peClose(){$('pe').classList.remove('on');PE=null;try{W.RB.setLite(W.RB.LITE)}catch(e){}}
-function peSvg(){const P=PE.p,c=P.cat,L=W.RB.CAT[c],top=c==='top';const shown={...P,L:P.L.map(l=>l.img&&PE.imgs[l.img]?{...l,img:PE.imgs[l.img]}:l)};
- L.push([P.name||'Pieza',top?(k=>({f:W.rpDraw(shown,k)})):(k=>W.rpDraw(shown,k)),false]);const i=L.length-1;let s='';try{W.RB.setLite(W.RB.LITE);s=W.RB.svg({...baseAv(),[c]:i})}catch(e){}L.pop();try{W.RB.setLite(W.RB.LITE)}catch(e){}return s}
-function peDraw(){const P=PE.p,l=P.L[PE.sel];$('pcv').innerHTML=peSvg();
- $('pp').innerHTML=`<h2 style="margin:0 0 8px;font:700 20px 'Chakra Petch',sans-serif">${PE.isNew?'Nueva pieza':'Editar pieza'}</h2>
- <div class="two"><label class="f">Nombre<input type="text" id="pname" value="${E(P.name)}" placeholder="Mi pieza"></label><label class="f">Parte del robot<select id="pcat" ${PE.isNew?'':'disabled'}>${PCATS.filter(x=>CUSTOMOK.includes(x[0])).map(([k,n])=>`<option value="${k}" ${P.cat===k?'selected':''}>${E(n)}</option>`).join('')}</select></label></div>
- <h4 style="margin:12px 0 6px;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.18em;color:var(--amber);text-transform:uppercase">Capas (la de arriba se dibuja encima)</h4>
- <div class="lay">${P.L.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<div class="${i===PE.sel?'on':''}" data-ls="${i}"><i>${x.img?'🖼':shpIcon(x.sh)}</i><span>${x.img?'Imagen':E((SHP()[x.sh]||['Figura'])[0])}</span><button data-lu="${i}" title="Subir">↑</button><button data-ld="${i}" title="Bajar">↓</button><button data-lc="${i}" title="Duplicar">⧉</button><button data-lx="${i}" title="Quitar">✕</button></div>`).join('')}</div>
- <div class="row"><button class="bt" id="paddimg">🖼 Agregar imagen</button></div>
- <h4 style="margin:12px 0 6px;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.18em;color:var(--amber);text-transform:uppercase">Agregar figura</h4>
- <div class="shp">${Object.keys(SHP()).map(k=>`<button data-sh="${k}" title="${E(SHP()[k][0])}">${shpIcon(k)}</button>`).join('')}</div>
- ${l?`<h4 style="margin:12px 0 6px;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.18em;color:var(--amber);text-transform:uppercase">Capa elegida</h4>
- ${l.img?'':`<label class="f">Color</label><div class="sw" style="margin-bottom:8px">${W.RPCOL.map(([k,n])=>`<button data-lcol="${k}" class="${l.c===k?'on':''}">${E(n)}</button>`).join('')}<button data-lcol="hex" class="${/^#/.test(l.c||'')?'on':''}">Fijo</button></div>${/^#/.test(l.c||'')?`<label class="f"><input type="color" data-l="c" value="${l.c}"></label>`:''}`}
- <div class="two">${rng('x','Horizontal',0,400,1,l.x)}${rng('y','Vertical',0,400,1,l.y)}${rng('s','Tamaño',.05,4,.01,l.s)}${rng('r','Giro',-180,180,1,l.r||0)}${rng('sx','Ancho',.2,3,.01,l.sx||1)}${rng('sy','Alto',.2,3,.01,l.sy||1)}${rng('o','Opacidad',.1,1,.01,l.o==null?1:l.o)}${!l.img&&(SHP()[l.sh]||[])[2]?rng('w','Grosor',2,24,1,l.w||8):''}</div>
- <label class="chk"><input type="checkbox" data-lb="gl" ${l.gl?'checked':''}> Que brille (como las luces del robot)</label><label class="chk"><input type="checkbox" data-lb="fx" ${l.fx?'checked':''}> Voltear (espejo)</label>
- <div class="row" style="margin-top:6px"><button class="bt" id="pmirror">⇋ Duplicar en espejo</button></div>`:''}
- <h4 style="margin:14px 0 6px;font:800 10px 'Fira Sans',sans-serif;letter-spacing:.18em;color:var(--amber);text-transform:uppercase">¿Quién la puede usar?</h4>
- <div class="dsel"><button class="l ${PE.dest==='l'?'on':''}" data-ped="l">✓ Libre</button><button class="t ${PE.dest==='t'?'on':''}" data-ped="t">🛒 Tienda</button><button class="r ${PE.dest==='r'?'on':''}" data-ped="r">🎁 Recompensa</button></div>
- <div class="row" style="margin-top:14px"><button class="bt y" id="psave">💾 Guardar pieza</button><button class="bt" id="pcancel">Cancelar</button></div>`}
-const rng=(k,n,a,b,st,v)=>`<label class="f">${n} <span class="v">${(+v).toFixed(st<1?2:0)}</span><input type="range" data-l="${k}" min="${a}" max="${b}" step="${st}" value="${v}"></label>`;
-async function peSave(){const P=PE.p;P.name=($('pname').value||'').trim()||'Pieza nueva';if(!P.L.length)return NXTOAST('Agrega al menos una figura o imagen.');
- for(const l of P.L){if(l.img&&PE.imgs[l.img]){const m=PE.imgs[l.img].match(/^data:image\/(\w+);base64,(.*)$/);if(!m)continue;try{NXTOAST('Subiendo imagen…');const path='img/piezas/'+P.id+'-'+Date.now().toString(36)+'.'+(m[1]==='jpeg'?'jpg':m[1]);await X0.W.repoPut(path,m[2],'Imagen de pieza del robot');l.img=path}catch(e){return NXTOAST('No se pudo subir la imagen. Revisa tu sesión de admin.')}}}
- const clean={id:P.id,cat:P.cat,name:P.name,L:P.L.map(l=>{const o={};['sh','img','x','y','s','r','sx','sy','o','w','c','gl','fx'].forEach(k=>{if(l[k]!=null&&l[k]!==''&&l[k]!==false)o[k]=l[k]});return o})};
- edit(`D.rparts=(D.rparts||[]);const i=D.rparts.findIndex(x=>x.id===${J(P.id)});if(i>=0)D.rparts[i]=${J(clean)};else D.rparts.push(${J(clean)});rbxSync(true)`,(PE.isNew?'Creó':'Editó')+' la pieza del robot «'+P.name+'»');
- const idx=W.rpIndex(P.id),dest=PE.dest;ST.cat=P.cat;ST.psel=idx;peClose();if(idx>=0)setPartDest(P.cat,idx,dest);else drawRobot();NXTOAST('Pieza guardada.')}
 // ================= eventos =================
 document.addEventListener('click',async e=>{const t=e.target;
  const tb=t.closest('[data-tab]');if(tb){ST.tab=tb.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b===tb));draw();return}
- if(ST.tab==='arts'&&!t.closest('#pe')){
+ if(ST.tab==='arts'){
   const c=t.closest('[data-a]');if(c){ST.sel=c.dataset.a;ST.new=null;PENDIMG=null;drawArts();return}
   const ds=t.closest('[data-ds]');if(ds){ST.ds=ds.dataset.ds;drawArts();return}
   const ty=t.closest('[data-ty]');if(ty){ST.ty=ty.dataset.ty;drawArts();return}
@@ -228,50 +161,18 @@ document.addEventListener('click',async e=>{const t=e.target;
    if(code){edit(code,'Dio «'+(a.name||'')+'» como recompensa ('+lbl+')');NXTOAST('Agregado: '+lbl+'.');drawArts()}return}
   if(t.closest('#adel')){const a=arts().find(x=>x.id===ST.sel);if(!a)return;const U=usesOf(a);if(U.length)return NXTOAST('Primero quítalo de los '+U.length+' lugares donde se usa.');if(!confirm('¿Borrar «'+(a.name||'')+'» del catálogo?'))return;edit(`D.arts=(D.arts||[]).filter(x=>x.id!==${J(a.id)})`,'Borró el artículo «'+(a.name||'')+'»');ST.sel=null;drawArts();return}
  }
- if(ST.tab==='robot'&&!t.closest('#pe')){
-  const ca=t.closest('[data-cat]');if(ca){ST.cat=ca.dataset.cat;ST.psel=null;drawRobot();return}
-  const pc=t.closest('[data-p]');if(pc){ST.psel=+pc.dataset.p;drawRobot();return}
-  const pd=t.closest('[data-pd]');if(pd){setPartDest(ST.cat,ST.psel,pd.dataset.pd);return}
-  const ga=t.closest('[data-goart]');if(ga){e.preventDefault();ST.tab='arts';ST.sel=ga.dataset.goart;ST.ty='';ST.ds='';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==='arts'));draw();return}
-  if(t.closest('#pnew'))return peOpen(null);
-  if(t.closest('#pedit'))return peOpen(customOf(ST.cat,ST.psel));
-  if(t.closest('#pdel')||t.closest('#pundel')){const cp=customOf(ST.cat,ST.psel);if(!cp)return;const del=!!t.closest('#pdel');if(del&&!confirm('¿Borrar la pieza «'+cp.name+'»?'))return;edit(`const p=(D.rparts||[]).find(x=>x.id===${J(cp.id)});if(p){if(${del})p.del=1;else delete p.del}`,(del?'Borró':'Recuperó')+' la pieza «'+cp.name+'»');drawRobot();return}
- }
- if(t.closest('#pe')&&PE){const P=PE.p;
-  const ls=t.closest('[data-ls]');if(ls&&!t.closest('button')){PE.sel=+ls.dataset.ls;peDraw();return}
-  const mv=(i,d)=>{const j=i+d;if(j<0||j>=P.L.length)return;[P.L[i],P.L[j]]=[P.L[j],P.L[i]];PE.sel=j;peDraw()};
-  const lu=t.closest('[data-lu]');if(lu)return mv(+lu.dataset.lu,1);const ld=t.closest('[data-ld]');if(ld)return mv(+ld.dataset.ld,-1);
-  const lc=t.closest('[data-lc]');if(lc){const i=+lc.dataset.lc;P.L.splice(i+1,0,{...P.L[i],x:(+P.L[i].x||200)+12});PE.sel=i+1;peDraw();return}
-  const lx=t.closest('[data-lx]');if(lx){P.L.splice(+lx.dataset.lx,1);PE.sel=Math.max(0,P.L.length-1);peDraw();return}
-  const sh=t.closest('[data-sh]');if(sh){const l=P.L[PE.sel];P.L.push({sh:sh.dataset.sh,x:l?l.x:200,y:l?l.y:200,s:.5,r:0,c:l&&l.c||'light',o:1});PE.sel=P.L.length-1;peDraw();return}
-  const lcol=t.closest('[data-lcol]');if(lcol){const l=P.L[PE.sel];if(l){l.c=lcol.dataset.lcol==='hex'?'#ffc266':lcol.dataset.lcol;peDraw()}return}
-  const ped=t.closest('[data-ped]');if(ped){PE.dest=ped.dataset.ped;peDraw();return}
-  if(t.closest('#pmirror')){const l=P.L[PE.sel];if(!l)return;P.L.push({...l,x:400-(+l.x||200),r:-(+l.r||0),fx:l.fx?0:1});PE.sel=P.L.length-1;peDraw();return}
-  if(t.closest('#paddimg')){$('fimg').dataset.pe='1';$('fimg').click();return}
-  if(t.closest('#psave'))return peSave();if(t.closest('#pcancel'))return peClose()}
 });
 document.addEventListener('input',e=>{const t=e.target;
- if(PE&&t.closest('#pe')){if(t.id==='pname'){PE.p.name=t.value;return}if(t.id==='pcat'){PE.p.cat=t.value;peDraw();return}const l=PE.p.L[PE.sel];if(!l)return;
-  if(t.dataset.l){l[t.dataset.l]=t.type==='range'?+t.value:t.value;const v=t.closest('.f')&&t.closest('.f').querySelector('.v');if(v)v.textContent=(+t.value).toFixed(+t.step<1?2:0);$('pcv').innerHTML=peSvg();return}
-  if(t.dataset.lb){l[t.dataset.lb]=t.checked?1:0;$('pcv').innerHTML=peSvg();return}}
- if(ST.tab==='arts'&&t.closest('#side')&&t.dataset.k){if(t.dataset.k==='type'&&ST.new){ST.new={...readSide(ST.new),v:{efecto:'oro',color:'#ffc266',booster:'pl',marco:'neon',avatar:'top:1',emblema:'⭐'}[t.value]||'',img:''};drawSide();return}
+ if(ST.tab==='arts'&&t.closest('#side')&&t.dataset.k){if(t.dataset.k==='type'&&ST.new){ST.new={...readSide(ST.new),v:{efecto:'oro',color:'#ffc266',booster:'pl',marco:'neon',avatar:'px:abeja',emblema:'⭐'}[t.value]||'',img:''};drawSide();return}
   const cur=ST.new||arts().find(x=>x.id===ST.sel);if(!cur)return;const a=readSide(cur);if(ST.new)ST.new={...a};const pv=$('sbig');if(pv)pv.innerHTML=thumb(PENDIMG?{...a,img:PENDIMG.url}:a)}});
-document.addEventListener('change',e=>{if(e.target.id==='pcat'&&PE){PE.p.cat=e.target.value;peDraw()}});
-$('fimg').onchange=()=>{const f=$('fimg').files[0];const forPE=$('fimg').dataset.pe==='1';$('fimg').dataset.pe='';$('fimg').value='';if(!f)return;if(f.size>2.5e6)return NXTOAST('La imagen pesa mucho (máx. 2.5 MB).');const r=new FileReader();r.onload=()=>{const url=r.result;
- if(forPE&&PE){const key='up'+uidJ();PE.imgs[key]=url;const l=PE.p.L[PE.sel];PE.p.L.push({img:key,x:l?l.x:200,y:l?l.y:200,s:.8,r:0,o:1});PE.sel=PE.p.L.length-1;peDraw();return}
+$('fimg').onchange=()=>{const f=$('fimg').files[0];$('fimg').value='';if(!f)return;if(f.size>2.5e6)return NXTOAST('La imagen pesa mucho (máx. 2.5 MB).');const r=new FileReader();r.onload=()=>{const url=r.result;
  const m=url.match(/^data:image\/(\w+);base64,(.*)$/);if(!m)return;PENDIMG={ext:m[1]==='jpeg'?'jpg':m[1],b64:m[2],url};const cur=ST.new||arts().find(x=>x.id===ST.sel);if(!cur)return;const a=readSide(cur);const pv=$('sbig');if(pv)pv.innerHTML=thumb({...a,img:url});NXTOAST('Imagen lista: pulsa '+(ST.new?'Crear artículo':'Guardar')+' para subirla.')};r.readAsDataURL(f)};
-// arrastrar / rueda en el editor de piezas
-(()=>{const cv=$('pcv');let drag=null;const pt=e=>{const sv=cv.querySelector('svg');if(!sv)return null;const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(sv.getScreenCTM().inverse());return PE.p.cat==='bg'?{x:q.x,y:q.y}:{x:(q.x-30)/.85,y:(q.y-42)/.85}};
- cv.addEventListener('pointerdown',e=>{if(!PE)return;const l=PE.p.L[PE.sel];if(!l)return;const q=pt(e);if(!q)return;drag={dx:(+l.x||200)-q.x,dy:(+l.y||200)-q.y};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
- cv.addEventListener('pointermove',e=>{if(!drag||!PE)return;const l=PE.p.L[PE.sel],q=pt(e);if(!l||!q)return;l.x=Math.round(q.x+drag.dx);l.y=Math.round(q.y+drag.dy);cv.innerHTML=peSvg()});
- cv.addEventListener('pointerup',()=>{if(drag){drag=null;cv.style.cursor='';peDraw()}});
- cv.addEventListener('wheel',e=>{if(!PE)return;const l=PE.p.L[PE.sel];if(!l)return;e.preventDefault();l.s=Math.max(.05,Math.min(4,(+l.s||1)*(e.deltaY<0?1.06:1/1.06)));cv.innerHTML=peSvg()},{passive:false})})();
-function draw(){if(!W)return;if(ST.tab==='arts')drawArts();else drawRobot()}
+function draw(){if(!W)return;drawArts()}
 $('bpub').onclick=()=>NXACT('publish');
 const salir=()=>{location.href='admin.html'};$('fx').onclick=salir;
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;e.preventDefault();if(PE){peClose();return}salir()},true);
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;e.preventDefault();salir()},true);
 NXD.then(X=>{X0=X;if(!X||!X.W||!(()=>{try{return X.W.A}catch(e){return null}})()){document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#0b0d10f2;color:#cfd6da;font:600 15px Fira Sans,sans-serif;text-align:center">La forja de artículos es solo para el admin.<br><br><a href="admin.html" style="color:#ffc266">Ir al panel de admin</a></div>');return}
- W=X.W;try{X.W.win.NXG(ARTREF.replace(/^function artRef/,'window.artRef=function'))}catch(e){}if(NXON)NXON(()=>{if(!PE)draw()});draw()});
+ W=X.W;try{X.W.win.NXG(ARTREF.replace(/^function artRef/,'window.artRef=function'))}catch(e){}if(NXON)NXON(()=>draw());draw()});
 </script>
 <script>
 // Navegación entre pantallas del sitio

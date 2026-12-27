@@ -24,7 +24,7 @@ function libInj(){if(!D||!Array.isArray(D.duels))return;D.duels=D.duels.filter(d
 const libStrip=(k,v)=>(k==='duels'||k==='videos')&&Array.isArray(v)?v.filter(d=>!d||!d.lb):v;
 // videos compartidos por los jugadores (Supabase): se mezclan con D.videos y tampoco se guardan en data.json
 function vidInj(){if(!D)return;D.videos=(D.videos||[]).filter(v=>!v.lb).concat(VLIB.map(v=>({id:v.id,p:v.p,url:v.url,title:v.title,s:v.s||D.season,at:+v.at||0,tag:'Compartido',lb:1})))}
-function ovlApply(){libInj();vidInj();if(A)return;ovlStrip();D.players.forEach(p=>{const q=PROF[p.id];if(!q)return;p._o={name:p.name,img:p.img,title:p.title};if(q.n)p.name=q.n;if(q.f&&/^data:image\//.test(q.f))p.img=q.f;if(q.t){const o=owned(p).find(x=>x.name===q.t);if(o)p.title={name:o.name,rar:o.rar}}})}
+function ovlApply(){libInj();vidInj();if(A)return;ovlStrip();D.players.forEach(p=>{const q=PROF[p.id];if(!q)return;p._o={name:p.name,img:p.img,title:p.title};if(q.n)p.name=q.n;if(q.t){const o=owned(p).find(x=>x.name===q.t);if(o)p.title={name:o.name,rar:o.rar}}})}
 const myP=()=>U&&U.pid?D.players.find(x=>x.id===U.pid):null;
 const TAGS=['Juego','Logro','Desafío','Idea','Recomendación','Voto'],FBK=()=>localStorage.getItem('nx_fbkey')||'';
 
