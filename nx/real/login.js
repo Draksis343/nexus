@@ -16,6 +16,6 @@
   if(REG){msg('Cuenta creada. El admin la activará y creará tu jugador; después podrás entrar.',1);SND.open();return}
   if(!j.pid){msg('Tu cuenta todavía no está activada por el admin. Vuelve más tarde.',1);return}
   done('Bienvenido, '+(j.nombre||j.mostrar||u))};
- // acceso de administrador: el panel completo vive en el sitio clásico
+ // acceso de administrador: abre el panel
  $('adm').onclick=()=>{location.href='admin.html'};
 })();

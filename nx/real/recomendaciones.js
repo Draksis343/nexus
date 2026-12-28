@@ -1,4 +1,4 @@
-// Recomendaciones reales: llegan al buzón del admin (el buzón completo se administra en el sitio clásico).
+// Recomendaciones reales: llegan al buzón del admin (Panel → Buzón → Feedback).
 NXD.then(X=>{if(!X)return;const W=X.W;
  const vm=document.querySelector('.vmode');if(vm)vm.style.display='none';
  ON=!!(X.D.fb&&X.D.fb.url);
