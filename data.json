@@ -1659,146 +1659,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795547296379,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795591703780,
-   "t": "Agregó una nota de actualización"
-  },
-  {
-   "at": 1795591709374,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795592864221,
-   "t": "Creó un desafío"
-  },
-  {
-   "at": 1795592936199,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795593187353,
-   "t": "Editó el desafío «MHW»"
-  },
-  {
-   "at": 1795593194089,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795594246913,
-   "t": "Eliminó el desafío «MHW»"
-  },
-  {
-   "at": 1795594279701,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795594973243,
-   "t": "Cambio (evpz)"
-  },
-  {
-   "at": 1795595002602,
-   "t": "Cambio (evpz)"
-  },
-  {
-   "at": 1795595046047,
-   "t": "Cambio (evpz)"
-  },
-  {
-   "at": 1795595078877,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795595177418,
-   "t": "Editó el desafío «La caída del Covenant»"
-  },
-  {
-   "at": 1795595187816,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795618290349,
-   "t": "Editó el desafío «La caída del Covenant»"
-  },
-  {
-   "at": 1795618307964,
-   "t": "Editó el desafío «Biome Spiral Parkour»"
-  },
-  {
-   "at": 1795618330056,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795622353801,
-   "t": "Cambió la música: Tienda"
-  },
-  {
-   "at": 1795622509240,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795622535338,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795628060584,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795674781859,
-   "t": "Cambio (evedit)"
-  },
-  {
-   "at": 1795674821988,
-   "t": "Cambio (evedit)"
-  },
-  {
-   "at": 1795675617626,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795677029379,
-   "t": "Cambio (evedit)"
-  },
-  {
-   "at": 1795677036365,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795677071180,
-   "t": "Cambio (evedit)"
-  },
-  {
-   "at": 1795677149709,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795677296673,
-   "t": "Cambio (evedit)"
-  },
-  {
-   "at": 1795677299838,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795678297873,
-   "t": "Cambio (evedit)"
-  },
-  {
-   "at": 1795678301967,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795678889370,
-   "t": "Cambio (evedit)"
-  },
-  {
-   "at": 1795678957727,
-   "t": "Cambio (evedit)"
-  },
-  {
    "at": 1795678965254,
    "t": "Publicó cambios"
   },
@@ -3256,6 +3116,146 @@
   },
   {
    "at": 1798466753020,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1798469101768,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469103455,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469104942,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469108494,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469110461,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469112016,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469113396,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469114725,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469116660,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469117999,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469165491,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469227076,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469236584,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469236998,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469258790,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469291606,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469298325,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469365206,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469470318,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469585719,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469624230,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469772329,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469797402,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469864479,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798469921953,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798470011935,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798470049920,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798470054551,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798470059383,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798470062975,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798470075699,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798470086476,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798470092685,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798470110222,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798470132506,
    "t": "Publicó cambios"
   }
  ],
@@ -6901,393 +6901,421 @@
  },
  "forja": [
   {
-   "id": 27,
-   "name": "Cual cubo de hielo I",
+   "id": 38,
+   "name": "Prestigio V",
    "kind": "insignia",
-   "uses": [],
-   "img": "img/forja/cual-cubo-de-hielo-i-27.svg",
-   "h": "x9osqs",
+   "uses": [
+    "Prestigio · V"
+   ],
+   "img": "img/forja/prestigio-v-38.svg",
+   "h": "",
    "c": {
-    "name": "Cual cubo de hielo I",
-    "kind": "insignia",
-    "rar": "Común",
-    "shape": "escudo",
-    "pal": "plata",
-    "pal2": "plata",
-    "c1": "#ff9a3c",
-    "c2": "#3ca0ff",
-    "inner": "color",
-    "mode": "num",
-    "txt": "I",
-    "icon": "copo",
-    "emoji": "🏆",
-    "img": null,
-    "wings": 0,
-    "crown": false,
-    "ribbon": "banda",
-    "spikes": false,
-    "rays": false,
-    "trama": "liso",
-    "sil": false,
-    "plaque": "3er Lugar",
-    "tmodel": "llama",
-    "tint": true,
-    "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
-    "glow": 10,
-    "spark": true,
-    "shine": true
-   }
-  },
-  {
-   "id": 26,
-   "name": "Cual cubo de hielo II",
-   "kind": "insignia",
-   "uses": [],
-   "img": "img/forja/cual-cubo-de-hielo-ii-26.svg",
-   "h": "-9fazms",
-   "c": {
-    "name": "Cual cubo de hielo II",
-    "kind": "insignia",
-    "rar": "Común",
-    "shape": "escudo",
-    "pal": "plata",
-    "pal2": "plata",
-    "c1": "#ff9a3c",
-    "c2": "#3ca0ff",
-    "inner": "color",
-    "mode": "num",
-    "txt": "II",
-    "icon": "copo",
-    "emoji": "🏆",
-    "img": null,
-    "wings": 1,
-    "crown": false,
-    "ribbon": "banda",
-    "spikes": false,
-    "rays": false,
-    "trama": "liso",
-    "sil": false,
-    "plaque": "3er Lugar",
-    "tmodel": "llama",
-    "tint": true,
-    "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
-    "glow": 17,
-    "spark": true,
-    "shine": true
-   }
-  },
-  {
-   "id": 25,
-   "name": "Cual cubo de hielo III",
-   "kind": "insignia",
-   "uses": [],
-   "img": "img/forja/cual-cubo-de-hielo-iii-25.svg",
-   "h": "k35hua",
-   "c": {
-    "name": "Cual cubo de hielo III",
-    "kind": "insignia",
-    "rar": "Rara",
-    "shape": "escudo",
-    "pal": "esmeralda",
-    "pal2": "esmeralda",
-    "c1": "#ff9a3c",
-    "c2": "#3ca0ff",
-    "inner": "color",
-    "mode": "num",
-    "txt": "III",
-    "icon": "copo",
-    "emoji": "🏆",
-    "img": null,
-    "wings": 2,
-    "crown": false,
-    "ribbon": "banda",
-    "spikes": false,
-    "rays": false,
-    "trama": "liso",
-    "sil": false,
-    "plaque": "3er Lugar",
-    "tmodel": "llama",
-    "tint": true,
-    "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
-    "glow": 24,
-    "spark": true,
-    "shine": true
-   }
-  },
-  {
-   "id": 24,
-   "name": "Cual cubo de hielo IV",
-   "kind": "insignia",
-   "uses": [],
-   "img": "img/forja/cual-cubo-de-hielo-iv-24.svg",
-   "h": "xs0j7k",
-   "c": {
-    "name": "Cual cubo de hielo IV",
-    "kind": "insignia",
-    "rar": "Rara",
-    "shape": "escudo",
-    "pal": "esmeralda",
-    "pal2": "esmeralda",
-    "c1": "#ff9a3c",
-    "c2": "#3ca0ff",
-    "inner": "color",
-    "mode": "num",
-    "txt": "IV",
-    "icon": "copo",
-    "emoji": "🏆",
-    "img": null,
-    "wings": 0,
-    "crown": false,
-    "ribbon": "banda",
-    "spikes": false,
-    "rays": false,
-    "trama": "liso",
-    "sil": false,
-    "plaque": "3er Lugar",
-    "tmodel": "llama",
-    "tint": true,
-    "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
-    "glow": 31,
-    "spark": true,
-    "shine": true
-   }
-  },
-  {
-   "id": 23,
-   "name": "Cual cubo de hielo V",
-   "kind": "insignia",
-   "uses": [],
-   "img": "img/forja/cual-cubo-de-hielo-v-23.svg",
-   "h": "-b7h8fa",
-   "c": {
-    "name": "Cual cubo de hielo V",
-    "kind": "insignia",
-    "rar": "Épica",
-    "shape": "escudo",
-    "pal": "zafiro",
-    "pal2": "zafiro",
-    "c1": "#ff9a3c",
-    "c2": "#3ca0ff",
-    "inner": "color",
-    "mode": "num",
-    "txt": "V",
-    "icon": "copo",
-    "emoji": "🏆",
-    "img": null,
-    "wings": 1,
-    "crown": false,
-    "ribbon": "banda",
-    "spikes": false,
-    "rays": false,
-    "trama": "liso",
-    "sil": false,
-    "plaque": "3er Lugar",
-    "tmodel": "llama",
-    "tint": true,
-    "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
-    "glow": 38,
-    "spark": true,
-    "shine": true
-   }
-  },
-  {
-   "id": 22,
-   "name": "Cual cubo de hielo VI",
-   "kind": "insignia",
-   "uses": [],
-   "img": "img/forja/cual-cubo-de-hielo-vi-22.svg",
-   "h": "hyrpdv",
-   "c": {
-    "name": "Cual cubo de hielo VI",
-    "kind": "insignia",
-    "rar": "Épica",
-    "shape": "escudo",
-    "pal": "zafiro",
-    "pal2": "zafiro",
-    "c1": "#ff9a3c",
-    "c2": "#3ca0ff",
-    "inner": "color",
-    "mode": "num",
-    "txt": "VI",
-    "icon": "copo",
-    "emoji": "🏆",
-    "img": null,
-    "wings": 2,
-    "crown": false,
-    "ribbon": "banda",
-    "spikes": false,
-    "rays": false,
-    "trama": "liso",
-    "sil": false,
-    "plaque": "3er Lugar",
-    "tmodel": "llama",
-    "tint": true,
-    "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
-    "glow": 45,
-    "spark": true,
-    "shine": true
-   }
-  },
-  {
-   "id": 21,
-   "name": "Cual cubo de hielo VII",
-   "kind": "insignia",
-   "uses": [],
-   "img": "img/forja/cual-cubo-de-hielo-vii-21.svg",
-   "h": "-akw49c",
-   "c": {
-    "name": "Cual cubo de hielo VII",
-    "kind": "insignia",
-    "rar": "Épica",
-    "shape": "escudo",
-    "pal": "amatista",
-    "pal2": "amatista",
-    "c1": "#ff9a3c",
-    "c2": "#3ca0ff",
-    "inner": "color",
-    "mode": "num",
-    "txt": "VII",
-    "icon": "copo",
-    "emoji": "🏆",
-    "img": null,
-    "wings": 1,
-    "crown": false,
-    "ribbon": "banda",
-    "spikes": false,
-    "rays": false,
-    "trama": "liso",
-    "sil": false,
-    "plaque": "3er Lugar",
-    "tmodel": "llama",
-    "tint": true,
-    "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
-    "glow": 52,
-    "spark": true,
-    "shine": true
-   }
-  },
-  {
-   "id": 20,
-   "name": "Cual cubo de hielo VIII",
-   "kind": "insignia",
-   "uses": [],
-   "img": "img/forja/cual-cubo-de-hielo-viii-20.svg",
-   "h": "-e4b2b6",
-   "c": {
-    "name": "Cual cubo de hielo VIII",
+    "name": "Prestigio V",
     "kind": "insignia",
     "rar": "Legendaria",
-    "shape": "escudo",
-    "pal": "amatista",
-    "pal2": "amatista",
-    "c1": "#ff9a3c",
-    "c2": "#3ca0ff",
-    "inner": "color",
-    "mode": "num",
-    "txt": "VIII",
-    "icon": "copo",
-    "emoji": "🏆",
-    "img": null,
-    "wings": 2,
-    "crown": false,
-    "ribbon": "banda",
-    "spikes": false,
-    "rays": false,
-    "trama": "liso",
-    "sil": false,
-    "plaque": "3er Lugar",
-    "tmodel": "llama",
-    "tint": true,
-    "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
-    "glow": 59,
-    "spark": true,
-    "shine": true
-   }
-  },
-  {
-   "id": 19,
-   "name": "Cual cubo de hielo IX",
-   "kind": "insignia",
-   "uses": [],
-   "img": "img/forja/cual-cubo-de-hielo-ix-19.svg",
-   "h": "18xxbe",
-   "c": {
-    "name": "Cual cubo de hielo IX",
-    "kind": "insignia",
-    "rar": "Legendaria",
-    "shape": "escudo",
-    "pal": "oro",
-    "pal2": "oro",
-    "c1": "#ff9a3c",
-    "c2": "#3ca0ff",
-    "inner": "color",
-    "mode": "num",
-    "txt": "IX",
-    "icon": "copo",
-    "emoji": "🏆",
-    "img": null,
-    "wings": 3,
-    "crown": true,
-    "ribbon": "banda",
-    "spikes": false,
-    "rays": false,
-    "trama": "liso",
-    "sil": false,
-    "plaque": "3er Lugar",
-    "tmodel": "llama",
-    "tint": true,
-    "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
-    "glow": 66,
-    "spark": true,
-    "shine": true
-   }
-  },
-  {
-   "id": 18,
-   "name": "Cual cubo de hielo X",
-   "kind": "insignia",
-   "uses": [],
-   "img": "img/forja/cual-cubo-de-hielo-x-18.svg",
-   "h": "aozkxf",
-   "c": {
-    "name": "Cual cubo de hielo X",
-    "kind": "insignia",
-    "rar": "Legendaria",
-    "shape": "escudo",
+    "shape": "sello",
     "pal": "iri",
     "pal2": "iri",
     "c1": "#ff9a3c",
     "c2": "#3ca0ff",
-    "inner": "color",
+    "inner": "oscuro",
     "mode": "num",
-    "txt": "X",
-    "icon": "copo",
+    "txt": "V",
+    "icon": "estrella",
     "emoji": "🏆",
     "img": null,
     "wings": 3,
     "crown": true,
     "ribbon": "banda",
-    "spikes": true,
+    "spikes": false,
     "rays": true,
-    "trama": "liso",
+    "trama": "mitad",
     "sil": false,
-    "plaque": "3er Lugar",
+    "plaque": "",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
-    "glow": 73,
-    "spark": true,
-    "shine": true
+    "desc": ""
+   }
+  },
+  {
+   "id": 37,
+   "name": "Prestigio IV",
+   "kind": "insignia",
+   "uses": [
+    "Prestigio · IV"
+   ],
+   "img": "img/forja/prestigio-iv-37.svg",
+   "h": "",
+   "c": {
+    "name": "Prestigio IV",
+    "kind": "insignia",
+    "rar": "Legendaria",
+    "shape": "sello",
+    "pal": "iri",
+    "pal2": "iri",
+    "c1": "#ff9a3c",
+    "c2": "#3ca0ff",
+    "inner": "oscuro",
+    "mode": "num",
+    "txt": "IV",
+    "icon": "estrella",
+    "emoji": "🏆",
+    "img": null,
+    "wings": 3,
+    "crown": false,
+    "ribbon": "none",
+    "spikes": false,
+    "rays": true,
+    "trama": "mitad",
+    "sil": false,
+    "plaque": "",
+    "tmodel": "llama",
+    "tint": true,
+    "legacy": false,
+    "desc": ""
+   }
+  },
+  {
+   "id": 36,
+   "name": "Prestigio III",
+   "kind": "insignia",
+   "uses": [
+    "Prestigio · III"
+   ],
+   "img": "img/forja/prestigio-iii-36.svg",
+   "h": "",
+   "c": {
+    "name": "Prestigio III",
+    "kind": "insignia",
+    "rar": "Legendaria",
+    "shape": "sello",
+    "pal": "iri",
+    "pal2": "iri",
+    "c1": "#ff9a3c",
+    "c2": "#3ca0ff",
+    "inner": "oscuro",
+    "mode": "num",
+    "txt": "III",
+    "icon": "estrella",
+    "emoji": "🏆",
+    "img": null,
+    "wings": 2,
+    "crown": false,
+    "ribbon": "none",
+    "spikes": false,
+    "rays": true,
+    "trama": "mitad",
+    "sil": false,
+    "plaque": "",
+    "tmodel": "llama",
+    "tint": true,
+    "legacy": false,
+    "desc": ""
+   }
+  },
+  {
+   "id": 35,
+   "name": "Prestigio II",
+   "kind": "insignia",
+   "uses": [
+    "Prestigio · II"
+   ],
+   "img": "img/forja/prestigio-ii-35.svg",
+   "h": "",
+   "c": {
+    "name": "Prestigio II",
+    "kind": "insignia",
+    "rar": "Legendaria",
+    "shape": "sello",
+    "pal": "iri",
+    "pal2": "iri",
+    "c1": "#ff9a3c",
+    "c2": "#3ca0ff",
+    "inner": "oscuro",
+    "mode": "num",
+    "txt": "II",
+    "icon": "estrella",
+    "emoji": "🏆",
+    "img": null,
+    "wings": 1,
+    "crown": false,
+    "ribbon": "none",
+    "spikes": false,
+    "rays": true,
+    "trama": "mitad",
+    "sil": false,
+    "plaque": "",
+    "tmodel": "llama",
+    "tint": true,
+    "legacy": false,
+    "desc": ""
+   }
+  },
+  {
+   "id": 34,
+   "name": "Prestigio I",
+   "kind": "insignia",
+   "uses": [
+    "Prestigio · I"
+   ],
+   "img": "img/forja/prestigio-i-34.svg",
+   "h": "",
+   "c": {
+    "name": "Prestigio I",
+    "kind": "insignia",
+    "rar": "Legendaria",
+    "shape": "sello",
+    "pal": "iri",
+    "pal2": "iri",
+    "c1": "#ff9a3c",
+    "c2": "#3ca0ff",
+    "inner": "oscuro",
+    "mode": "num",
+    "txt": "I",
+    "icon": "estrella",
+    "emoji": "🏆",
+    "img": null,
+    "wings": 0,
+    "crown": false,
+    "ribbon": "none",
+    "spikes": false,
+    "rays": true,
+    "trama": "mitad",
+    "sil": false,
+    "plaque": "",
+    "tmodel": "llama",
+    "tint": true,
+    "legacy": false,
+    "desc": ""
+   }
+  },
+  {
+   "id": 33,
+   "name": "Leyenda",
+   "kind": "insignia",
+   "uses": [
+    "Rango · Leyenda"
+   ],
+   "img": "img/forja/leyenda-33.svg",
+   "h": "",
+   "c": {
+    "name": "Leyenda",
+    "kind": "insignia",
+    "rar": "Legendaria",
+    "shape": "sello",
+    "pal": "oro",
+    "pal2": "oro",
+    "c1": "#ff9a3c",
+    "c2": "#3ca0ff",
+    "inner": "oscuro",
+    "mode": "icon",
+    "txt": "X",
+    "icon": "cristal",
+    "emoji": "🏆",
+    "img": null,
+    "wings": 3,
+    "crown": true,
+    "ribbon": "none",
+    "spikes": true,
+    "rays": true,
+    "trama": "mitad",
+    "sil": false,
+    "plaque": "",
+    "tmodel": "llama",
+    "tint": true,
+    "legacy": false,
+    "desc": ""
+   }
+  },
+  {
+   "id": 32,
+   "name": "Maestro",
+   "kind": "insignia",
+   "uses": [
+    "Rango · Maestro"
+   ],
+   "img": "img/forja/maestro-32.svg",
+   "h": "",
+   "c": {
+    "name": "Maestro",
+    "kind": "insignia",
+    "rar": "Épica",
+    "shape": "sello",
+    "pal": "oro",
+    "pal2": "oro",
+    "c1": "#ff9a3c",
+    "c2": "#3ca0ff",
+    "inner": "oscuro",
+    "mode": "icon",
+    "txt": "IX",
+    "icon": "rayo",
+    "emoji": "🏆",
+    "img": null,
+    "wings": 3,
+    "crown": false,
+    "ribbon": "none",
+    "spikes": false,
+    "rays": false,
+    "trama": "mitad",
+    "sil": false,
+    "plaque": "",
+    "tmodel": "llama",
+    "tint": true,
+    "legacy": false,
+    "desc": ""
+   }
+  },
+  {
+   "id": 31,
+   "name": "Élite",
+   "kind": "insignia",
+   "uses": [
+    "Rango · Élite"
+   ],
+   "img": "img/forja/elite-31.svg",
+   "h": "",
+   "c": {
+    "name": "Élite",
+    "kind": "insignia",
+    "rar": "Épica",
+    "shape": "sello",
+    "pal": "plata",
+    "pal2": "plata",
+    "c1": "#ff9a3c",
+    "c2": "#3ca0ff",
+    "inner": "oscuro",
+    "mode": "icon",
+    "txt": "VI",
+    "icon": "estrella",
+    "emoji": "🏆",
+    "img": null,
+    "wings": 3,
+    "crown": false,
+    "ribbon": "none",
+    "spikes": false,
+    "rays": false,
+    "trama": "mitad",
+    "sil": false,
+    "plaque": "",
+    "tmodel": "llama",
+    "tint": true,
+    "legacy": false,
+    "desc": ""
+   }
+  },
+  {
+   "id": 30,
+   "name": "Veterano",
+   "kind": "insignia",
+   "uses": [
+    "Rango · Veterano"
+   ],
+   "img": "img/forja/veterano-30.svg",
+   "h": "",
+   "c": {
+    "name": "Veterano",
+    "kind": "insignia",
+    "rar": "Rara",
+    "shape": "sello",
+    "pal": "plata",
+    "pal2": "plata",
+    "c1": "#ff9a3c",
+    "c2": "#3ca0ff",
+    "inner": "oscuro",
+    "mode": "icon",
+    "txt": "III",
+    "icon": "rango",
+    "emoji": "🏆",
+    "img": null,
+    "wings": 2,
+    "crown": false,
+    "ribbon": "none",
+    "spikes": false,
+    "rays": false,
+    "trama": "mitad",
+    "sil": false,
+    "plaque": "",
+    "tmodel": "llama",
+    "tint": true,
+    "legacy": false,
+    "desc": ""
+   }
+  },
+  {
+   "id": 29,
+   "name": "Rival",
+   "kind": "insignia",
+   "uses": [
+    "Rango · Rival"
+   ],
+   "img": "img/forja/rival-29.svg",
+   "h": "",
+   "c": {
+    "name": "Rival",
+    "kind": "insignia",
+    "rar": "Común",
+    "shape": "tall",
+    "pal": "bronce",
+    "pal2": "bronce",
+    "c1": "#ff9a3c",
+    "c2": "#3ca0ff",
+    "inner": "oscuro",
+    "mode": "icon",
+    "txt": "I",
+    "icon": "espada",
+    "emoji": "🏆",
+    "img": null,
+    "wings": 1,
+    "crown": false,
+    "ribbon": "none",
+    "spikes": false,
+    "rays": false,
+    "trama": "liso",
+    "sil": false,
+    "plaque": "",
+    "tmodel": "llama",
+    "tint": true,
+    "legacy": false,
+    "desc": ""
+   }
+  },
+  {
+   "id": 28,
+   "name": "Recluta",
+   "kind": "insignia",
+   "uses": [
+    "Rango · Recluta"
+   ],
+   "img": "img/forja/rival-28.svg",
+   "h": "",
+   "c": {
+    "name": "Recluta",
+    "kind": "insignia",
+    "rar": "Común",
+    "shape": "tall",
+    "pal": "obsidiana",
+    "pal2": "bronce",
+    "c1": "#ff9a3c",
+    "c2": "#3ca0ff",
+    "inner": "oscuro",
+    "mode": "icon",
+    "txt": "I",
+    "icon": "rombo",
+    "emoji": "🏆",
+    "img": null,
+    "wings": 0,
+    "crown": false,
+    "ribbon": "none",
+    "spikes": false,
+    "rays": false,
+    "trama": "liso",
+    "sil": false,
+    "plaque": "",
+    "tmodel": "llama",
+    "tint": true,
+    "legacy": false,
+    "desc": ""
    }
   },
   {
@@ -7308,7 +7336,7 @@
     "pal2": "nexus",
     "c1": "#ff9a3c",
     "c2": "#3ca0ff",
-    "inner": "color",
+    "inner": "oscuro",
     "mode": "icon",
     "txt": "0",
     "icon": "copo",
@@ -9652,5 +9680,20 @@
  },
  "pets": {
   "start": 1797895026055
- }
+ },
+ "rkem": [
+  28,
+  29,
+  30,
+  31,
+  32,
+  33
+ ],
+ "rkpr": [
+  34,
+  35,
+  36,
+  37,
+  38
+ ]
 }
