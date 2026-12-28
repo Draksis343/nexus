@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta name="theme-color" content="#0b0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nexus Arena">
-<link rel="stylesheet" href="nx/cos.css?v=1799200018"><script src="nx/perf.js?v=1799200018"></script><script src="nx/bossbar.js?v=1799200018"></script><script src="nx/avatar-piezas.js?v=1799200018"></script><script src="nx/nx-pixel.js?v=1799200018"></script><script src="nx/datos.js?v=1799200018"></script><script src="nx/logros.js?v=1799200018"></script><script src="nx/tema.js?v=1799200018"></script><script src="nx/cosr.js?v=1799200018"></script><script src="nx/trn.js?v=1799200018"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="nx/cos.css?v=1799200019"><script src="nx/perf.js?v=1799200019"></script><script src="nx/bossbar.js?v=1799200019"></script><script src="nx/avatar-piezas.js?v=1799200019"></script><script src="nx/nx-pixel.js?v=1799200019"></script><script src="nx/datos.js?v=1799200019"></script><script src="nx/logros.js?v=1799200019"></script><script src="nx/tema.js?v=1799200019"></script><script src="nx/cosr.js?v=1799200019"></script><script src="nx/trn.js?v=1799200019"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Forja de artículos · NEXUS ARENA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Fira+Sans:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -49,7 +49,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .big>div:has(>img[style*=pixelated]){width:auto!important;height:100%}
 .chk{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#cfd6da;margin:4px 0}
 @media(max-width:900px){body{overflow:auto}.wrap{position:static;display:block;margin-top:64px}.side{border-left:0;border-top:1px solid var(--line)}.ahd{flex-wrap:wrap;height:auto;padding:10px 14px;position:sticky}.tabs{margin-left:0}#pe{grid-template-columns:1fr;overflow:auto}#pe .st .cv{width:100%}}
-</style><link rel="stylesheet" href="nx/ds.css?v=1799200018">
+</style><link rel="stylesheet" href="nx/ds.css?v=1799200019">
 </head><body><div id="nxload" style="position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12302f,#0b0d10 70%);transition:opacity .35s"><style>#nxload .d{width:64px;height:64px;transform:rotate(45deg);border:3px solid #ffc266;box-shadow:0 0 30px #ffc26666;display:grid;place-items:center;animation:nxl 1.4s ease-in-out infinite}#nxload .d i{width:20px;height:20px;border-radius:50%;border:3px solid #73dbe4;box-shadow:0 0 16px #73dbe4}#nxload p{margin:34px 0 0;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.3em;color:#a3adb5;text-transform:uppercase;text-align:center}#nxload button{margin-top:14px;border:1px solid #ffc266;background:none;color:#ffc266;padding:9px 16px;font:800 11px 'Fira Sans',sans-serif;letter-spacing:.14em;cursor:pointer}@keyframes nxl{50%{transform:rotate(225deg);box-shadow:0 0 50px #ffc266aa}}</style><div style="display:grid;justify-items:center"><div class="d"><i></i></div><p id="nxlt">Conectando con el Nexus…</p></div></div>
 <header class="ahd"><div><small>Panel de admin · Herramientas</small><h1>Forja de artículos</h1></div>
  <div class="tabs"><button data-tab="arts" class="on">🧰 Artículos</button></div>
@@ -169,7 +169,7 @@ $('fimg').onchange=()=>{const f=$('fimg').files[0];$('fimg').value='';if(!f)retu
  const m=url.match(/^data:image\/(\w+);base64,(.*)$/);if(!m)return;PENDIMG={ext:m[1]==='jpeg'?'jpg':m[1],b64:m[2],url};const cur=ST.new||arts().find(x=>x.id===ST.sel);if(!cur)return;const a=readSide(cur);const pv=$('sbig');if(pv)pv.innerHTML=thumb({...a,img:url});NXTOAST('Imagen lista: pulsa '+(ST.new?'Crear artículo':'Guardar')+' para subirla.')};r.readAsDataURL(f)};
 function draw(){if(!W)return;drawArts()}
 $('bpub').onclick=()=>NXACT('publish');
-const salir=()=>{location.href='admin.html'};$('fx').onclick=salir;
+const salir=()=>NXSALIR('admin.html');window.NXESC=salir;$('fx').onclick=salir;
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;e.preventDefault();salir()},true);
 NXD.then(X=>{X0=X;if(!X||!X.W||!(()=>{try{return X.W.A}catch(e){return null}})()){document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#0b0d10f2;color:#cfd6da;font:600 15px Fira Sans,sans-serif;text-align:center">La forja de artículos es solo para el admin.<br><br><a href="admin.html" style="color:#ffc266">Ir al panel de admin</a></div>');return}
  W=X.W;try{X.W.win.NXG(ARTREF.replace(/^function artRef/,'window.artRef=function'))}catch(e){}if(NXON)NXON(()=>draw());draw()});

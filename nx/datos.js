@@ -52,14 +52,17 @@
  const keepSave=()=>{try{const o={p:here,y:scrollY,s:{}};document.querySelectorAll('[id]').forEach(e=>{if(e.scrollTop>0)o.s[e.id]=e.scrollTop});if(window.NXKEEP&&NXKEEP.get)o.k=NXKEEP.get();sessionStorage.setItem('nx_keep',JSON.stringify(o))}catch(e){}};
  const keepLoad=()=>{try{const o=JSON.parse(sessionStorage.getItem('nx_keep')||'null');sessionStorage.removeItem('nx_keep');if(!o||o.p!==here)return;if(o.k&&window.NXKEEP&&NXKEEP.set)NXKEEP.set(o.k);requestAnimationFrame(()=>{scrollTo(0,o.y||0);Object.entries(o.s||{}).forEach(([i,v])=>{const e=document.getElementById(i);if(e)e.scrollTop=v})})}catch(e){}};
  const busy=()=>{try{return W&&((+W.PEND||0)>0||!!W._sp||(+W.win.__inf||0)>0)}catch(e){return false}};
- function refresh(){if(!DIRTY)return;if(OV||busy()){clearTimeout(PT);PT=setTimeout(refresh,600);return}keepSave();location.reload()}
+ // si ya vas saliendo a otra sección, la recarga automática no debe cancelar la salida
+ let SALE=0;window.NXSALIR=u=>{SALE=Date.now();clearTimeout(PT);location.href=u};
+ try{navigation.addEventListener('navigate',ev=>{if(ev.navigationType!=='reload'&&!ev.hashChange&&!ev.downloadRequest&&!ev.destination.sameDocument){SALE=Date.now();clearTimeout(PT)}})}catch(e){}
+ function refresh(){if(!DIRTY)return;if(Date.now()-SALE<15000){clearTimeout(PT);PT=setTimeout(refresh,15000);return}if(OV||busy()){clearTimeout(PT);PT=setTimeout(refresh,600);return}keepSave();location.reload()}
  window.NXPING=()=>{if(window.NXONPING){clearTimeout(PT);PT=setTimeout(()=>{if(!OV)NXONPING()},250);return}if(!OV&&Date.now()-ACT>45000)return;DIRTY=1;clearTimeout(PT);PT=setTimeout(refresh,900)};
  window.NXON=fn=>{NXD.then(x=>{if(x)try{fn(x)}catch(e){console.warn('NXON',e)}})};
  // regalos sin descifrar: aviso animado, una sola vez
  NXD.then(x=>{if(!x||!x.me||['login.html','holocartas.html','obs.html','companero.html','admin.html','forja.html','fondos.html','articulos.html'].includes(here))return;let r=null;try{r=x.W.sealedOf(x.me.raw).find(q=>/^reg-/.test(q.id))}catch(e){}if(!r)return;try{if(localStorage.getItem('nx_'+r.id+'_'+x.me.id))return}catch(e){}
-  const s=document.createElement('script');s.src='nx/regalo.js?v=1799200018';s.onload=()=>NXREGALO(r,x);document.head.appendChild(s)});
+  const s=document.createElement('script');s.src='nx/regalo.js?v=1799200019';s.onload=()=>NXREGALO(r,x);document.head.appendChild(s)});
  // editor de avatar: se carga la primera vez que se abre
- window.NXAVED={open:o=>{const s=document.createElement('script');s.src='nx/avatar-editor.js?v=1799200018';s.onload=()=>NXAVED.open(o);s.onerror=()=>NXTOAST('No se pudo abrir el editor. Revisa tu conexión.');document.head.appendChild(s)}};
+ window.NXAVED={open:o=>{const s=document.createElement('script');s.src='nx/avatar-editor.js?v=1799200019';s.onload=()=>NXAVED.open(o);s.onerror=()=>NXTOAST('No se pudo abrir el editor. Revisa tu conexión.');document.head.appendChild(s)}};
  window.NXREFRESH=()=>{keepSave();location.reload()};
  NXD.then(x=>{if(x)setTimeout(keepLoad,60)});
  // ---- acciones reales ----
@@ -175,7 +178,7 @@
  // coloca el avatar real dentro de un rombo/círculo
  window.NXAV=(el,svg,shape,cara)=>{if(!el||!svg)return;if(shape!=='sq')el.classList.add('nxavc');const cp=shape==='sq'?'none':'circle(46% at 50% 50%)';el.querySelectorAll('.nxav').forEach(x=>x.remove());const sp=document.createElement('span');sp.className='nxav';sp.style.cssText=`position:absolute;inset:${shape==='sq'?0:'7%'};clip-path:${cp};display:block;z-index:1;pointer-events:none`;sp.innerHTML=svg;const v=sp.querySelector('img');if(v&&(shape!=='sq'||cara))v.style.transform='scale(1.2) translate(1.6%,14%)';el.appendChild(sp);el.querySelectorAll(':scope>span:not(.nxav)').forEach(x=>x.style.visibility='hidden')};
  // tarjeta del jugador (arriba a la derecha) en todas las pantallas
- function chip(){if(!X||!X.me)return;if(!window.NXPX&&!chip.ld){chip.ld=1;const s1=document.createElement('script'),sc=document.createElement('script');s1.src='nx/avatar-piezas.js?v=1799200018';s1.onload=()=>document.head.appendChild(sc);sc.src='nx/nx-pixel.js?v=1799200018';sc.onload=()=>chip();document.head.appendChild(s1)}const me=X.me;const pxa=window.NXPX?(()=>{try{return'<img src="'+NXPX.png('avatar',me.id)+'" alt="" style="width:100%;height:100%;image-rendering:pixelated">'}catch(e){return''}})():'';let pet=null;try{if(X.W.petVisible())pet=X.W.petEq(me.raw)}catch(e){}let fb='';try{const u=X.W.pfondo(me.raw);if(u)fb=url(u)}catch(e){}
+ function chip(){if(!X||!X.me)return;if(!window.NXPX&&!chip.ld){chip.ld=1;const s1=document.createElement('script'),sc=document.createElement('script');s1.src='nx/avatar-piezas.js?v=1799200019';s1.onload=()=>document.head.appendChild(sc);sc.src='nx/nx-pixel.js?v=1799200019';sc.onload=()=>chip();document.head.appendChild(s1)}const me=X.me;const pxa=window.NXPX?(()=>{try{return'<img src="'+NXPX.png('avatar',me.id)+'" alt="" style="width:100%;height:100%;image-rendering:pixelated">'}catch(e){return''}})():'';let pet=null;try{if(X.W.petVisible())pet=X.W.petEq(me.raw)}catch(e){}let fb='';try{const u=X.W.pfondo(me.raw);if(u)fb=url(u)}catch(e){}
   document.querySelectorAll('.top .chip').forEach(c=>{const b=c.querySelector('b'),sm=c.querySelector('small'),av=c.querySelector('.av');const E=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
    if(b)b.innerHTML=`${E(me.name)} <i>#${me.pos}</i>`;
    if(sm&&sm.querySelector('#reln')){sm.querySelector('#reln').textContent=me.bal;if(sm.firstChild&&sm.firstChild.nodeType===3)sm.firstChild.textContent=me.rank+' · '}else if(sm)sm.innerHTML=`${me.rank} · <em>💎 ${me.bal}</em>`;
@@ -222,6 +225,6 @@ NXD.then(()=>{let S;try{S=SND}catch(e){return}if(!S)return;const P=k=>()=>{try{p
   return[...document.querySelectorAll('.on,.open')].some(el=>{const c=getComputedStyle(el);return c.position==='fixed'&&c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.05&&c.pointerEvents!=='none'&&el.offsetWidth>200&&el.offsetHeight>150})};
  // fondo atenuado en las secciones (como en la demo de la app); el Command Center queda igual
  document.head.insertAdjacentHTML('beforeend','<style>.vig{display:none!important}.bgs::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none}.bgs::after{background:linear-gradient(90deg,#0b0d10a6,#0b0d1080 60%,#0b0d1066)}</style>');
- window.NXESC=()=>{if(abierta())return;const b=document.querySelector('button.back');if(b)b.click();else location.href='inicio.html'};
+ window.NXESC=()=>{if(abierta())return;const b=document.querySelector('button.back');if(b)b.click();else NXSALIR(['forja.html','fondos.html','articulos.html'].includes(here)?'admin.html':'inicio.html')};
  addEventListener('keydown',e=>{if(e.key!=='Escape'||e.repeat||e.target.closest&&e.target.closest('input,textarea,select'))return;if(abierta()){if(!document.getElementById('nxsty'))return}else{e.preventDefault();window.NXESC()}},true);
 })();

@@ -7,7 +7,7 @@ NXD.then(X=>{const W=X&&X.W;const T=(f,d)=>{try{return f()}catch(e){return d}};
  // sin el menú lateral de prueba; para salir: ✕ arriba a la derecha o la tecla Esc
  document.head.insertAdjacentHTML('beforeend','<style>.fg>.fg-hd{padding-right:64px}#fgx{position:fixed;top:24px;right:28px;z-index:70;width:44px;height:44px;border:2px solid #8a959c;background:#0b0d10;color:#eef0ec;font-size:16px;cursor:pointer}#fgx:hover{border-color:#eef0ec}</style>');
  document.body.insertAdjacentHTML('beforeend','<button id="fgx" title="Salir de la forja (Esc)">✕</button>');
- const salir=()=>{location.href='admin.html'};document.getElementById('fgx').onclick=salir;
+ const salir=()=>NXSALIR('admin.html');window.NXESC=salir;document.getElementById('fgx').onclick=salir;
  window.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.querySelector('.fg-dim.on,.fg-modal.on,dialog[open]'))return;e.preventDefault();e.stopImmediatePropagation();salir()},true);
  try{AV=(X.me&&X.byId[X.me.id]||{}).svg||''}catch(e){}
  // biblioteca real
