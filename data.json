@@ -1659,14 +1659,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795542293197,
-   "t": "Editó «Módulos · Orejas de elfo» en la tienda"
-  },
-  {
-   "at": 1795542317845,
-   "t": "Editó «Módulos · Antena de copo» en la tienda"
-  },
-  {
    "at": 1795547296379,
    "t": "Publicó cambios"
   },
@@ -3256,6 +3248,14 @@
   },
   {
    "at": 1798351293722,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1798466710342,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798466753020,
    "t": "Publicó cambios"
   }
  ],
@@ -6926,15 +6926,17 @@
     "crown": false,
     "ribbon": "banda",
     "spikes": false,
-    "glow": 10,
     "rays": false,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "3er Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar."
+    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
+    "glow": 10,
+    "spark": true,
+    "shine": true
    }
   },
   {
@@ -6963,15 +6965,17 @@
     "crown": false,
     "ribbon": "banda",
     "spikes": false,
-    "glow": 17,
     "rays": false,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "3er Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar."
+    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
+    "glow": 17,
+    "spark": true,
+    "shine": true
    }
   },
   {
@@ -7000,15 +7004,17 @@
     "crown": false,
     "ribbon": "banda",
     "spikes": false,
-    "glow": 24,
     "rays": false,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "3er Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar."
+    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
+    "glow": 24,
+    "spark": true,
+    "shine": true
    }
   },
   {
@@ -7037,15 +7043,17 @@
     "crown": false,
     "ribbon": "banda",
     "spikes": false,
-    "glow": 31,
     "rays": false,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "3er Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar."
+    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
+    "glow": 31,
+    "spark": true,
+    "shine": true
    }
   },
   {
@@ -7074,15 +7082,17 @@
     "crown": false,
     "ribbon": "banda",
     "spikes": false,
-    "glow": 38,
     "rays": false,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "3er Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar."
+    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
+    "glow": 38,
+    "spark": true,
+    "shine": true
    }
   },
   {
@@ -7111,15 +7121,17 @@
     "crown": false,
     "ribbon": "banda",
     "spikes": false,
-    "glow": 45,
     "rays": false,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "3er Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar."
+    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
+    "glow": 45,
+    "spark": true,
+    "shine": true
    }
   },
   {
@@ -7148,15 +7160,17 @@
     "crown": false,
     "ribbon": "banda",
     "spikes": false,
-    "glow": 52,
     "rays": false,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "3er Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar."
+    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
+    "glow": 52,
+    "spark": true,
+    "shine": true
    }
   },
   {
@@ -7185,15 +7199,17 @@
     "crown": false,
     "ribbon": "banda",
     "spikes": false,
-    "glow": 59,
     "rays": false,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "3er Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar."
+    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
+    "glow": 59,
+    "spark": true,
+    "shine": true
    }
   },
   {
@@ -7222,15 +7238,17 @@
     "crown": true,
     "ribbon": "banda",
     "spikes": false,
-    "glow": 66,
     "rays": false,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "3er Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar."
+    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
+    "glow": 66,
+    "spark": true,
+    "shine": true
    }
   },
   {
@@ -7243,7 +7261,7 @@
    "c": {
     "name": "Cual cubo de hielo X",
     "kind": "insignia",
-    "rar": "Mítica",
+    "rar": "Legendaria",
     "shape": "escudo",
     "pal": "iri",
     "pal2": "iri",
@@ -7259,15 +7277,17 @@
     "crown": true,
     "ribbon": "banda",
     "spikes": true,
-    "glow": 73,
     "rays": true,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "3er Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar."
+    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
+    "glow": 73,
+    "spark": true,
+    "shine": true
    }
   },
   {
@@ -7298,15 +7318,17 @@
     "crown": false,
     "ribbon": "banda",
     "spikes": false,
-    "glow": 8,
     "rays": false,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "3er Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Una insignia que de muestra tu aptitud por coleccionar."
+    "desc": "Una insignia que de muestra tu aptitud por coleccionar.",
+    "glow": 8,
+    "spark": true,
+    "shine": true
    }
   },
   {
@@ -7337,15 +7359,17 @@
     "crown": false,
     "ribbon": "none",
     "spikes": false,
-    "glow": 8,
     "rays": false,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "1er Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Ganaste el 1er lugar en la temporada 1: ¿Invierno o infierno?"
+    "desc": "Ganaste el 1er lugar en la temporada 1: ¿Invierno o infierno?",
+    "glow": 8,
+    "spark": true,
+    "shine": true
    }
   },
   {
@@ -7377,15 +7401,17 @@
     "crown": false,
     "ribbon": "none",
     "spikes": false,
-    "glow": 8,
     "rays": false,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "2do Lugar",
     "tmodel": "llama",
     "tint": true,
     "legacy": false,
-    "desc": "Quedaste en el 2do lugar en la temporada 1: ¿Invierno o infierno?"
+    "desc": "Quedaste en el 2do lugar en la temporada 1: ¿Invierno o infierno?",
+    "glow": 8,
+    "spark": true,
+    "shine": true
    }
   },
   {
@@ -7416,15 +7442,17 @@
     "crown": false,
     "ribbon": "none",
     "spikes": false,
-    "glow": 40,
     "rays": false,
-    "spark": true,
-    "shine": true,
+    "trama": "liso",
+    "sil": false,
     "plaque": "",
     "tmodel": "llama",
     "tint": false,
     "legacy": false,
-    "desc": "Completa actividades de la temporada: ¿Invierno o infierno?"
+    "desc": "Completa actividades de la temporada: ¿Invierno o infierno?",
+    "glow": 40,
+    "spark": true,
+    "shine": true
    }
   }
  ],
