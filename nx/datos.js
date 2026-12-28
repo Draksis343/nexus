@@ -59,8 +59,8 @@
  window.NXPING=()=>{if(window.NXONPING){clearTimeout(PT);PT=setTimeout(()=>{if(!OV)NXONPING()},250);return}if(!OV&&Date.now()-ACT>45000)return;DIRTY=1;clearTimeout(PT);PT=setTimeout(refresh,900)};
  window.NXON=fn=>{NXD.then(x=>{if(x)try{fn(x)}catch(e){console.warn('NXON',e)}})};
  // ---- emblema de cada rango: img/rangos/, o el de la forja que el admin haya elegido (D.rkem) ----
- window.NXRKI=(i,pr)=>{try{if(pr)return'img/rangos/prestigio-'+Math.min(5,pr)+'.svg';const D=W.D,f=(D.rkem||[])[i],o=f&&(D.forja||[]).find(x=>+x.id===+f);if(o&&o.img)return o.img;const n=W.RANKS.length;return'img/rangos/'+(1+Math.round(i/Math.max(1,n-1)*5))+'.svg'}catch(e){return'img/rangos/1.svg'}};
- window.NXRKSHOW=(d,fin)=>{if(window.NXRANGO)return NXRANGO(d,fin);const s=document.createElement('script');s.src='nx/rango.js?v=1799200020';s.onload=()=>NXRANGO(d,fin);document.head.appendChild(s)};
+ window.NXRKI=(i,pr)=>{try{if(pr){const f=(W.D.rkpr||[])[Math.min(5,pr)-1],o=f&&(W.D.forja||[]).find(x=>+x.id===+f);if(o&&o.img)return o.img}if(pr)return'img/rangos/prestigio-'+Math.min(5,pr)+'.svg';const D=W.D,f=(D.rkem||[])[i],o=f&&(D.forja||[]).find(x=>+x.id===+f);if(o&&o.img)return o.img;const n=W.RANKS.length;return'img/rangos/'+(1+Math.round(i/Math.max(1,n-1)*5))+'.svg'}catch(e){return'img/rangos/1.svg'}};
+ window.NXRKSHOW=(d,fin)=>{if(window.NXRANGO)return NXRANGO(d,fin);const s=document.createElement('script');s.src='nx/rango.js?v=1799200021';s.onload=()=>NXRANGO(d,fin);document.head.appendChild(s)};
  // al entrar: primero la subida de rango y luego los regalos; cada aviso sale una sola vez.
  // El rango más alto ya visto se guarda en «visto» como rk-prestigio-nivel, así no se repite en otro dispositivo.
  NXD.then(x=>{if(!x||!x.me||['login.html','holocartas.html','obs.html','companero.html','admin.html','forja.html','fondos.html','articulos.html'].includes(here))return;const m=x.me,k=m.prest*100+m.lvl;let v=0;try{x.W.visSet(m.raw).forEach(q=>{const z=/^rk-(\d+)-(\d+)$/.exec(q);if(z)v=Math.max(v,+z[1]*100+ +z[2])})}catch(e){}
@@ -68,9 +68,9 @@
   setTimeout(()=>NXRKSHOW(d,ir=>{try{x.W.markSeen(m.raw,['rk-'+m.prest+'-'+m.lvl])}catch(e){}if(ir){if(here==='players.html')regalo(x);else location.href='players.html?p=me'}else regalo(x)}),600)});
  // regalos sin descifrar: aviso animado, una sola vez
  const regalo=x=>{let r=null;try{r=x.W.sealedOf(x.me.raw).find(q=>/^reg-/.test(q.id))}catch(e){}if(!r)return;try{if(localStorage.getItem('nx_'+r.id+'_'+x.me.id))return}catch(e){}
-  const s=document.createElement('script');s.src='nx/regalo.js?v=1799200020';s.onload=()=>NXREGALO(r,x);document.head.appendChild(s)};
+  const s=document.createElement('script');s.src='nx/regalo.js?v=1799200021';s.onload=()=>NXREGALO(r,x);document.head.appendChild(s)};
  // editor de avatar: se carga la primera vez que se abre
- window.NXAVED={open:o=>{const s=document.createElement('script');s.src='nx/avatar-editor.js?v=1799200020';s.onload=()=>NXAVED.open(o);s.onerror=()=>NXTOAST('No se pudo abrir el editor. Revisa tu conexión.');document.head.appendChild(s)}};
+ window.NXAVED={open:o=>{const s=document.createElement('script');s.src='nx/avatar-editor.js?v=1799200021';s.onload=()=>NXAVED.open(o);s.onerror=()=>NXTOAST('No se pudo abrir el editor. Revisa tu conexión.');document.head.appendChild(s)}};
  window.NXREFRESH=()=>{keepSave();location.reload()};
  NXD.then(x=>{if(x)setTimeout(keepLoad,60)});
  // ---- acciones reales ----
@@ -186,7 +186,7 @@
  // coloca el avatar real dentro de un rombo/círculo
  window.NXAV=(el,svg,shape,cara)=>{if(!el||!svg)return;if(shape!=='sq')el.classList.add('nxavc');const cp=shape==='sq'?'none':'circle(46% at 50% 50%)';el.querySelectorAll('.nxav').forEach(x=>x.remove());const sp=document.createElement('span');sp.className='nxav';sp.style.cssText=`position:absolute;inset:${shape==='sq'?0:'7%'};clip-path:${cp};display:block;z-index:1;pointer-events:none`;sp.innerHTML=svg;const v=sp.querySelector('img');if(v&&(shape!=='sq'||cara))v.style.transform='scale(1.2) translate(1.6%,14%)';el.appendChild(sp);el.querySelectorAll(':scope>span:not(.nxav)').forEach(x=>x.style.visibility='hidden')};
  // tarjeta del jugador (arriba a la derecha) en todas las pantallas
- function chip(){if(!X||!X.me)return;if(!window.NXPX&&!chip.ld){chip.ld=1;const s1=document.createElement('script'),sc=document.createElement('script');s1.src='nx/avatar-piezas.js?v=1799200020';s1.onload=()=>document.head.appendChild(sc);sc.src='nx/nx-pixel.js?v=1799200020';sc.onload=()=>chip();document.head.appendChild(s1)}const me=X.me;const pxa=window.NXPX?(()=>{try{return'<img src="'+NXPX.png('avatar',me.id)+'" alt="" style="width:100%;height:100%;image-rendering:pixelated">'}catch(e){return''}})():'';let pet=null;try{if(X.W.petVisible())pet=X.W.petEq(me.raw)}catch(e){}let fb='';try{const u=X.W.pfondo(me.raw);if(u)fb=url(u)}catch(e){}
+ function chip(){if(!X||!X.me)return;if(!window.NXPX&&!chip.ld){chip.ld=1;const s1=document.createElement('script'),sc=document.createElement('script');s1.src='nx/avatar-piezas.js?v=1799200021';s1.onload=()=>document.head.appendChild(sc);sc.src='nx/nx-pixel.js?v=1799200021';sc.onload=()=>chip();document.head.appendChild(s1)}const me=X.me;const pxa=window.NXPX?(()=>{try{return'<img src="'+NXPX.png('avatar',me.id)+'" alt="" style="width:100%;height:100%;image-rendering:pixelated">'}catch(e){return''}})():'';let pet=null;try{if(X.W.petVisible())pet=X.W.petEq(me.raw)}catch(e){}let fb='';try{const u=X.W.pfondo(me.raw);if(u)fb=url(u)}catch(e){}
   document.querySelectorAll('.top .chip').forEach(c=>{const b=c.querySelector('b'),sm=c.querySelector('small'),av=c.querySelector('.av');const E=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
    if(b)b.innerHTML=`${E(me.name)} <i>#${me.pos}</i>`;
    if(sm&&sm.querySelector('#reln')){sm.querySelector('#reln').textContent=me.bal;if(sm.firstChild&&sm.firstChild.nodeType===3)sm.firstChild.textContent=me.rank+' · '}else if(sm)sm.innerHTML=`${me.rank} · <em>💎 ${me.bal}</em>`;
