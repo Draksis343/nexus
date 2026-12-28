@@ -114,6 +114,25 @@ if(window.__TAURI__){const s=document.createElement('script');s.src='nx/avisos-a
    else if(k==='newc'||k==='vnew'){try{g.win.NXRUN(k,{})}catch(x){NXTOAST('Un momento, cargando…')}}
    else w.location.href={cnew:'retos.html?do=cnew',cadena:'retos.html?do=cadena',ronda:'retos.html?v=ronda',qnew:'quiniela.html?do=nueva',quin:'quiniela.html'}[k]};
   document.body.appendChild(hoja)}
+ // ---- juego secreto: código Konami en cualquier página, o tocar el logo (Command Center y Muro) ----
+ const KON=['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];let kb=[],enJuego=false;
+ const kod=()=>document.getElementById('nxkod');
+ async function strike(){if(enJuego)return;const k=kod();if(k)k.remove();enJuego=true;const g=await ready;if(!g){enJuego=false;return}
+  const ab=()=>{ALL.forEach(x=>x.pause());NXSTRIKE(g.win,()=>{enJuego=false;resume();try{pg.contentWindow.focus()}catch(e){}})};
+  if(window.NXSTRIKE)return ab();const s=document.createElement('script');s.src='nx/strike.js?v='+V;s.onload=ab;s.onerror=()=>{enJuego=false;NXTOAST('No se pudo abrir. Revisa tu conexión.')};document.head.appendChild(s)}
+ window.NXKON=e=>{if(enJuego)return;const t=e.target;if(!e.key||t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;kb.push(e.key.toLowerCase());kb=kb.slice(-10);if(kb.join()===KON.join()){kb=[];strike()}};
+ addEventListener('keydown',NXKON,true);
+ window.NXKOD=()=>{if(enJuego||kod())return;const w=document.createElement('div');w.id='nxkod';w.setAttribute('role','dialog');w.setAttribute('aria-label','Introduce el código');let S=[];
+  const A={arrowup:'M12 5 20 15H4Z',arrowdown:'M12 19 4 9h16Z',arrowleft:'M5 12 15 4v16Z',arrowright:'M19 12 9 20V4Z'},ic=k=>A[k]?`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${A[k]}"/></svg>`:k.toUpperCase(),bt=(k,n)=>`<button data-k="${k}" class="k-${k}" aria-label="${n}">${ic(k)}</button>`;
+  w.innerHTML=`<style>#nxkod{position:fixed;inset:0;z-index:2147482700;display:grid;place-items:center;padding:16px;background:#0b0d10d9;color:#eef0ec;font:17px 'Fira Sans',sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}#nxkod>div{width:100%;max-width:400px;box-sizing:border-box;padding:16px 20px 24px;background:#14191d;border-top:2px solid #ffc266}#nxkod header{display:flex;align-items:center;justify-content:space-between}#nxkod h2{margin:0;font:700 21px 'Space Mono',monospace;letter-spacing:-.05em}#nxkod button{border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}#nxkod button:focus-visible{outline:2px solid #73dbe4;outline-offset:2px}#nxkod .x{width:44px;height:44px;margin-right:-12px;font-size:26px;color:#a3adb5}
+  #nxkod .s{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:14px 0 24px}#nxkod .s i{aspect-ratio:1;display:grid;place-items:center;background:#0b0d10;border-bottom:2px solid #343c43;font:700 16px 'Space Mono',monospace;font-style:normal;color:#ffc266}#nxkod .s i.f{border-color:#ffc266}#nxkod .s svg{width:62%}#nxkod .mal .s i{border-color:#ff7772}
+  #nxkod .p{display:flex;justify-content:space-between;align-items:center}#nxkod .d{display:grid;grid-template:repeat(3,56px)/repeat(3,56px)}#nxkod .d button,#nxkod .ab button{background:#1c2228}#nxkod .d svg{width:24px}#nxkod button[data-k]:active{background:#ffc266;color:#1a1306}#nxkod .k-arrowup{grid-area:1/2}#nxkod .k-arrowleft{grid-area:2/1}#nxkod .k-arrowright{grid-area:2/3}#nxkod .k-arrowdown{grid-area:3/2}#nxkod .d::after{content:'';grid-area:2/2;background:#1c2228}#nxkod .ab{display:flex;gap:14px}#nxkod .ab button{width:62px;height:62px;font:700 24px 'Space Mono',monospace}#nxkod .ab .k-b{margin-top:30px}#nxkod .ab .k-a{margin-bottom:30px}</style>
+  <div><header><h2>Introduce el código</h2><button class="x" aria-label="Cerrar">×</button></header><div class="s"></div><div class="p"><div class="d">${bt('arrowup','Arriba')+bt('arrowleft','Izquierda')+bt('arrowright','Derecha')+bt('arrowdown','Abajo')}</div><div class="ab">${bt('b','B')+bt('a','A')}</div></div></div>`;
+  const ver=()=>{w.querySelector('.s').innerHTML=KON.map((_,i)=>`<i class="${S[i]?'f':''}">${S[i]?ic(S[i]):''}</i>`).join('')};ver();
+  w.onclick=e=>{if(e.target===w||e.target.closest('.x')){w.remove();return}const b=e.target.closest('[data-k]');if(!b)return;S.push(b.dataset.k);SFX('tick');try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}
+   if(S.some((x,i)=>x!==KON[i])){ver();const c=w.lastElementChild;c.classList.add('mal');S=[];setTimeout(()=>{c.classList.remove('mal');ver()},420);return}ver();if(S.length===10)strike()};
+  document.body.appendChild(w);window.focus();w.querySelector('.x').focus({preventScroll:true})};
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&kod()){e.stopImmediatePropagation();kod().remove()}},true);
  // ---- API para las secciones ----
  window.NXSHELL={ready,V,
   async resess(){const g=await ready;if(!g)return;try{await g.sessLoad();await g.syncAll();g.ovlApply()}catch(e){}},
