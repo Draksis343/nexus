@@ -1659,14 +1659,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795679584220,
-   "t": "Editó el desafío «Amongus»"
-  },
-  {
-   "at": 1795679590710,
-   "t": "Publicó cambios"
-  },
-  {
    "at": 1795703497319,
    "t": "Cambio (evedit)"
   },
@@ -3256,6 +3248,14 @@
   },
   {
    "at": 1798640568958,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1798641103946,
+   "t": "Mostró la sección Torneos"
+  },
+  {
+   "at": 1798641107782,
    "t": "Publicó cambios"
   }
  ],
@@ -5402,7 +5402,7 @@
   }
  },
  "trn": {
-  "on": false,
+  "on": true,
   "L": [
    {
     "id": "tmya85hhkc0f",
