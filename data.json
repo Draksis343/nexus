@@ -1659,14 +1659,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795678965254,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795679514237,
-   "t": "Creó un desafío"
-  },
-  {
    "at": 1795679584220,
    "t": "Editó el desafío «Amongus»"
   },
@@ -3256,6 +3248,14 @@
   },
   {
    "at": 1798470132506,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1798640564174,
+   "t": "Creó el torneo «Prueba Nexus»"
+  },
+  {
+   "at": 1798640568958,
    "t": "Publicó cambios"
   }
  ],
@@ -5403,7 +5403,57 @@
  },
  "trn": {
   "on": false,
-  "L": []
+  "L": [
+   {
+    "id": "tmya85hhkc0f",
+    "at": 1798640564168,
+    "season": "¿Invierno o infierno?",
+    "status": "Borrador",
+    "title": "Prueba Nexus",
+    "game": "Minecraft",
+    "emo": "🏆",
+    "mode": "vivo",
+    "start": 1798640520000,
+    "regEnd": 0,
+    "days": 3,
+    "fmt": "equipos",
+    "tmax": 5,
+    "nhp": 0,
+    "cap": 16,
+    "seed": "azar",
+    "bo": 3,
+    "boF": 5,
+    "stream": "",
+    "desc": "",
+    "pz": {
+     "c": {
+      "pl": 120,
+      "xp": 600,
+      "rq": 5
+     },
+     "s": {
+      "pl": 70,
+      "xp": 400,
+      "rq": 3
+     },
+     "t": {
+      "pl": 40,
+      "xp": 250,
+      "rq": 2
+     },
+     "win": {
+      "pl": 15,
+      "xp": 50,
+      "rq": 0
+     },
+     "part": {
+      "pl": 10,
+      "xp": 100,
+      "rq": 0
+     }
+    }
+   }
+  ]
  },
  "retosOff": true,
  "chArch": [
