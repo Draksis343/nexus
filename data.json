@@ -1659,14 +1659,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795703497319,
-   "t": "Cambio (evedit)"
-  },
-  {
-   "at": 1795703613905,
-   "t": "Cambio (evedit)"
-  },
-  {
    "at": 1795706473327,
    "t": "Cambio (evedit)"
   },
@@ -3256,6 +3248,14 @@
   },
   {
    "at": 1798641107782,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1798641336875,
+   "t": "Editó el torneo «Prueba Nexus»"
+  },
+  {
+   "at": 1798641340437,
    "t": "Publicó cambios"
   }
  ],
@@ -5413,8 +5413,8 @@
     "game": "Minecraft",
     "emo": "🏆",
     "mode": "vivo",
-    "start": 1798640520000,
-    "regEnd": 0,
+    "start": 1798641600000,
+    "regEnd": 1798641300000,
     "days": 3,
     "fmt": "equipos",
     "tmax": 5,
