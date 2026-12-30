@@ -1659,22 +1659,6 @@
  "atem": [],
  "log": [
   {
-   "at": 1795725777762,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795751761274,
-   "t": "Publicó cambios"
-  },
-  {
-   "at": 1795752233581,
-   "t": "Creó un desafío"
-  },
-  {
-   "at": 1795752239534,
-   "t": "Publicó cambios"
-  },
-  {
    "at": 1795752414514,
    "t": "Editó el desafío «Hoy soy una Barbie Explorer»"
   },
@@ -3256,6 +3240,22 @@
   },
   {
    "at": 1798642047333,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1798642694815,
+   "t": "Guardó 1 resultado de Minecraft en el torneo «Prueba Nexus»"
+  },
+  {
+   "at": 1798642754140,
+   "t": "Cambio (tvclr)"
+  },
+  {
+   "at": 1798642761127,
+   "t": "Borró el torneo «Prueba Nexus»"
+  },
+  {
+   "at": 1798642774907,
    "t": "Publicó cambios"
   }
  ],
@@ -5403,108 +5403,7 @@
  },
  "trn": {
   "on": true,
-  "L": [
-   {
-    "id": "tmya85hhkc0f",
-    "at": 1798640564168,
-    "season": "¿Invierno o infierno?",
-    "status": "En curso",
-    "title": "Prueba Nexus",
-    "game": "Minecraft",
-    "emo": "🏆",
-    "mode": "vivo",
-    "start": 1798641900000,
-    "regEnd": 1798641600000,
-    "days": 3,
-    "fmt": "equipos",
-    "tmax": 5,
-    "nhp": 0,
-    "cap": 16,
-    "seed": "azar",
-    "bo": 3,
-    "boF": 5,
-    "stream": "",
-    "desc": "",
-    "pz": {
-     "c": {
-      "pl": 120,
-      "xp": 600,
-      "rq": 5
-     },
-     "s": {
-      "pl": 70,
-      "xp": 400,
-      "rq": 3
-     },
-     "t": {
-      "pl": 40,
-      "xp": 250,
-      "rq": 2
-     },
-     "win": {
-      "pl": 15,
-      "xp": 50,
-      "rq": 0
-     },
-     "part": {
-      "pl": 10,
-      "xp": 100,
-      "rq": 0
-     }
-    },
-    "add": [
-     "mwhd47sq1jb",
-     "mwhg9w6crs5",
-     "mwicujdshcq"
-    ],
-    "rem": [],
-    "TM": [
-     {
-      "id": "tmmya8vzbapgl",
-      "name": "Equipo 1",
-      "color": "#ff5a5a",
-      "emo": "",
-      "P": [
-       "mwen9cex36h",
-       "mwicujdshcq"
-      ],
-      "logo": ""
-     },
-     {
-      "id": "tmmya8w2m8go9",
-      "name": "Equipo 2",
-      "color": "#4da3ff",
-      "emo": "",
-      "P": [
-       "mwhd47sq1jb",
-       "mwhg9w6crs5"
-      ],
-      "logo": ""
-     }
-    ],
-    "P": [
-     "tmmya8vzbapgl",
-     "tmmya8w2m8go9"
-    ],
-    "seeds": [
-     "tmmya8vzbapgl",
-     "tmmya8w2m8go9"
-    ],
-    "R": [
-     [
-      {
-       "a": "tmmya8vzbapgl",
-       "b": "tmmya8w2m8go9",
-       "sa": null,
-       "sb": null,
-       "w": null
-      }
-     ]
-    ],
-    "live": null,
-    "Rat": 1798642038930
-   }
-  ]
+  "L": []
  },
  "retosOff": true,
  "chArch": [
