@@ -45,7 +45,7 @@ function tBuild(t) {
     const ord = tSeedOrder(size), slot = ord.map(s => ids[s - 1] || null), R = [];
     for (let s = size / 2; s >= 1; s /= 2) R.push(Array.from({ length: s }, () => ({ a: null, b: null, sa: null, sb: null, w: null })));
     R[0].forEach((m, i) => { m.a = slot[i * 2]; m.b = slot[i * 2 + 1] });
-    t.P = ids; t.seeds = ids.slice(); t.R = R; t.live = null;
+    t.P = ids; t.seeds = ids.slice(); t.R = R; t.live = null; t.Rat = Date.now();
     R[0].forEach((m, i) => { if (m.a && !m.b) tWin(t, 0, i, m.a, true); else if (m.b && !m.a) tWin(t, 0, i, m.b, true) });
     tDeadlines(t);
 }
@@ -261,6 +261,8 @@ Object.assign(act, {
     tvhit(e) { const t = tById(e.id); if (!t || !t.live) return; const [r, i] = t.live, m = t.R[r][i], hp = +t.nhp || 0; if (!hp) return; tvSnap(t, m); const k = e.s === 'a' ? 'ha' : 'hb'; m[k] = (m[k] || 0) + 1; if (m[k] >= hp) { if (e.s === 'a') m.sb = (m.sb || 0) + 1; else m.sa = (m.sa || 0) + 1; toast('💥 ¡Nexus de ' + tNmT(e.s === 'a' ? m.a : m.b) + ' destruido!'); m.ha = 0; m.hb = 0; tvCheck(t, r, i) } pend = 'Marcador del torneo «' + t.title + '»'; touch(); render(); tCast(t) },
     tvundo(e) { const t = tById(e.id); if (!t || !t.live) return; const [r, i] = t.live, m = t.R[r][i], h = (t._hs || []).pop(); if (!h) return; Object.assign(m, h); touch(); render(); tCast(t) },
     tvnext(e) { const t = tById(e.id); if (!t) return; const nx = tQueue(t)[0]; t.fin = null; if (nx) { t.live = [nx[0], nx[1]]; nx[2].sa = nx[2].sa || 0; nx[2].sb = nx[2].sb || 0 } pend = 'Siguiente partida del torneo «' + t.title + '»'; touch(); render(); tCast(t) },
+    // guarda lo que ya terminó en el servidor de Minecraft (las filas llegan de mc-torneo)
+    tmc(e) { const t = tById(e.id); if (!t) return; let F = []; try { F = JSON.parse(e.filas || '[]') } catch (er) { } const n = NXMCT.guarda(t, F); if (!n) return toast('No hay resultados nuevos del servidor.'); pend = 'Guardó ' + n + (n === 1 ? ' resultado' : ' resultados') + ' de Minecraft en el torneo «' + t.title + '»'; touch(); render(); tCast(t); toast((t.status === 'Finalizado' ? '🏆 Torneo terminado. ' : '') + 'Guardado. Publica para repartir los premios.') },
     tvclr(e) { const t = tById(e.id); if (!t) return; t.fin = null; touch(); render(); tCast(t) },
     tobs(e) { const t = tById(e.id); if (!t) return; sheetOpen(`<h3>📺 Vista para OBS</h3><p>Dos pantallas listas para transmitir. Ábrelas y en OBS agrega <b>Captura de ventana</b> de esa ventana: se actualizan al instante con lo que anotes aquí (déjala abierta).</p><div class="mg"><button class="btn small" data-a="tobsw" data-id="${t.id}" data-v="llave">🧩 Llaves completas</button><button class="btn small" data-a="tobsw" data-id="${t.id}" data-v="vs">⚔️ Quién contra quién</button></div><p class="subtle mt">También puedes usar <b>Fuente de navegador</b> con estos enlaces (muestra lo publicado y se refresca cada 15 s). Agrega <code>&bg=0</code> para fondo transparente:</p><input class="field" readonly value="${location.origin + location.pathname}?obs=${t.id}&v=llave"><input class="field mt" readonly value="${location.origin + location.pathname}?obs=${t.id}&v=vs">`) },
     tobsw(e) { const w = window.open(location.pathname + '?obs=' + e.id + '&v=' + e.v, 'nxobs-' + e.v, 'width=1280,height=720'); setTimeout(() => tCast(tById(e.id)), 1500); if (!w) toast('Tu navegador bloqueó la ventana. Permite ventanas emergentes para este sitio.') }

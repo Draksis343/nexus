@@ -12,17 +12,18 @@ html.clear,html.clear body{background:transparent!important}
 .clear .nxvs,.clear .nxm{background:#0b0d10cc}
 .wait{text-align:center;color:#a3adb5;font:700 18px 'Space Mono',monospace}
 </style></head><body><div id="app"><p class="wait">Cargando torneo…</p></div>
-<script src="nx/trn.js"></script>
+<script src="nx/trn.js"></script><script src="nx/mct.js"></script>
 <script>
 (function(){const q=new URLSearchParams(location.search),id=q.get('t')||q.get('obs'),v=q.get('v')||'llave';if(q.get('bg')==='0')document.documentElement.classList.add('clear');
- let D=null,T=null;NXTRN.css();
- const draw=()=>{const a=document.getElementById('app');if(!D||!T){a.innerHTML='<p class="wait">No encontré ese torneo.</p>';return}
+ let D=null,T0=null;NXTRN.css();
+ const draw=()=>{const a=document.getElementById('app'),T=T0&&JSON.parse(JSON.stringify(T0));if(T)NXMCT.aplica(T,NXMCT.filas());if(!D||!T){a.innerHTML='<p class="wait">No encontré ese torneo.</p>';return}
   const head=`<div class="ttl"><span class="dia"></span><div><small>${T.game||'Torneo'} · NEXUS ARENA</small><b>${(T.title||'').replace(/</g,'&lt;')}</b></div></div>`;
   if(v==='vs'){const h=NXTRN.vs(D,T);a.className='big';a.innerHTML=(q.get('bg')==='0'?'':head)+(h||'<p class="wait">Esperando la siguiente partida…</p>')}
   else{a.className='';a.innerHTML=head+NXTRN.bracket(D,T,{})}};
- const load=async()=>{try{const r=await fetch('data.json?t='+Date.now());const d=await r.json();D=d;const L=((d.trn||{}).L)||[];const t=L.find(x=>x.id===id);if(t&&(!T||JSON.stringify(t)!==JSON.stringify(T)))T=t;draw()}catch(e){}};
+ const load=async()=>{try{const r=await fetch('data.json?t='+Date.now());const d=await r.json();D=d;const L=((d.trn||{}).L)||[];const t=L.find(x=>x.id===id);if(t&&(!T0||JSON.stringify(t)!==JSON.stringify(T0)))T0=t;draw()}catch(e){}};
  load();setInterval(load,5000);
+ let antes='';const mc=async()=>{const s=JSON.stringify(await NXMCT.trae());if(s!==antes){antes=s;draw()}};mc();setInterval(mc,3000);
  // cambios al instante desde el panel del admin (misma computadora)
- try{const bc=new BroadcastChannel('nx-obs');bc.onmessage=e=>{if(e.data&&e.data.t&&e.data.t.id===id){T=e.data.t;draw()}}}catch(e){}
+ try{const bc=new BroadcastChannel('nx-obs');bc.onmessage=e=>{if(e.data&&e.data.t&&e.data.t.id===id){T0=e.data.t;draw()}}}catch(e){}
 })();
 </script></body></html>

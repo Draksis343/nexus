@@ -1,6 +1,6 @@
 // Torneos reales: lista, llaves, marcador en vivo e inscripción. El admin controla el marcador aquí mismo.
 NXD.then(X=>{if(!X)return;const W=X.W,me=X.me;
- const T2=(f,d)=>{try{return f()}catch(e){return d}},D=()=>W.D,L=()=>((D().trn||{}).L)||[],ADM=!!W.A;
+ const T2=(f,d)=>{try{return f()}catch(e){return d}},D=()=>W.D,L0=()=>((D().trn||{}).L)||[],L=()=>{const F=NXMCT.filas();return F.length?L0().map(t=>{if(!F.some(f=>f.torneo===t.id))return t;const c=JSON.parse(JSON.stringify(t));c.mcn=NXMCT.aplica(c,F);return c}):L0()},ADM=!!W.A;
  const adm=document.querySelector('.tb.adm');if(adm){if(ADM){adm.style.display='';adm.onclick=e=>{e.stopImmediatePropagation();NXACT('tnew')}}else adm.style.display='none'}
  document.querySelectorAll('.rcol .nextm,.rcol .obsb').forEach(e=>(e.closest('.box')||e).style.display='none');
  const ST={'Inscripción':['INSCRIPCIONES','#4fd6b8','#06231d','ins'],'En curso':['EN CURSO','#d6453b','#fff','act'],'Finalizado':['FINALIZADO','#a3adb5','#111','fin']};
@@ -20,18 +20,20 @@ NXD.then(X=>{if(!X)return;const W=X.W,me=X.me;
    ${t.desc?`<p style="color:#cfd6da;max-width:760px">${X.strip(t.desc)}</p>`:''}
    <div class="act">${open&&me?(mine?`<button data-ta="tleave" data-id="${t.id}">✔ Inscrito · Salir</button>`:`<button class="y" data-ta="tjoin" data-id="${t.id}">⚔ Inscribirme</button>`):''}${t.stream?`<a href="${TE(t.stream)}" target="_blank" rel="noopener">📺 Ver transmisión</a>`:''}${(()=>{const P=T2(()=>W.payOf(t),null);if(!P)return'';const paid=me&&P.paid.includes(me.id);return`<div style="flex-basis:100%;margin-top:8px;padding:10px 12px;border:1px solid #ffc26655;background:#ffc26610;font:600 13px 'Fira Sans',sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap">💳 Inscripción: <b style="color:#ffc266">$${P.fee} ${P.cur}</b><span style="color:${paid?'#4fd6b8':'#a3adb5'}">${mine?(paid?'✔ Pago confirmado':'Pago pendiente: el admin lo confirma al recibirlo'):'Se paga al inscribirte'}</span>${mine&&!paid&&P.url?`<a href="${TE(P.url)}" target="_blank" rel="noopener" style="margin-left:auto">Pagar con PayPal ↗</a>`:''}</div>`})()}
     ${ADM?`<button data-ta="tedit" data-id="${t.id}">✏️ Editar</button><button data-ta="tplayers" data-id="${t.id}">👥 Inscritos</button>${NXTRN.isT(t)?`<button data-ta="tteam" data-id="${t.id}">🛡 Nuevo equipo</button><button data-ta="tauto" data-id="${t.id}">🎲 Equipos al azar</button>`:''}<button data-ta="tbuild" data-id="${t.id}">🧩 Armar llaves</button><button data-ta="treset" data-id="${t.id}">↺ Rehacer llaves</button><a href="${base}obs.html?t=${encodeURIComponent(t.id)}&v=llave" target="_blank">📺 OBS llaves</a><a href="${base}obs.html?t=${encodeURIComponent(t.id)}&v=vs" target="_blank">📺 OBS VS</a><a href="${base}obs.html?t=${encodeURIComponent(t.id)}&v=vs&bg=0" target="_blank">📺 OBS sin fondo</a><button data-ta="tdel" data-id="${t.id}">🗑 Borrar</button>`:''}</div>
-   ${NXTRN.vs(D(),t)}${ADM?NXTRN.liveAdm(D(),t):''}
-   <div class="sec">Llaves</div>${NXTRN.bracket(D(),t,{adm:ADM})}
+   ${ADM&&t.mcn?`<div class="act" style="justify-content:center"><button class="y" data-ta="tmc" data-id="${t.id}">⛏ Guardar ${t.mcn===1?'el resultado':t.mcn+' resultados'} de Minecraft</button></div>`:''}${NXTRN.vs(D(),t)}${ADM?NXTRN.liveAdm(D(),t):''}
+   <div class="sec">Llaves</div>${NXTRN.bracket(D(),t,{adm:ADM&&!t.mcn})}
    ${NXTRN.isT(t)&&(t.TM||[]).length?`<div class="sec">Equipos</div><div class="pl">${t.TM.map(m=>`<span style="border-color:${TE(m.color||'#343c43')}">${TE(m.emo||'')} <b style="color:${TE(m.color||'#eef0ec')}">${TE(m.name)}</b> · ${(m.P||[]).map(X.pname).map(x=>TE(x)).join(', ')}${ADM?` <a href="#" data-ta="tteam" data-id="${t.id}" data-k="${m.id}" style="color:#73dbe4">editar</a>`:''}</span>`).join('')}</div>`:''}
    <div class="sec">Inscritos · ${P.length}${t.cap?' / '+t.cap:''}</div><div class="pl">${P.map(id=>`<span>${TE(X.pname(id))}</span>`).join('')||'<span style="color:#a3adb5">Nadie todavía</span>'}</div>
    ${pz?`<div class="sec">Premios</div><div class="pz">${pz}</div>`:''}`;
-  o.onclick=e=>{if(e.target.closest('.x')){o.remove();OPEN=null;return}const b=e.target.closest('[data-ta]');if(!b)return;e.preventDefault();const d={...b.dataset},a=d.ta;delete d.ta;NXACT(a,d)}}
+  o.onclick=e=>{if(e.target.closest('.x')){o.remove();OPEN=null;return}const b=e.target.closest('[data-ta]');if(!b)return;e.preventDefault();const d={...b.dataset},a=d.ta;delete d.ta;if(a==='tmc')d.filas=JSON.stringify(NXMCT.filas().filter(f=>f.torneo===d.id));NXACT(a,d)}}
  window.open=function(id){det(id)};
  // chip «EN VIVO»: solo si hay un torneo en vivo en curso; si no, se oculta
  {const gl=document.getElementById('golive');if(gl){const lv=L().find(t=>t.status==='En curso'&&t.mode==='vivo'&&t.live)||L().find(t=>t.status==='En curso'&&t.mode==='vivo');
   if(!lv)gl.style.display='none';else{const r=lv.live?lv.live[0]:-1,rn=r>=0?T2(()=>W.tRN(lv,r),''):'';gl.querySelector('b').textContent=lv.title||'Torneo';gl.querySelector('small').textContent='EN VIVO'+(rn?' · '+rn.toUpperCase():'');gl.onclick=e=>{e.stopImmediatePropagation();det(lv.id)}}}}
  window.NXKEEP={get:()=>OPEN?{t:OPEN}:null,set:o=>{if(o&&o.t)det(o.t)}};
  draw();
+ // marcador del servidor de Minecraft: se pide solo si hay un torneo en curso y la página está a la vista
+ {let antes='';const ve=async()=>{if(document.hidden||!L0().some(t=>t.status==='En curso'))return;const F=await NXMCT.trae(),s=JSON.stringify(F);if(s===antes)return;antes=s;if(OPEN&&document.getElementById('nxtd'))det(OPEN)};ve();setInterval(ve,5000)}
  if(!L().length)$('posters').innerHTML=`<p style="color:var(--muted);padding:20px;border:1px dashed #ffffff1a;text-align:center">Todavía no hay torneos.${ADM?' Crea uno con «＋ Nuevo torneo».':' Cuando el admin abra uno, aquí podrás inscribirte.'}</p>`;
  // el marcador se actualiza al momento (sin recargar) cuando el admin lo cambia
  if(ADM){window.NXONPING=()=>{if(OPEN)det(OPEN)}}
