@@ -454,6 +454,11 @@
      "season": "¿Invierno o infierno?"
     }
    ]
+  },
+  {
+   "id": "mycaq9fps7v",
+   "name": "Arita",
+   "bonus": 0
   }
  ],
  "challenges": [
@@ -1658,14 +1663,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795752599051,
-   "t": "Editó el desafío «Hoy soy una Barbie Explorer»"
-  },
-  {
-   "at": 1795752601706,
-   "t": "Publicó cambios"
-  },
   {
    "at": 1795843625630,
    "t": "Editó el desafío «Hoy soy una Barbie Explorer»"
@@ -3256,6 +3253,14 @@
   },
   {
    "at": 1798764545642,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1798765825095,
+   "t": "Cambio (acccreate)"
+  },
+  {
+   "at": 1798765832156,
    "t": "Publicó cambios"
   }
  ],
