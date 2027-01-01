@@ -533,7 +533,7 @@
    "mode": "Solo",
    "category": "Habilidad",
    "difficulty": "Medio",
-   "status": "Disponible",
+   "status": "Finalizado",
    "round": "",
    "end": 1798740060000,
    "ra": {
@@ -646,7 +646,7 @@
    "mode": "Solo",
    "category": "Exploración",
    "difficulty": "Medio",
-   "status": "Disponible",
+   "status": "Finalizado",
    "round": "",
    "end": 1798740000000,
    "ra": {
@@ -797,7 +797,7 @@
    "mode": "Solo",
    "category": "Habilidad",
    "difficulty": "Medio",
-   "status": "Disponible",
+   "status": "Finalizado",
    "round": "",
    "ra": {
     "g": {
@@ -1658,14 +1658,6 @@
  "syncs": [],
  "atem": [],
  "log": [
-  {
-   "at": 1795752414514,
-   "t": "Editó el desafío «Hoy soy una Barbie Explorer»"
-  },
-  {
-   "at": 1795752418474,
-   "t": "Publicó cambios"
-  },
   {
    "at": 1795752599051,
    "t": "Editó el desafío «Hoy soy una Barbie Explorer»"
@@ -3256,6 +3248,14 @@
   },
   {
    "at": 1798642774907,
+   "t": "Publicó cambios"
+  },
+  {
+   "at": 1798764523819,
+   "t": "Guardó emblemas en la forja"
+  },
+  {
+   "at": 1798764545642,
    "t": "Publicó cambios"
   }
  ],
